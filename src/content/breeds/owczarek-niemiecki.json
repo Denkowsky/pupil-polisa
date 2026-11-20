@@ -1,0 +1,102 @@
+{
+  "slug": "owczarek-niemiecki",
+  "name": "Owczarek niemiecki",
+  "nameGenitive": "owczarka niemieckiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 4,
+  "avgLifespan": "9–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 80,
+    "max": 170
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — potrójna osteotomia miednicy (TPO), resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 18000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Kwalifikowana jako choroba rozwojowa. Nawet w polisach, które ją obejmują, obowiązuje karencja ortopedyczna (najczęściej 60–180 dni)."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — operacja odprowadzenia i gastropeksja, hospitalizacja na OIOM",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób (14–30 dni). Bez operacji w ciągu kilku godzin pies umiera — liczy się szybkie zgłoszenie szkody po zabiegu."
+    },
+    {
+      "name": "Zewnątrzwydzielnicza niewydolność trzustki",
+      "medicalTerm": "Exocrine Pancreatic Insufficiency (EPI) — enzymy trzustkowe do każdego posiłku, suplementacja witaminy B12",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła z dożywotnią suplementacją. Diagnostyka (test TLI) bywa refundowana, koszt enzymów zwykle nie."
+    },
+    {
+      "name": "Mielopatia zwyrodnieniowa",
+      "medicalTerm": "Degenerative Myelopathy (mutacja SOD1) — rehabilitacja, hydroterapia, wózek dla psa",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna ujawniająca się po 8. roku życia. Rehabilitacja i sprzęt ortopedyczny są w większości OWU wyłączone."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wynik RTG stawów jako schorzenie istniejące",
+      "detail": "Ocena HD/ED wykonywana do celów hodowlanych trafia do dokumentacji. Wynik „C” lub gorszy przed zawarciem umowy oznacza, że dysplazja jest dla ubezpieczyciela znana — leczenie operacyjne kilka lat później może zostać wyłączone."
+    },
+    {
+      "title": "Karencja ortopedyczna dłuższa niż ogólna",
+      "detail": "Polisa obejmująca zachorowania po 30 dniach może mieć osobną, kilkumiesięczną karencję na choroby stawów i więzadeł. U młodego owczarka objawy dysplazji często pojawiają się właśnie w tym okresie."
+    },
+    {
+      "title": "Skręt żołądka a suma ubezpieczenia",
+      "detail": "Operacja GDV z dobą na intensywnej terapii kosztuje 5000–12 000 zł. W wariancie z limitem 5000 zł na zdarzenie dopłacisz różnicę, nawet jeśli ubezpieczyciel uzna szkodę."
+    }
+  ],
+  "relatedBreeds": [
+    "labrador-retriever",
+    "golden-retriever"
+  ],
+  "searchAliases": [
+    "owczarek",
+    "owczarek niemiecki długowłosy",
+    "german shepherd",
+    "ON"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokrywa operację skrętu żołądka u owczarka niemieckiego?",
+      "answer": "Tak, w polisach kosztów leczenia skręt żołądka jest nagłym zachorowaniem objętym ochroną po karencji dla chorób. Zwrot ogranicza suma ubezpieczenia, a operacja z gastropeksją i intensywną terapią kosztuje 5000–12 000 zł. Profilaktyczna gastropeksja wykonana przy kastracji jest zabiegiem planowym i nie podlega refundacji."
+    },
+    {
+      "question": "Czy polisa obejmuje dysplazję biodrową u owczarka niemieckiego?",
+      "answer": "W większości OWU nie — dysplazja jest chorobą rozwojową lub dziedziczną. Wyjątki dotyczą polis, które obejmują schorzenia rozwojowe nierozpoznane przed umową, z dodatkową karencją ortopedyczną. Endoproteza jednego stawu kosztuje do 18 000 zł, więc warto sprawdzić także limit na zabiegi ortopedyczne."
+    },
+    {
+      "question": "Czy wynik prześwietlenia stawów (ocena HD/ED) wpływa na ubezpieczenie owczarka?",
+      "answer": "Tak. Wynik z dokumentacji sprzed umowy ubezpieczyciel może uznać za znane schorzenie i wyłączyć leczenie stawów. Jeśli RTG wykonujesz z myślą o hodowli, rozważ zakup polisy wcześniej i odpowiadaj na pytania ankiety medycznej zgodnie z prawdą."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie owczarka niemieckiego — koszt i choroby",
+    "description": "Polisa dla owczarka niemieckiego: 80–170 zł/mies., ryzyko 4/5. Koszty leczenia dysplazji, skrętu żołądka i EPI w PLN oraz karencje ortopedyczne w OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

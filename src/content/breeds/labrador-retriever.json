@@ -1,0 +1,101 @@
+{
+  "slug": "labrador-retriever",
+  "name": "Labrador retriever",
+  "nameGenitive": "labradora retrievera",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "10–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 140
+  },
+  "commonConditions": [
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — osteotomia wyrównująca plateau piszczeli (TPLO) lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte jako zachorowanie lub uraz po karencji ortopedycznej. U ok. połowy psów w ciągu 2 lat zrywa się więzadło w drugim kolanie."
+    },
+    {
+      "name": "Ciało obce w przewodzie pokarmowym",
+      "medicalTerm": "Gastrotomia lub enterotomia z diagnostyką RTG/USG i hospitalizacją",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Większość OWU traktuje połknięcie ciała obcego jako nieszczęśliwy wypadek z krótką karencją. Kolejne takie zdarzenie bywa ograniczane limitem."
+    },
+    {
+      "name": "Dysplazja stawów łokciowych",
+      "medicalTerm": "Elbow dysplasia (fragmentacja wyrostka dziobiastego, FCP) — artroskopia stawu łokciowego",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba rozwojowa ujawniająca się zwykle między 5. a 12. miesiącem życia. Ochrona tylko przy polisie z rozszerzeniem o schorzenia rozwojowe."
+    },
+    {
+      "name": "Guz z komórek tucznych",
+      "medicalTerm": "Mastocytoma — wycięcie z szerokim marginesem, badanie histopatologiczne, ewentualnie chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nowotwory są objęte po karencji dla chorób, ale część OWU ma odrębny, niższy limit na leczenie onkologiczne."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wyłączenie drugiego kolana",
+      "detail": "Część ubezpieczycieli po wypłacie za zerwanie więzadła w jednym kolanie wyłącza przy odnowieniu drugą kończynę jako „schorzenie dwustronne”. Sprawdź zapis o chorobach dwustronnych przed zakupem — przy labradorze to realny scenariusz za kolejne 5000–9000 zł."
+    },
+    {
+      "title": "Otyłość jako przyczyna szkody",
+      "detail": "Labradory mają skłonność do nadwagi, a OWU mogą ograniczać zwrot, jeśli lekarz wskaże otyłość jako przyczynę urazu stawu. Regularne ważenie i wpisy w książeczce zdrowia ułatwiają obronę roszczenia."
+    },
+    {
+      "title": "Limit onkologiczny niższy niż suma",
+      "detail": "Polisa z sumą 15 000 zł może mieć limit 3000–5000 zł na leczenie nowotworów. Wycięcie mastocytomy się zmieści, chemioterapia już nie."
+    }
+  ],
+  "relatedBreeds": [
+    "golden-retriever",
+    "owczarek-niemiecki"
+  ],
+  "searchAliases": [
+    "labrador",
+    "lab",
+    "labradorek"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje operację TPLO u labradora?",
+      "answer": "Tak, zerwanie więzadła krzyżowego jest objęte większością polis kosztów leczenia po upływie karencji ortopedycznej. Zabieg kosztuje 5000–9000 zł. Zanim kupisz polisę, sprawdź zapisy o schorzeniach dwustronnych — mogą zablokować refundację operacji drugiego kolana."
+    },
+    {
+      "question": "Czy połknięcie ciała obcego przez labradora jest wypadkiem czy chorobą?",
+      "answer": "Zwykle wypadkiem, co oznacza krótką karencję i pełny zakres ochrony. Niektóre OWU ograniczają jednak liczbę takich zdarzeń albo obniżają limit przy kolejnym połknięciu. Rachunek z gastrotomią i hospitalizacją wynosi 3000–7000 zł."
+    },
+    {
+      "question": "Czy leczenie onkologiczne labradora jest objęte ubezpieczeniem?",
+      "answer": "Diagnostyka i zabieg chirurgiczny — najczęściej tak, po karencji dla chorób. Chemioterapia i radioterapia bywają ograniczone osobnym limitem lub wyłączone. Przy psach starszych niż 7 lat część ubezpieczycieli dodatkowo podnosi składkę albo udział własny."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie labradora — koszt polisy, TPLO i pułapki OWU",
+    "description": "Polisa dla labradora: 60–140 zł/mies., ryzyko 3/5. Koszty operacji więzadła, ciała obcego i dysplazji łokcia w PLN oraz zapisy o kolanach w OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

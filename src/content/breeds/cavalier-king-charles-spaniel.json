@@ -1,0 +1,102 @@
+{
+  "slug": "cavalier-king-charles-spaniel",
+  "name": "Cavalier king charles spaniel",
+  "nameGenitive": "cavaliera king charles spaniela",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 5,
+  "avgLifespan": "9–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 70,
+    "max": 150
+  },
+  "commonConditions": [
+    {
+      "name": "Syringomielia",
+      "medicalTerm": "Chiari-like malformation / syringomyelia — rezonans magnetyczny, gabapentyna, w ciężkich przypadkach dekompresja otworu wielkiego",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada rozwojowa czaszki o podłożu dziedzicznym. Objawy (drapanie powietrza, ból przy dotyku szyi) często pojawiają się już po zawarciu umowy, ale OWU kwalifikują ją jako dziedziczną."
+    },
+    {
+      "name": "Choroba zwyrodnieniowa zastawki mitralnej (MVD)",
+      "medicalTerm": "Myxomatous Mitral Valve Disease — pimobendan, diuretyki, echokardiografia co 6–12 miesięcy",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dotyka większości cavalierów po 10. roku życia. Leczenie trwa do końca życia, więc nawet objęta ochroną choroba szybko wyczerpuje limit na leki."
+    },
+    {
+      "name": "Wysiękowe zapalenie ucha środkowego (PSOM)",
+      "medicalTerm": "Primary Secretory Otitis Media — tomografia, myringotomia i płukanie jamy bębenkowej",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte jako zachorowanie po karencji. Bywa mylone z syringomielią — jasne rozpoznanie w dokumentacji ułatwia uznanie szkody."
+    },
+    {
+      "name": "Suche zapalenie rogówki i spojówki",
+      "medicalTerm": "Keratoconjunctivitis sicca (KCS) — cyklosporyna lub takrolimus do oczu, test Schirmera",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła z dożywotnim leczeniem miejscowym. Zwykle wyłączona albo ograniczona limitem na leki."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Szmer serca przed umową wyklucza MVD",
+      "detail": "Szmer zastawki mitralnej słychać u wielu cavalierów już po 5. roku życia. Wpis o nim w dokumentacji przed zawarciem umowy wystarczy, by cała kardiologia — także leki i kontrolne echo — trafiła do wyłączeń."
+    },
+    {
+      "title": "Syringomielia w katalogu chorób dziedzicznych",
+      "detail": "Wyłączenie „chorób dziedzicznych i wad rozwojowych” obejmuje syringomielię, nawet gdy pierwszy objaw pojawi się po latach ochrony. MRI za 2000–3000 zł zostanie wtedy odrzucone już na etapie diagnostyki."
+    },
+    {
+      "title": "Limit na leki przy chorobie serca",
+      "detail": "Pimobendan i diuretyki dla psa z MVD kosztują kilkaset złotych miesięcznie. Polisa z limitem 1000 zł rocznie na leki pokryje leczenie przez 2–3 miesiące, mimo wysokiej sumy ubezpieczenia."
+    }
+  ],
+  "relatedBreeds": [
+    "mops",
+    "maltanczyk",
+    "buldog-francuski"
+  ],
+  "searchAliases": [
+    "cavalier",
+    "cavalier king charles",
+    "ckcs"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa obejmuje chorobę zastawki mitralnej u cavaliera?",
+      "answer": "Tylko wtedy, gdy przed zawarciem umowy w dokumentacji nie było wpisu o szmerze serca i OWU nie wyłączają chorób dziedzicznych. Nawet wtedy leczenie (2000–5000 zł rocznie) ogranicza limit na leki. Polisa zawarta u szczenięcia daje największą szansę na ochronę."
+    },
+    {
+      "question": "Czy rezonans magnetyczny w kierunku syringomielii jest refundowany?",
+      "answer": "Rzadko. Syringomielia jest w większości OWU chorobą dziedziczną lub wadą rozwojową, więc ubezpieczyciel odrzuca także diagnostykę. Wyjątkiem są polisy obejmujące wady rozwojowe nierozpoznane przed umową. Samo MRI kosztuje 2000–3000 zł."
+    },
+    {
+      "question": "Czy badania serca rodziców cavaliera obniżają składkę?",
+      "answer": "Nie bezpośrednio — ubezpieczyciele taryfikują rasę, a nie rodowód. Przebadani rodzice zmniejszają jednak ryzyko wczesnego MVD, czyli tego, że choroba ujawni się przed zakupem polisy i trafi do wyłączeń."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie cavaliera — koszt polisy, MVD i syringomielia",
+    "description": "Polisa dla cavaliera king charles spaniela: 70–150 zł/mies., ryzyko 5/5. Koszty leczenia serca, syringomielii i uszu w PLN oraz pułapki OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

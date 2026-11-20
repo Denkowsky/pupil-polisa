@@ -1,0 +1,102 @@
+{
+  "slug": "kot-bengalski",
+  "name": "Kot bengalski",
+  "nameGenitive": "kota bengalskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Złamania i urazy kończyn",
+      "medicalTerm": "Osteosynteza płytkowa lub śródszpikowa, RTG kontrolne, hospitalizacja",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nieszczęśliwy wypadek z krótką karencją. Bengale są bardzo aktywne i często skaczą z wysokości."
+    },
+    {
+      "name": "Niedobór kinazy pirogronianowej (PK-def)",
+      "medicalTerm": "Pyruvate Kinase Deficiency — badania krwi, transfuzje, w ciężkich przypadkach splenektomia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna niedokrwistość hemolityczna. Wyłączona jako choroba genetyczna, nawet gdy pierwszy kryzys hemolityczny wystąpi po latach."
+    },
+    {
+      "name": "Przewlekłe zapalenie jelit (IBD)",
+      "medicalTerm": "Inflammatory Bowel Disease — endoskopia z biopsjami, leczenie immunosupresyjne, dieta hydrolizowana",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Diagnostyka endoskopowa bywa refundowana jako badanie zachorowania. Po rozpoznaniu IBD leczenie traktowane jest jako przewlekłe."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leczenie kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U bengali występuje częściej niż u kotów bez rasy, choć bez znanej mutacji testowanej rutynowo. Zwykle wyłączona jako dziedziczna."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Testy PK-def i PRA-b w rodowodzie",
+      "detail": "Hodowcy bengali rutynowo testują PK-def i postępujący zanik siatkówki. Wynik nosicielstwa lub choroby wpisany do dokumentacji kociaka sprawia, że ubezpieczyciel wyłączy te schorzenia z ochrony."
+    },
+    {
+      "title": "Kot wychodzący a zakres terytorialny",
+      "detail": "Niektóre OWU ograniczają ochronę od wypadków komunikacyjnych lub pogryzień do zdarzeń w określonych okolicznościach. Przy aktywnym kocie z dostępem do ogrodu sprawdź, czy wypadki poza domem nie mają osobnych wyłączeń."
+    },
+    {
+      "title": "Endoskopia a limit diagnostyki",
+      "detail": "Diagnostyka przewlekłej biegunki z endoskopią i biopsjami kosztuje 2500–4000 zł. Polisa z niskim limitem na badania diagnostyczne pokryje ją tylko częściowo, nawet jeśli zachorowanie jest objęte ochroną."
+    }
+  ],
+  "relatedBreeds": [
+    "sfinks",
+    "kot-syberyjski",
+    "maine-coon"
+  ],
+  "searchAliases": [
+    "bengal",
+    "bengalek",
+    "kot bengal"
+  ],
+  "faq": [
+    {
+      "question": "Czy złamanie kończyny u kota bengalskiego jest pokrywane z polisy?",
+      "answer": "Tak, złamanie po upadku lub skoku jest nieszczęśliwym wypadkiem z krótką karencją (zwykle 0–3 dni). Osteosynteza z hospitalizacją kosztuje 3000–8000 zł, więc wybierz sumę ubezpieczenia, która pokryje cały zabieg."
+    },
+    {
+      "question": "Czy wyniki testów PK-def i PRA-b mają znaczenie przy zakupie polisy?",
+      "answer": "Tak. Wynik dodatni w dokumentacji przed umową oznacza, że choroba jest znana i trafi do wyłączeń. Wynik ujemny rodziców daje spokój na przyszłość, ale nie zmienia składki, bo ubezpieczyciele taryfikują rasę, a nie wyniki testów."
+    },
+    {
+      "question": "Czy przewlekła biegunka bengala zostanie uznana za chorobę przewlekłą?",
+      "answer": "Pierwsza diagnostyka, łącznie z endoskopią, jest zwykle refundowana jako zachorowanie. Po rozpoznaniu IBD dalsze leczenie i dieta hydrolizowana są najczęściej wyłączone jako choroba przewlekła lub żywienie."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota bengalskiego — koszt polisy i choroby",
+    "description": "Polisa dla kota bengalskiego: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia złamań, IBD i PK-def w PLN oraz wyłączenia chorób genetycznych w OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

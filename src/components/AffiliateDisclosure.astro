@@ -1,0 +1,30 @@
+---
+import { Info } from '@lucide/astro';
+
+interface Props {
+  variant?: 'inline' | 'footer';
+}
+const { variant = 'inline' } = Astro.props;
+---
+
+{
+  variant === 'inline' ? (
+    <p class="flex gap-2 rounded-md border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-relaxed text-slate-600">
+      <Info class="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden="true" />
+      <span>
+        <strong class="font-semibold text-slate-900">Linki partnerskie.</strong> Przyciski „Sprawdź ofertę” prowadzą do
+        stron ubezpieczycieli lub pośredników. Jeśli zawrzesz umowę przez taki link, możemy otrzymać prowizję. Nie zmienia
+        to ceny polisy ani kolejności w zestawieniu, którą ustawiasz polem „Sortuj”.{' '}
+        <a href="/metodologia/#niezaleznosc" class="font-medium text-slate-900 underline underline-offset-2">
+          Jak tworzymy zestawienie
+        </a>
+      </span>
+    </p>
+  ) : (
+    <p class="leading-relaxed">
+      <strong class="font-semibold text-slate-900">Treści reklamowe.</strong> Serwis zawiera linki partnerskie
+      (afiliacyjne) do ofert ubezpieczycieli i pośredników. Za zawarcie umowy przez taki link możemy otrzymać
+      wynagrodzenie. Nie wpływa ono na cenę polisy, kolejność w zestawieniach ani na opis parametrów.
+    </p>
+  )
+}

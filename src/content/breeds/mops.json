@@ -1,0 +1,101 @@
+{
+  "slug": "mops",
+  "name": "Mops",
+  "nameGenitive": "mopsa",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 5,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 65,
+    "max": 150
+  },
+  "commonConditions": [
+    {
+      "name": "Martwicze zapalenie mózgu mopsów (NME)",
+      "medicalTerm": "Necrotizing Meningoencephalitis — rezonans magnetyczny, badanie płynu mózgowo-rdzeniowego, leczenie immunosupresyjne",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 7000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba o podłożu genetycznym, leczona do końca życia. Nawet jeśli pierwszy napad drgawek wystąpi po karencji, kolejne lata leczenia ogranicza roczny limit na leki."
+    },
+    {
+      "name": "Zespół ras brachycefalicznych (BOAS)",
+      "medicalTerm": "Brachycephalic Obstructive Airway Syndrome — poszerzenie nozdrzy, skrócenie podniebienia, usunięcie kieszonek krtaniowych",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U mopsa zabieg jest często łączony z usunięciem wywiniętych kieszonek krtaniowych. Większość OWU kwalifikuje całość jako leczenie wady wrodzonej."
+    },
+    {
+      "name": "Wypadnięcie gałki ocznej",
+      "medicalTerm": "Proptosis bulbi — repozycja gałki i zszycie powiek (tarsorrafia) lub enukleacja",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Uraz traktowany jako nieszczęśliwy wypadek — ochrona zwykle od pierwszych dni umowy. Wymaga interwencji w ciągu kilku godzin."
+    },
+    {
+      "name": "Zapalenie fałdu skórnego nad nosem",
+      "medicalTerm": "Intertrigo — leczenie miejscowe lub chirurgiczne usunięcie fałdu nosowego",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Resekcja fałdu bywa kwalifikowana jako zabieg korekcyjny lub kosmetyczny, nawet gdy fałd uszkadza rogówkę. Leczenie zachowawcze traktowane jest jako przewlekłe."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Fałd nosowy jako „zabieg kosmetyczny”",
+      "detail": "Wyłączenie zabiegów korekcyjnych i kosmetycznych obejmuje w części OWU usunięcie fałdu nosowego, choć wskazaniem jest uszkadzanie rogówki przez sierść. Przed operacją poproś weterynarza o opis wskazań medycznych i zgłoś szkodę z dokumentacją okulistyczną."
+    },
+    {
+      "title": "Neurologia z limitem na leki",
+      "detail": "Po rozpoznaniu NME polisa może pokryć diagnostykę (MRI, płyn mózgowo-rdzeniowy), ale leczenie immunosupresyjne trwa latami. Sprawdź, czy limit na leki odnawia się co roku i czy choroba nie trafia po pierwszym roku do wyłączeń przewlekłych."
+    },
+    {
+      "title": "Kieszonki krtaniowe poza zakresem",
+      "detail": "Nawet polisy obejmujące wady wrodzone potrafią wyłączać „zabiegi na górnych drogach oddechowych u ras brachycefalicznych”. Szukaj tego sformułowania w katalogu wyłączeń, a nie tylko w definicji wady wrodzonej."
+    }
+  ],
+  "relatedBreeds": [
+    "buldog-francuski",
+    "cavalier-king-charles-spaniel",
+    "maltanczyk"
+  ],
+  "searchAliases": [
+    "mopsik",
+    "pug"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje leczenie martwiczego zapalenia mózgu (NME) u mopsa?",
+      "answer": "Diagnostykę — często tak, jeśli objawy pojawiły się po karencji dla zachorowań i OWU nie wyłączają chorób genetycznych. Samo MRI z badaniem płynu kosztuje ok. 2000–3000 zł. Leczenie podtrzymujące trwa jednak do końca życia, więc o realnej ochronie decyduje roczny limit na leki i to, czy ubezpieczyciel odnawia polisę bez nowego wyłączenia."
+    },
+    {
+      "question": "Czy wypadnięcie gałki ocznej u mopsa jest wypadkiem w rozumieniu OWU?",
+      "answer": "Tak, w większości polis proptoza po urazie, szarpnięciu smyczy czy zabawie z innym psem jest nieszczęśliwym wypadkiem. Obowiązuje wtedy karencja dla wypadków (zwykle 0–3 dni). Ubezpieczyciel może jednak dopytać o wcześniejsze wpisy o wytrzeszczu lub zapaleniu spojówek."
+    },
+    {
+      "question": "Dlaczego mops ma jedną z najwyższych składek wśród małych psów?",
+      "answer": "Mops łączy problemy oddechowe, neurologiczne i okulistyczne, a każdy z nich może kosztować kilka tysięcy złotych. Ryzyko 5/5 przekłada się na składkę 65–150 zł miesięcznie, czyli zbliżoną do psów dużych ras, mimo masy ciała 6–9 kg."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie mopsa — koszt polisy, NME i pułapki OWU",
+    "description": "Polisa dla mopsa: 65–150 zł/mies., ryzyko 5/5. Koszty leczenia NME, BOAS i urazów oka w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-11-20"
+}

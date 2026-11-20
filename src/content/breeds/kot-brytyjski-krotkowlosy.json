@@ -1,0 +1,103 @@
+{
+  "slug": "kot-brytyjski-krotkowlosy",
+  "name": "Kot brytyjski krótkowłosy",
+  "nameGenitive": "kota brytyjskiego krótkowłosego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–17 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Zator aortalny",
+      "medicalTerm": "Feline Aortic Thromboembolism (FATE) — hospitalizacja, leczenie przeciwzakrzepowe i przeciwbólowe",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Najczęściej powikłanie nierozpoznanej kardiomiopatii. Jeśli HCM jest wyłączona, ubezpieczyciel może odmówić także leczenia zatoru jako jej następstwa."
+    },
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease (mutacja PKD1) — USG nerek, dieta nerkowa, płynoterapia podskórna",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna prowadząca do przewlekłej niewydolności nerek. Wyłączona jako genetyczna i przewlekła w większości OWU."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, klopidogrel, leki kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U brytyjczyków często przebiega bezobjawowo do pierwszego zatoru. Badanie przesiewowe echo przed umową ujawnia chorobę, która trafi do wyłączeń."
+    },
+    {
+      "name": "Cukrzyca kotów",
+      "medicalTerm": "Diabetes mellitus — insulina, glukometria domowa, dieta niskowęglowodanowa",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła, często związana z nadwagą. Pierwsza hospitalizacja może zostać pokryta, leczenie podtrzymujące zwykle nie."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Zator jako następstwo wyłączonej choroby",
+      "detail": "Wyłączenie obejmuje często „choroby wyłączone oraz ich następstwa i powikłania”. Jeśli HCM jest poza ochroną, zator aortalny za 3000–8000 zł również może zostać odrzucony, choć to nagły stan zagrożenia życia."
+    },
+    {
+      "title": "Test genetyczny PKD w dokumentacji",
+      "detail": "Dodatni wynik testu PKD1 z hodowli, wpisany do dokumentacji przed umową, jest dla ubezpieczyciela znanym schorzeniem. Poproś hodowcę o wyniki rodziców i odpowiadaj na pytania ankiety zgodnie z prawdą."
+    },
+    {
+      "title": "Otyłość jako przyczyna choroby",
+      "detail": "Brytyjczyki mają skłonność do nadwagi. Niektóre OWU ograniczają zwrot za leczenie chorób, których przyczyną lekarz wskaże otyłość — w tym cukrzycy i chorób stawów."
+    }
+  ],
+  "relatedBreeds": [
+    "maine-coon",
+    "ragdoll",
+    "kot-syberyjski"
+  ],
+  "searchAliases": [
+    "brytyjczyk",
+    "kot brytyjski",
+    "british shorthair",
+    "bsh"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa obejmuje wielotorbielowatość nerek (PKD) u kota brytyjskiego?",
+      "answer": "Zwykle nie. PKD jest chorobą dziedziczną i przewlekłą, więc trafia do wyłączeń w obu kategoriach. Wyjątkiem mogą być polisy obejmujące choroby genetyczne nierozpoznane przed umową — wtedy refundacja dotyczy diagnostyki, rzadziej dożywotniej diety i płynoterapii."
+    },
+    {
+      "question": "Czy brytyjczyk z testami genetycznymi rodziców płaci niższą składkę?",
+      "answer": "Nie — taryfa zależy od rasy i wieku, a nie od rodowodu. Testy rodziców (PKD, HCM) obniżają jednak ryzyko, że choroba ujawni się przed zakupem polisy i zostanie wyłączona."
+    },
+    {
+      "question": "Czy cukrzyca kota brytyjskiego jest refundowana?",
+      "answer": "Pierwsza hospitalizacja, np. z powodu kwasicy ketonowej, często tak. Dożywotnia insulina, paski do glukometru i karma zwykle nie, bo cukrzyca jest chorobą przewlekłą. Roczny koszt leczenia wynosi 2000–4500 zł."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota brytyjskiego — koszt, PKD i HCM w OWU",
+    "description": "Polisa dla kota brytyjskiego krótkowłosego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia zatoru, PKD i cukrzycy w PLN oraz wyłączenia następstw chorób."
+  },
+  "updatedAt": "2026-11-20"
+}

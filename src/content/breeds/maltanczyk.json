@@ -1,0 +1,101 @@
+{
+  "slug": "maltanczyk",
+  "name": "Maltańczyk",
+  "nameGenitive": "maltańczyka",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Przetrwały przewód tętniczy (PDA)",
+      "medicalTerm": "Patent Ductus Arteriosus — zamknięcie okluderem metodą małoinwazyjną lub podwiązanie chirurgiczne",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 14000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona wykrywana zwykle jako szmer serca podczas pierwszych szczepień — najczęściej przed zawarciem umowy, więc poza ochroną."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Luksacja rzepki przyśrodkowa — transpozycja guzowatości piszczeli i pogłębienie bloczka kości udowej",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Kwalifikowane jako schorzenie rozwojowe. Jeśli polisa je obejmuje, zwykle dopiero po wydłużonej karencji ortopedycznej (60–180 dni)."
+    },
+    {
+      "name": "Ostre zapalenie trzustki",
+      "medicalTerm": "Pancreatitis acuta — hospitalizacja, płynoterapia dożylna, leki przeciwbólowe i przeciwwymiotne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób. Nawroty po pierwszym epizodzie mogą zostać zakwalifikowane jako choroba przewlekła."
+    },
+    {
+      "name": "Choroba przyzębia",
+      "medicalTerm": "Periodontopatia — skaling ultradźwiękowy i ekstrakcje w znieczuleniu ogólnym",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U małych ras usuwanie kamienia jest traktowane jako profilaktyka. Ekstrakcje z powodu choroby obejmują tylko warianty ze stomatologią."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Szmer serca w książeczce szczenięcia",
+      "detail": "Wpis o szmerze z pierwszej wizyty u weterynarza wystarczy, by ubezpieczyciel uznał PDA za schorzenie istniejące przed umową. Jeśli szmer został odnotowany, poproś o echo serca przed zakupem polisy — wiedza o wadzie jest cenniejsza niż ochrona, która jej nie obejmie."
+    },
+    {
+      "title": "Stopień luksacji rzepki",
+      "detail": "Zwichnięcie rzepki I stopnia bywa wpisywane rutynowo przy badaniu ogólnym i nie daje objawów. Dla ubezpieczyciela to jednak rozpoznanie sprzed umowy — operacja przy III stopniu kilka lat później może zostać wyłączona."
+    },
+    {
+      "title": "Stomatologia tylko jako następstwo choroby",
+      "detail": "Maltańczyk zwykle wymaga zabiegów na zębach kilka razy w życiu. Większość OWU refunduje je wyłącznie po urazie albo w najdroższym wariancie, a skaling w znieczuleniu nigdy nie jest objęty."
+    }
+  ],
+  "relatedBreeds": [
+    "yorkshire-terrier",
+    "cavalier-king-charles-spaniel",
+    "jamnik"
+  ],
+  "searchAliases": [
+    "maltese",
+    "bichon maltański"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokrywa operację rzepki u maltańczyka?",
+      "answer": "Tylko w polisach, które obejmują schorzenia rozwojowe, i tylko wtedy, gdy zwichnięcie nie zostało rozpoznane przed umową. Zabieg kosztuje 3000–6000 zł na jedną kończynę, a problem często dotyczy obu kolan. Sprawdź, czy limit ortopedyczny nie jest niższy niż suma ubezpieczenia."
+    },
+    {
+      "question": "Czy usuwanie kamienia nazębnego u maltańczyka jest refundowane?",
+      "answer": "Nie. Skaling jest w OWU zabiegiem profilaktycznym i higienicznym. Refundację mogą uzyskać ekstrakcje wynikające z choroby przyzębia — ale tylko w wariantach z rozszerzoną stomatologią."
+    },
+    {
+      "question": "Co zrobić, gdy weterynarz wykryje szmer serca u szczeniaka maltańczyka przed zakupem polisy?",
+      "answer": "Zrób echo serca (ok. 250–450 zł) przed podpisaniem umowy i ujawnij wynik w ankiecie medycznej. Jeśli to PDA, zabieg kosztuje 6000–14 000 zł i nie będzie objęty ochroną. Jeśli szmer okaże się niewinny, poproś o adnotację w dokumentacji — ułatwi to późniejsze roszczenia."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie maltańczyka — koszt polisy i choroby rasy",
+    "description": "Polisa dla maltańczyka: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia PDA, rzepki i zapalenia trzustki w PLN oraz pułapki OWU przy wadach wrodzonych."
+  },
+  "updatedAt": "2026-11-20"
+}

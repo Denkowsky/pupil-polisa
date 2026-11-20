@@ -1,0 +1,244 @@
+---
+import { getCollection } from 'astro:content';
+import { CircleCheck, Clock } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProseSection from '@/components/ProseSection.astro';
+import { ASSUMPTIONS } from '@/lib/calculator';
+import { formatDate, formatPLN, plural, RISK_LABELS } from '@/lib/format';
+import { LEGAL } from '@/config/legal';
+import { breadcrumbNode, type Crumb } from '@/lib/schema';
+
+const [insurers, breeds] = await Promise.all([getCollection('insurers'), getCollection('breeds')]);
+const sortedInsurers = insurers.sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
+const lastBreedUpdate = new Date(Math.max(...breeds.map((b) => b.data.updatedAt.getTime())));
+const verifiedCount = insurers.filter((i) => i.data.verification.status === 'verified').length;
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Metodologia', path: '/metodologia/' },
+];
+
+const toc = [
+  { id: 'polisy', label: 'Dane o polisach' },
+  { id: 'koszty', label: 'Koszty leczenia' },
+  { id: 'ryzyko', label: 'Skala ryzyka' },
+  { id: 'kalkulator', label: 'Kalkulator' },
+  { id: 'niezaleznosc', label: 'Niezależność' },
+  { id: 'bledy', label: 'Aktualizacje i błędy' },
+];
+---
+
+<BaseLayout
+  title="Metodologia — skąd pochodzą dane o polisach i kosztach"
+  description="Jak zbieramy parametry polis z OWU, jak szacujemy koszty leczenia w PLN, co oznacza skala ryzyka 1–5 i na jakich założeniach działa kalkulator."
+  jsonLd={[breadcrumbNode(crumbs, Astro.site!)]}
+>
+  <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="mt-8 grid gap-12 lg:grid-cols-[1fr_220px]">
+      <article>
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Metodologia</h1>
+        <p class="mt-4 max-w-prose text-lg leading-relaxed text-slate-600">
+          Opisujemy, skąd bierzemy liczby, które widzisz na stronach ras, i gdzie kończy się ich dokładność.
+        </p>
+
+        <dl class="mt-8 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 text-sm">
+          <div class="bg-white p-4">
+            <dt class="text-slate-500">Ras w bazie</dt>
+            <dd class="num mt-1 text-xl text-slate-900">{breeds.length}</dd>
+          </div>
+          <div class="bg-white p-4">
+            <dt class="text-slate-500">Polis zweryfikowanych</dt>
+            <dd class="num mt-1 text-xl text-slate-900">{verifiedCount}/{insurers.length}</dd>
+          </div>
+          <div class="bg-white p-4">
+            <dt class="text-slate-500">Aktualizacja ras</dt>
+            <dd class="num mt-1 text-xl text-slate-900">
+              <time datetime={lastBreedUpdate.toISOString().slice(0, 10)}>{lastBreedUpdate.toLocaleDateString('pl-PL')}</time>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="mt-12">
+          <ProseSection id="polisy" title="Dane o polisach">
+            <p>
+              Parametry polis — sumę ubezpieczenia, udział własny, karencje, maksymalny wiek przyjęcia i zakres ochrony —
+              przepisujemy z ogólnych warunków ubezpieczenia (OWU), kart produktu i stron ubezpieczycieli. Polisa otrzymuje
+              status <strong>zweryfikowanej</strong> dopiero wtedy, gdy wszystkie jej parametry potwierdzimy w aktualnym
+              dokumencie. Do tego czasu w porównywarce widzisz przy niej oznaczenie „Parametry w trakcie weryfikacji z OWU”.
+            </p>
+          </ProseSection>
+
+          <div class="-mt-4 mb-10 overflow-hidden rounded-lg border border-slate-200">
+            <table class="w-full border-collapse text-left text-sm">
+              <caption class="sr-only">Status weryfikacji polis w porównywarce</caption>
+              <thead class="bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-medium">Polisa</th>
+                  <th scope="col" class="px-4 py-3 font-medium">Status</th>
+                  <th scope="col" class="hidden px-4 py-3 font-medium sm:table-cell">Źródła</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                {
+                  sortedInsurers.map(({ data }) => {
+                    const v = data.verification;
+                    return (
+                      <tr class="align-top">
+                        <th scope="row" class="px-4 py-3 font-normal">
+                          <span class="block font-medium text-slate-900">{data.productName}</span>
+                          <span class="text-xs text-slate-500">{data.insurerName}</span>
+                        </th>
+                        <td class="px-4 py-3">
+                          {v.status === 'verified' && v.checkedAt ? (
+                            <span class="inline-flex items-center gap-1.5 text-accent">
+                              <CircleCheck class="size-4" aria-hidden="true" />
+                              Zweryfikowano {formatDate(v.checkedAt)}
+                            </span>
+                          ) : (
+                            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                              <Clock class="size-4" aria-hidden="true" />
+                              W weryfikacji: <span class="num">{v.pendingFields.length}</span>{' '}
+                              {plural(v.pendingFields.length, ['parametr', 'parametry', 'parametrów'])}
+                            </span>
+                          )}
+                        </td>
+                        <td class="hidden px-4 py-3 sm:table-cell">
+                          <ul class="space-y-1">
+                            {v.sources.map((src, i) => (
+                              <li>
+                                <a href={src} rel="nofollow noopener" target="_blank" class="text-slate-600 underline underline-offset-2 hover:text-slate-900">
+                                  {new URL(src).hostname.replace(/^www\./, '')}
+                                  {v.sources.length > 1 && ` (${i + 1})`}
+                                  <span class="sr-only"> (otwiera się w nowej karcie)</span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </td>
+                      </tr>
+                    );
+                  })
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <ProseSection id="koszty" title="Koszty leczenia">
+            <p>
+              Widełki kosztów obejmują pełny epizod leczenia: diagnostykę, zabieg lub terapię i opiekę po zabiegu w
+              polskich przychodniach i klinikach weterynaryjnych. Dolna granica odpowiada mniejszym miejscowościom i
+              prostszym przypadkom, górna — klinikom specjalistycznym w dużych miastach i powikłaniom.
+            </p>
+            <ul>
+              <li><strong>Jednorazowo</strong> — koszt jednego zabiegu lub zamkniętego leczenia (np. operacja).</li>
+              <li><strong>Rocznie</strong> — koszt roku leczenia choroby przewlekłej (leki, kontrole, dieta lecznicza).</li>
+            </ul>
+            <p>
+              Przy każdej rasie podajemy datę ostatniej aktualizacji. Kwoty są orientacyjne — rachunek w konkretnej
+              klinice może się od nich różnić.
+            </p>
+          </ProseSection>
+
+          <ProseSection id="ryzyko" title="Skala ryzyka weterynaryjnego 1–5">
+            <p>
+              Ocena redakcyjna, łącząca częstość chorób typowych dla rasy z kosztem ich leczenia i tym, jak często
+              ubezpieczyciele wyłączają je z ochrony. Nie jest to wskaźnik stosowany przez ubezpieczycieli w taryfach.
+            </p>
+            <ul>
+              {
+                [1, 2, 3, 4, 5].map((n) => (
+                  <li>
+                    <span class="num text-slate-900">{n}</span> — {RISK_LABELS[n]?.toLowerCase()}
+                  </li>
+                ))
+              }
+            </ul>
+            <p>
+              Szacowana składka przy rasie to orientacyjny przedział dla polisy kosztów leczenia, a nie oferta. Taryfę
+              konkretnego ubezpieczyciela poznasz w jego kalkulatorze.
+            </p>
+          </ProseSection>
+
+          <ProseSection id="kalkulator" title="Jak działa kalkulator opłacalności">
+            <p>
+              Kalkulator zestawia szacowaną roczną składkę z kosztem leczenia jednej z typowych chorób rasy. Przyjmuje
+              środek widełek kosztu i stałe założenia:
+            </p>
+            <ul>
+              <li>
+                Składka: wariant podstawowy = dolna granica widełek rasy, rozszerzony = górna. Mnożnik wieku:
+                <span class="num"> ×{ASSUMPTIONS.ageMultiplier.young}</span> (młode),
+                <span class="num"> ×{ASSUMPTIONS.ageMultiplier.adult}</span> (dorosłe),
+                <span class="num"> ×{ASSUMPTIONS.ageMultiplier.senior}</span> (senior).
+              </li>
+              <li>
+                Zwrot <span class="num">{Math.round(ASSUMPTIONS.reimbursementRate * 100)}%</span> kosztów leczenia po
+                udziale własnym <span class="num">{100 - Math.round(ASSUMPTIONS.reimbursementRate * 100)}%</span>.
+              </li>
+              <li>
+                Roczny limit zwrotu: <span class="num">{formatPLN(ASSUMPTIONS.annualLimitPLN.basic)}</span> w wariancie
+                podstawowym i <span class="num">{formatPLN(ASSUMPTIONS.annualLimitPLN.extended)}</span> w rozszerzonym.
+              </li>
+              <li>Wariant podstawowy nie obejmuje chorób, które OWU zwykle wyłączają (wady wrodzone, choroby przewlekłe).</li>
+            </ul>
+            <p>Wynik pokazuje bilans roku, w którym wystąpi choroba. Nie uwzględnia lat bez szkody ani zmian składki z wiekiem.</p>
+          </ProseSection>
+
+          <ProseSection id="niezaleznosc" title="Niezależność i linki partnerskie">
+            <p>
+              Serwis utrzymuje się z prowizji partnerskich: jeśli zawrzesz umowę przez przycisk „Sprawdź ofertę”, możemy
+              otrzymać wynagrodzenie od ubezpieczyciela, pośrednika lub sieci afiliacyjnej. Nie wpływa to na cenę polisy.
+            </p>
+            <ul>
+              <li>Nie przyjmujemy opłat za miejsce w zestawieniu ani za treść opisu polisy.</li>
+              <li>
+                Domyślna kolejność w porównywarce to <strong>najwyższa suma ubezpieczenia</strong>. Możesz ją zmienić na
+                najniższą składkę lub najkrótszą karencję na choroby.
+              </li>
+              <li>W zestawieniu są także polisy, za które nie otrzymujemy prowizji, jeśli mają znaczenie dla porównania.</li>
+              <li>Pułapki w OWU opisujemy tak samo dla wszystkich ubezpieczycieli, niezależnie od współpracy.</li>
+            </ul>
+          </ProseSection>
+
+          <ProseSection id="bledy" title="Aktualizacje i zgłaszanie błędów">
+            <p>
+              Ubezpieczyciele zmieniają OWU i taryfy kilka razy w roku. Weryfikujemy parametry polis po każdej zmianie
+              dokumentów, o której wiemy, a dane ras aktualizujemy przy zmianach cen leczenia.
+            </p>
+            {
+              LEGAL.administrator.email ? (
+                <p>
+                  Jeśli zauważysz nieaktualny parametr lub błąd, napisz na{' '}
+                  <a href={`mailto:${LEGAL.administrator.email}`}>{LEGAL.administrator.email}</a> — najlepiej z linkiem do
+                  aktualnego dokumentu.
+                </p>
+              ) : (
+                <p>Jeśli zauważysz nieaktualny parametr lub błąd, skontaktuj się z nami — dane kontaktowe znajdziesz w polityce prywatności.</p>
+              )
+            }
+          </ProseSection>
+        </div>
+      </article>
+
+      <nav aria-label="Spis treści" class="hidden lg:block">
+        <div class="sticky top-24">
+          <p class="mb-3 text-xs font-medium tracking-wide text-slate-500 uppercase">Na tej stronie</p>
+          <ul class="space-y-2 border-l border-slate-200 text-sm">
+            {
+              toc.map((t) => (
+                <li>
+                  <a href={`#${t.id}`} class="-ml-px block border-l border-transparent pl-4 text-slate-600 hover:border-slate-900 hover:text-slate-900">
+                    {t.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+</BaseLayout>

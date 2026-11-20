@@ -1,0 +1,102 @@
+{
+  "slug": "yorkshire-terrier",
+  "name": "Yorkshire terrier",
+  "nameGenitive": "yorkshire terriera",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Zapadanie się tchawicy",
+      "medicalTerm": "Tracheal collapse — stent wewnątrztchawiczy lub zewnętrzne pierścienie protetyczne",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte jako zachorowanie, gdy pierwsze objawy (kaszel „gęsi”) wystąpią po karencji. Koszt stentu często przekracza sumę ubezpieczenia w tańszych wariantach."
+    },
+    {
+      "name": "Przetoka wrotno-oboczna (PSS)",
+      "medicalTerm": "Portosystemic shunt — zamknięcie przetoki pierścieniem ameroidowym, diagnostyka tomografią",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona naczyń wątroby. Objawy mogą ujawnić się dopiero po kilku miesiącach, ale OWU i tak kwalifikują ją jako wrodzoną."
+    },
+    {
+      "name": "Choroba Legga-Calvégo-Perthesa",
+      "medicalTerm": "Jałowa martwica głowy kości udowej — resekcja głowy i szyjki kości udowej (FHO), rehabilitacja",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Schorzenie rozwojowe młodych psów (4–12 mies.). Ochrona możliwa tylko przy polisie zawartej przed objawami i bez wyłączenia chorób rozwojowych."
+    },
+    {
+      "name": "Przetrwałe zęby mleczne",
+      "medicalTerm": "Persistent deciduous teeth — ekstrakcja w znieczuleniu ogólnym",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zabieg planowy, kwalifikowany jako stomatologia profilaktyczna. Bywa łączony z kastracją, co obniża koszt znieczulenia."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Suma ubezpieczenia niższa niż koszt stentu",
+      "detail": "Stent tchawiczy z diagnostyką fluoroskopową i hospitalizacją kosztuje do 15 000 zł. Polisa z limitem 5000 zł pokryje mniej niż połowę, nawet jeśli zachorowanie jest objęte ochroną."
+    },
+    {
+      "title": "Przetoka wątrobowa jako wada wrodzona",
+      "detail": "Nawet gdy objawy (zaburzenia neurologiczne po posiłku, słaby przyrost) pojawią się po zawarciu umowy, PSS jest z definicji wadą wrodzoną. Ochronę daje wyłącznie polisa obejmująca wady wrodzone nierozpoznane przed umową."
+    },
+    {
+      "title": "Zabiegi łączone z kastracją",
+      "detail": "Ekstrakcja zębów mlecznych wykonana przy kastracji nie jest refundowana, a kastracja planowa również jest wyłączona. Rachunek z obu zabiegów nie stanie się szkodą przez to, że wykonano je razem."
+    }
+  ],
+  "relatedBreeds": [
+    "maltanczyk",
+    "jamnik",
+    "mops"
+  ],
+  "searchAliases": [
+    "york",
+    "yorkie",
+    "yorkshire"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje stent tchawicy u yorkshire terriera?",
+      "answer": "Zwykle tak, jeśli kaszel i duszność pojawiły się po karencji, a zapadanie tchawicy nie zostało wcześniej wpisane do dokumentacji. Ograniczeniem jest suma ubezpieczenia: zabieg kosztuje 6000–15 000 zł, więc wybieraj wariant z limitem co najmniej 10 000 zł."
+    },
+    {
+      "question": "Czy przetoka wrotno-oboczna u yorka może być objęta ochroną?",
+      "answer": "Tylko w nielicznych polisach, które wprost obejmują wady wrodzone nierozpoznane przed umową. Pozostałe wyłączają PSS niezależnie od daty pierwszych objawów. Przy szczenięciu z problemami z przybieraniem na wadze warto zrobić badanie kwasów żółciowych jeszcze przed zakupem polisy."
+    },
+    {
+      "question": "Czy usunięcie przetrwałych zębów mlecznych u yorka jest refundowane?",
+      "answer": "Nie. To zabieg planowy, a OWU traktują go jako stomatologię profilaktyczną. Koszt 500–1500 zł pokrywasz samodzielnie; można go obniżyć, wykonując ekstrakcję w jednym znieczuleniu z innym planowym zabiegiem."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie yorka — koszt polisy, tchawica i pułapki OWU",
+    "description": "Polisa dla yorkshire terriera: 40–95 zł/mies., ryzyko 3/5. Koszty stentu tchawicy, przetoki wątrobowej i chorób stawu biodrowego w PLN."
+  },
+  "updatedAt": "2026-11-20"
+}

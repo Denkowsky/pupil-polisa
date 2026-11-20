@@ -1,0 +1,103 @@
+{
+  "slug": "kot-syberyjski",
+  "name": "Kot syberyjski",
+  "nameGenitive": "kota syberyjskiego",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 2,
+  "avgLifespan": "12–18 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Urazy po upadku z wysokości",
+      "medicalTerm": "High-rise syndrome — leczenie złamań żuchwy i kończyn, odmy opłucnowej, hospitalizacja",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nieszczęśliwy wypadek z krótką karencją. Typowy dla kotów mieszkających w blokach z niezabezpieczonym balkonem lub oknem."
+    },
+    {
+      "name": "Przewlekłe zapalenie dziąseł i jamy ustnej",
+      "medicalTerm": "Feline Chronic Gingivostomatitis (FCGS) — ekstrakcje częściowe lub całkowite w znieczuleniu",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leczenie stomatologiczne wyłączone w większości wariantów, chyba że OWU obejmują stomatologię z przyczyn chorobowych."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leczenie przeciwzakrzepowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Występuje u kotów syberyjskich rzadziej niż u maine coonów, ale bywa rozpoznawana w badaniach przesiewowych. Zwykle wyłączona jako dziedziczna."
+    },
+    {
+      "name": "Nadczynność tarczycy",
+      "medicalTerm": "Hyperthyroidism — tiamazol, kontrola T4, monitorowanie nerek",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba kotów po 10. roku życia z dożywotnim leczeniem. Diagnostyka może zostać pokryta, leki ogranicza limit lub wyłączenie chorób przewlekłych."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Upadek z balkonu a rażące niedbalstwo",
+      "detail": "Upadek z wysokości to wypadek, ale część OWU wyłącza szkody z rażącego niedbalstwa. Siatka na balkonie i zabezpieczone okna to nie tylko bezpieczeństwo kota, lecz także argument w sporze z ubezpieczycielem."
+    },
+    {
+      "title": "Stomatologia z przyczyn chorobowych",
+      "detail": "FCGS wymaga często ekstrakcji wszystkich zębów za 2500–6000 zł. Refundację daje tylko wariant, który wprost obejmuje leczenie stomatologiczne wynikające z choroby — standardowe wyłączenie stomatologii zamyka temat."
+    },
+    {
+      "title": "Wiek przy odnowieniu polisy",
+      "detail": "Syberyjczyki żyją długo, a choroby takie jak nadczynność tarczycy pojawiają się po 10. roku życia. Sprawdź, do jakiego wieku ubezpieczyciel odnawia polisę i czy nie podnosi wtedy udziału własnego."
+    }
+  ],
+  "relatedBreeds": [
+    "maine-coon",
+    "ragdoll",
+    "kot-bengalski"
+  ],
+  "searchAliases": [
+    "syberyjski",
+    "syberyjczyk",
+    "neva masquerade",
+    "siberian"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje leczenie kota syberyjskiego po upadku z balkonu?",
+      "answer": "Tak, upadek z wysokości jest nieszczęśliwym wypadkiem. Leczenie złamań i urazów klatki piersiowej kosztuje 3000–9000 zł. Ubezpieczyciel może jednak powołać się na wyłączenie rażącego niedbalstwa, jeśli w OWU jest taki zapis — warto go znać przed zakupem."
+    },
+    {
+      "question": "Czy ubezpieczenie obejmuje ekstrakcje zębów przy zapaleniu jamy ustnej u kota syberyjskiego?",
+      "answer": "Tylko w wariantach ze stomatologią z przyczyn chorobowych. W podstawowych polisach zabiegi stomatologiczne są wyłączone, a FCGS wymaga zwykle usunięcia większości zębów za 2500–6000 zł."
+    },
+    {
+      "question": "Czy warto ubezpieczyć kota syberyjskiego, skoro rasa uchodzi za zdrową?",
+      "answer": "Ryzyko chorób genetycznych jest niskie (2/5), ale koszty wypadków i chorób wieku senioralnego są takie same jak u innych kotów. Składka 35–85 zł miesięcznie należy do najniższych, a jeden zabieg po upadku z wysokości może kosztować równowartość kilku lat polisy."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota syberyjskiego — koszt polisy i choroby",
+    "description": "Polisa dla kota syberyjskiego: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia urazów po upadku, FCGS i nadczynności tarczycy w PLN oraz pułapki OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

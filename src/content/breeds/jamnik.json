@@ -1,0 +1,103 @@
+{
+  "slug": "jamnik",
+  "name": "Jamnik",
+  "nameGenitive": "jamnika",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 4,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Dyskopatia jamników",
+      "medicalTerm": "Intervertebral Disc Disease typu Hansen I — tomografia lub MRI, hemilaminektomia, fenestracja dysków",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 14000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęta jako zachorowanie po karencji, jeśli wcześniej nie było epizodów bólu pleców. Przy porażeniu kończyn operacja w ciągu 24–48 godzin decyduje o rokowaniu."
+    },
+    {
+      "name": "Zespół Cushinga",
+      "medicalTerm": "Nadczynność kory nadnerczy — testy hormonalne, trilostan, regularne kontrole kortyzolu",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła psów w średnim i starszym wieku. Diagnostyka bywa refundowana, dożywotnie leczenie zwykle ogranicza limit na leki."
+    },
+    {
+      "name": "Kamica cystynowa",
+      "medicalTerm": "Urolitiaza cystynowa — cystotomia, analiza kamieni, dieta i leki zapobiegające nawrotom",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zabieg objęty jako zachorowanie po karencji. Nawroty u jamników są częste, a dieta weterynaryjna jest wyłączona."
+    },
+    {
+      "name": "Cukrzyca",
+      "medicalTerm": "Diabetes mellitus — insulinoterapia, krzywe glikemiczne, monitoring fruktozaminy",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła. Pierwsza hospitalizacja z kwasicą ketonową może zostać pokryta, insulina i glukometr już zwykle nie."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Jeden wpis o bólu pleców wyklucza kręgosłup",
+      "detail": "Epizod bólu kręgosłupa leczony zachowawczo przed zawarciem umowy wystarczy, by ubezpieczyciel wyłączył całe leczenie dyskopatii. U jamnika to wyłączenie najdroższego ryzyka rasy — kup polisę, zanim pojawią się pierwsze objawy."
+    },
+    {
+      "title": "Rehabilitacja poza zakresem",
+      "detail": "Po hemilaminektomii jamnik potrzebuje zwykle 6–12 tygodni fizjoterapii i hydroterapii (1500–3000 zł). Większość OWU wyłącza rehabilitację albo ogranicza ją niskim limitem, choć decyduje ona o powrocie do chodzenia."
+    },
+    {
+      "title": "Dieta weterynaryjna nie jest lekiem",
+      "detail": "Przy kamicy i cukrzycy dieta jest kluczowym elementem leczenia, ale OWU wyłączają karmy, także weterynaryjne. Roczny koszt diety pokrywasz samodzielnie."
+    }
+  ],
+  "relatedBreeds": [
+    "buldog-francuski",
+    "yorkshire-terrier",
+    "maltanczyk"
+  ],
+  "searchAliases": [
+    "jamnik szorstkowłosy",
+    "jamnik miniaturowy",
+    "jamnik króliczy",
+    "dachshund"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie jamnika pokryje operację dyskopatii?",
+      "answer": "Tak, jeśli dyskopatia pojawiła się po karencji i w dokumentacji nie ma wcześniejszych epizodów bólu pleców. Diagnostyka obrazowa i hemilaminektomia kosztują 6000–14 000 zł, więc suma ubezpieczenia poniżej 10 000 zł może nie wystarczyć."
+    },
+    {
+      "question": "Czy rehabilitacja jamnika po operacji kręgosłupa jest refundowana?",
+      "answer": "Zwykle nie albo tylko do niskiego limitu. Fizjoterapia, hydroterapia i laseroterapia po zabiegu kosztują łącznie 1500–3000 zł. Przy wyborze polisy dla jamnika sprawdź, czy rehabilitacja jest wymieniona w zakresie, a nie w katalogu wyłączeń."
+    },
+    {
+      "question": "Czy jamnik miniaturowy ma niższą składkę niż standardowy?",
+      "answer": "Zwykle nieznacznie albo wcale — ubezpieczyciele taryfikują rasę jako całość, a ryzyko dyskopatii dotyczy wszystkich odmian. Różnica może wynikać z masy ciała przyjętej w taryfie, ale rzadko przekracza kilka złotych miesięcznie."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie jamnika — koszt polisy i dyskopatia w OWU",
+    "description": "Polisa dla jamnika: 50–120 zł/mies., ryzyko 4/5. Koszty operacji dyskopatii, zespołu Cushinga i kamicy w PLN oraz wyłączenia rehabilitacji w OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

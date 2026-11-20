@@ -1,0 +1,100 @@
+{
+  "slug": "golden-retriever",
+  "name": "Golden retriever",
+  "nameGenitive": "golden retrievera",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 4,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 70,
+    "max": 150
+  },
+  "commonConditions": [
+    {
+      "name": "Chłoniak",
+      "medicalTerm": "Lymphoma — protokół chemioterapii CHOP (ok. 6 miesięcy), badania kontrolne",
+      "avgTreatmentCostPLN": {
+        "min": 8000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nowotwór objęty po karencji dla chorób, jeśli OWU nie mają osobnego limitu onkologicznego. Pełny protokół zwykle przekracza sumy tańszych wariantów."
+    },
+    {
+      "name": "Naczyniakomięsak",
+      "medicalTerm": "Hemangiosarcoma — splenektomia w trybie pilnym, transfuzja, chemioterapia uzupełniająca",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Często rozpoznawany dopiero przy krwotoku z pękniętego guza śledziony — operacja ratująca życie jest nagłym zachorowaniem objętym ochroną."
+    },
+    {
+      "name": "Zwężenie podzastawkowe aorty (SAS)",
+      "medicalTerm": "Subaortic Stenosis — echokardiografia, beta-blokery, kontrole kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona serca, zwykle wykrywana jako szmer u szczenięcia. Poza ochroną w polisach bez rozszerzenia o wady wrodzone."
+    },
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew z antybiogramem, płukanie ucha w znieczuleniu",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Pierwszy epizod jest zwykle refundowany. Po kilku nawrotach ubezpieczyciel kwalifikuje schorzenie jako przewlekłe i wyłącza je przy odnowieniu."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Odrębny limit na nowotwory",
+      "detail": "Golden retriever należy do ras z wysoką częstością nowotworów. Szukaj w OWU limitu na leczenie onkologiczne — przy sumie 15 000 zł może wynosić tylko 3000–5000 zł, czyli mniej niż jedna trzecia kosztu protokołu CHOP."
+    },
+    {
+      "title": "Ograniczenia po 8. roku życia",
+      "detail": "Część ubezpieczycieli przy odnowieniu po 8. roku życia podnosi udział własny lub wyłącza choroby nowotworowe. Sprawdź warunki przedłużenia polisy, a nie tylko warunki przyjęcia."
+    },
+    {
+      "title": "Nawroty jako choroba przewlekła",
+      "detail": "Zapalenie ucha leczone trzy razy w roku może zostać uznane za schorzenie przewlekłe i wyłączone z kolejnych okresów ubezpieczenia. Zapisy o nawrotach różnią się między OWU bardziej niż sama suma ubezpieczenia."
+    }
+  ],
+  "relatedBreeds": [
+    "labrador-retriever",
+    "owczarek-niemiecki"
+  ],
+  "searchAliases": [
+    "golden",
+    "goldenek"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokrywa chemioterapię u golden retrievera?",
+      "answer": "Część polis tak, ale z istotnym ograniczeniem: osobnym limitem na leczenie onkologiczne. Protokół CHOP przy chłoniaku kosztuje 8000–15 000 zł. Przed zakupem porównaj nie sumę ubezpieczenia, tylko limit onkologiczny i to, czy obejmuje leki cytostatyczne."
+    },
+    {
+      "question": "Jak wiek golden retrievera wpływa na warunki polisy?",
+      "answer": "Do 7.–8. roku życia składka rośnie łagodnie. Później część ubezpieczycieli podnosi udział własny, ogranicza zakres onkologiczny albo odmawia odnowienia. Polisa zawarta u młodego psa z gwarancją dożywotniego odnowienia daje największą przewidywalność."
+    },
+    {
+      "question": "Czy nawracające zapalenie uszu u goldena jest refundowane?",
+      "answer": "Pierwsze epizody — zwykle tak, jako zachorowanie po karencji. Po kilku nawrotach ubezpieczyciel może uznać chorobę za przewlekłą i wyłączyć ją przy odnowieniu. Roczny koszt diagnostyki i leczenia to 1500–4000 zł."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie golden retrievera — koszt i onkologia w OWU",
+    "description": "Polisa dla golden retrievera: 70–150 zł/mies., ryzyko 4/5. Koszty leczenia chłoniaka, naczyniakomięsaka i wad serca w PLN oraz limity onkologiczne."
+  },
+  "updatedAt": "2026-11-20"
+}

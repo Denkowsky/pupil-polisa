@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProseSection from '@/components/ProseSection.astro';
+import { LEGAL, missingAdministratorFields } from '@/config/legal';
+import { SITE } from '@/config/site';
+import { formatDate } from '@/lib/format';
+import { breadcrumbNode, type Crumb } from '@/lib/schema';
+
+const missing = missingAdministratorFields();
+if (missing.length > 0) {
+  console.warn(
+    `[polityka-prywatnosci] Brak danych administratora w src/config/legal.ts: ${missing.join(', ')}. Uzupełnij przed publikacją.`,
+  );
+}
+
+const admin = LEGAL.administrator;
+const fill = (value: string) => (value.trim() ? value : 'do uzupełnienia');
+const effectiveFrom = new Date(LEGAL.privacyPolicyEffectiveFrom);
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Polityka prywatności', path: '/polityka-prywatnosci/' },
+];
+---
+
+<BaseLayout
+  title="Polityka prywatności"
+  description={`Jakie dane przetwarza serwis ${SITE.name}, w jakim celu, komu je powierzamy i jakie prawa przysługują Ci na podstawie RODO.`}
+  jsonLd={[breadcrumbNode(crumbs, Astro.site!)]}
+>
+  <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <article class="mt-8">
+      <h1 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Polityka prywatności</h1>
+      <p class="mt-3 text-sm text-slate-500">
+        Obowiązuje od <time datetime={LEGAL.privacyPolicyEffectiveFrom}>{formatDate(effectiveFrom)}</time>
+      </p>
+
+      <p class="mt-6 max-w-prose text-lg leading-relaxed text-slate-600">
+        Serwis nie wymaga rejestracji, nie ma formularzy i nie używa narzędzi analitycznych ani reklamowych. Dane
+        przetwarzamy w minimalnym zakresie potrzebnym do wyświetlenia strony.
+      </p>
+
+      <div class="mt-12">
+        <ProseSection id="administrator" title="Administrator danych">
+          <dl class="grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+            <dt class="text-slate-500">Nazwa</dt>
+            <dd class="text-slate-900">{fill(admin.name)}</dd>
+            <dt class="text-slate-500">Adres</dt>
+            <dd class="text-slate-900">{fill(admin.address)}</dd>
+            <dt class="text-slate-500">NIP</dt>
+            <dd class="num text-slate-900">{fill(admin.taxId)}</dd>
+            <dt class="text-slate-500">E-mail</dt>
+            <dd class="text-slate-900">
+              {admin.email ? <a href={`mailto:${admin.email}`}>{admin.email}</a> : fill(admin.email)}
+            </dd>
+          </dl>
+          <p>W sprawach dotyczących danych osobowych możesz kontaktować się z nami pod powyższym adresem e-mail.</p>
+        </ProseSection>
+
+        <ProseSection id="dane" title="Jakie dane przetwarzamy i po co">
+          <ul>
+            <li>
+              <strong>Dane techniczne połączenia</strong> — adres IP, typ przeglądarki, czas i adres odwiedzonej strony.
+              Przetwarza je dostawca hostingu w logach serwera, aby dostarczyć stronę i chronić ją przed atakami. Podstawa:
+              prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO).
+            </li>
+            <li>
+              <strong>Korespondencja e-mail</strong> — jeśli do nas napiszesz, przetwarzamy Twój adres i treść wiadomości,
+              aby odpowiedzieć. Podstawa: art. 6 ust. 1 lit. f RODO.
+            </li>
+          </ul>
+          <p>Nie podejmujemy wobec Ciebie zautomatyzowanych decyzji i nie profilujemy użytkowników.</p>
+        </ProseSection>
+
+        <ProseSection id="cookies" title="Pliki cookie i pamięć przeglądarki">
+          <p>
+            Serwis nie ustawia plików cookie analitycznych ani marketingowych. Dostawca hostingu może zapisać techniczne
+            pliki cookie służące ochronie przed ruchem botów — są niezbędne do działania strony i nie wymagają zgody.
+          </p>
+        </ProseSection>
+
+        <ProseSection id="partnerzy" title="Linki partnerskie">
+          <p>
+            Po kliknięciu „Sprawdź ofertę” przechodzisz na stronę ubezpieczyciela, pośrednika lub sieci afiliacyjnej. Od
+            tego momentu Twoje dane przetwarza ten podmiot jako odrębny administrator — na zasadach z jego polityki
+            prywatności. Może on zapisać plik cookie, aby przypisać nam prowizję za zawartą umowę. Nie przekazujemy
+            partnerom żadnych Twoich danych.
+          </p>
+        </ProseSection>
+
+        <ProseSection id="odbiorcy" title="Komu powierzamy dane">
+          <p>
+            Hosting i dostarczanie strony: <strong>{LEGAL.hosting.name}</strong> (<a
+              href={LEGAL.hosting.privacyUrl}
+              rel="noopener"
+              target="_blank">polityka prywatności dostawcy<span class="sr-only"> (otwiera się w nowej karcie)</span></a
+            >). Dostawca może przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w USA, na podstawie
+            mechanizmów przewidzianych w RODO — decyzji Komisji Europejskiej o odpowiednim stopniu ochrony (EU-US Data
+            Privacy Framework) lub standardowych klauzul umownych.
+          </p>
+          <p>Logi serwera są przechowywane przez okres określony przez dostawcę hostingu, korespondencja — do czasu zakończenia sprawy.</p>
+        </ProseSection>
+
+        <ProseSection id="prawa" title="Twoje prawa">
+          <p>Masz prawo do:</p>
+          <ul>
+            <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+            <li>sprostowania i usunięcia danych,</li>
+            <li>ograniczenia przetwarzania,</li>
+            <li>wniesienia sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie,</li>
+            <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</li>
+          </ul>
+        </ProseSection>
+
+        <ProseSection id="zmiany" title="Zmiany polityki">
+          <p>
+            Jeśli zmienimy sposób przetwarzania danych — np. dodamy narzędzia analityczne lub formularz kontaktowy —
+            zaktualizujemy tę stronę i datę jej obowiązywania.
+          </p>
+        </ProseSection>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

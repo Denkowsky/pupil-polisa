@@ -9,6 +9,7 @@ import ConditionsTable from '@/components/ConditionsTable.astro';
 import OwuTraps from '@/components/OwuTraps.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import RelatedBreeds from '@/components/RelatedBreeds.astro';
+import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
 import InsurerComparison, { type InsurerRow } from '@/components/islands/InsurerComparison';
 import CostCalculator from '@/components/islands/CostCalculator';
 import { SPECIES, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
@@ -19,9 +20,14 @@ import { breadcrumbNode, faqNode, insurerProductsNode, type Crumb, type JsonLdNo
 export const getStaticPaths = (async () => {
   const [breeds, insurers] = await Promise.all([getCollection('breeds'), getCollection('insurers')]);
 
+  const ids = new Set(breeds.map((b) => b.id));
   for (const b of breeds) {
     if (b.data.slug !== b.id) {
       throw new Error(`Pole "slug" (${b.data.slug}) musi być równe nazwie pliku (${b.id}.json).`);
+    }
+    const missing = b.data.relatedBreeds.filter((slug) => !ids.has(slug));
+    if (missing.length > 0) {
+      throw new Error(`Rasa "${b.id}" linkuje do nieistniejących ras: ${missing.join(', ')}.`);
     }
   }
 
@@ -239,6 +245,9 @@ const metrics = [
       <p class="mt-2 max-w-prose text-slate-600">
         Najważniejsze dla tej rasy: zakres dla wad wrodzonych, karencja na choroby i limit na leki.
       </p>
+      <div class="mt-4 max-w-3xl">
+        <AffiliateDisclosure />
+      </div>
       <div class="mt-6">
         {
           rows.length > 0 ? (

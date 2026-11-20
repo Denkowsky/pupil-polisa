@@ -1,0 +1,103 @@
+{
+  "slug": "sfinks",
+  "name": "Sfinks kanadyjski",
+  "nameGenitive": "sfinksa kanadyjskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "9–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 110
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca co 12 miesięcy, leczenie przeciwzakrzepowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Jedna z najczęstszych chorób serca u sfinksów, z wczesnym początkiem (2–4 lata). Dziedziczna — zwykle wyłączona."
+    },
+    {
+      "name": "Wrodzona miopatia",
+      "medicalTerm": "Congenital Myasthenic Syndrome (mutacja COLQ) — diagnostyka EMG i genetyczna, leczenie objawowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba genetyczna ujawniająca się u kociąt w wieku 3–23 tygodni — zwykle przed zawarciem umowy lub w okresie karencji."
+    },
+    {
+      "name": "Oparzenia termiczne i słoneczne",
+      "medicalTerm": "Combustio — opatrunki, antybiotykoterapia, w ciężkich przypadkach przeszczepy skóry",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Uraz traktowany jako nieszczęśliwy wypadek z krótką karencją. Sfinksy bez sierści ulegają oparzeniom od grzejników, piekarników i słońca."
+    },
+    {
+      "name": "Łojotokowe zapalenie skóry",
+      "medicalTerm": "Malassezia dermatitis — cytologia skóry, szampony lecznicze, leki przeciwgrzybicze",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Problem przewlekły wynikający z budowy skóry bez sierści. Kosmetyki pielęgnacyjne i szampony są w OWU wyłączone."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Rażące niedbalstwo przy oparzeniach",
+      "detail": "Oparzenie od grzejnika jest wypadkiem, ale część OWU wyłącza szkody wynikające z rażącego niedbalstwa opiekuna. Opis zdarzenia w zgłoszeniu szkody powinien być rzeczowy i zgodny z dokumentacją lekarską."
+    },
+    {
+      "title": "Pielęgnacja skóry to nie leczenie",
+      "detail": "Sfinks wymaga regularnych kąpieli i preparatów do skóry. OWU wyłączają kosmetyki i zabiegi higieniczne, więc refundowane będzie tylko leczenie potwierdzonego zakażenia, a nie codzienna pielęgnacja."
+    },
+    {
+      "title": "Choroby genetyczne kociąt w karencji",
+      "detail": "Wrodzona miopatia ujawnia się w pierwszych tygodniach życia. Kociak ubezpieczony w dniu odbioru od hodowcy wciąż jest w okresie karencji, gdy pojawiają się objawy — szkoda nie zostanie uznana."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-bengalski",
+    "kot-brytyjski-krotkowlosy",
+    "ragdoll"
+  ],
+  "searchAliases": [
+    "sfinks",
+    "kot sfinks",
+    "sphynx",
+    "kot bez sierści"
+  ],
+  "faq": [
+    {
+      "question": "Czy oparzenie skóry sfinksa, np. od grzejnika, jest objęte polisą?",
+      "answer": "Tak, w większości OWU to nieszczęśliwy wypadek z krótką karencją. Leczenie kosztuje 800–3500 zł zależnie od rozległości. Ubezpieczyciel może jednak badać, czy nie doszło do rażącego niedbalstwa, dlatego warto znać ten zapis przed zakupem."
+    },
+    {
+      "question": "Czy leczenie dermatologiczne sfinksa jest refundowane?",
+      "answer": "Leczenie potwierdzonego zakażenia skóry (np. drożdżakowego) — zwykle tak, przy pierwszych epizodach. Regularna pielęgnacja, szampony i preparaty do skóry są wyłączone jako zabiegi higieniczne. Przy częstych nawrotach choroba może zostać uznana za przewlekłą."
+    },
+    {
+      "question": "Dlaczego składka dla sfinksa jest wyższa niż dla kota europejskiego?",
+      "answer": "Sfinks ma wczesną i częstą kardiomiopatię, choroby genetyczne mięśni i skłonność do urazów skóry. Ryzyko 4/5 przekłada się na składkę 45–110 zł miesięcznie, wyraźnie wyższą niż dla kota bez rasy w tym samym wieku."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie sfinksa — koszt polisy, HCM i choroby skóry",
+    "description": "Polisa dla sfinksa kanadyjskiego: 45–110 zł/mies., ryzyko 4/5. Koszty leczenia HCM, miopatii i oparzeń w PLN oraz wyłączenia pielęgnacji skóry w OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "ragdoll",
+  "name": "Ragdoll",
+  "nameGenitive": "ragdolla",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Zakaźne zapalenie otrzewnej (FIP)",
+      "medicalTerm": "Feline Infectious Peritonitis — terapia przeciwwirusowa GS-441524 przez 84 dni, diagnostyka płynu i badania krwi",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leki stosowane w leczeniu FIP bywają niedostępne jako zarejestrowane produkty weterynaryjne, a OWU wyłączają leki niezarejestrowane. Diagnostyka może zostać pokryta."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy (mutacja MYBPC3-R820W) — echo serca, leki przeciwzakrzepowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Mutacja charakterystyczna dla ragdolli. Dziedziczna i przewlekła — wyłączona w większości OWU, także gdy objawy pojawią się po latach ochrony."
+    },
+    {
+      "name": "Niedrożność jelit z kłaczków",
+      "medicalTerm": "Trichobezoar — diagnostyka USG, enterotomia przy niedrożności",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji. Pasty odkłaczające i karmy profilaktyczne nie są refundowane."
+    },
+    {
+      "name": "Kamica szczawianowo-wapniowa",
+      "medicalTerm": "Urolitiaza szczawianowa — cystotomia, analiza kamieni, dieta zapobiegająca nawrotom",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zabieg usunięcia kamieni objęty po karencji dla chorób. Kamienie szczawianowe nie rozpuszczają się dietą, więc zwykle konieczna jest operacja."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Leki niezarejestrowane przy FIP",
+      "detail": "Terapia FIP kosztuje 6000–15 000 zł i opiera się na lekach, które nie zawsze mają status zarejestrowanego produktu leczniczego weterynaryjnego. Wyłączenie „leków niezarejestrowanych lub stosowanych poza wskazaniami” blokuje wtedy refundację mimo potwierdzonej diagnozy."
+    },
+    {
+      "title": "Brak szczepień jako podstawa odmowy",
+      "detail": "Część OWU wyłącza choroby zakaźne, jeśli kot nie miał aktualnych szczepień podstawowych. Książeczka z aktualnymi wpisami chroni przed odmową przy kocim katarze czy panleukopenii."
+    },
+    {
+      "title": "HCM bez względu na datę objawów",
+      "detail": "Wyłączenie chorób dziedzicznych obejmuje HCM u ragdolla nawet wtedy, gdy echo przed umową było prawidłowe. Szukaj polisy, która obejmuje choroby genetyczne nierozpoznane przed zawarciem umowy."
+    }
+  ],
+  "relatedBreeds": [
+    "maine-coon",
+    "kot-syberyjski",
+    "kot-brytyjski-krotkowlosy"
+  ],
+  "searchAliases": [
+    "ragdol",
+    "szmaciana lalka"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokryje leczenie FIP u ragdolla?",
+      "answer": "Diagnostykę — często tak. Samą terapię przeciwwirusową, kosztującą 6000–15 000 zł, wiele OWU wyłącza jako leczenie lekami niezarejestrowanymi lub stosowanymi poza wskazaniami. Zapytaj ubezpieczyciela na piśmie, czy refunduje terapię FIP i na jakich warunkach."
+    },
+    {
+      "question": "Czy test genetyczny MYBPC3-R820W jest wymagany przy ubezpieczeniu ragdolla?",
+      "answer": "Nie, ubezpieczyciele nie wymagają testów. Jeśli jednak wynik dodatni znajduje się w dokumentacji przed umową, HCM zostanie potraktowana jako znana choroba. Wynik testu rodziców od hodowcy to cenna informacja przy decyzji o zakupie kociaka."
+    },
+    {
+      "question": "Czy operacja usunięcia kamieni z pęcherza u ragdolla jest refundowana?",
+      "answer": "Tak, cystotomia jest zwykle objęta jako zachorowanie po karencji. Koszt zabiegu z analizą kamieni to 2000–4500 zł. Dieta zapobiegająca nawrotom pozostaje po stronie opiekuna, bo OWU wyłączają karmy."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie ragdolla — koszt polisy, FIP i HCM w OWU",
+    "description": "Polisa dla ragdolla: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia FIP, kamicy i niedrożności jelit w PLN oraz wyłączenia leków niezarejestrowanych."
+  },
+  "updatedAt": "2026-11-20"
+}
