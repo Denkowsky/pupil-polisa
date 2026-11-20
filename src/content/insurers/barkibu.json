@@ -1,0 +1,22 @@
+{
+  "slug": "barkibu",
+  "insurerName": "Nordic Guarantee Försäkringsaktiebolag",
+  "productName": "Barkibu",
+  "distributor": "Barkibu",
+  "species": ["dog", "cat"],
+  "monthlyPremiumFromPLN": { "dog": 85, "cat": 85 },
+  "sumInsuredPLN": { "min": 10000, "max": 10000 },
+  "deductible": { "type": "percent", "value": 20 },
+  "waitingPeriodDays": { "accident": 0, "illness": 30 },
+  "maxEntryAgeYears": { "dog": 11, "cat": 11 },
+  "coversChronicConditions": false,
+  "coversCongenitalConditions": false,
+  "thirdPartyLiability": "none",
+  "affiliateUrl": "https://www.barkibu.com/",
+  "verification": {
+    "status": "pending",
+    "pendingFields": ["monthlyPremiumFromPLN", "sumInsuredPLN", "waitingPeriodDays", "coversChronicConditions", "coversCongenitalConditions", "thirdPartyLiability", "affiliateUrl", "owuUrl"],
+    "sources": ["https://www.cashless.pl/19257-barkibu-poland"],
+    "notes": "Potwierdzone (Cashless, 9.07.2026): ubezpieczyciel Nordic Guarantee, pośrednik Barkibu (oddział niemiecki), zwrot do 80% kosztów (stąd udział własny 20%), limit 10 000 zł rocznie, przyjęcie od 2 mies. do 11 lat, odnowienie dożywotnie, składka od ok. 85 zł/mies. bez rozbicia na gatunki. Dostępne warianty mogą mieć niższe limity."
+  }
+}

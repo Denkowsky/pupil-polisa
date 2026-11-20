@@ -1,0 +1,107 @@
+{
+  "slug": "maine-coon",
+  "name": "Maine coon",
+  "nameGenitive": "maine coona",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 110
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — resekcja głowy kości udowej (FHO) lub endoproteza (THR)",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Klasyfikowana jako choroba rozwojowa lub dziedziczna. Część polis obejmuje ją dopiero po 12 miesiącach nieprzerwanej ochrony, większość wyłącza całkowicie."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna o przebiegu przewlekłym (mutacja MYBPC3-A31P). Ochrona zwykle tylko wtedy, gdy nie stwierdzono jej przed polisą i OWU nie wyłączają chorób genetycznych."
+    },
+    {
+      "name": "Niedrożność cewki moczowej",
+      "medicalTerm": "Feline Lower Urinary Tract Disease (FLUTD) — cewnikowanie, hospitalizacja, płynoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób (14–30 dni). Nawroty po pierwszym epizodzie mogą zostać zakwalifikowane jako schorzenie przewlekłe."
+    },
+    {
+      "name": "Resorpcja zębów",
+      "medicalTerm": "Feline Odontoclastic Resorptive Lesions (FORL) — RTG stomatologiczne i ekstrakcje w znieczuleniu",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zabiegi stomatologiczne są zwykle wyłączone, chyba że wynikają z choroby lub wypadku albo wykupiono najwyższy wariant polisy."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Choroby dziedziczne obejmują HCM",
+      "detail": "Ogólne wyłączenie „chorób dziedzicznych i genetycznych” wyklucza kardiomiopatię przerostową, która u maine coonów jest najczęstszą chorobą serca. Szukaj polisy, która obejmuje schorzenia dziedziczne niezdiagnozowane przed zawarciem umowy."
+    },
+    {
+      "title": "Stomatologia tylko w najwyższym wariancie",
+      "detail": "Ekstrakcje przy resorpcji zębów kosztują do 3500 zł, a w podstawowych wariantach zabiegi stomatologiczne są wyłączone, jeśli nie są następstwem choroby. Sprawdź, jak OWU kwalifikują FORL."
+    },
+    {
+      "title": "Waga i wiek przy dysplazji",
+      "detail": "Niektóre OWU uzależniają refundację leczenia ortopedycznego od braku nadwagi lub zawarcia umowy przed ukończeniem określonego wieku. Przy kocie ważącym 8–10 kg zapis o „otyłości jako przyczynie” może posłużyć do odmowy."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-norweski-lesny",
+    "kot-syberyjski",
+    "ragdoll",
+    "kot-brytyjski"
+  ],
+  "searchAliases": [
+    "mainecoon",
+    "kot maine coon",
+    "mejn kun"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie obejmuje kardiomiopatię przerostową (HCM) u maine coona?",
+      "answer": "Tylko w polisach, które nie wyłączają chorób dziedzicznych, i tylko jeśli HCM nie została rozpoznana przed zawarciem umowy. Roczny koszt leczenia to 1500–4000 zł, a powikłanie w postaci zatoru tętniczego wymaga hospitalizacji kosztującej kilka tysięcy złotych."
+    },
+    {
+      "question": "Czy test genetyczny w kierunku HCM wpływa na ubezpieczenie?",
+      "answer": "Może. Dodatni wynik testu MYBPC3 wpisany do dokumentacji przed zakupem polisy bywa traktowany jako stan znany przed zawarciem umowy. Przeczytaj definicję schorzenia istniejącego w OWU i odpowiadaj na pytania ankiety medycznej zgodnie z prawdą — zatajenie informacji jest podstawą odmowy wypłaty."
+    },
+    {
+      "question": "Ile kosztuje ubezpieczenie maine coona w porównaniu z kotem europejskim?",
+      "answer": "Orientacyjnie 40–110 zł miesięcznie, czyli o 20–40% więcej niż dla kota europejskiego w tym samym wieku. Różnica wynika z masy ciała (dawki leków i znieczulenia) oraz wyższej częstości chorób serca i stawów."
+    },
+    {
+      "question": "Od jakiego wieku warto ubezpieczyć maine coona?",
+      "answer": "Najkorzystniej od 3.–6. miesiąca życia, po szczepieniach podstawowych. Dysplazja i HCM ujawniają się zwykle między 1. a 4. rokiem życia, więc umowa zawarta wcześniej daje szansę na ochronę, zanim pojawi się diagnoza."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie maine coona — koszt, HCM i pułapki OWU",
+    "description": "Polisa dla maine coona: 40–110 zł/mies., ryzyko 3/5. Koszty leczenia dysplazji, HCM i FLUTD w PLN oraz wyłączenia chorób dziedzicznych w OWU."
+  },
+  "updatedAt": "2026-11-20"
+}

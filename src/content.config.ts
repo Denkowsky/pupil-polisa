@@ -1,0 +1,173 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/* -------------------------------------------------------------------------- */
+/*  Wspólne typy                                                              */
+/* -------------------------------------------------------------------------- */
+
+const slug = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug: małe litery, cyfry i myślniki (kebab-case).');
+
+const species = z.enum(['dog', 'cat']);
+
+/** Przedział kwot w PLN. Liczby całkowite, max >= min. */
+const plnRange = z
+  .object({
+    min: z.number().int().nonnegative(),
+    max: z.number().int().positive(),
+  })
+  .refine((r) => r.max >= r.min, { message: 'max musi być >= min' });
+
+/* -------------------------------------------------------------------------- */
+/*  Kolekcja: breeds                                                          */
+/* -------------------------------------------------------------------------- */
+
+const condition = z.object({
+  /** Nazwa potoczna, używana w nagłówkach i tabeli. */
+  name: z.string().min(3),
+  /** Termin medyczny i/lub typowa procedura (łacina, angielski skrót). */
+  medicalTerm: z.string().min(3),
+  /**
+   * Orientacyjne widełki kosztów leczenia w Polsce.
+   * Liczby zamiast stringa: pozwalają liczyć "max koszt leczenia", sortować
+   * i formatować kwoty jednolicie (font mono, Intl.NumberFormat pl-PL).
+   */
+  avgTreatmentCostPLN: plnRange,
+  /** 'one-off' = jednorazowy zabieg/leczenie, 'annual' = koszt roczny leczenia przewlekłego. */
+  costBasis: z.enum(['one-off', 'annual']),
+  /** Czy typowa polisa kosztów leczenia zwykle obejmuje to schorzenie. */
+  coveredUsually: z.boolean(),
+  /** Karencja, wyłączenia, warunki — konkretnie, 1–2 zdania. */
+  waitingPeriodNote: z.string().min(10),
+});
+
+const faqItem = z.object({
+  question: z.string().min(10).max(160),
+  answer: z.string().min(40).max(900),
+});
+
+const breeds = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/breeds' }),
+  schema: z.object({
+    slug,
+    name: z.string().min(2),
+    /** Forma w dopełniaczu do nagłówków: "Najczęstsze choroby buldoga francuskiego". */
+    nameGenitive: z.string().min(2),
+    species,
+    sizeCategory: z.enum(['small', 'medium', 'large', 'giant']),
+    riskScore: z.number().int().min(1).max(5),
+    avgLifespan: z.string().regex(/^\d{1,2}[–-]\d{1,2} lat$/, 'Format: "10–12 lat"'),
+    estimatedMonthlyPremiumPLN: plnRange,
+    commonConditions: z.array(condition).min(3).max(8),
+    owuTraps: z
+      .array(
+        z.object({
+          title: z.string().min(5).max(90),
+          detail: z.string().min(40).max(500),
+        }),
+      )
+      .min(2)
+      .max(3),
+    relatedBreeds: z.array(slug).max(8).default([]),
+    /** Inne nazwy i potoczne określenia rasy — używane przez wyszukiwarkę, nie są renderowane. */
+    searchAliases: z.array(z.string().min(2)).max(10).default([]),
+    faq: z.array(faqItem).min(3).max(4),
+    /** Opcjonalne nadpisanie automatycznie generowanych meta tagów. */
+    seo: z
+      .object({
+        title: z.string().max(65).optional(),
+        description: z.string().min(70).max(160).optional(),
+      })
+      .default({}),
+    /** Data ostatniej weryfikacji danych — trafia do dateModified i do UI. */
+    updatedAt: z.coerce.date(),
+  }),
+});
+
+/* -------------------------------------------------------------------------- */
+/*  Kolekcja: insurers                                                        */
+/* -------------------------------------------------------------------------- */
+
+const deductible = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('none') }),
+  z.object({ type: z.literal('percent'), value: z.number().min(1).max(50) }),
+  z.object({ type: z.literal('fixed'), valuePLN: z.number().int().positive() }),
+]);
+
+/** Pola polisy, które mogą czekać na weryfikację z OWU — lista kontrolna przed publikacją. */
+export const INSURER_VERIFIABLE_FIELDS = [
+  'insurerName',
+  'productName',
+  'species',
+  'monthlyPremiumFromPLN',
+  'sumInsuredPLN',
+  'deductible',
+  'waitingPeriodDays',
+  'maxEntryAgeYears',
+  'coversChronicConditions',
+  'coversCongenitalConditions',
+  'thirdPartyLiability',
+  'medicationLimitPLN',
+  'affiliateUrl',
+  'owuUrl',
+] as const;
+
+const insurers = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/insurers' }),
+  schema: z.object({
+    slug,
+    /** Zakład ubezpieczeń (podmiot niosący ryzyko). */
+    insurerName: z.string().min(2),
+    /** Nazwa produktu widoczna w porównywarce. */
+    productName: z.string().min(2),
+    /** Agent/multiagencja, jeśli polisa jest sprzedawana przez pośrednika. */
+    distributor: z.string().optional(),
+    species: z.array(species).min(1),
+    monthlyPremiumFromPLN: z
+      .object({ dog: z.number().positive().optional(), cat: z.number().positive().optional() })
+      .default({}),
+    sumInsuredPLN: plnRange,
+    deductible,
+    waitingPeriodDays: z.object({
+      accident: z.number().int().nonnegative(),
+      illness: z.number().int().nonnegative(),
+      /** Odrębna karencja na schorzenia ortopedyczne (dysplazja, więzadła), jeśli OWU ją przewidują. */
+      orthopedic: z.number().int().nonnegative().optional(),
+    }),
+    maxEntryAgeYears: z.object({
+      dog: z.number().int().positive().optional(),
+      cat: z.number().int().positive().optional(),
+    }),
+    coversChronicConditions: z.boolean(),
+    coversCongenitalConditions: z.boolean(),
+    /** OC opiekuna: w cenie, za dopłatą albo brak. */
+    thirdPartyLiability: z.enum(['included', 'optional', 'none']),
+    /** Odrębny limit na leki, jeśli występuje w OWU. */
+    medicationLimitPLN: z.number().int().positive().optional(),
+    /** Link afiliacyjny — renderowany z rel="sponsored nofollow noopener". */
+    affiliateUrl: z.url({ protocol: /^https$/ }),
+    owuUrl: z.url({ protocol: /^https$/ }).optional(),
+    verification: z
+      .object({
+        /** 'verified' wyłącznie po sprawdzeniu wszystkich parametrów w aktualnym OWU / karcie produktu. */
+        status: z.enum(['verified', 'pending']),
+        /** Pola, których wartości nie potwierdzono w źródle — do ręcznej weryfikacji. */
+        pendingFields: z.array(z.enum(INSURER_VERIFIABLE_FIELDS)).default([]),
+        checkedAt: z.coerce.date().optional(),
+        /** Źródła, z których pochodzą potwierdzone wartości. */
+        sources: z.array(z.url()).default([]),
+        /** Kontekst dla redakcji (nie jest renderowany na stronie). */
+        notes: z.string().optional(),
+      })
+      .refine((v) => v.status !== 'verified' || (v.pendingFields.length === 0 && v.checkedAt !== undefined), {
+        message: "Status 'verified' wymaga pustego pendingFields i daty checkedAt.",
+      })
+      .refine((v) => v.status !== 'pending' || v.pendingFields.length > 0, {
+        message: "Status 'pending' wymaga wskazania co najmniej jednego pola w pendingFields.",
+      }),
+  }),
+});
+
+export const collections = { breeds, insurers };

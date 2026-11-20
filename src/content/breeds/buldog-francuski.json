@@ -1,0 +1,107 @@
+{
+  "slug": "buldog-francuski",
+  "name": "Buldog francuski",
+  "nameGenitive": "buldoga francuskiego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 5,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 70,
+    "max": 160
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół ras brachycefalicznych (BOAS)",
+      "medicalTerm": "Brachycephalic Obstructive Airway Syndrome — plastyka nozdrzy i skrócenie podniebienia miękkiego",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 7500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zwężenie nozdrzy i wydłużone podniebienie są zwykle kwalifikowane jako wady wrodzone. Nawet przy braku diagnozy przed zakupem zabieg często jest poza ochroną."
+    },
+    {
+      "name": "Dyskopatia",
+      "medicalTerm": "Intervertebral Disc Disease (IVDD) — rezonans magnetyczny i hemilaminektomia",
+      "avgTreatmentCostPLN": {
+        "min": 7000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęta jako zachorowanie po upływie karencji (najczęściej 14–30 dni). Wcześniejsze epizody bólu kręgosłupa w książeczce zdrowia oznaczają schorzenie istniejące."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis (CAD) — oklacytynib, lokiwetmab, dieta eliminacyjna",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leczenie dożywotnie. Polisy ograniczają je limitem na leki albo wyłączają choroby przewlekłe — sprawdź oba zapisy."
+    },
+    {
+      "name": "Wrzód rogówki",
+      "medicalTerm": "Ulcus corneae — przeszczep spojówki lub keratoplastyka",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Uraz oka jest zwykle pokrywany już po karencji dla wypadków (0–3 dni). Wrzód o podłożu przewlekłym może podlegać karencji dla zachorowań."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wady wrodzone obejmują anatomię rasy",
+      "detail": "Wyłączenie „wad wrodzonych i chorób dziedzicznych” w praktyce wyklucza leczenie BOAS, kręgów klinowych i zwężenia nozdrzy — najdroższe problemy tej rasy. Szukaj polisy, która wprost obejmuje wady wrodzone niezdiagnozowane przed zawarciem umowy."
+    },
+    {
+      "title": "Chrapanie w dokumentacji jako schorzenie istniejące",
+      "detail": "Wpis o chrapaniu, duszności po wysiłku lub nietolerancji wysiłku może zostać uznany za objaw BOAS sprzed polisy. Kup ubezpieczenie przed pierwszą wizytą z takimi objawami i odpowiadaj zgodnie z prawdą na pytania o stan zdrowia."
+    },
+    {
+      "title": "Limit na leki przy chorobach skóry",
+      "detail": "Przy AZS miesięczny koszt leków potrafi przekroczyć 300 zł. Odrębny limit na leki rzędu 1000 zł rocznie wyczerpuje się w ciągu kwartału, mimo wysokiej sumy ubezpieczenia na leczenie."
+    }
+  ],
+  "relatedBreeds": [
+    "mops",
+    "buldog-angielski",
+    "boston-terrier",
+    "shih-tzu"
+  ],
+  "searchAliases": [
+    "frenchie",
+    "buldożek francuski",
+    "french bulldog"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokryje operację BOAS u buldoga francuskiego?",
+      "answer": "Zwykle nie. Większość OWU traktuje zwężenie nozdrzy i wydłużone podniebienie jako wady wrodzone. Wyjątkiem są polisy, które obejmują wady wrodzone niezdiagnozowane przed zawarciem umowy — wtedy zabieg za 3000–7500 zł może zostać zrefundowany po karencji. Zawsze proś o pisemne potwierdzenie zakresu przed zakupem."
+    },
+    {
+      "question": "Do jakiego wieku można ubezpieczyć buldoga francuskiego?",
+      "answer": "Maksymalny wiek przyjęcia zależy od ubezpieczyciela i najczęściej mieści się w przedziale 7–10 lat. U ras brachycefalicznych opłaca się zawrzeć umowę w pierwszym roku życia, zanim w dokumentacji pojawią się wpisy o problemach z oddychaniem lub kręgosłupem."
+    },
+    {
+      "question": "Dlaczego polisa dla buldoga francuskiego jest droższa niż dla psa mieszańca?",
+      "answer": "Ubezpieczyciele taryfikują ryzyko według rasy. Buldog francuski ma podwyższoną częstość dyskopatii, chorób skóry i oczu, a koszt pojedynczej operacji kręgosłupa sięga 15 000 zł. Stąd składka 70–160 zł miesięcznie wobec ok. 40–80 zł dla mieszańca o podobnej masie ciała."
+    },
+    {
+      "question": "Czy dyskopatia u buldoga francuskiego jest objęta ochroną?",
+      "answer": "Tak, w większości polis kosztów leczenia, pod warunkiem że pierwsze objawy wystąpiły po upływie karencji dla zachorowań. Kluczowa jest suma ubezpieczenia: diagnostyka MRI i operacja łącznie kosztują 7000–15 000 zł, więc wariant z limitem 5000 zł pokryje tylko część rachunku."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie buldoga francuskiego — koszt i pułapki OWU",
+    "description": "Polisa dla buldoga francuskiego: 70–160 zł/mies., ryzyko 5/5. Koszty leczenia BOAS, dyskopatii i AZS w PLN oraz wyłączenia, które blokują wypłatę."
+  },
+  "updatedAt": "2026-11-20"
+}

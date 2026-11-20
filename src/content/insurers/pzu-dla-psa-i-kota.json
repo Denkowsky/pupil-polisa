@@ -1,0 +1,22 @@
+{
+  "slug": "pzu-dla-psa-i-kota",
+  "insurerName": "PZU SA",
+  "productName": "PZU Dla Psa i Kota",
+  "species": ["dog", "cat"],
+  "monthlyPremiumFromPLN": {},
+  "sumInsuredPLN": { "min": 3000, "max": 15000 },
+  "deductible": { "type": "percent", "value": 10 },
+  "waitingPeriodDays": { "accident": 0, "illness": 30 },
+  "maxEntryAgeYears": { "dog": 8, "cat": 10 },
+  "coversChronicConditions": false,
+  "coversCongenitalConditions": false,
+  "thirdPartyLiability": "included",
+  "affiliateUrl": "https://www.pzu.pl/",
+  "owuUrl": "https://www.pzu.pl/_fileserver/item/1574098",
+  "verification": {
+    "status": "pending",
+    "pendingFields": ["monthlyPremiumFromPLN", "sumInsuredPLN", "deductible", "waitingPeriodDays", "maxEntryAgeYears", "coversChronicConditions", "coversCongenitalConditions", "affiliateUrl"],
+    "sources": ["https://www.pzu.pl/_fileserver/item/1574098"],
+    "notes": "Karta produktu potwierdza: koszty leczenia, OC, udział własny określony w umowie, stomatologia poza chorobą tylko w wariancie Premium."
+  }
+}

@@ -1,0 +1,46 @@
+import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+import { maxTreatmentCost } from '@/lib/breeds';
+import { RISK_LABELS } from '@/lib/format';
+import { renderOgPng, type OgData } from '@/lib/og';
+import { SPECIES, breedOgPath, DEFAULT_OG_PATH } from '@/lib/species';
+
+/** "/og/ubezpieczenie-psa-buldog-francuski.png" → "ubezpieczenie-psa-buldog-francuski" */
+const param = (path: string) => path.replace(/^\/og\//, '').replace(/\.png$/, '');
+
+export const getStaticPaths = (async () => {
+  const breeds = await getCollection('breeds');
+
+  const breedImages = breeds.map((b) => {
+    const max = maxTreatmentCost(b);
+    const data: OgData = {
+      kind: 'breed',
+      eyebrow: `Ubezpieczenie ${SPECIES[b.data.species].genitive}`,
+      title: b.data.name,
+      riskScore: b.data.riskScore,
+      riskLabel: `Ryzyko ${(RISK_LABELS[b.data.riskScore] ?? '').toLowerCase()}`,
+      maxTreatmentCostPLN: max.value,
+      maxTreatmentCondition: max.condition.name.replace(/\s*\(.*\)$/, ''),
+      premiumRangePLN: b.data.estimatedMonthlyPremiumPLN,
+    };
+    return { params: { image: param(breedOgPath(b.data.species, b.data.slug)) }, props: { data } };
+  });
+
+  const generic: OgData = {
+    kind: 'generic',
+    eyebrow: 'Ubezpieczenia psów i kotów',
+    title: 'Ile kosztuje polisa i co realnie pokryje',
+    subtitle: 'Składki według rasy, koszty leczenia w PLN i wyłączenia z OWU.',
+  };
+
+  return [{ params: { image: param(DEFAULT_OG_PATH) }, props: { data: generic } }, ...breedImages];
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+export const GET: APIRoute<Props> = async ({ props }) => {
+  const png = await renderOgPng(props.data);
+  return new Response(png.buffer as ArrayBuffer, {
+    headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' },
+  });
+};

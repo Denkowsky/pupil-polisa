@@ -1,0 +1,302 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { CalendarCheck, HeartPulse, Stethoscope, Wallet } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import RiskMeter from '@/components/RiskMeter.astro';
+import ConditionsTable from '@/components/ConditionsTable.astro';
+import OwuTraps from '@/components/OwuTraps.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import RelatedBreeds from '@/components/RelatedBreeds.astro';
+import InsurerComparison, { type InsurerRow } from '@/components/islands/InsurerComparison';
+import CostCalculator from '@/components/islands/CostCalculator';
+import { SPECIES, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
+import { conditionsByCost, maxTreatmentCost, resolveRelatedBreeds } from '@/lib/breeds';
+import { formatDate, formatPLN, formatPLNRange } from '@/lib/format';
+import { breadcrumbNode, faqNode, insurerProductsNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+
+export const getStaticPaths = (async () => {
+  const [breeds, insurers] = await Promise.all([getCollection('breeds'), getCollection('insurers')]);
+
+  for (const b of breeds) {
+    if (b.data.slug !== b.id) {
+      throw new Error(`Pole "slug" (${b.data.slug}) musi być równe nazwie pliku (${b.id}.json).`);
+    }
+  }
+
+  return breeds.map((breed) => ({
+    params: { species: SPECIES[breed.data.species].urlSegment, slug: breed.data.slug },
+    props: {
+      breed,
+      related: resolveRelatedBreeds(breed, breeds),
+      insurers: insurers
+        .filter((i) => i.data.species.includes(breed.data.species))
+        .sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl')),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { breed, related, insurers } = Astro.props;
+const d = breed.data;
+const sp = SPECIES[d.species];
+
+const site = Astro.site!;
+const path = breedPath(d.species, d.slug);
+const pageUrl = new URL(path, site).href;
+
+const sortedConditions = conditionsByCost(breed);
+const topConditions = sortedConditions.slice(0, 3);
+const maxCost = maxTreatmentCost(breed);
+
+const title = d.seo.title ?? `Ubezpieczenie ${d.nameGenitive} — koszt polisy i choroby rasy`;
+const description =
+  d.seo.description ??
+  `Polisa dla rasy ${d.name}: ${formatPLNRange(d.estimatedMonthlyPremiumPLN)}/mies., ryzyko ${d.riskScore}/5. Koszty leczenia w PLN i wyłączenia w OWU.`;
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: `Ubezpieczenie ${sp.genitive}`, path: speciesHubPath(d.species) },
+  { name: d.name, path },
+];
+
+const toRow = (i: CollectionEntry<'insurers'>): InsurerRow => ({
+  slug: i.data.slug,
+  insurerName: i.data.insurerName,
+  productName: i.data.productName,
+  distributor: i.data.distributor,
+  premiumFromPLN: i.data.monthlyPremiumFromPLN[d.species],
+  sumInsuredPLN: i.data.sumInsuredPLN,
+  deductible: i.data.deductible,
+  waitingPeriodDays: i.data.waitingPeriodDays,
+  maxEntryAgeYears: i.data.maxEntryAgeYears[d.species],
+  coversChronicConditions: i.data.coversChronicConditions,
+  coversCongenitalConditions: i.data.coversCongenitalConditions,
+  medicationLimitPLN: i.data.medicationLimitPLN,
+  affiliateUrl: i.data.affiliateUrl,
+  owuUrl: i.data.owuUrl,
+  verified: i.data.verification.status === 'verified',
+  checkedAtLabel: i.data.verification.checkedAt ? formatDate(i.data.verification.checkedAt) : undefined,
+});
+const rows = insurers.map(toRow);
+
+const jsonLd: JsonLdNode[] = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'pl-PL',
+    isPartOf: { '@id': new URL('/#website', site).href },
+    dateModified: d.updatedAt.toISOString(),
+  },
+  breadcrumbNode(crumbs, site),
+  faqNode(d.faq),
+  ...(insurers.length > 0 ? [insurerProductsNode(insurers, d.species, pageUrl)] : []),
+];
+
+const metrics = [
+  {
+    icon: Wallet,
+    label: 'Koszt polisy',
+    value: formatPLNRange(d.estimatedMonthlyPremiumPLN),
+    unit: '/mies.',
+    note: 'orientacyjnie, wariant z leczeniem chorób',
+  },
+  {
+    icon: Stethoscope,
+    label: 'Max koszt leczenia',
+    value: formatPLN(maxCost.value),
+    unit: '',
+    note: maxCost.condition.name,
+  },
+  {
+    icon: HeartPulse,
+    label: 'Długość życia',
+    value: d.avgLifespan,
+    unit: '',
+    note: 'średnio dla rasy',
+  },
+] as const;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  ogImage={breedOgPath(d.species, d.slug)}
+  ogImageAlt={`${d.name}: ryzyko weterynaryjne ${d.riskScore}/5, maksymalny koszt leczenia ${formatPLN(maxCost.value)}, polisa ${formatPLNRange(d.estimatedMonthlyPremiumPLN)} miesięcznie`}
+  jsonLd={jsonLd}
+  modifiedTime={d.updatedAt}
+>
+  <!-- HERO: twarde dane od pierwszego ekranu -->
+  <section aria-labelledby="hero-heading" class="border-b border-slate-200 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 pt-6 pb-12 sm:px-6 sm:pb-16">
+      <Breadcrumbs crumbs={crumbs} />
+
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div>
+          <h1 id="hero-heading" class="text-3xl font-semibold tracking-tight text-balance text-slate-900 sm:text-4xl">
+            Ubezpieczenie {d.nameGenitive}
+          </h1>
+
+          <div class="mt-6 border-y border-slate-200 py-4">
+            <p class="mb-2 text-xs font-medium tracking-wide text-slate-500 uppercase">Ryzyko weterynaryjne</p>
+            <div class="flex items-center gap-4">
+              <span class="num text-2xl text-slate-900">{d.riskScore}<span class="text-slate-400">/5</span></span>
+              <RiskMeter score={d.riskScore} />
+            </div>
+          </div>
+
+          <dl class="mt-6 grid gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-3">
+            {
+              metrics.map((m) => (
+                <div class="bg-white p-4">
+                  <dt class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <m.icon class="size-3.5" aria-hidden="true" />
+                    {m.label}
+                  </dt>
+                  <dd class="mt-2">
+                    <span class="num text-lg text-slate-900">{m.value}</span>
+                    {m.unit && <span class="text-sm text-slate-500">{m.unit}</span>}
+                    <span class="mt-1 block text-xs leading-snug text-slate-500">{m.note}</span>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-medium tracking-wide text-slate-500 uppercase">
+            3 najdroższe choroby typowe dla rasy
+          </h2>
+          <ol class="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+            {
+              topConditions.map((c, i) => (
+                <li class="flex items-start justify-between gap-4 p-4">
+                  <div class="flex gap-3">
+                    <span class="num pt-0.5 text-sm text-slate-400" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <p class="font-medium text-slate-900">{c.name}</p>
+                      <p class="mt-0.5 text-xs text-slate-500">
+                        {c.coveredUsually ? 'Zwykle w zakresie polisy' : 'Często wyłączone w OWU'}
+                      </p>
+                    </div>
+                  </div>
+                  <p class="shrink-0 text-right">
+                    <span class="num block text-slate-900">{formatPLNRange(c.avgTreatmentCostPLN)}</span>
+                    <span class="text-xs text-slate-500">{c.costBasis === 'annual' ? 'rocznie' : 'jednorazowo'}</span>
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
+            <CalendarCheck class="size-3.5" aria-hidden="true" />
+            Dane zaktualizowane: <time datetime={d.updatedAt.toISOString().slice(0, 10)}>{formatDate(d.updatedAt)}</time>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl space-y-20 px-4 pt-16 sm:px-6">
+    <!-- KALKULATOR OPŁACALNOŚCI -->
+    <section aria-labelledby="kalkulator">
+      <h2 id="kalkulator" class="text-2xl font-semibold tracking-tight text-slate-900">
+        Czy polisa dla {d.nameGenitive} się opłaca?
+      </h2>
+      <p class="mt-2 max-w-prose text-slate-600">
+        Zestaw roczną składkę z kosztem leczenia jednej z typowych chorób rasy.
+      </p>
+      <div class="mt-6">
+        <CostCalculator
+          client:visible
+          breedName={d.name}
+          species={d.species}
+          speciesGenitive={sp.genitive}
+          premiumRangePLN={d.estimatedMonthlyPremiumPLN}
+          conditions={sortedConditions.map((c) => ({
+            name: c.name,
+            avgTreatmentCostPLN: c.avgTreatmentCostPLN,
+            costBasis: c.costBasis,
+            coveredUsually: c.coveredUsually,
+          }))}
+        />
+      </div>
+    </section>
+
+    <!-- PORÓWNYWARKA -->
+    <section aria-labelledby="porownanie" id="porownanie-polis">
+      <h2 id="porownanie" class="text-2xl font-semibold tracking-tight text-slate-900">
+        Porównanie polis dla rasy {d.name}
+      </h2>
+      <p class="mt-2 max-w-prose text-slate-600">
+        Najważniejsze dla tej rasy: zakres dla wad wrodzonych, karencja na choroby i limit na leki.
+      </p>
+      <div class="mt-6">
+        {
+          rows.length > 0 ? (
+            <InsurerComparison client:visible rows={rows} speciesGenitive={sp.genitive} />
+          ) : (
+            <p class="text-slate-600">Brak polis w bazie dla tego gatunku.</p>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- CHOROBY -->
+    <section aria-labelledby="choroby">
+      <h2 id="choroby" class="text-2xl font-semibold tracking-tight text-slate-900">
+        Najczęstsze i najdroższe choroby {d.nameGenitive}
+      </h2>
+      <p class="mt-2 max-w-prose text-slate-600">
+        Widełki kosztów obejmują diagnostykę, zabieg i opiekę pooperacyjną w polskich klinikach. W dużych miastach
+        spodziewaj się górnej granicy.
+      </p>
+      <div class="mt-6">
+        <ConditionsTable conditions={sortedConditions} caption={`Choroby ${d.nameGenitive} i koszty leczenia`} />
+      </div>
+    </section>
+
+    <!-- OWU -->
+    <section aria-labelledby="owu">
+      <h2 id="owu" class="text-2xl font-semibold tracking-tight text-slate-900">Na co uważać w OWU</h2>
+      <p class="mt-2 max-w-prose text-slate-600">
+        Zapisy, które najczęściej blokują wypłatę przy leczeniu {d.nameGenitive}.
+      </p>
+      <div class="mt-6">
+        <OwuTraps traps={d.owuTraps} />
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section aria-labelledby="faq">
+      <h2 id="faq" class="text-2xl font-semibold tracking-tight text-slate-900">
+        Pytania o ubezpieczenie {d.nameGenitive}
+      </h2>
+      <div class="mt-6">
+        <FaqSection items={d.faq} />
+      </div>
+    </section>
+
+    <!-- LINKOWANIE WEWNĘTRZNE -->
+    {
+      related.length > 0 && (
+        <section aria-labelledby="podobne">
+          <h2 id="podobne" class="text-2xl font-semibold tracking-tight text-slate-900">
+            Sprawdź też ubezpieczenie dla podobnych ras
+          </h2>
+          <div class="mt-6">
+            <RelatedBreeds breeds={related} />
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

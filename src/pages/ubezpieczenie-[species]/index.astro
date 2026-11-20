@@ -1,0 +1,78 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import RiskMeter from '@/components/RiskMeter.astro';
+import { SPECIES, SPECIES_LIST, breedPath, speciesHubPath, type Species } from '@/lib/species';
+import { formatPLNRange } from '@/lib/format';
+import { breadcrumbNode, type Crumb } from '@/lib/schema';
+import BreedSearch from '@/components/islands/BreedSearch';
+import { getSearchIndex } from '@/lib/searchIndex';
+
+export const getStaticPaths = (() =>
+  SPECIES_LIST.map((species) => ({
+    params: { species: SPECIES[species].urlSegment },
+    props: { species },
+  }))) satisfies GetStaticPaths;
+
+const { species } = Astro.props as { species: Species };
+const sp = SPECIES[species];
+const breeds = (await getCollection('breeds', (b) => b.data.species === species)).sort(
+  (a, b) => b.data.riskScore - a.data.riskScore || a.data.name.localeCompare(b.data.name, 'pl'),
+);
+
+const searchIndex = await getSearchIndex(species);
+const path = speciesHubPath(species);
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: `Ubezpieczenie ${sp.genitive}`, path },
+];
+---
+
+<BaseLayout
+  title={`Ubezpieczenie ${sp.genitive} według rasy — koszty i ryzyko`}
+  description={`Składki, ryzyko weterynaryjne i koszty leczenia dla ${breeds.length} ras ${sp.genitivePlural}. Wybierz rasę i porównaj polisy kosztów leczenia.`}
+  jsonLd={[breadcrumbNode(crumbs, Astro.site!)]}
+>
+  <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1 class="mt-8 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+      Ubezpieczenie {sp.genitive} według rasy
+    </h1>
+    <p class="mt-3 max-w-prose text-slate-600">
+      Ryzyko 1–5 i orientacyjna składka miesięczna. Rasy posortowane od najwyższego ryzyka.
+    </p>
+
+    <div class="mt-8 max-w-xl">
+      <BreedSearch
+        client:load
+        breeds={searchIndex}
+        fixedSpecies={species}
+        label={`Znajdź rasę ${sp.genitive}`}
+        placeholder={species === 'dog' ? 'np. buldog, maltańczyk, owczarek' : 'np. maine coon, ragdoll, brytyjski'}
+      />
+    </div>
+
+    <ul class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+      {
+        breeds.map((b) => (
+          <li>
+            <a
+              href={breedPath(species, b.data.slug)}
+              class="group grid items-center gap-3 py-5 transition-colors hover:bg-slate-50 sm:grid-cols-[1fr_auto_auto_auto] sm:gap-8 sm:px-2"
+            >
+              <span class="font-semibold text-slate-900">{b.data.name}</span>
+              <RiskMeter score={b.data.riskScore} />
+              <span class="text-sm text-slate-500">
+                <span class="num text-slate-900">{formatPLNRange(b.data.estimatedMonthlyPremiumPLN)}</span>/mies.
+              </span>
+              <ArrowRight class="hidden size-4 text-slate-400 group-hover:text-accent sm:block" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

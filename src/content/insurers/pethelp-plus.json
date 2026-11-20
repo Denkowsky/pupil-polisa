@@ -1,0 +1,22 @@
+{
+  "slug": "pethelp-plus",
+  "insurerName": "UNIQA TU SA",
+  "productName": "PETHELP+ (abonament z ubezpieczeniem)",
+  "distributor": "PETHELP",
+  "species": ["dog", "cat"],
+  "monthlyPremiumFromPLN": { "dog": 19, "cat": 19 },
+  "sumInsuredPLN": { "min": 2000, "max": 8000 },
+  "deductible": { "type": "none" },
+  "waitingPeriodDays": { "accident": 3, "illness": 30 },
+  "maxEntryAgeYears": { "dog": 8, "cat": 8 },
+  "coversChronicConditions": true,
+  "coversCongenitalConditions": false,
+  "thirdPartyLiability": "included",
+  "affiliateUrl": "https://pethelp.pl/",
+  "verification": {
+    "status": "pending",
+    "pendingFields": ["insurerName", "sumInsuredPLN", "deductible", "waitingPeriodDays", "maxEntryAgeYears", "coversChronicConditions", "coversCongenitalConditions", "affiliateUrl"],
+    "sources": ["https://rankomat.pl/nieruchomosci/ubezpieczenie-zwierzat-domowych-w-ramach-polisy-mieszkaniowej", "https://pethelp.pl/en/offer/insurance/"],
+    "notes": "Składka 19 zł/mies. dotyczy ubezpieczenia kupowanego razem z abonamentem PETHELP+ (cena abonamentu osobno). UNIQA wywnioskowana z adresu jednej z ofert PETHELP."
+  }
+}

@@ -1,0 +1,30 @@
+---
+import { TriangleAlert } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  traps: CollectionEntry<'breeds'>['data']['owuTraps'];
+}
+const { traps } = Astro.props;
+---
+
+<div class="rounded-lg border border-slate-200 border-l-4 border-l-slate-900 bg-slate-50 p-5 sm:p-6">
+  <ol class="space-y-5">
+    {
+      traps.map((t, i) => (
+        <li class="flex gap-4">
+          <span class="num mt-0.5 shrink-0 text-sm text-slate-400" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <h3 class="flex items-center gap-2 font-semibold text-slate-900">
+              <TriangleAlert class="size-4 shrink-0 text-slate-700" aria-hidden="true" />
+              {t.title}
+            </h3>
+            <p class="mt-1 leading-relaxed text-slate-600">{t.detail}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>

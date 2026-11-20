@@ -1,0 +1,99 @@
+---
+import '@/styles/global.css';
+import { SITE } from '@/config/site';
+import { DEFAULT_OG_PATH } from '@/lib/species';
+import { organizationNode, serializeJsonLd, websiteNode, type JsonLdNode } from '@/lib/schema';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Domyślnie bieżąca ścieżka; nadpisz tylko przy celowej kanonikalizacji. */
+  canonicalPath?: string;
+  /** Absolutny lub względny URL obrazu OG (1200x630). Domyślnie wspólna karta serwisu. */
+  ogImage?: string;
+  /** Tekst alternatywny obrazu OG. */
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: JsonLdNode[];
+  modifiedTime?: Date;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = DEFAULT_OG_PATH,
+  ogImageAlt,
+  ogType = 'website',
+  noindex = false,
+  jsonLd = [],
+  modifiedTime,
+} = Astro.props;
+
+if (!Astro.site) throw new Error('Ustaw `site` w astro.config.mjs (canonical, sitemap, JSON-LD).');
+const site = Astro.site;
+
+const canonical = new URL(canonicalPath, site).href;
+// Sufiks marki tylko wtedy, gdy tytuł zmieści się w ~60 znakach widocznych w SERP.
+const withBrand = `${title} | ${SITE.name}`;
+const fullTitle = title.includes(SITE.name) || withBrand.length > 60 ? title : withBrand;
+const ogImageUrl = new URL(ogImage, site).href;
+const ogAlt = ogImageAlt ?? title;
+const graph = serializeJsonLd([organizationNode(site), websiteNode(site), ...jsonLd]);
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    <script type="application/ld+json" set:html={graph} />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#tresc"
+      class="sr-only z-50 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Przejdź do treści
+    </a>
+    <SiteHeader />
+    <main id="tresc" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

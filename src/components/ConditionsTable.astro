@@ -1,0 +1,57 @@
+---
+import { Check, X } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+import { formatPLNRange } from '@/lib/format';
+
+interface Props {
+  conditions: CollectionEntry<'breeds'>['data']['commonConditions'];
+  caption: string;
+}
+const { conditions, caption } = Astro.props;
+---
+
+<div class="overflow-hidden rounded-lg border border-slate-200">
+  <table class="w-full border-collapse text-left text-sm">
+    <caption class="sr-only">{caption}</caption>
+    <thead class="hidden bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase md:table-header-group">
+      <tr>
+        <th scope="col" class="px-4 py-3 font-medium">Schorzenie</th>
+        <th scope="col" class="px-4 py-3 text-right font-medium">Koszt leczenia</th>
+        <th scope="col" class="px-4 py-3 font-medium">Polisa zwykle</th>
+        <th scope="col" class="px-4 py-3 font-medium">Karencja i warunki</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      {
+        conditions.map((c) => (
+          <tr class="grid gap-2 px-4 py-4 align-top md:table-row md:p-0">
+            <th scope="row" class="font-normal md:px-4 md:py-4">
+              <span class="block font-semibold text-slate-900">{c.name}</span>
+              <span class="mt-0.5 block text-xs leading-relaxed text-slate-500">{c.medicalTerm}</span>
+            </th>
+            <td class="md:px-4 md:py-4 md:text-right">
+              <span class="num whitespace-nowrap text-slate-900">{formatPLNRange(c.avgTreatmentCostPLN)}</span>
+              <span class="ml-2 text-xs text-slate-500 md:ml-0 md:block">
+                {c.costBasis === 'annual' ? 'rocznie, leczenie przewlekłe' : 'jednorazowo'}
+              </span>
+            </td>
+            <td class="md:px-4 md:py-4">
+              {c.coveredUsually ? (
+                <span class="inline-flex items-center gap-1.5 text-accent">
+                  <Check class="size-4" aria-hidden="true" />
+                  Pokrywa
+                </span>
+              ) : (
+                <span class="inline-flex items-center gap-1.5 text-slate-600">
+                  <X class="size-4" aria-hidden="true" />
+                  Często wyłączone
+                </span>
+              )}
+            </td>
+            <td class="leading-relaxed text-slate-600 md:max-w-sm md:px-4 md:py-4">{c.waitingPeriodNote}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

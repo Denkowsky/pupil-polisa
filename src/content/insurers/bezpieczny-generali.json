@@ -1,0 +1,23 @@
+{
+  "slug": "bezpieczny-generali",
+  "insurerName": "Generali T.U. SA",
+  "productName": "Generali. Z myślą o Twoim psie",
+  "distributor": "Bezpieczny.pl",
+  "species": ["dog"],
+  "monthlyPremiumFromPLN": {},
+  "sumInsuredPLN": { "min": 3000, "max": 10000 },
+  "deductible": { "type": "percent", "value": 10 },
+  "waitingPeriodDays": { "accident": 0, "illness": 0, "orthopedic": 60 },
+  "maxEntryAgeYears": { "dog": 9 },
+  "coversChronicConditions": false,
+  "coversCongenitalConditions": false,
+  "thirdPartyLiability": "optional",
+  "affiliateUrl": "https://bezpieczny.pl/",
+  "owuUrl": "https://bezpieczny.pl/dokument/owu-dog",
+  "verification": {
+    "status": "pending",
+    "pendingFields": ["monthlyPremiumFromPLN", "sumInsuredPLN", "deductible", "waitingPeriodDays", "maxEntryAgeYears", "coversChronicConditions", "coversCongenitalConditions", "affiliateUrl"],
+    "sources": ["https://bezpieczny.pl/dokument/karta-produktu-dog", "https://bezpieczny.pl/dokument/owu-dog"],
+    "notes": "Karta produktu (OWU od 13.02.2026) potwierdza: tylko psy, karencja 2 mies. na schorzenia ortopedyczne, brak ogólnej karencji na leczenie w karcie, udział własny wybierany przez ubezpieczającego (wysokość niepodana), OC za dopłatą, wyłączenie schorzeń rozpoznanych lub leczonych przed początkiem ochrony."
+  }
+}
