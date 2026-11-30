@@ -1,0 +1,30 @@
+---
+/** Przycisk afiliacyjny zgodny z wytycznymi UOKiK: rel="sponsored nofollow", nowa karta, nota o prowizji. */
+import { ArrowUpRight } from '@lucide/astro';
+
+interface Props {
+  href: string;
+  productName: string;
+  label?: string;
+  size?: 'md' | 'lg';
+  note?: boolean;
+  class?: string;
+}
+const { href, productName, label = 'Sprawdź ofertę', size = 'md', note = true, class: className } = Astro.props;
+---
+
+<div class={className}>
+  <a href={href} rel="sponsored nofollow noopener" target="_blank" class:list={['btn-primary w-full', size === 'lg' ? 'h-14 text-[17px]' : 'h-12']}>
+    {label}
+    <ArrowUpRight class="size-4" aria-hidden="true" />
+    <span class="sr-only">: {productName} (link partnerski, otwiera się w nowej karcie)</span>
+  </a>
+  {
+    note && (
+      <p class="mt-2 text-center text-[12px] leading-snug text-muted">
+        Link partnerski: możemy otrzymać prowizję. Nie zmienia to ceny ani naszej oceny.{' '}
+        <a href="/metodologia/#niezaleznosc" class="link font-normal">Zasady</a>
+      </p>
+    )
+  }
+</div>

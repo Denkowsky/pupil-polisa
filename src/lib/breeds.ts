@@ -43,3 +43,29 @@ export function resolveRelatedBreeds(breed: Breed, all: Breed[], limit = 4): Bre
 
   return [...explicit, ...fallback].slice(0, limit);
 }
+
+/**
+ * Rasy, dla których produkt ma największy sens:
+ * - polisa: najwięcej typowych chorób zwykle objętych ochroną + wysokie ryzyko (duże, refundowalne rachunki),
+ * - abonament: najniższe ryzyko (profilaktyka ważniejsza niż ochrona przed dużym rachunkiem).
+ */
+export function recommendBreedsFor(
+  productType: 'insurance' | 'vet-subscription',
+  species: ('dog' | 'cat')[],
+  all: Breed[],
+  limit = 6,
+): Breed[] {
+  const pool = all.filter((b) => species.includes(b.data.species));
+  const covered = (b: Breed) => b.data.commonConditions.filter((c) => c.coveredUsually).length;
+  const sorted =
+    productType === 'insurance'
+      ? pool.sort((a, b) => covered(b) * 2 + b.data.riskScore - (covered(a) * 2 + a.data.riskScore) || a.data.name.localeCompare(b.data.name, 'pl'))
+      : pool.sort((a, b) => a.data.riskScore - b.data.riskScore || a.data.name.localeCompare(b.data.name, 'pl'));
+  // Przy produktach dla psów i kotów zachowujemy oba gatunki w rekomendacji.
+  if (species.length === 2) {
+    const dogs = sorted.filter((b) => b.data.species === 'dog').slice(0, Math.ceil(limit / 2));
+    const cats = sorted.filter((b) => b.data.species === 'cat').slice(0, Math.floor(limit / 2));
+    return [...dogs, ...cats];
+  }
+  return sorted.slice(0, limit);
+}

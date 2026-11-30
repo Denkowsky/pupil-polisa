@@ -1,0 +1,233 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+import { ArrowRight, Check, Clock, Scale } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import InsurerCta from '@/components/InsurerCta.astro';
+import PendingBanner from '@/components/PendingBanner.astro';
+import {
+  COMPARISONS_HUB_PATH,
+  PRODUCT_TYPE_LABELS,
+  allPairs,
+  compareInsurers,
+  comparisonFaq,
+  comparisonOgPath,
+  comparisonPath,
+  differenceSummary,
+  insurerPath,
+  pairSlug,
+} from '@/lib/insurers';
+import { breadcrumbNode, faqNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+
+export const getStaticPaths = (async () => {
+  const insurers = await getCollection('insurers');
+  const pairs = allPairs(insurers);
+  return pairs.map(([a, b]) => ({
+    params: { pair: pairSlug(a.data.slug, b.data.slug) },
+    props: {
+      a,
+      b,
+      // Inne porównania z udziałem jednej z dwóch firm — linkowanie wewnętrzne w klastrze.
+      related: pairs.filter(([x, y]) => !(x.id === a.id && y.id === b.id) && [x.id, y.id].some((id) => id === a.id || id === b.id)),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { a, b, related } = Astro.props;
+const A = a.data;
+const B = b.data;
+const site = Astro.site!;
+const path = comparisonPath(A.slug, B.slug);
+const pageUrl = new URL(path, site).href;
+
+const rows = compareInsurers(A, B);
+const summary = differenceSummary(A, B);
+const faq = comparisonFaq(A, B);
+const winsA = rows.filter((r) => r.winner === 'a').length;
+const winsB = rows.filter((r) => r.winner === 'b').length;
+
+const title = `${A.productName} vs ${B.productName} — porównanie warunków i limitów`;
+const description = `${A.productName} czy ${B.productName}? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. ${summary[0] ?? ''}`.slice(0, 160);
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Porównania', path: COMPARISONS_HUB_PATH },
+  { name: `${A.productName} vs ${B.productName}`, path },
+];
+
+const jsonLd: JsonLdNode[] = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'pl-PL',
+    isPartOf: { '@id': new URL('/#website', site).href },
+    about: [A, B].map((d) => ({
+      '@type': 'FinancialProduct',
+      name: d.productName,
+      category: PRODUCT_TYPE_LABELS[d.productType],
+      provider: { '@type': 'Organization', name: d.insurerName },
+      url: new URL(insurerPath(d.slug), site).href,
+    })),
+  },
+  breadcrumbNode(crumbs, site),
+  faqNode(faq),
+];
+
+const sides = [
+  { key: 'a' as const, d: A, wins: winsA },
+  { key: 'b' as const, d: B, wins: winsB },
+];
+---
+
+<BaseLayout title={title} description={description} ogType="article" ogImage={comparisonOgPath(A.slug, B.slug)} ogImageAlt={`Porównanie ${A.productName} i ${B.productName}`} jsonLd={jsonLd}>
+  <section aria-labelledby="hero-h" class="container-page pt-6 pb-10 sm:pb-14">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mx-auto mt-6 max-w-3xl text-center">
+      <span class="pill"><Scale class="size-3.5" aria-hidden="true" /> Porównanie 1:1</span>
+      <h1 id="hero-h" class="mt-4 text-[2rem] leading-[1.15] text-balance sm:text-[2.6rem]">
+        {A.productName} vs {B.productName} — porównanie warunków i limitów
+      </h1>
+      <p class="mt-4 text-[16px] text-soft">
+        Zestawienie parametrów z kart produktów i OWU. Wskazujemy, który parametr jest korzystniejszy dla opiekuna, ale wybór zależy od wieku,
+        rasy i zdrowia zwierzęcia.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-8 grid max-w-4xl gap-4 sm:grid-cols-2">
+      {
+        sides.map(({ d, wins }) => (
+          <a href={insurerPath(d.slug)} class="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-brand">
+            <span>
+              <span class="block text-[12px] font-bold tracking-wide text-soft uppercase">{PRODUCT_TYPE_LABELS[d.productType]}</span>
+              <span class="mt-1 block text-[18px] font-black text-ink group-hover:text-brand">{d.productName}</span>
+              <span class="mt-0.5 block text-[13px] text-muted">{d.insurerName}</span>
+            </span>
+            <span class="text-right">
+              <span class="num block text-[1.6rem] font-black text-brand">{wins}</span>
+              <span class="block text-[11px] font-bold text-soft uppercase">lepsze parametry</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="roznice-h" class="border-t-2 border-brand bg-paper py-14 sm:py-16">
+    <div class="container-page max-w-4xl">
+      <h2 id="roznice-h" class="section-title text-center">Najważniejsze różnice</h2>
+      <ul class="card mt-8 space-y-3 p-6">
+        {summary.map((s) => (
+          <li class="flex gap-2.5 text-[15px] leading-relaxed text-ink"><Check class="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />{s}</li>
+        ))}
+      </ul>
+      <PendingBanner
+        items={[
+          { productName: A.productName, pendingFields: A.verification.pendingFields },
+          { productName: B.productName, pendingFields: B.verification.pendingFields },
+        ]}
+        class="mt-4"
+      />
+    </div>
+  </section>
+
+  <section aria-labelledby="tabela-h" class="py-14 sm:py-16">
+    <div class="container-page max-w-5xl">
+      <h2 id="tabela-h" class="section-title text-center">Parametry 1:1</h2>
+      <p class="mt-3 text-center text-[14px] text-soft">
+        <span class="inline-block size-3 rounded-sm bg-tint-strong align-middle" aria-hidden="true"></span> korzystniejsza wartość
+        · <Clock class="inline size-3.5 text-amber" aria-hidden="true" /> do potwierdzenia w OWU
+      </p>
+      <div class="card relative mt-6 overflow-x-auto">
+        <table class="w-full min-w-[560px] border-collapse text-left text-[14px]">
+          <caption class="sr-only">Porównanie parametrów: {A.productName} i {B.productName}</caption>
+          <thead class="bg-paper">
+            <tr>
+              <th scope="col" class="w-[30%] px-5 py-3.5 text-[12px] font-bold tracking-wide text-soft uppercase">Parametr</th>
+              <th scope="col" class="px-5 py-3.5 font-black text-ink">{A.productName}</th>
+              <th scope="col" class="px-5 py-3.5 font-black text-ink">{B.productName}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule">
+            {
+              rows.map((r) => (
+                <tr>
+                  <th scope="row" class="px-5 py-3.5 font-bold text-soft">
+                    {r.label}
+                    {r.pending && <Clock class="ml-1 inline size-3.5 text-amber" aria-label="do potwierdzenia w OWU" />}
+                  </th>
+                  {(['a', 'b'] as const).map((side) => (
+                    <td class:list={['px-5 py-3.5 font-bold', r.winner === side ? 'bg-tint text-brand-strong' : 'text-ink']}>
+                      <span class:list={[/\d/.test(r[side]) && 'num']}>{r[side]}</span>
+                      {r.winner === side && (
+                        <>
+                          <Check class="ml-1 inline size-4 text-brand" aria-hidden="true" />
+                          <span class="sr-only"> (korzystniej)</span>
+                        </>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="wybor-h" class="bg-paper py-14 sm:py-16">
+    <div class="container-page max-w-5xl">
+      <h2 id="wybor-h" class="section-title text-center">Który wybrać?</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {
+          sides.map(({ d }) => (
+            <div class="card flex flex-col p-6">
+              <h3 class="text-[18px] font-black text-ink">Wybierz {d.productName}, jeśli…</h3>
+              <p class="mt-3 flex-1 text-[15px] leading-relaxed text-soft">{d.bestFor}</p>
+              <InsurerCta href={d.affiliateUrl} productName={d.productName} label={`Sprawdź ${d.productName}`} class="mt-5" note={false} />
+              <a href={insurerPath(d.slug)} class="mt-3 inline-flex items-center justify-center gap-1 text-[14px] font-bold text-brand hover:underline">
+                Pełna analiza OWU <ArrowRight class="size-4" aria-hidden="true" />
+              </a>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-4 text-center text-[12px] text-muted">
+        Przyciski „Sprawdź” to linki partnerskie: możemy otrzymać prowizję. Nie zmienia to ceny ani kolejności w porównaniu.{' '}
+        <a href="/metodologia/#niezaleznosc" class="link font-normal">Zasady</a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h" class="py-14 sm:py-16">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-h" class="section-title text-center">Pytania: {A.productName} czy {B.productName}</h2>
+      <div class="mt-8"><FaqSection items={faq} /></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="inne-h" class="bg-paper py-14 sm:py-16">
+    <div class="container-page max-w-4xl">
+      <h2 id="inne-h" class="section-title text-center">Inne porównania</h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          related.map(([x, y]) => (
+            <li>
+              <a href={comparisonPath(x.data.slug, y.data.slug)} class="card flex items-center justify-between gap-4 p-4 font-bold text-ink transition-colors hover:border-brand hover:text-brand">
+                {x.data.productName} vs {y.data.productName}
+                <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-center"><a href={COMPARISONS_HUB_PATH} class="link">Wszystkie porównania</a></p>
+    </div>
+  </section>
+</BaseLayout>

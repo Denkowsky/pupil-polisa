@@ -1,0 +1,50 @@
+---
+/** Informacja, że część parametrów polisy czeka na weryfikację w aktualnych OWU. */
+import { Clock } from '@lucide/astro';
+import { plural } from '@/lib/format';
+
+const FIELD_LABELS: Record<string, string> = {
+  insurerName: 'ubezpieczyciel',
+  productName: 'nazwa produktu',
+  species: 'gatunki',
+  monthlyPremiumFromPLN: 'składka',
+  sumInsuredPLN: 'suma ubezpieczenia',
+  deductible: 'udział własny',
+  waitingPeriodDays: 'karencje',
+  maxEntryAgeYears: 'wiek przyjęcia',
+  coversChronicConditions: 'choroby przewlekłe',
+  coversCongenitalConditions: 'wady wrodzone',
+  thirdPartyLiability: 'OC',
+  medicationLimitPLN: 'limit na leki',
+  affiliateUrl: 'link do oferty',
+  owuUrl: 'link do OWU',
+};
+
+interface Props {
+  items: { productName: string; pendingFields: string[] }[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+const pending = items.filter((i) => i.pendingFields.length > 0);
+---
+
+{
+  pending.length > 0 && (
+    <aside class:list={['flex gap-3 rounded-[var(--radius-tile)] border border-amber/25 bg-amber-soft p-4 text-[14px]', className]} aria-label="Status weryfikacji danych">
+      <Clock class="mt-0.5 size-5 shrink-0 text-amber" aria-hidden="true" />
+      <div class="space-y-1 text-soft">
+        <p class="font-bold text-amber-ink">Część parametrów czeka na weryfikację w aktualnych OWU</p>
+        {pending.map((i) => (
+          <p>
+            <span class="font-bold text-ink">{i.productName}:</span>{' '}
+            {i.pendingFields.map((f) => FIELD_LABELS[f] ?? f).join(', ')} ({i.pendingFields.length}{' '}
+            {plural(i.pendingFields.length, ['pozycja', 'pozycje', 'pozycji'])}).
+          </p>
+        ))}
+        <p>
+          Przed zakupem porównaj je z dokumentami ubezpieczyciela. <a href="/metodologia/#polisy" class="link">Jak weryfikujemy dane</a>
+        </p>
+      </div>
+    </aside>
+  )
+}

@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { COMPARISONS_HUB_PATH, INSURERS_HUB_PATH, allPairs, compareInsurers, comparisonPath } from '@/lib/insurers';
+import { breadcrumbNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+
+const insurers = await getCollection('insurers');
+const pairs = allPairs(insurers).map(([a, b]) => {
+  const rows = compareInsurers(a.data, b.data);
+  return {
+    a: a.data,
+    b: b.data,
+    winsA: rows.filter((r) => r.winner === 'a').length,
+    winsB: rows.filter((r) => r.winner === 'b').length,
+  };
+});
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Porównania', path: COMPARISONS_HUB_PATH },
+];
+const site = Astro.site!;
+const jsonLd: JsonLdNode[] = [
+  breadcrumbNode(crumbs, site),
+  {
+    '@type': 'ItemList',
+    name: 'Porównania ubezpieczeń psów i kotów 1:1',
+    itemListElement: pairs.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${p.a.productName} vs ${p.b.productName}`,
+      url: new URL(comparisonPath(p.a.slug, p.b.slug), site).href,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Porównania ubezpieczeń psa i kota 1:1"
+  description={`${pairs.length} porównań ofert ubezpieczenia psa i kota parami: składka, suma, udział własny, karencje, choroby przewlekłe i OC obok siebie.`}
+  jsonLd={jsonLd}
+>
+  <section aria-labelledby="hero-h" class="container-page pt-6 pb-10">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mx-auto mt-6 max-w-3xl text-center">
+      <p class="eyebrow">Porównania 1:1</p>
+      <h1 id="hero-h" class="mt-2 text-[2rem] leading-[1.15] text-balance sm:text-[2.6rem]">Porównania ubezpieczeń psa i kota</h1>
+      <p class="mt-4 text-[16px] text-soft">
+        Każda para ofert zestawiona parametr po parametrze. Liczba obok nazwy to liczba parametrów, w których oferta wypada korzystniej.
+        Profile poszczególnych ofert znajdziesz w dziale <a href={INSURERS_HUB_PATH} class="link">Ubezpieczyciele</a>.
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="Lista porównań" class="border-t-2 border-brand bg-paper py-12 sm:py-14">
+    <ul class="container-page grid max-w-5xl gap-3 md:grid-cols-2">
+      {
+        pairs.map((p) => (
+          <li>
+            <a href={comparisonPath(p.a.slug, p.b.slug)} class="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-brand">
+              <span class="min-w-0">
+                <span class="block font-black text-ink group-hover:text-brand">
+                  {p.a.productName} <span class="font-bold text-muted">vs</span> {p.b.productName}
+                </span>
+                <span class="num mt-1 block text-[13px] text-soft">
+                  {p.winsA} : {p.winsB} korzystniejszych parametrów
+                </span>
+              </span>
+              <ArrowRight class="size-4 shrink-0 text-brand" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight, Scale } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { formatPLN } from '@/lib/format';
+import {
+  COMPARISONS_HUB_PATH,
+  INSURERS_HUB_PATH,
+  PRODUCT_TYPE_LABELS,
+  allPairs,
+  deductibleText,
+  insurerPath,
+  maxEntryAge,
+  premiumFrom,
+  speciesText,
+} from '@/lib/insurers';
+import { breadcrumbNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+
+const insurers = (await getCollection('insurers')).sort(
+  (a, b) => Number(a.data.productType === 'vet-subscription') - Number(b.data.productType === 'vet-subscription') || a.data.productName.localeCompare(b.data.productName, 'pl'),
+);
+const pairCount = allPairs(insurers).length;
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Ubezpieczyciele', path: INSURERS_HUB_PATH },
+];
+const site = Astro.site!;
+const jsonLd: JsonLdNode[] = [
+  breadcrumbNode(crumbs, site),
+  {
+    '@type': 'ItemList',
+    name: 'Ubezpieczenia psów i kotów w Polsce — profile ofert',
+    itemListElement: insurers.map((i, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: i.data.productName,
+      url: new URL(insurerPath(i.data.slug), site).href,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Ubezpieczyciele psów i kotów — analiza OWU ofert w Polsce"
+  description={`Profile ${insurers.length} ofert ubezpieczenia psa i kota w Polsce: mocne strony, haczyki w OWU, karencje, limity i dla kogo każda oferta ma sens.`}
+  jsonLd={jsonLd}
+>
+  <section aria-labelledby="hero-h" class="container-page pt-6 pb-10">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mx-auto mt-6 max-w-3xl text-center">
+      <p class="eyebrow">Analiza OWU</p>
+      <h1 id="hero-h" class="mt-2 text-[2rem] leading-[1.15] text-balance sm:text-[2.6rem]">Ubezpieczyciele psów i kotów w Polsce</h1>
+      <p class="mt-4 text-[16px] text-soft">
+        Każdą ofertę rozkładamy na parametry z karty produktu i OWU: co faktycznie pokrywa, gdzie są wyłączenia i dla jakiego zwierzęcia ma sens.
+      </p>
+    </div>
+  </section>
+
+  <section aria-label="Lista ofert" class="border-t-2 border-brand bg-paper py-12 sm:py-14">
+    <ul class="container-page grid max-w-5xl gap-4 md:grid-cols-2">
+      {
+        insurers.map(({ data: d }) => {
+          const premium = premiumFrom(d);
+          const age = maxEntryAge(d);
+          return (
+            <li class="min-w-0">
+              <a href={insurerPath(d.slug)} class="card group flex h-full flex-col p-6 transition-colors hover:border-brand">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class={d.productType === 'vet-subscription' ? 'pill-warn' : 'pill'}>{PRODUCT_TYPE_LABELS[d.productType]}</span>
+                  <span class="pill-neutral">{speciesText(d.species)}</span>
+                </div>
+                <h2 class="mt-3 text-[20px] font-black text-ink group-hover:text-brand">{d.productName}</h2>
+                <p class="text-[13px] text-muted">{d.insurerName}</p>
+                <dl class="mt-4 grid grid-cols-3 gap-2 rounded-[var(--radius-tile)] bg-tint p-3 text-[12px]">
+                  <div><dt class="text-soft">Składka od</dt><dd class="num font-bold text-ink">{premium !== undefined ? `${formatPLN(premium)}` : '—'}</dd></div>
+                  <div><dt class="text-soft">Suma do</dt><dd class="num font-bold text-ink">{formatPLN(d.sumInsuredPLN.max)}</dd></div>
+                  <div><dt class="text-soft">Udział własny</dt><dd class="num font-bold text-ink">{deductibleText(d.deductible)}</dd></div>
+                </dl>
+                <p class="mt-4 flex-1 text-[14px] leading-relaxed text-soft">{d.bestFor}</p>
+                <p class="mt-3 flex items-center justify-between text-[13px]">
+                  <span class="text-muted">{age !== undefined ? `Przyjęcie do ${age} lat` : 'Wiek przyjęcia: brak danych'}</span>
+                  <span class="inline-flex items-center gap-1 font-bold text-brand">Analiza OWU <ArrowRight class="size-4" aria-hidden="true" /></span>
+                </p>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="py-12 sm:py-14">
+    <div class="container-page max-w-3xl text-center">
+      <a href={COMPARISONS_HUB_PATH} class="card inline-flex items-center gap-3 px-6 py-4 font-bold text-ink transition-colors hover:border-brand hover:text-brand">
+        <span class="icon-tile size-9" aria-hidden="true"><Scale class="size-4" /></span>
+        Zobacz {pairCount} porównań 1:1 między ofertami
+        <ArrowRight class="size-4" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

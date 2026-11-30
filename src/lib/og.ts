@@ -150,7 +150,24 @@ export interface ConditionOgData {
   usuallyCovered: boolean;
 }
 
-export type OgData = BreedOgData | GenericOgData | ConditionOgData;
+export interface InsurerOgData {
+  kind: 'insurer';
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  premiumFromPLN?: number;
+  sumMaxPLN: number;
+  deductible: string;
+}
+
+export interface CompareOgData {
+  kind: 'compare';
+  eyebrow: string;
+  a: { name: string; sub: string; wins: number };
+  b: { name: string; sub: string; wins: number };
+}
+
+export type OgData = BreedOgData | GenericOgData | ConditionOgData | InsurerOgData | CompareOgData;
 
 function header(): Node {
   return el(
@@ -284,8 +301,67 @@ function conditionCard(d: ConditionOgData): Node {
   );
 }
 
+function insurerCard(d: InsurerOgData): Node {
+  const inner = OG_WIDTH - 2 * PAD_X;
+  const col = Math.floor(inner / 3);
+  return frame(
+    header(),
+    el(
+      'div',
+      { flexDirection: 'column', marginTop: 40, maxWidth: inner },
+      el('div', { fontSize: 28, color: C.muted, fontWeight: 700 }, d.eyebrow),
+      el('div', { marginTop: 4, fontSize: d.title.length > 26 ? 58 : 72, fontWeight: 900, fontFamily: SERIF, color: C.text, letterSpacing: -1, lineHeight: 1.1 }, d.title),
+      el('div', { marginTop: 10, fontSize: 24, color: C.muted }, d.subtitle),
+    ),
+    el(
+      'div',
+      { marginTop: 'auto', border: `1px solid ${C.border}`, borderRadius: 18, overflow: 'hidden', width: inner, background: C.bg },
+      metric('Składka od', d.premiumFromPLN !== undefined ? formatPLN(d.premiumFromPLN) : 'brak danych', 'miesięcznie', col),
+      metric('Suma ubezpieczenia', `do ${formatPLN(d.sumMaxPLN)}`, 'rocznie / na okres umowy', col),
+      metric('Udział własny', d.deductible, 'przy każdej szkodzie', inner - 2 * col, C.accent),
+    ),
+  );
+}
+
+function compareCard(d: CompareOgData): Node {
+  const inner = OG_WIDTH - 2 * PAD_X;
+  const side = (s: CompareOgData['a']) =>
+    el(
+      'div',
+      { flexDirection: 'column', width: (inner - 120) / 2, padding: '28px 30px', background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18 },
+      el('div', { fontSize: s.name.length > 20 ? 40 : 50, fontWeight: 900, fontFamily: SERIF, color: C.text, lineHeight: 1.1 }, s.name),
+      el('div', { marginTop: 10, fontSize: 20, color: C.muted }, s.sub),
+      el(
+        'div',
+        { marginTop: 22, alignItems: 'baseline', gap: 12 },
+        el('div', { fontSize: 48, fontWeight: 900, color: C.accent }, String(s.wins)),
+        el('div', { fontSize: 20, color: C.muted, fontWeight: 700 }, 'lepszych parametrów'),
+      ),
+    );
+  return frame(
+    header(),
+    el('div', { marginTop: 36, fontSize: 28, color: C.muted, fontWeight: 700 }, d.eyebrow),
+    el(
+      'div',
+      { marginTop: 'auto', alignItems: 'center', justifyContent: 'space-between', width: inner },
+      side(d.a),
+      el('div', { width: 120, justifyContent: 'center', fontSize: 40, fontWeight: 900, color: C.amber }, 'vs'),
+      side(d.b),
+    ),
+  );
+}
+
 export async function renderOgPng(data: OgData): Promise<Uint8Array> {
-  const tree = data.kind === 'breed' ? breedCard(data) : data.kind === 'condition' ? conditionCard(data) : genericCard(data);
+  const tree =
+    data.kind === 'breed'
+      ? breedCard(data)
+      : data.kind === 'condition'
+        ? conditionCard(data)
+        : data.kind === 'insurer'
+          ? insurerCard(data)
+          : data.kind === 'compare'
+            ? compareCard(data)
+            : genericCard(data);
   // satori typuje wejście jako ReactNode; nasze węzły mają identyczny kształt { type, props }.
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], {
     width: OG_WIDTH,

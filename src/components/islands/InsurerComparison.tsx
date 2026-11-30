@@ -20,6 +20,8 @@ export interface InsurerRow {
   coversCongenitalConditions: boolean;
   medicationLimitPLN?: number | undefined;
   affiliateUrl: string;
+  /** Ścieżka do profilu z analizą OWU (/ubezpieczyciel/[slug]/). */
+  profileUrl: string;
   owuUrl?: string | undefined;
   verified: boolean;
   checkedAtLabel?: string | undefined;
@@ -187,6 +189,9 @@ function OfferCard({ row, isFirst, sort }: { row: InsurerRow; isFirst: boolean; 
         <Lock class="mt-0.5 size-3 shrink-0" aria-hidden="true" />
         Polisę kupisz na stronie: {seller}. Decyzję podejmuje ubezpieczyciel.
       </p>
+      <a href={row.profileUrl} class="mb-4 inline-flex items-center justify-center gap-1 text-[14px] font-bold text-brand hover:underline">
+        Analiza OWU →<span class="sr-only">{`: ${row.productName}`}</span>
+      </a>
 
       <details class="group mt-auto border-t border-rule pt-3">
         <summary class="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink hover:text-brand [&::-webkit-details-marker]:hidden">

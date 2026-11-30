@@ -3,20 +3,76 @@
   "insurerName": "UNIQA TU SA",
   "productName": "PETHELP+ (abonament z ubezpieczeniem)",
   "distributor": "PETHELP",
-  "species": ["dog", "cat"],
-  "monthlyPremiumFromPLN": { "dog": 19, "cat": 19 },
-  "sumInsuredPLN": { "min": 2000, "max": 8000 },
-  "deductible": { "type": "none" },
-  "waitingPeriodDays": { "accident": 3, "illness": 30 },
-  "maxEntryAgeYears": { "dog": 8, "cat": 8 },
+  "species": [
+    "dog",
+    "cat"
+  ],
+  "productType": "vet-subscription",
+  "monthlyPremiumFromPLN": {
+    "dog": 19,
+    "cat": 19
+  },
+  "sumInsuredPLN": {
+    "min": 2000,
+    "max": 8000
+  },
+  "deductible": {
+    "type": "none"
+  },
+  "waitingPeriodDays": {
+    "accident": 3,
+    "illness": 30
+  },
+  "maxEntryAgeYears": {
+    "dog": 8,
+    "cat": 8
+  },
   "coversChronicConditions": true,
   "coversCongenitalConditions": false,
   "thirdPartyLiability": "included",
   "affiliateUrl": "https://pethelp.pl/",
+  "pros": [
+    "Niska cena części ubezpieczeniowej: od 19 zł miesięcznie przy zakupie z abonamentem",
+    "Abonament obejmuje usługi weterynaryjne w sieci placówek partnerskich, w tym przeglądy profilaktyczne",
+    "Pakiet łączy usługi abonamentowe, refundację kosztów weterynaryjnych i OC"
+  ],
+  "cons": [
+    "Cena 19 zł dotyczy ubezpieczenia kupowanego razem z abonamentem — opłata abonamentowa jest osobna",
+    "Usługi abonamentowe realizujesz w placówkach partnerskich, a nie u dowolnego weterynarza",
+    "To nie klasyczna polisa kosztów leczenia: przed zakupem sprawdź, które świadczenia są usługą abonamentu, a które ubezpieczeniem"
+  ],
+  "bestFor": "Dla opiekunów, którzy regularnie korzystają z profilaktyki w placówkach partnerskich i chcą do abonamentu dokupić tanią ochronę na nagłe zdarzenia.",
+  "claimProcessSummary": "Usługi abonamentowe realizujesz bezpośrednio w placówce partnerskiej po okazaniu pakietu. Koszty objęte częścią ubezpieczeniową rozliczasz osobno, zgodnie z warunkami ubezpieczenia dołączonymi do abonamentu.",
+  "faq": [
+    {
+      "question": "Czym abonament PETHELP+ różni się od ubezpieczenia kosztów leczenia?",
+      "answer": "Abonament to pakiet usług weterynaryjnych w placówkach partnerskich, opłacany co miesiąc niezależnie od tego, czy zwierzę choruje. Ubezpieczenie zwraca koszty nagłych zdarzeń do limitu. PETHELP+ łączy oba elementy, ale ich zakresy trzeba porównywać osobno."
+    },
+    {
+      "question": "Czy z PETHELP+ mogę iść do dowolnego weterynarza?",
+      "answer": "Usługi abonamentowe realizuje się w placówkach z sieci PETHELP. Przed zakupem sprawdź listę placówek w swojej okolicy i to, czy część ubezpieczeniowa pozwala rozliczyć leczenie poza siecią."
+    },
+    {
+      "question": "Ile naprawdę kosztuje PETHELP+ miesięcznie?",
+      "answer": "Część ubezpieczeniowa zaczyna się od 19 zł miesięcznie, ale jest dostępna tylko z abonamentem, którego cena zależy od wybranego pakietu. Do porównania z polisami innych ubezpieczycieli liczy się suma obu opłat."
+    }
+  ],
   "verification": {
     "status": "pending",
-    "pendingFields": ["insurerName", "sumInsuredPLN", "deductible", "waitingPeriodDays", "maxEntryAgeYears", "coversChronicConditions", "coversCongenitalConditions", "affiliateUrl"],
-    "sources": ["https://rankomat.pl/nieruchomosci/ubezpieczenie-zwierzat-domowych-w-ramach-polisy-mieszkaniowej", "https://pethelp.pl/en/offer/insurance/"],
+    "pendingFields": [
+      "insurerName",
+      "sumInsuredPLN",
+      "deductible",
+      "waitingPeriodDays",
+      "maxEntryAgeYears",
+      "coversChronicConditions",
+      "coversCongenitalConditions",
+      "affiliateUrl"
+    ],
+    "sources": [
+      "https://rankomat.pl/nieruchomosci/ubezpieczenie-zwierzat-domowych-w-ramach-polisy-mieszkaniowej",
+      "https://pethelp.pl/en/offer/insurance/"
+    ],
     "notes": "Składka 19 zł/mies. dotyczy ubezpieczenia kupowanego razem z abonamentem PETHELP+ (cena abonamentu osobno). UNIQA wywnioskowana z adresu jednej z ofert PETHELP."
   }
 }

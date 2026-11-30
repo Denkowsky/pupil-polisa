@@ -3,21 +3,74 @@
   "insurerName": "Generali T.U. SA",
   "productName": "Generali. Z myślą o Twoim psie",
   "distributor": "Bezpieczny.pl",
-  "species": ["dog"],
+  "species": [
+    "dog"
+  ],
+  "productType": "insurance",
   "monthlyPremiumFromPLN": {},
-  "sumInsuredPLN": { "min": 3000, "max": 10000 },
-  "deductible": { "type": "percent", "value": 10 },
-  "waitingPeriodDays": { "accident": 0, "illness": 0, "orthopedic": 60 },
-  "maxEntryAgeYears": { "dog": 9 },
+  "sumInsuredPLN": {
+    "min": 3000,
+    "max": 10000
+  },
+  "deductible": {
+    "type": "percent",
+    "value": 10
+  },
+  "waitingPeriodDays": {
+    "accident": 0,
+    "illness": 0,
+    "orthopedic": 60
+  },
+  "maxEntryAgeYears": {
+    "dog": 9
+  },
   "coversChronicConditions": false,
   "coversCongenitalConditions": false,
   "thirdPartyLiability": "optional",
   "affiliateUrl": "https://bezpieczny.pl/",
   "owuUrl": "https://bezpieczny.pl/dokument/owu-dog",
+  "pros": [
+    "Karta produktu nie przewiduje ogólnej karencji na koszty leczenia psa",
+    "Wysokość udziału własnego wybierasz sam, co pozwala dopasować składkę",
+    "OC opiekuna psa obowiązujące w całej Europie jako opcja za dopłatą"
+  ],
+  "cons": [
+    "Produkt tylko dla psów — kota w tej ofercie nie ubezpieczysz",
+    "Dwa miesiące karencji na schorzenia ortopedyczne, czyli najdroższą grupę zabiegów u dużych psów",
+    "Wyłączenie chorób i powikłań rozpoznanych, leczonych lub obserwowanych przed początkiem ochrony"
+  ],
+  "bestFor": "Dla opiekunów młodych psów, którzy chcą ochrony na leczenie od początku umowy i rozważają OC na wyjazdy po Europie.",
+  "claimProcessSummary": "Szkodę zgłaszasz do Generali, dołączając faktury i dokumentację leczenia z lecznicy. Zwrot jest pomniejszany o udział własny wybrany przy zakupie polisy.",
+  "faq": [
+    {
+      "question": "Czy Generali przez Bezpieczny.pl ma karencję na leczenie psa?",
+      "answer": "Karta produktu wymienia karencję 2 miesięcy na schorzenia ortopedyczne oraz karencje przy świadczeniach z tytułu śmierci zwierzęcia. Nie wymienia ogólnej karencji na koszty leczenia chorób i wypadków — potwierdź to w aktualnych OWU."
+    },
+    {
+      "question": "Czy w Generali przez Bezpieczny.pl ubezpieczę kota?",
+      "answer": "Nie. Produkt „Z myślą o Twoim psie” jest przeznaczony wyłącznie dla psów. Dla kota trzeba wybrać innego ubezpieczyciela z zestawienia."
+    },
+    {
+      "question": "Jak wybór udziału własnego w Generali wpływa na wypłatę?",
+      "answer": "Wyższy udział własny obniża składkę, ale zmniejsza każdą wypłatę. Przy częstych, drobnych wizytach niski udział własny zwykle się opłaca, przy ochronie głównie na drogie zabiegi — wyższy."
+    }
+  ],
   "verification": {
     "status": "pending",
-    "pendingFields": ["monthlyPremiumFromPLN", "sumInsuredPLN", "deductible", "waitingPeriodDays", "maxEntryAgeYears", "coversChronicConditions", "coversCongenitalConditions", "affiliateUrl"],
-    "sources": ["https://bezpieczny.pl/dokument/karta-produktu-dog", "https://bezpieczny.pl/dokument/owu-dog"],
+    "pendingFields": [
+      "monthlyPremiumFromPLN",
+      "sumInsuredPLN",
+      "deductible",
+      "waitingPeriodDays",
+      "maxEntryAgeYears",
+      "coversChronicConditions",
+      "coversCongenitalConditions",
+      "affiliateUrl"
+    ],
+    "sources": [
+      "https://bezpieczny.pl/dokument/karta-produktu-dog",
+      "https://bezpieczny.pl/dokument/owu-dog"
+    ],
     "notes": "Karta produktu (OWU od 13.02.2026) potwierdza: tylko psy, karencja 2 mies. na schorzenia ortopedyczne, brak ogólnej karencji na leczenie w karcie, udział własny wybierany przez ubezpieczającego (wysokość niepodana), OC za dopłatą, wyłączenie schorzeń rozpoznanych lub leczonych przed początkiem ochrony."
   }
 }

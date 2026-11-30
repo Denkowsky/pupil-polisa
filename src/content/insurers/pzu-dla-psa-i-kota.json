@@ -2,21 +2,74 @@
   "slug": "pzu-dla-psa-i-kota",
   "insurerName": "PZU SA",
   "productName": "PZU Dla Psa i Kota",
-  "species": ["dog", "cat"],
+  "species": [
+    "dog",
+    "cat"
+  ],
+  "productType": "insurance",
   "monthlyPremiumFromPLN": {},
-  "sumInsuredPLN": { "min": 3000, "max": 15000 },
-  "deductible": { "type": "percent", "value": 10 },
-  "waitingPeriodDays": { "accident": 0, "illness": 30 },
-  "maxEntryAgeYears": { "dog": 8, "cat": 10 },
+  "sumInsuredPLN": {
+    "min": 3000,
+    "max": 15000
+  },
+  "deductible": {
+    "type": "percent",
+    "value": 10
+  },
+  "waitingPeriodDays": {
+    "accident": 0,
+    "illness": 30
+  },
+  "maxEntryAgeYears": {
+    "dog": 8,
+    "cat": 10
+  },
   "coversChronicConditions": false,
   "coversCongenitalConditions": false,
   "thirdPartyLiability": "included",
   "affiliateUrl": "https://www.pzu.pl/",
   "owuUrl": "https://www.pzu.pl/_fileserver/item/1574098",
+  "pros": [
+    "Szeroki pakiet w jednej umowie: koszty leczenia, OC, koszty związane ze śmiercią zwierzęcia, pomoc i ochrona prawna",
+    "Wariant Premium obejmuje zabiegi stomatologiczne także wtedy, gdy nie wynikają z choroby",
+    "Ochrona dla psów i kotów"
+  ],
+  "cons": [
+    "Każda wypłata zmniejsza sumę ubezpieczenia o wypłaconą kwotę",
+    "Koszty leczenia są pokrywane na terenie Polski",
+    "Zabiegi profilaktyczne, kosmetyczne i higieniczne są wyłączone w wariantach poniżej Premium"
+  ],
+  "bestFor": "Dla opiekunów, którzy chcą jednej umowy łączącej koszty leczenia z OC i ochroną prawną, a zwierzę leczą w Polsce.",
+  "claimProcessSummary": "Szkodę zgłaszasz w PZU, przesyłając rachunki i dokumentację leczenia z lecznicy. Każda wypłata pomniejsza pozostałą sumę ubezpieczenia w okresie umowy, więc przy kilku szkodach w roku limit maleje.",
+  "faq": [
+    {
+      "question": "Co oznacza, że wypłata w PZU zmniejsza sumę ubezpieczenia?",
+      "answer": "Suma ubezpieczenia działa jak pula na okres umowy. Jeśli przy sumie 5000 zł PZU zwróci 3000 zł za leczenie, na kolejne zdarzenia w tym okresie zostaje 2000 zł. Przy zwierzętach z kilkoma szkodami w roku warto wybrać wyższy wariant."
+    },
+    {
+      "question": "Czy PZU Dla Psa i Kota pokrywa leczenie zębów?",
+      "answer": "Zabiegi stomatologiczne, które nie wynikają z choroby, są wyłączone poza wariantem Premium. Leczenie stomatologiczne będące następstwem choroby może być objęte we wszystkich wariantach — szczegóły zależą od OWU."
+    },
+    {
+      "question": "Czy polisa PZU obejmuje leczenie zwierzęcia za granicą?",
+      "answer": "Według karty produktu ubezpieczenie kosztów leczenia obowiązuje na terenie Polski. Na wyjazd zagraniczny warto sprawdzić, czy inne elementy pakietu, np. OC, mają szerszy zakres terytorialny."
+    }
+  ],
   "verification": {
     "status": "pending",
-    "pendingFields": ["monthlyPremiumFromPLN", "sumInsuredPLN", "deductible", "waitingPeriodDays", "maxEntryAgeYears", "coversChronicConditions", "coversCongenitalConditions", "affiliateUrl"],
-    "sources": ["https://www.pzu.pl/_fileserver/item/1574098"],
+    "pendingFields": [
+      "monthlyPremiumFromPLN",
+      "sumInsuredPLN",
+      "deductible",
+      "waitingPeriodDays",
+      "maxEntryAgeYears",
+      "coversChronicConditions",
+      "coversCongenitalConditions",
+      "affiliateUrl"
+    ],
+    "sources": [
+      "https://www.pzu.pl/_fileserver/item/1574098"
+    ],
     "notes": "Karta produktu potwierdza: koszty leczenia, OC, udział własny określony w umowie, stomatologia poza chorobą tylko w wariancie Premium."
   }
 }

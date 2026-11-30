@@ -162,6 +162,17 @@ const insurers = defineCollection({
     coversCongenitalConditions: z.boolean(),
     /** OC opiekuna: w cenie, za dopłatą albo brak. */
     thirdPartyLiability: z.enum(['included', 'optional', 'none']),
+    /** Polisa ubezpieczeniowa (zwrot kosztów leczenia) albo abonament weterynaryjny (pakiet usług w placówkach partnerskich). */
+    productType: z.enum(['insurance', 'vet-subscription']),
+    /** Konkretne zalety oparte na OWU / karcie produktu. */
+    pros: z.array(z.string().min(15).max(160)).min(3).max(4),
+    /** Haczyki i ograniczenia OWU. */
+    cons: z.array(z.string().min(15).max(180)).min(2).max(3),
+    /** Jedno zdanie: dla jakiego opiekuna i zwierzęcia produkt ma największy sens. */
+    bestFor: z.string().min(40).max(220),
+    /** Dwa zdania o zgłaszaniu szkody i rozliczeniu. */
+    claimProcessSummary: z.string().min(60).max(400),
+    faq: z.array(faqItem).length(3),
     /** Odrębny limit na leki, jeśli występuje w OWU. */
     medicationLimitPLN: z.number().int().positive().optional(),
     /** Link afiliacyjny — renderowany z rel="sponsored nofollow noopener". */
