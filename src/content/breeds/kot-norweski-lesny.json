@@ -1,0 +1,96 @@
+{
+  "slug": "kot-norweski-lesny",
+  "name": "Kot norweski leśny",
+  "nameGenitive": "kota norweskiego leśnego",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Glikogenoza typu IV",
+      "medicalTerm": "Glycogen Storage Disease IV (mutacja GBE1) — diagnostyka genetyczna, leczenie objawowe",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba spichrzeniowa ujawniająca się u kociąt lub młodych kotów, zwykle śmiertelna. Wyłączona jako genetyczna; test rodziców jest standardem hodowlanym."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U kotów norweskich zalecane jest regularne echo serca w hodowli. Wynik z nieprawidłowościami w dokumentacji przed umową wyłącza kardiologię.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — RTG, leczenie przeciwbólowe, w ciężkich przypadkach resekcja głowy kości udowej",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U dużych kotów półdługowłosych dysplazja jest częstsza niż u kotów bez rasy. OWU kwalifikują ją jako schorzenie rozwojowe.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Choroby spichrzeniowe kociąt",
+      "detail": "Glikogenoza typu IV może ujawnić się u kocięcia tuż po zakupie. Nawet jeśli kotek ma polisę od pierwszego dnia, choroba genetyczna w okresie karencji nie zostanie pokryta — test GBE1 rodziców to jedyne realne zabezpieczenie."
+    },
+    {
+      "title": "Ortopedia u dużego kota",
+      "detail": "Polisy dla kotów mają czasem niższe limity ortopedyczne niż polisy dla psów. Przy kocie ważącym 7–9 kg resekcja głowy kości udowej kosztuje tyle co u małego psa, więc sprawdź osobny limit na zabiegi ortopedyczne."
+    },
+    {
+      "title": "Echo serca w programie hodowlanym",
+      "detail": "Badania przesiewowe serca u kotów hodowlanych trafiają do dokumentacji. Kotka wycofana z hodowli z wynikiem granicznym może mieć HCM wyłączoną, mimo braku objawów."
+    }
+  ],
+  "relatedBreeds": [
+    "maine-coon",
+    "kot-syberyjski",
+    "ragdoll",
+    "kot-szkocki-zwislouchy"
+  ],
+  "searchAliases": [
+    "norweski",
+    "norweg",
+    "nfc",
+    "skogkatt",
+    "norweski leśny"
+  ],
+  "faq": [
+    {
+      "question": "Czy glikogenoza u kota norweskiego leśnego jest objęta ubezpieczeniem?",
+      "answer": "Nie. To choroba genetyczna, która ujawnia się zwykle w pierwszych miesiącach życia, często w karencji. OWU wyłączają ją jako dziedziczną, dlatego test GBE1 rodziców jest ważniejszy niż polisa."
+    },
+    {
+      "question": "Czy kot norweski leśny ma takie samo ryzyko HCM jak maine coon?",
+      "answer": "Ryzyko jest niższe niż u maine coona, ale wyższe niż u kotów bez rasy. Leczenie kosztuje 1500–4000 zł rocznie i jest zwykle wyłączane jako dziedziczne, więc sprawdź zapis o chorobach genetycznych nierozpoznanych przed umową."
+    },
+    {
+      "question": "Ile kosztuje ubezpieczenie kota norweskiego leśnego?",
+      "answer": "Orientacyjnie 40–100 zł miesięcznie. Duża masa ciała podnosi koszty znieczulenia i leków, a problemy ortopedyczne są droższe niż u przeciętnego kota."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota norweskiego leśnego — koszt i choroby",
+    "description": "Polisa dla kota norweskiego leśnego: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia HCM, dysplazji i glikogenozy w PLN oraz pułapki OWU przy chorobach kociąt."
+  },
+  "updatedAt": "2026-11-30"
+}

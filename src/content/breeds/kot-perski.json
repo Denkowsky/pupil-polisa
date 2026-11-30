@@ -1,0 +1,106 @@
+{
+  "slug": "kot-perski",
+  "name": "Kot perski",
+  "nameGenitive": "kota perskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 110
+  },
+  "commonConditions": [
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease (mutacja PKD1) — USG, badania krwi, dieta nerkowa, płynoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Persy mają najwyższą częstość PKD wśród kotów. Dodatni test genetyczny w rodowodzie lub dokumentacji kocięcia wyłącza chorobę z ochrony.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Zespół brachycefaliczny kotów",
+      "medicalTerm": "Zwężenie nozdrzy, niedrożność przewodów nosowo-łzowych — plastyka nozdrzy, leczenie łzawienia",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Płaska twarz to cecha wzorca rasy. Ubezpieczyciele kwalifikują poszerzenie nozdrzy i leczenie przewlekłego łzawienia jako skutek budowy anatomicznej."
+    },
+    {
+      "name": "Sekwestr rogówki",
+      "medicalTerm": "Corneal sequestrum — keratektomia, ewentualnie przeszczep spojówki",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Martwica fragmentu rogówki typowa dla kotów perskich. Zabieg jest objęty jako zachorowanie, ale nawrót w drugim oku bywa traktowany jako kontynuacja."
+    },
+    {
+      "name": "Grzybica skóry",
+      "medicalTerm": "Dermatofitoza (Microsporum canis) — hodowla grzybów, leki doustne, kąpiele, dezynfekcja",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 2000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Długa sierść sprzyja przewlekłej grzybicy. Leczenie jest objęte po karencji, ale środki do dezynfekcji domu i strzyżenie są wyłączone."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Łzawienie jako cecha rasy",
+      "detail": "Zapis o wyłączeniu chorób wynikających z cech budowy rasy może objąć przewlekłe łzawienie, zapalenie fałdów przy nosie i zwężenie nozdrzy jednocześnie. U persa to typowe problemy, więc szukaj polisy bez takiego ogólnego wyłączenia."
+    },
+    {
+      "title": "Test PKD1 obowiązkowy w hodowli",
+      "detail": "Większość hodowli persów testuje PKD1. Brak wyniku testu rodziców nie przeszkadza w zakupie polisy, ale dodatni wynik kocięcia wpisany do dokumentacji przed umową wyłącza nerki na całe życie."
+    },
+    {
+      "title": "Strzyżenie i pielęgnacja sierści",
+      "detail": "Kołtuny i strzyżenie w sedacji to w OWU pielęgnacja. Nawet jeśli lekarz zaleca je przy chorobie skóry, koszt sedacji i groomingu pozostaje po stronie opiekuna."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-szkocki-zwislouchy",
+    "kot-brytyjski-krotkowlosy",
+    "ragdoll",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "pers",
+    "persik",
+    "kot perski długowłosy",
+    "persian",
+    "exotic"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie kota perskiego obejmuje PKD?",
+      "answer": "Tylko jeśli choroba nie była znana przed umową i OWU nie wyłączają chorób genetycznych. Przy persach to rzadkie połączenie. Najlepiej ubezpieczyć kocię z ujemnym testem PKD1 — wtedy nerki pozostają w zakresie ochrony."
+    },
+    {
+      "question": "Czy operacja sekwestru rogówki u persa jest refundowana?",
+      "answer": "Tak, w większości polis jako zachorowanie po karencji. Keratektomia kosztuje 2000–4500 zł. Problemem bywa drugie oko: ubezpieczyciel może uznać je za kontynuację tego samego schorzenia z jednym limitem."
+    },
+    {
+      "question": "Dlaczego kot perski ma ryzyko 4/5?",
+      "answer": "Persy łączą najczęstsze dziedziczne choroby nerek z problemami wynikającymi z płaskiej twarzy i chorobami oczu. Część z nich jest wyłączana jako cechy rasy, więc realna ochrona jest węższa niż u kotów o normalnej budowie."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota perskiego — koszt polisy, PKD i oczy",
+    "description": "Polisa dla kota perskiego: 45–110 zł/mies., ryzyko 4/5. Koszty leczenia PKD, sekwestru rogówki i brachycefalii w PLN oraz wyłączenia cech budowy rasy."
+  },
+  "updatedAt": "2026-11-30"
+}

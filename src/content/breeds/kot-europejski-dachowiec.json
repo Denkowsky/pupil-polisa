@@ -1,0 +1,105 @@
+{
+  "slug": "kot-europejski-dachowiec",
+  "name": "Kot europejski (dachowiec)",
+  "nameGenitive": "kota europejskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "13–18 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 30,
+    "max": 80
+  },
+  "commonConditions": [
+    {
+      "name": "Przewlekła choroba nerek",
+      "medicalTerm": "Chronic Kidney Disease (PNN) — badania z SDMA, dieta nerkowa, płynoterapia podskórna, leki obniżające ciśnienie",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Najczęstsza choroba kotów po 10. roku życia. Diagnostyka bywa refundowana, a dożywotnie leczenie ogranicza limit na leki; dieta nerkowa jest zawsze wyłączona."
+    },
+    {
+      "name": "Niedrożność cewki moczowej (FLUTD)",
+      "medicalTerm": "Feline Lower Urinary Tract Disease — cewnikowanie w znieczuleniu, hospitalizacja, płynoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagły stan, zwłaszcza u wykastrowanych kocurów. Objęty po karencji dla chorób, ale nawroty bywają kwalifikowane jako schorzenie przewlekłe."
+    },
+    {
+      "name": "Cukrzyca kotów",
+      "medicalTerm": "Diabetes mellitus — insulina, glukometria domowa, dieta niskowęglowodanowa",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U dachowców związana głównie z nadwagą po kastracji. Pierwsza hospitalizacja może zostać pokryta, insulina i karma — już nie."
+    },
+    {
+      "name": "Urazy kota wychodzącego",
+      "medicalTerm": "Pogryzienia, ropnie, urazy komunikacyjne — chirurgiczne zaopatrzenie ran, osteosynteza",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nieszczęśliwy wypadek z krótką karencją. Ropnie po walkach kocurów to najczęstsza szkoda u kotów z dostępem na zewnątrz."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wiek kota adoptowanego",
+      "detail": "Dachowiec ze schroniska lub z ulicy ma wiek szacowany przez lekarza. Jeśli ubezpieczyciel uzna później, że kot był starszy niż limit przyjęcia, może zakwestionować umowę — zachowaj zaświadczenie z dnia adopcji."
+    },
+    {
+      "title": "Kot wychodzący a zakres ochrony",
+      "detail": "Część polis wymaga zadeklarowania, czy kot wychodzi na zewnątrz, i inaczej wycenia ryzyko. Nieprawdziwa deklaracja może posłużyć do obniżenia wypłaty po wypadku komunikacyjnym."
+    },
+    {
+      "title": "Choroby zakaźne bez szczepień",
+      "detail": "Koty wychodzące są narażone na panleukopenię i koci katar. OWU wyłączają często choroby zakaźne, przeciw którym kot nie był szczepiony zgodnie z zaleceniami."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-rosyjski-niebieski",
+    "kot-brytyjski-krotkowlosy",
+    "kot-syberyjski",
+    "kot-bengalski"
+  ],
+  "searchAliases": [
+    "dachowiec",
+    "kot europejski",
+    "kot domowy",
+    "kot bez rasy",
+    "mruczek"
+  ],
+  "faq": [
+    {
+      "question": "Czy dachowca bez rodowodu można ubezpieczyć?",
+      "answer": "Tak. Ubezpieczyciele przyjmują koty bez rasy, często z najniższą składką, 30–80 zł miesięcznie. Wiek określa lekarz, a dokumentacja ze schroniska trafia do historii zdrowia, więc warto ją przejrzeć przed wypełnieniem ankiety."
+    },
+    {
+      "question": "Czy leczenie przewlekłej choroby nerek u kota europejskiego jest refundowane?",
+      "answer": "Diagnostyka i pierwsza hospitalizacja przy zaostrzeniu — często tak. Dalsze leczenie jest przewlekłe: leki rozlicza się z limitu, a dieta nerkowa jest wyłączona jako żywienie, choć to podstawa terapii."
+    },
+    {
+      "question": "Czy polisa obejmuje ropnie po walkach kota wychodzącego?",
+      "answer": "Tak, rany kąsane i ropnie są nieszczęśliwym wypadkiem z krótką karencją. Leczenie kosztuje zwykle 300–1500 zł, a przy kocurach wychodzących zdarza się kilka razy w roku."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie dachowca — koszt polisy dla kota europejskiego",
+    "description": "Polisa dla kota europejskiego (dachowca): 30–80 zł/mies., ryzyko 2/5. Koszty leczenia nerek, FLUTD i urazów w PLN oraz pułapki OWU przy kotach wychodzących."
+  },
+  "updatedAt": "2026-11-30"
+}

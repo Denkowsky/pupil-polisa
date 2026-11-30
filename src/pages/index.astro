@@ -17,6 +17,11 @@ const byRisk = [...breeds].sort(
   (a, b) => b.data.riskScore - a.data.riskScore || maxTreatmentCost(b).value - maxTreatmentCost(a).value,
 );
 const countFor = (s: (typeof SPECIES_LIST)[number]) => breeds.filter((b) => b.data.species === s).length;
+// Na stronie głównej pokazujemy po 6 ras każdego gatunku o najwyższym ryzyku; pełne listy są w hubach.
+const featured = [
+  ...byRisk.filter((b) => b.data.species === 'dog').slice(0, 6),
+  ...byRisk.filter((b) => b.data.species === 'cat').slice(0, 6),
+].sort((a, b) => b.data.riskScore - a.data.riskScore || maxTreatmentCost(b).value - maxTreatmentCost(a).value);
 const conditionCount = breeds.reduce((n, b) => n + b.data.commonConditions.length, 0);
 const lastUpdate = new Date(Math.max(...breeds.map((b) => b.data.updatedAt.getTime())));
 const insurerNames = [...new Set(insurers.map((i) => i.data.distributor ?? i.data.insurerName.replace(/\s+(SA|T\.U\. SA|TU SA)$/, '')))].sort(
@@ -186,10 +191,19 @@ const features = [
         <BreedSearch client:load breeds={searchIndex} label="Wpisz rasę" hideSpeciesFilter />
       </div>
       <div class="mt-10">
-        <BreedGrid breeds={byRisk} speciesFilter highlightFirst="Najwyższe ryzyko" />
+        <BreedGrid breeds={featured} speciesFilter highlightFirst="Najwyższe ryzyko" />
       </div>
-      <p class="mt-6 flex items-start justify-center gap-2 text-center text-[13px] text-muted">
-        Rasy uporządkowane od najwyższego ryzyka weterynaryjnego. Skalę 1–5 opisujemy w <a href="/metodologia/#ryzyko" class="link">metodologii</a>.
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {
+          SPECIES_LIST.map((s, i) => (
+            <a href={speciesHubPath(s)} class:list={[i === 0 ? 'btn-primary' : 'btn-secondary', 'h-12']}>
+              Wszystkie rasy {SPECIES[s].genitivePlural} ({countFor(s)})
+            </a>
+          ))
+        }
+      </div>
+      <p class="mt-5 text-center text-[13px] text-muted">
+        Pokazujemy rasy o najwyższym ryzyku weterynaryjnym. Skalę 1–5 opisujemy w <a href="/metodologia/#ryzyko" class="link">metodologii</a>.
       </p>
     </div>
   </section>

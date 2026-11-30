@@ -1,0 +1,106 @@
+{
+  "slug": "kot-devon-rex",
+  "name": "Devon rex",
+  "nameGenitive": "devon rexa",
+  "species": "cat",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leczenie przeciwzakrzepowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Devon rex ma podwyższone ryzyko HCM. Hodowcy zalecają echo serca rodziców; dziedziczny charakter choroby sprawia, że OWU zwykle ją wyłączają.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Dziedziczna miopatia devon rexów",
+      "medicalTerm": "Congenital myasthenic syndrome (mutacja COLQ) — badanie genetyczne, diagnostyka neurologiczna, leczenie objawowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Osłabienie mięśni szyi i trudności z przełykaniem ujawniają się zwykle przed 6. miesiącem życia. Kocię kupione z hodowli bywa wtedy jeszcze w karencji."
+    },
+    {
+      "name": "Zwichnięcie rzepki kotów",
+      "medicalTerm": "Luksacja rzepki — leczenie zachowawcze, przy III stopniu korekcja chirurgiczna",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U kotów rzadsze niż u psów, ale u devon rexów występuje regularnie. OWU kwalifikują je jako schorzenie rozwojowe z karencją ortopedyczną."
+    },
+    {
+      "name": "Drożdżakowe zapalenie skóry",
+      "medicalTerm": "Malassezia dermatitis — cytologia, leki przeciwgrzybicze, preparaty miejscowe",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1800
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rzadka, falista sierść słabo chroni skórę przed nadmiarem łoju. Nawracające zapalenie jest traktowane jako przewlekłe, a kosmetyki do pielęgnacji są wyłączone."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Choroba mięśni w karencji",
+      "detail": "Miopatia ujawnia się u kociąt w wieku 3–23 tygodni, często tuż po przeprowadzce do nowego domu. Kotek ubezpieczony w dniu odbioru może zachorować w karencji i stracić ochronę na całe życie."
+    },
+    {
+      "title": "Kardiologia przy zwiększonym ryzyku rasy",
+      "detail": "Ubezpieczyciel może pytać o wynik echa serca rodziców. Brak badań nie przekreśla polisy, ale jeśli echo kocięcia wykonano przed umową i wykazało nieprawidłowości, HCM trafi do wyłączeń."
+    },
+    {
+      "title": "Pielęgnacja skóry bez sierści ochronnej",
+      "detail": "Devon rex wymaga regularnego czyszczenia skóry i uszu. Preparaty pielęgnacyjne są w OWU wyłączone, refundowane bywa tylko leczenie potwierdzonej infekcji drożdżakowej."
+    }
+  ],
+  "relatedBreeds": [
+    "sfinks",
+    "kot-abisynski",
+    "kot-bengalski",
+    "kot-rosyjski-niebieski"
+  ],
+  "searchAliases": [
+    "devon",
+    "rex",
+    "kot devon",
+    "devonek",
+    "kot elf"
+  ],
+  "faq": [
+    {
+      "question": "Czy dziedziczna miopatia devon rexa może być objęta ubezpieczeniem?",
+      "answer": "Prawie nigdy. To choroba genetyczna ujawniająca się w pierwszych miesiącach życia, często w okresie karencji. Diagnostyka kosztuje 1500–3500 zł; test genetyczny rodziców to najlepsze zabezpieczenie przed zakupem kocięcia."
+    },
+    {
+      "question": "Czy devon rex jest narażony na zwichnięcie rzepki jak psy?",
+      "answer": "Tak, to jedna z niewielu ras kotów, u których luksacja rzepki jest częsta. Zabieg kosztuje 2500–5000 zł i jest objęty tylko w polisach z rozszerzeniem o schorzenia rozwojowe."
+    },
+    {
+      "question": "Ile kosztuje ubezpieczenie devon rexa?",
+      "answer": "Orientacyjnie 40–95 zł miesięcznie. Kluczowe jest wczesne zawarcie umowy i sprawdzenie, czy OWU nie wyłączają chorób genetycznych, bo dwa z czterech typowych problemów rasy mają podłoże dziedziczne."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie devon rexa — koszt polisy i choroby rasy",
+    "description": "Polisa dla devon rexa: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia HCM, miopatii i rzepki w PLN oraz pułapki OWU przy chorobach ujawnianych w karencji."
+  },
+  "updatedAt": "2026-11-30"
+}

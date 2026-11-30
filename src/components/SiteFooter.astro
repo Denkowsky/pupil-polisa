@@ -10,7 +10,7 @@ const breeds = (await getCollection('breeds')).sort((a, b) => a.data.name.locale
 ---
 
 <footer class="border-t border-rule bg-white pb-24 text-[14px] text-soft">
-  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.2fr_2fr_1fr_0.9fr]">
     <div class="space-y-4">
       <Logo />
       <p class="max-w-sm leading-relaxed">
@@ -23,7 +23,7 @@ const breeds = (await getCollection('breeds')).sort((a, b) => a.data.name.locale
           <p class="mb-3 font-bold text-ink">
             <a href={speciesHubPath(s)} class="hover:text-brand">Ubezpieczenie {SPECIES[s].genitive}</a>
           </p>
-          <ul class="space-y-2">
+          <ul class:list={["space-y-2", s === 'dog' && "columns-2 gap-x-6 [&>li]:break-inside-avoid"]}>
             {breeds
               .filter((b) => b.data.species === s)
               .map((b) => (

@@ -35,8 +35,8 @@ const menus = SPECIES_LIST.map((s) => ({
               Ubezpieczenie {SPECIES[m.species].genitive}
               <ChevronDown class="size-4 text-muted transition-transform group-focus-within:rotate-180 group-hover:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
             </a>
-            <div class="invisible absolute top-full left-0 z-50 w-72 pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none">
-              <ul class="card p-2 shadow-[var(--shadow-float)]" aria-label={`Rasy: ${m.label.toLowerCase()}`}>
+            <div class="invisible absolute top-full left-0 z-50 w-[30rem] pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none">
+              <ul class="card grid max-h-[70vh] grid-cols-2 gap-x-1 overflow-y-auto p-2 shadow-[var(--shadow-float)]" aria-label={`Rasy: ${m.label.toLowerCase()}`}>
                 {m.items.map((i) => (
                   <li>
                     <a href={i.href} class="block rounded-lg px-3 py-2 text-[14px] text-ink hover:bg-tint hover:text-brand">
@@ -44,7 +44,7 @@ const menus = SPECIES_LIST.map((s) => ({
                     </a>
                   </li>
                 ))}
-                <li class="mt-1 border-t border-rule pt-1">
+                <li class="col-span-2 mt-1 border-t border-rule pt-1">
                   <a href={m.hub} class="block rounded-lg px-3 py-2 text-[14px] font-bold text-brand hover:bg-tint">
                     Wszystkie rasy →
                   </a>

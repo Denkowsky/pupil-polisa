@@ -1,0 +1,93 @@
+{
+  "slug": "kot-rosyjski-niebieski",
+  "name": "Kot rosyjski niebieski",
+  "nameGenitive": "kota rosyjskiego niebieskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "15–20 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 30,
+    "max": 75
+  },
+  "commonConditions": [
+    {
+      "name": "Kamica moczowa (FLUTD)",
+      "medicalTerm": "Urolitiaza struwitowa lub szczawianowa — USG, cystotomia, analiza kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Kastrowane koty rosyjskie o niskiej aktywności są narażone na kamicę. Zabieg jest objęty po karencji, dieta zapobiegająca nawrotom — nie."
+    },
+    {
+      "name": "Przewlekła niewydolność nerek",
+      "medicalTerm": "Chronic Kidney Disease — monitorowanie SDMA i ciśnienia, dieta, leki nefroprotekcyjne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przy długości życia do 20 lat większość kotów rosyjskich dożywa wieku, w którym PNN jest częsta. O ochronie decydują warunki odnowienia polisy u kotów seniorów."
+    },
+    {
+      "name": "Cukrzyca u kastratów z nadwagą",
+      "medicalTerm": "Diabetes mellitus — insulina, kontrola masy ciała, dieta",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa ma skłonność do tycia po kastracji. Ubezpieczyciel może wskazać otyłość jako przyczynę cukrzycy i ograniczyć odpowiedzialność."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wiek przy odnowieniu u długowiecznej rasy",
+      "detail": "Kot rosyjski żyje często 18–20 lat. Część ubezpieczycieli nie odnawia polis po 12.–15. roku życia albo drastycznie podnosi udział własny — w latach, gdy choroby nerek są najczęstsze."
+    },
+    {
+      "title": "Dieta jako podstawa leczenia",
+      "detail": "Przy kamicy i chorobie nerek dieta weterynaryjna jest kluczowa, ale OWU wyłączają karmy. Roczny koszt karmy leczniczej 1500–2500 zł pozostaje po stronie opiekuna."
+    },
+    {
+      "title": "Nawroty kamicy jako schorzenie przewlekłe",
+      "detail": "Po drugim epizodzie kamicy ubezpieczyciel może zakwalifikować chorobę jako przewlekłą i wyłączyć ją przy odnowieniu, zanim dojdzie do kolejnego zabiegu."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-europejski-dachowiec",
+    "kot-brytyjski-krotkowlosy",
+    "kot-abisynski",
+    "kot-devon-rex"
+  ],
+  "searchAliases": [
+    "rosyjski",
+    "niebieski kot",
+    "russian blue",
+    "archangielski"
+  ],
+  "faq": [
+    {
+      "question": "Czy operacja kamicy pęcherza u kota rosyjskiego jest refundowana?",
+      "answer": "Tak, cystotomia z analizą kamieni jest zwykle objęta jako zachorowanie po karencji i kosztuje 2000–4500 zł. Dieta zapobiegająca nawrotom jest wyłączona, a kolejne epizody mogą zostać uznane za chorobę przewlekłą."
+    },
+    {
+      "question": "Do jakiego wieku ubezpieczyciel odnowi polisę kota rosyjskiego?",
+      "answer": "To zależy od OWU: część polis odnawia się dożywotnio, inne kończą ochronę po 12.–15. roku życia. Przy rasie żyjącej do 20 lat warunki odnowienia są ważniejsze niż cena w pierwszym roku."
+    },
+    {
+      "question": "Czy kot rosyjski niebieski jest tani w ubezpieczeniu?",
+      "answer": "Tak, ryzyko 2/5 i składka 30–75 zł miesięcznie należą do najniższych wśród kotów rasowych. Główne koszty pojawiają się w wieku senioralnym, więc opłacalność zależy od dożywotniego odnowienia."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota rosyjskiego — koszt polisy i choroby",
+    "description": "Polisa dla kota rosyjskiego niebieskiego: 30–75 zł/mies., ryzyko 2/5. Koszty leczenia kamicy, nerek i cukrzycy w PLN oraz limity wieku przy odnowieniu."
+  },
+  "updatedAt": "2026-11-30"
+}

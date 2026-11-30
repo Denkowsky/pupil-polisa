@@ -1,0 +1,107 @@
+{
+  "slug": "kot-szkocki-zwislouchy",
+  "name": "Kot szkocki zwisłouchy",
+  "nameGenitive": "kota szkockiego zwisłouchego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 5,
+  "avgLifespan": "11–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Osteochondrodysplazja",
+      "medicalTerm": "Scottish Fold osteochondrodysplasia (mutacja TRPV4) — leki przeciwbólowe, fizjoterapia, w ciężkich przypadkach radioterapia lub artrodeza",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Mutacja odpowiedzialna za zwisłe uszy uszkadza chrząstkę w całym organizmie. Każdy kot ze zwisłymi uszami ma tę wadę, więc OWU wyłączają ją bez wyjątku jako wrodzoną."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Występuje u szkockich częściej niż u kotów bez rasy, częściowo przez krzyżowanie z brytyjczykami. Wyłączana jako dziedziczna.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease — USG nerek, test PKD1, dieta i leki nefroprotekcyjne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ryzyko wynika z domieszki krwi kotów perskich w liniach hodowlanych. Dodatni test PKD1 w dokumentacji przed umową zamyka ochronę nerek.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Zapalenie przewodu słuchowego",
+      "medicalTerm": "Otitis externa — cytologia, leczenie miejscowe, płukanie w sedacji",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1800
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zagięta małżowina utrudnia wentylację ucha. Pierwsze epizody są objęte, nawroty mogą zostać uznane za skutek budowy anatomicznej."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wada wrodzona w każdym kocie tej rasy",
+      "detail": "Osteochondrodysplazja nie jest ryzykiem, tylko pewnością: występuje u każdego kota ze zwisłymi uszami. Żadna polisa jej nie pokryje, a dożywotnie leczenie bólu stawów to 1500–5000 zł rocznie po stronie opiekuna."
+    },
+    {
+      "title": "Następstwa wady wrodzonej",
+      "detail": "Wyłączenie obejmuje zwykle także następstwa wady. Kulawizna, zwyrodnienie stawów skokowych i problemy z kręgosłupem ogonowym mogą zostać odrzucone jako skutek osteochondrodysplazji."
+    },
+    {
+      "title": "Kocięta ze zwisłymi i prostymi uszami w miocie",
+      "detail": "Koty szkockie proste (straight) nie mają zagiętych uszu i zwykle nie mają osteochondrodysplazji. Ubezpieczyciel może jednak nie rozróżniać odmian — przy kotku prostouchym poproś o adnotację w umowie."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-brytyjski-krotkowlosy",
+    "kot-perski",
+    "ragdoll",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "szkot",
+    "fold",
+    "scottish fold",
+    "zwisłouchy",
+    "kot szkocki"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokryje leczenie stawów kota szkockiego zwisłouchego?",
+      "answer": "Nie. Osteochondrodysplazja jest wadą wrodzoną obecną u każdego kota ze zwisłymi uszami i wszystkie OWU ją wyłączają, często razem z następstwami. Polisa nadal ma sens przy HCM, urazach i innych chorobach."
+    },
+    {
+      "question": "Czy kot szkocki prostouchy ma te same wyłączenia?",
+      "answer": "Nie powinien, bo bez zagiętych uszu zwykle nie ma mutacji TRPV4 w postaci wywołującej chorobę. Część ubezpieczycieli nie rozróżnia jednak odmian w taryfie, więc warto zapytać o warunki na piśmie."
+    },
+    {
+      "question": "Dlaczego kot szkocki zwisłouchy ma najwyższe ryzyko wśród kotów?",
+      "answer": "Łączy pewną, nieuleczalną wadę stawów z ryzykiem HCM i PKD. Ryzyko 5/5 i składka 50–120 zł miesięcznie odzwierciedlają też fakt, że najdroższa choroba rasy w ogóle nie podlega ubezpieczeniu."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota szkockiego — OCD, HCM i pułapki OWU",
+    "description": "Polisa dla kota szkockiego zwisłouchego: 50–120 zł/mies., ryzyko 5/5. Osteochondrodysplazja jako wyłączona wada wrodzona, koszty HCM i PKD w PLN."
+  },
+  "updatedAt": "2026-11-30"
+}

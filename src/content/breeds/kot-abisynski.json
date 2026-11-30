@@ -1,0 +1,105 @@
+{
+  "slug": "kot-abisynski",
+  "name": "Kot abisyński",
+  "nameGenitive": "kota abisyńskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Amyloidoza nerek",
+      "medicalTerm": "Renal amyloidosis (rodzinna) — badania krwi i moczu, USG, leczenie wspomagające nerki",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rodzinna amyloidoza prowadzi do niewydolności nerek, często przed 7. rokiem życia. Wyłączana jako dziedziczna, a leczenie wspomagające jest przewlekłe."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (rdAc-PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy (mutacja CEP290) — badanie okulistyczne, ERG",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 1200
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna bez leczenia przyczynowego. Polisa pokryje najwyżej diagnostykę, a ślepota rozwija się zwykle między 3. a 7. rokiem życia."
+    },
+    {
+      "name": "Przewlekłe zapalenie dziąseł i przyzębia",
+      "medicalTerm": "Gingivitis i periodontitis — skaling w znieczuleniu, ekstrakcje, RTG stomatologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Abisyńczyki mają skłonność do ciężkiego zapalenia dziąseł już w młodym wieku. Stomatologia jest objęta tylko w wariantach z leczeniem stomatologicznym z przyczyn chorobowych."
+    },
+    {
+      "name": "Niedokrwistość z niedoboru kinazy pirogronianowej",
+      "medicalTerm": "Pyruvate Kinase Deficiency — test genetyczny, monitorowanie hematokrytu, transfuzje w kryzysie",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna z epizodami ciężkiej anemii. Kryzys z transfuzją bywa refundowany jako nagły stan, ale OWU mogą go wyłączyć jako następstwo choroby genetycznej."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Choroby nerek przed wiekiem senioralnym",
+      "detail": "Amyloidoza dotyka abisyńczyki w średnim wieku, gdy właściciel nie spodziewa się chorób nerek. Jeśli ubezpieczyciel uzna ją za dziedziczną, cała nefrologia może trafić do wyłączeń."
+    },
+    {
+      "title": "Stomatologia u młodego kota",
+      "detail": "Ciężkie zapalenie dziąseł u 2–3-letniego abisyńczyka bywa traktowane jak profilaktyka. Refundację daje tylko wariant obejmujący leczenie stomatologiczne wynikające z choroby."
+    },
+    {
+      "title": "Kilka testów genetycznych w dokumentacji",
+      "detail": "Hodowle abisyńczyków testują PK-def i rdAc-PRA. Wyniki „nosiciel” nie oznaczają choroby, ale wynik „chory” wpisany do dokumentacji kocięcia wyłączy daną chorobę z ochrony."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-bengalski",
+    "kot-devon-rex",
+    "kot-rosyjski-niebieski",
+    "sfinks"
+  ],
+  "searchAliases": [
+    "abisyn",
+    "abisyńczyk",
+    "aby",
+    "abyssinian",
+    "kot abisynski"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie kota abisyńskiego pokryje chorobę nerek?",
+      "answer": "Zależy, czy ubezpieczyciel uzna ją za amyloidozę dziedziczną. Diagnostyka zwykle jest refundowana, ale dalsze leczenie za 2000–5000 zł rocznie bywa wyłączane jako genetyczne i przewlekłe."
+    },
+    {
+      "question": "Czy leczenie zapalenia dziąseł u abisyńczyka jest objęte polisą?",
+      "answer": "Tylko w wariantach ze stomatologią z przyczyn chorobowych. Ekstrakcje i leczenie w znieczuleniu kosztują 1500–5000 zł. Skaling profilaktyczny nie jest refundowany w żadnej polisie."
+    },
+    {
+      "question": "Jakie testy genetyczne warto sprawdzić przed zakupem abisyńczyka?",
+      "answer": "Przede wszystkim PK-def i rdAc-PRA u rodziców. Kocię z ujemnymi wynikami rodziców ma niższe ryzyko, że najdroższe choroby rasy ujawnią się wcześnie i zostaną wyłączone z polisy."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kota abisyńskiego — koszt polisy i choroby",
+    "description": "Polisa dla kota abisyńskiego: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia amyloidozy nerek, dziąseł i anemii w PLN oraz pułapki OWU przy testach genetycznych."
+  },
+  "updatedAt": "2026-11-30"
+}
