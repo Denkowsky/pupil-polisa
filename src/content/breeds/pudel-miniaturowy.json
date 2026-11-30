@@ -1,0 +1,106 @@
+{
+  "slug": "pudel-miniaturowy",
+  "name": "Pudel miniaturowy",
+  "nameGenitive": "pudla miniaturowego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "13–17 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Choroba Addisona",
+      "medicalTerm": "Niedoczynność kory nadnerczy — test stymulacji ACTH, DOCP lub fludrokortyzon, prednizolon",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Pierwszy kryzys nadnerczowy z hospitalizacją bywa refundowany jako nagłe zachorowanie. Dożywotnia suplementacja hormonów jest leczeniem przewlekłym, zwykle wyłączanym."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy (mutacja prcd) — elektroretinografia, brak leczenia przyczynowego",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna prowadząca do ślepoty. Ubezpieczenie może pokryć diagnostykę okulistyczną, ale nie ma leczenia, które mogłoby zostać refundowane."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Luksacja rzepki przyśrodkowa — leczenie operacyjne przy stopniu III–IV",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Częsta u pudli miniaturowych i toy. Polisy obejmujące schorzenia rozwojowe stosują karencję ortopedyczną 60–180 dni od początku pierwszej umowy.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Choroba Legga-Calvégo-Perthesa",
+      "medicalTerm": "Jałowa martwica głowy kości udowej — resekcja głowy i szyjki kości udowej, fizjoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Schorzenie rozwojowe ujawniające się przed 1. rokiem życia. Ochronę daje tylko polisa zawarta przed objawami i niewyłączająca chorób rozwojowych."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Kryzys nadnerczowy a choroba przewlekła",
+      "detail": "Hospitalizacja w kryzysie Addisona to 1500–3500 zł i bywa uznawana. Ale od rozpoznania leczenie trwa do końca życia, a przy odnowieniu ubezpieczyciel może wpisać chorobę do wyłączeń jako przewlekłą."
+    },
+    {
+      "title": "Choroby oczu bez leczenia",
+      "detail": "Przy PRA polisa pokryje najwyżej badania okulistyczne. Nie ma procedury, która mogłaby zostać zrefundowana, więc nie warto wybierać droższego wariantu z myślą o tej chorobie."
+    },
+    {
+      "title": "Dwie choroby tego samego stawu",
+      "detail": "U pudli miniaturowych zdarza się luksacja rzepki i choroba Perthesa w tej samej kończynie. Ubezpieczyciel może potraktować je jako jedno schorzenie rozwojowe i zastosować jeden limit ortopedyczny."
+    }
+  ],
+  "relatedBreeds": [
+    "maltanczyk",
+    "shih-tzu",
+    "yorkshire-terrier",
+    "cocker-spaniel-angielski"
+  ],
+  "searchAliases": [
+    "pudel",
+    "pudelek",
+    "pudel mini",
+    "poodle",
+    "pudel toy"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie pokryje leczenie choroby Addisona u pudla?",
+      "answer": "Pierwszą hospitalizację w kryzysie nadnerczowym — często tak, jako nagłe zachorowanie po karencji. Leczenie podtrzymujące, kosztujące 1800–4500 zł rocznie, jest przewlekłe i zwykle pokrywane tylko z limitu na leki albo wcale."
+    },
+    {
+      "question": "Czy badanie oczu pudla w kierunku PRA jest refundowane?",
+      "answer": "Badanie okulistyczne z podejrzeniem choroby — zwykle tak, jako diagnostyka zachorowania. Badanie przesiewowe lub hodowlane, bez objawów, jest profilaktyką i nie podlega refundacji."
+    },
+    {
+      "question": "Czy pudel miniaturowy jest tani w ubezpieczeniu?",
+      "answer": "Tak, ryzyko 2/5 i składka 40–90 zł miesięcznie to dolna część stawek dla psów. Pudle żyją długo, więc warto sprawdzić, do jakiego wieku ubezpieczyciel odnawia polisę i czy nie podnosi wtedy udziału własnego."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie pudla miniaturowego — koszt i choroby",
+    "description": "Polisa dla pudla miniaturowego: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia choroby Addisona, rzepki i PRA w PLN oraz pułapki OWU przy chorobach przewlekłych."
+  },
+  "updatedAt": "2026-11-30"
+}

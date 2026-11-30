@@ -1,0 +1,105 @@
+{
+  "slug": "jack-russell-terrier",
+  "name": "Jack russell terrier",
+  "nameGenitive": "jack russell terriera",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Pierwotne zwichnięcie soczewki",
+      "medicalTerm": "Primary Lens Luxation (mutacja ADAMTS17) — usunięcie soczewki, leczenie jaskry wtórnej",
+      "avgTreatmentCostPLN": {
+        "min": 3500,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna ujawniająca się zwykle między 3. a 8. rokiem życia. Jako genetyczna jest wyłączana, a zwłoka w zabiegu grozi utratą wzroku."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Luksacja rzepki — artroplastyka bloczka, transpozycja guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U jack russelli często ujawnia się po intensywnych skokach i bieganiu. Ubezpieczyciel może uznać ją za schorzenie rozwojowe, nawet jeśli objawy pojawiły się po urazie.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Ataksja móżdżkowa",
+      "medicalTerm": "Spinocerebellar ataxia (mutacja KCNJ10) — diagnostyka neurologiczna i genetyczna, leczenie objawowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna z objawami od wieku szczenięcego. Wyłączona w większości OWU jako genetyczna, a diagnostyka MRI kosztuje 2000–3000 zł."
+    },
+    {
+      "name": "Urazy i rany kąsane",
+      "medicalTerm": "Zaopatrzenie ran, drenaż, antybiotykoterapia, leczenie złamań po pogryzieniu",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nieszczęśliwy wypadek z krótką karencją. Terierska skłonność do konfrontacji z większymi psami sprawia, że to najczęstsza szkoda w tej rasie."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Test PLL w rodowodzie",
+      "detail": "Hodowcy jack russelli rutynowo badają mutację ADAMTS17. Wynik „chory” lub „nosiciel” w dokumentacji szczenięcia oznacza, że ubezpieczyciel uzna zwichnięcie soczewki za znane ryzyko i może je wyłączyć."
+    },
+    {
+      "title": "Pogryzienie a OC opiekuna",
+      "detail": "Przy bójce dwóch psów polisa kosztów leczenia pokrywa leczenie Twojego psa, ale szkody wyrządzone drugiemu psu obejmuje tylko OC. Sprawdź, czy OC jest w zakresie i jaki ma udział własny."
+    },
+    {
+      "title": "Uraz czy schorzenie rozwojowe kolana",
+      "detail": "Kulawizna po skoku zgłoszona jako uraz może zostać po diagnostyce zakwalifikowana jako luksacja rozwojowa. Szczegółowy opis zdarzenia w dokumentacji lekarskiej pomaga w sporze."
+    }
+  ],
+  "relatedBreeds": [
+    "beagle",
+    "chihuahua",
+    "west-highland-white-terrier",
+    "jamnik"
+  ],
+  "searchAliases": [
+    "jack russell",
+    "jrt",
+    "dżek rasel",
+    "russell terrier"
+  ],
+  "faq": [
+    {
+      "question": "Czy operacja zwichniętej soczewki u jack russella jest refundowana?",
+      "answer": "Tylko w polisach, które nie wyłączają chorób dziedzicznych, i tylko gdy w dokumentacji nie ma wyniku testu PLL wskazującego chorobę. Zabieg okulistyczny kosztuje 3500–8000 zł i trzeba go wykonać szybko, by uratować wzrok."
+    },
+    {
+      "question": "Czy pogryzienie jack russella przez innego psa jest objęte polisą?",
+      "answer": "Tak, rany kąsane są nieszczęśliwym wypadkiem z krótką karencją. Leczenie kosztuje 800–5000 zł zależnie od rozległości. Jeśli to Twój pies zaczął bójkę, roszczenie drugiego opiekuna pokryje tylko OC."
+    },
+    {
+      "question": "Dlaczego jack russell terrier ma niskie ryzyko, ale nie najniższą składkę?",
+      "answer": "Rasa żyje długo i rzadko ma choroby przewlekłe, ale często ulega urazom i ma kilka chorób genetycznych oczu i układu nerwowego. Składka 40–85 zł miesięcznie odzwierciedla częstość wypadków bardziej niż chorób."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie jack russell terriera — koszt i choroby",
+    "description": "Polisa dla jack russell terriera: 40–85 zł/mies., ryzyko 2/5. Koszty leczenia soczewki, rzepki i urazów w PLN oraz pułapki OWU przy testach genetycznych."
+  },
+  "updatedAt": "2026-11-30"
+}

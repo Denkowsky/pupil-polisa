@@ -1,0 +1,106 @@
+{
+  "slug": "shih-tzu",
+  "name": "Shih tzu",
+  "nameGenitive": "shih tzu",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "10–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół ras brachycefalicznych (BOAS)",
+      "medicalTerm": "Brachycephalic Obstructive Airway Syndrome — poszerzenie nozdrzy, ewentualnie skrócenie podniebienia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U shih tzu dominuje zwężenie nozdrzy przy umiarkowanie wydłużonym podniebieniu. Zabieg bywa kwalifikowany jako korekta wady wrodzonej niezależnie od daty pierwszych objawów.",
+      "conditionSlug": "boas"
+    },
+    {
+      "name": "Wrzód rogówki z ekspozycji",
+      "medicalTerm": "Ulcus corneae przy niepełnym domykaniu powiek — leczenie miejscowe, płat spojówkowy",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Owrzodzenie po urazie lub z wysychania oka jest zwykle objęte po karencji. Przy nawrotach ubezpieczyciel może powiązać je z budową oczodołu i uznać za wadę anatomiczną."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — oklacytynib, kąpiele lecznicze, leczenie zakażeń drożdżakowych",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U shih tzu często współistnieje z zapaleniem przewodów słuchowych pod gęstą sierścią. Po rozpoznaniu atopii terapia przechodzi do kategorii chorób przewlekłych.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Młodzieńcza dysplazja nerek",
+      "medicalTerm": "Renal dysplasia — badania krwi z SDMA, USG nerek, dieta nerkowa",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wrodzona nieprawidłowość budowy nerek, ujawniająca się zwykle przed 2. rokiem życia. Jako wada wrodzona trafia do wyłączeń w większości OWU."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Oczy wystające z oczodołu jako cecha rasy",
+      "detail": "Część OWU ogranicza odpowiedzialność za choroby wynikające z budowy anatomicznej rasy. Przy nawracających owrzodzeniach rogówki ubezpieczyciel może twierdzić, że przyczyną jest płytki oczodół, a nie nagłe zachorowanie."
+    },
+    {
+      "title": "Strzyżenie to pielęgnacja, nie leczenie",
+      "detail": "Shih tzu wymaga regularnego strzyżenia i czyszczenia okolic oczu. Zabiegi groomerskie są wyłączone jako pielęgnacja, nawet jeśli lekarz zalecił je przy zapaleniu skóry."
+    },
+    {
+      "title": "Parametry nerkowe szczenięcia",
+      "detail": "Podwyższona kreatynina lub SDMA w badaniu krwi szczenięcia przed zakupem polisy wystarczą, by dysplazja nerek została uznana za schorzenie istniejące. Zapytaj hodowcę, czy miot miał USG nerek."
+    }
+  ],
+  "relatedBreeds": [
+    "mops",
+    "maltanczyk",
+    "pudel-miniaturowy",
+    "buldog-francuski"
+  ],
+  "searchAliases": [
+    "shitzu",
+    "szicu",
+    "shih-tzu",
+    "pies chryzantemowy"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje poszerzenie nozdrzy u shih tzu?",
+      "answer": "Rzadko. Zwężone nozdrza to w OWU typowa wada wrodzona, wyłączona nawet przy polisie zawartej dla szczenięcia. Zabieg kosztuje zwykle 2500–6000 zł, a refundację daje tylko polisa wprost obejmująca wady wrodzone nierozpoznane przed umową."
+    },
+    {
+      "question": "Czy leczenie owrzodzenia rogówki u shih tzu jest refundowane?",
+      "answer": "Pierwsze owrzodzenie po zadrapaniu lub urazie — zwykle tak, jako wypadek albo zachorowanie po karencji. Leczenie kosztuje 1200–4000 zł, jeśli potrzebny jest zabieg. Przy kolejnych epizodach ubezpieczyciel może dopytywać o budowę oka i wcześniejsze wpisy okulistyczne."
+    },
+    {
+      "question": "Czy wizyty u groomera można rozliczyć z ubezpieczenia shih tzu?",
+      "answer": "Nie. Strzyżenie, kąpiele i czyszczenie okolic oczu są w OWU zabiegami pielęgnacyjnymi, wyłączonymi bez względu na zalecenie lekarza. Refundowane bywa tylko leczenie potwierdzonego zakażenia skóry lub uszu."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie shih tzu — koszt polisy i choroby rasy",
+    "description": "Polisa dla shih tzu: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia BOAS, rogówki i dysplazji nerek w PLN oraz pułapki OWU przy budowie oka."
+  },
+  "updatedAt": "2026-11-30"
+}

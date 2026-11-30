@@ -1,0 +1,106 @@
+{
+  "slug": "pomeranian-szpic-miniaturowy",
+  "name": "Szpic miniaturowy (pomeranian)",
+  "nameGenitive": "szpica miniaturowego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Łysienie X",
+      "medicalTerm": "Alopecia X — kastracja, melatonina, trilostan w niskich dawkach",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zaburzenie wzrostu włosa bez znanej przyczyny, zwykle uznawane za kosmetyczne. Diagnostyka różnicowa bywa refundowana, leczenie sierści — prawie nigdy."
+    },
+    {
+      "name": "Zapadanie się tchawicy",
+      "medicalTerm": "Tracheal collapse — leki przeciwkaszlowe i rozszerzające oskrzela, kontrola masy ciała, stent",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 11000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji, jeśli wcześniej nie odnotowano kaszlu. U szpiców pogarsza się przy nadwadze, co część OWU wskazuje jako czynnik ograniczający odpowiedzialność."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Luksacja rzepki — leczenie zachowawcze przy I stopniu, operacja przy III–IV stopniu",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U szpiców często łączy się z płytkim bloczkiem kości udowej. Refundacja tylko w polisach obejmujących schorzenia rozwojowe i po karencji ortopedycznej.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Przetrwałe zęby mleczne i choroba przyzębia",
+      "medicalTerm": "Ekstrakcje zębów mlecznych i periodontologia w znieczuleniu ogólnym",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 2200
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zabiegi stomatologiczne u małych szpiców są traktowane jako profilaktyka, chyba że wynikają z urazu albo wariant polisy obejmuje stomatologię chorobową."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Łysienie jako problem kosmetyczny",
+      "detail": "Wyłączenie „chorób skóry o charakterze kosmetycznym” obejmuje łysienie X, nawet jeśli diagnostyka hormonalna kosztowała kilkaset złotych. Zapytaj ubezpieczyciela, czy refunduje badania wykluczające niedoczynność tarczycy i zespół Cushinga."
+    },
+    {
+      "title": "Kastracja jako metoda leczenia",
+      "detail": "Kastracja bywa pierwszym krokiem w leczeniu łysienia X, ale w OWU jest zabiegiem planowym i jest wyłączona, nawet gdy zaleca ją dermatolog."
+    },
+    {
+      "title": "Nadwaga a choroby tchawicy",
+      "detail": "Jeśli lekarz odnotuje otyłość jako czynnik pogarszający zapadanie tchawicy, część ubezpieczycieli ograniczy zwrot. Regularne ważenie w książeczce to prosta ochrona przed takim argumentem."
+    }
+  ],
+  "relatedBreeds": [
+    "chihuahua",
+    "yorkshire-terrier",
+    "maltanczyk",
+    "shiba-inu"
+  ],
+  "searchAliases": [
+    "pomeranian",
+    "pomek",
+    "szpic miniaturowy",
+    "szpic miniaturka",
+    "pom"
+  ],
+  "faq": [
+    {
+      "question": "Czy leczenie łysienia X u pomeraniana jest refundowane?",
+      "answer": "Zwykle nie. Ubezpieczyciele traktują łysienie X jako zaburzenie kosmetyczne, bo nie zagraża zdrowiu. Refundację można uzyskać za badania różnicujące, jeśli lekarz kierował na nie z podejrzeniem choroby hormonalnej."
+    },
+    {
+      "question": "Czy szpic miniaturowy z kaszlem może kupić polisę obejmującą tchawicę?",
+      "answer": "Jeśli kaszel jest już odnotowany w dokumentacji, zapadanie tchawicy zostanie wyłączone jako schorzenie istniejące. Polisa nadal ochroni psa przed wypadkami i innymi chorobami, ale nie przed najdroższym ryzykiem tej rasy."
+    },
+    {
+      "question": "Ile kosztuje ubezpieczenie szpica miniaturowego?",
+      "answer": "Orientacyjnie 40–90 zł miesięcznie. Składka jest zbliżona do innych małych ras, ale opłacalność zależy od limitu na zabiegi ortopedyczne i od tego, czy polisa obejmuje stent tchawicy, a nie tylko leczenie zachowawcze."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie pomeraniana — koszt polisy i choroby",
+    "description": "Polisa dla szpica miniaturowego (pomeraniana): 40–90 zł/mies., ryzyko 3/5. Koszty leczenia tchawicy, rzepki i łysienia X w PLN oraz pułapki OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

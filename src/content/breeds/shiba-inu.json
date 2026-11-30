@@ -1,0 +1,105 @@
+{
+  "slug": "shiba-inu",
+  "name": "Shiba inu",
+  "nameGenitive": "shiba inu",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — leki przeciwświądowe, leczenie zakażeń, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Shiba inu należy do ras z częstą atopią, zwykle ujawniającą się między 1. a 3. rokiem życia. Po rozpoznaniu leczenie rozlicza się z limitu na leki.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Jaskra",
+      "medicalTerm": "Glaucoma (zamykający się kąt przesączania) — leki obniżające ciśnienie, laser, w zaawansowanej postaci usunięcie gałki ocznej",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Jaskra pierwotna u shiba inu ma podłoże dziedziczne i często dotyczy obu oczu. Ostry atak jest nagły, ale OWU mogą zakwalifikować chorobę jako genetyczną."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Luksacja rzepki przyśrodkowa — operacja korekcyjna kolana",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Częsta u shiba inu i zwykle rozwojowa. Ochronę daje tylko polisa z rozszerzeniem o schorzenia rozwojowe, po karencji ortopedycznej.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Gangliozydoza GM1",
+      "medicalTerm": "GM1 gangliosidosis — diagnostyka neurologiczna i genetyczna, leczenie objawowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba spichrzeniowa ujawniająca się w pierwszym roku życia. Wyłączona jako genetyczna; hodowle rutynowo testują rodziców."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Jaskra w obu oczach",
+      "detail": "Po ataku jaskry w jednym oku lekarz zaleca leczenie zapobiegawcze drugiego. Ubezpieczyciel może uznać je za kontynuację tego samego schorzenia — albo za profilaktykę, która nie podlega refundacji."
+    },
+    {
+      "title": "Agresja przy zabiegach a dodatkowa sedacja",
+      "detail": "Shiba inu często nie toleruje badań. Koszt sedacji do prostych procedur bywa refundowany tylko wtedy, gdy sama procedura jest objęta ochroną — przy profilaktyce zapłacisz za oba."
+    },
+    {
+      "title": "Atopia ujawniona w pierwszym roku umowy",
+      "detail": "Jeśli świąd pojawi się przed upływem karencji, całe leczenie atopii może zostać wyłączone. U młodej shiby warto zawrzeć polisę jak najwcześniej, przed pierwszym sezonem pyłkowym."
+    }
+  ],
+  "relatedBreeds": [
+    "pomeranian-szpic-miniaturowy",
+    "jack-russell-terrier",
+    "west-highland-white-terrier"
+  ],
+  "searchAliases": [
+    "shiba",
+    "siba inu",
+    "szyba",
+    "japoński szpic"
+  ],
+  "faq": [
+    {
+      "question": "Czy leczenie jaskry u shiba inu jest objęte polisą?",
+      "answer": "Ostry atak z leczeniem ratunkowym bywa refundowany, jeśli OWU nie wyłączają chorób dziedzicznych. Laser lub operacja kosztują 2000–7000 zł. Leczenie profilaktyczne drugiego oka jest częstym punktem sporu z ubezpieczycielem."
+    },
+    {
+      "question": "Czy shiba inu z atopią może kupić polisę?",
+      "answer": "Tak, ale atopia zostanie wyłączona jako schorzenie istniejące. Polisa nadal obejmie wypadki, ortopedię i inne choroby. Najlepiej ubezpieczyć szczenię przed pierwszymi objawami świądu."
+    },
+    {
+      "question": "Ile kosztuje ubezpieczenie shiba inu?",
+      "answer": "Orientacyjnie 45–100 zł miesięcznie. Shiba żyje długo i rzadko ma poważne urazy, ale choroby skóry i oczu wymagają drogiego leczenia, więc opłacalność zależy od limitu na leki i zabiegi okulistyczne."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie shiba inu — koszt polisy, jaskra i AZS",
+    "description": "Polisa dla shiba inu: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia jaskry, atopii i rzepki w PLN oraz pułapki OWU przy chorobach oczu."
+  },
+  "updatedAt": "2026-11-30"
+}

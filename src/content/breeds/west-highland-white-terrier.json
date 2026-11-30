@@ -1,0 +1,105 @@
+{
+  "slug": "west-highland-white-terrier",
+  "name": "West highland white terrier",
+  "nameGenitive": "west highland white terriera",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 4,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 115
+  },
+  "commonConditions": [
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — lokiwetmab lub oklacytynib, terapia miejscowa, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Westie to jedna z ras o najwyższej częstości atopii. Po rozpoznaniu leczenie jest dożywotnie i rozliczane zwykle z niskiego limitu na leki.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Idiopatyczne zwłóknienie płuc",
+      "medicalTerm": "Idiopathic Pulmonary Fibrosis — tomografia klatki piersiowej, leki przeciwzapalne i rozszerzające oskrzela",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Postępująca choroba starszych westie, objawiająca się trzeszczeniami i dusznością. Traktowana jako przewlekła, często rozpoznawana dopiero po latach ochrony."
+    },
+    {
+      "name": "Osteopatia czaszkowo-żuchwowa (CMO)",
+      "medicalTerm": "Craniomandibular osteopathy — leki przeciwbólowe i przeciwzapalne, karmienie papkowate",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna szczeniąt w wieku 3–8 miesięcy, zwykle ustępuje po zakończeniu wzrostu. Szczenię jest wtedy często jeszcze w karencji lub przed zawarciem umowy."
+    },
+    {
+      "name": "Suche zapalenie rogówki i spojówki",
+      "medicalTerm": "Keratoconjunctivitis sicca — cyklosporyna lub takrolimus miejscowo, test Schirmera",
+      "avgTreatmentCostPLN": {
+        "min": 700,
+        "max": 1800
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła z dożywotnim leczeniem miejscowym. Pierwsza diagnostyka może zostać refundowana, kolejne lata leczenia — rzadko."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Dermatologia z limitem na leki",
+      "detail": "U westie roczny koszt leczenia atopii to 2500–6000 zł, a polisa z limitem na leki 1000 zł pokryje jego niewielką część. Porównując oferty, sprawdzaj limit na leki, a nie tylko sumę ubezpieczenia."
+    },
+    {
+      "title": "Choroby płuc u psów starszych",
+      "detail": "Zwłóknienie płuc pojawia się zwykle po 8. roku życia. Część ubezpieczycieli przy odnowieniu w tym wieku podnosi udział własny lub wyłącza choroby przewlekłe — sprawdź warunki przedłużania umowy."
+    },
+    {
+      "title": "Choroby szczenięce w okresie karencji",
+      "detail": "Osteopatia czaszkowo-żuchwowa ujawnia się w wieku kilku miesięcy. Szczenię ubezpieczone w dniu odbioru może zachorować jeszcze w karencji, a wtedy leczenie nie zostanie pokryte, mimo że choroba pojawiła się po zawarciu umowy."
+    }
+  ],
+  "relatedBreeds": [
+    "jack-russell-terrier",
+    "shih-tzu",
+    "cocker-spaniel-angielski",
+    "jamnik"
+  ],
+  "searchAliases": [
+    "westie",
+    "west highland",
+    "westik",
+    "biały terier"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie westie pokryje leczenie alergii skórnej?",
+      "answer": "Pierwszy epizod świądu po karencji zwykle tak. Po rozpoznaniu atopii leczenie staje się przewlekłe, więc o realnej ochronie decyduje limit na leki. Przy rocznym koszcie 2500–6000 zł tańsze polisy pokryją tylko część."
+    },
+    {
+      "question": "Czy zwłóknienie płuc u westie jest objęte polisą?",
+      "answer": "Diagnostyka, w tym tomografia, bywa refundowana, jeśli objawy pojawiły się w trakcie ochrony. Dalsze leczenie ma charakter przewlekły i jest ograniczane przez limit na leki lub wyłączenia chorób przewlekłych przy odnowieniu."
+    },
+    {
+      "question": "Dlaczego westie ma podwyższone ryzyko mimo małych rozmiarów?",
+      "answer": "Rasa łączy bardzo częstą atopię z chorobami płuc i oczu, które wymagają leczenia do końca życia. Koszty przewlekłe sumują się przez lata, stąd ryzyko 4/5 i składka 50–115 zł miesięcznie."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie westie — koszt polisy, AZS i choroby płuc",
+    "description": "Polisa dla west highland white terriera: 50–115 zł/mies., ryzyko 4/5. Koszty leczenia atopii, zwłóknienia płuc i CMO w PLN oraz limity leków w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "beagle",
+  "name": "Beagle",
+  "nameGenitive": "beagle'a",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 110
+  },
+  "commonConditions": [
+    {
+      "name": "Dyskopatia",
+      "medicalTerm": "Intervertebral Disc Disease, odcinek szyjny i piersiowo-lędźwiowy — tomografia, operacja odbarczająca",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Beagle należy do ras chondrodystroficznych o podwyższonym ryzyku dyskopatii szyjnej. Objęta jako zachorowanie po karencji, o ile nie było wcześniejszego bólu karku.",
+      "conditionSlug": "ivdd-dyskopatia"
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Epilepsia idiopathica — MRI i badanie płynu mózgowo-rdzeniowego, fenobarbital lub imepitoina",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Diagnostyka po pierwszym napadzie bywa refundowana. Leczenie przeciwpadaczkowe jest dożywotnie i rozliczane z limitu na leki albo wyłączone jako przewlekłe."
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyroidismus — badanie T4 i TSH, lewotyroksyna, kontrole co 6–12 miesięcy",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła z tanim, ale dożywotnim leczeniem. Diagnostyka może zostać pokryta, suplementacja hormonu zwykle nie."
+    },
+    {
+      "name": "Połknięcie ciała obcego",
+      "medicalTerm": "Gastrotomia lub enterotomia z diagnostyką RTG/USG i hospitalizacją",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Beagle zjada wszystko, co znajdzie. Większość OWU traktuje to jako wypadek z krótką karencją, ale część ogranicza liczbę takich zdarzeń w roku."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Padaczka i limit na leki",
+      "detail": "Leki przeciwpadaczkowe i badania poziomu leku we krwi kosztują 100–300 zł miesięcznie. Polisa z limitem 1000 zł rocznie pokryje kilka miesięcy, a po roku padaczka może trafić do wyłączeń przewlekłych."
+    },
+    {
+      "title": "Kolejne ciało obce w tym samym roku",
+      "detail": "Niektórzy ubezpieczyciele po pierwszej wypłacie za ciało obce obniżają limit lub wyłączają kolejne zdarzenia tego typu. Przy beagle to realny scenariusz, więc warto znaleźć ten zapis w OWU przed zakupem."
+    },
+    {
+      "title": "Ból karku jako pierwszy objaw",
+      "detail": "U beagle dyskopatia często zaczyna się od niechęci do schylania głowy. Wpis o bólu szyi leczonym zachowawczo przed umową może wyłączyć późniejszą operację kręgosłupa."
+    }
+  ],
+  "relatedBreeds": [
+    "jack-russell-terrier",
+    "cocker-spaniel-angielski",
+    "jamnik",
+    "labrador-retriever"
+  ],
+  "searchAliases": [
+    "bigiel",
+    "beagl",
+    "bigle",
+    "beagle harrier"
+  ],
+  "faq": [
+    {
+      "question": "Czy padaczka u beagle'a jest objęta ubezpieczeniem?",
+      "answer": "Diagnostyka po pierwszym napadzie, w tym MRI za 2000–3000 zł, często tak — o ile napad wystąpił po karencji. Leczenie podtrzymujące to choroba przewlekła: zwykle obejmuje je limit na leki albo jest wyłączone przy odnowieniu."
+    },
+    {
+      "question": "Czy połknięcie skarpetki przez beagle'a to wypadek w rozumieniu OWU?",
+      "answer": "W większości polis tak, co oznacza krótką karencję. Operacja z hospitalizacją kosztuje 2500–6500 zł. Część ubezpieczycieli ogranicza jednak liczbę takich zdarzeń w roku albo obniża limit po pierwszej wypłacie."
+    },
+    {
+      "question": "Czy beagle jest narażony na dyskopatię tak jak jamnik?",
+      "answer": "Ryzyko jest niższe niż u jamnika, ale wyraźnie wyższe niż u ras niechondrodystroficznych, zwłaszcza w odcinku szyjnym. Operacja kosztuje 5500–12 000 zł, więc przy beagle'u warto wybrać sumę ubezpieczenia co najmniej 10 000 zł."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie beagle'a — koszt polisy i choroby rasy",
+    "description": "Polisa dla beagle'a: 50–110 zł/mies., ryzyko 3/5. Koszty leczenia dyskopatii, padaczki i ciał obcych w PLN oraz limity leków i zdarzeń w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}
