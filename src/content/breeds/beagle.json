@@ -32,7 +32,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Diagnostyka po pierwszym napadzie bywa refundowana. Leczenie przeciwpadaczkowe jest dożywotnie i rozliczane z limitu na leki albo wyłączone jako przewlekłe."
+      "waitingPeriodNote": "Diagnostyka po pierwszym napadzie bywa refundowana. Leczenie przeciwpadaczkowe jest dożywotnie i rozliczane z limitu na leki albo wyłączone jako przewlekłe.",
+      "conditionSlug": "padaczka-idiopatyczna"
     },
     {
       "name": "Niedoczynność tarczycy",

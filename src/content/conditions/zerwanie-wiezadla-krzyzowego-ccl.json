@@ -1,0 +1,68 @@
+{
+  "slug": "zerwanie-wiezadla-krzyzowego-ccl",
+  "name": "Zerwanie więzadła krzyżowego przedniego (CCL)",
+  "nameAccusative": "zerwanie więzadła krzyżowego przedniego (CCL)",
+  "medicalTerm": "Cranial Cruciate Ligament Rupture",
+  "species": "dog",
+  "category": "ortopedia",
+  "summary": "U psów więzadło krzyżowe przednie najczęściej nie zrywa się nagle, tylko latami ulega zwyrodnieniu, a ostatecznie pęka przy zwykłym skoku lub obrocie. Bez stabilizacji kość piszczelowa przesuwa się do przodu przy każdym kroku, co niszczy łąkotkę i przyspiesza zwyrodnienie kolana. U psów powyżej 15 kg standardem jest osteotomia zmieniająca geometrię piszczeli (TPLO lub TTA).",
+  "costBreakdown": [
+    {
+      "item": "Badanie ortopedyczne, RTG kolana w sedacji",
+      "costPLN": {
+        "min": 400,
+        "max": 900
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Osteotomia TPLO lub TTA z implantem",
+      "costPLN": {
+        "min": 5000,
+        "max": 10000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Stabilizacja zewnątrztorebkowa (małe psy)",
+      "costPLN": {
+        "min": 2500,
+        "max": 4500
+      },
+      "basis": "jednorazowo",
+      "alternative": true
+    },
+    {
+      "item": "Fizjoterapia i kontrolne RTG po zabiegu",
+      "costPLN": {
+        "min": 250,
+        "max": 600
+      },
+      "basis": "miesiecznie"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": true,
+    "typicalWaitingPeriodNote": "Objęte jako uraz lub zachorowanie po karencji ortopedycznej, która w części polis wynosi 30–180 dni zamiast standardowych 14–30 dni dla chorób.",
+    "keyOwuRisk": "Po wypłacie za jedno kolano część OWU wyłącza przy odnowieniu drugą kończynę jako schorzenie dwustronne. Odmowę ułatwia też wpis o kulawiźnie tylnej łapy sprzed umowy."
+  },
+  "faq": [
+    {
+      "question": "Dlaczego po zerwaniu więzadła u psa operuje się kość, a nie samo więzadło?",
+      "answer": "Szycie więzadła u psów źle się goi, bo tkanka jest zwyrodniała. Osteotomia TPLO zmienia kąt powierzchni piszczeli tak, by kolano było stabilne bez więzadła. To droższy zabieg, 5000–10 000 zł, ale u psów powyżej 15 kg daje najlepsze wyniki."
+    },
+    {
+      "question": "Czy polisa pokryje operację drugiego kolana po zerwaniu więzadła?",
+      "answer": "Zależy od zapisu o schorzeniach dwustronnych. U ok. połowy psów drugie więzadło zrywa się w ciągu 1–2 lat. Jeśli OWU wyłączają drugą kończynę po pierwszej wypłacie, kolejny zabieg pokrywa opiekun."
+    },
+    {
+      "question": "Ile trwa rekonwalescencja po TPLO i czy rehabilitacja jest refundowana?",
+      "answer": "Kość zrasta się zwykle 8–12 tygodni, a pełny powrót do aktywności trwa 3–4 miesiące. Fizjoterapia przyspiesza powrót, ale wiele polis wyłącza ją albo ogranicza niskim limitem, więc warto to sprawdzić przed zabiegiem."
+    }
+  ],
+  "seo": {
+    "title": "Zerwanie więzadła krzyżowego u psa — koszt TPLO",
+    "description": "Zerwanie więzadła krzyżowego (CCL) u psa: TPLO lub TTA 5000–10 000 zł, RTG i rehabilitacja. Rasy narażone i zapisy OWU o drugim kolanie."
+  },
+  "updatedAt": "2026-11-30"
+}

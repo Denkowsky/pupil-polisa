@@ -15,9 +15,9 @@ const load = (slug: string): Entry => {
 
 test('dysplazja: endoproteza zastępuje resekcję zamiast się z nią sumować', () => {
   const s = summarizeCosts(load('dysplazja-stawow-biodrowych'));
-  assert.equal(s.oneOff.max, 700 + 18000);
+  assert.equal(s.oneOff.max, 800 + 18000);
   assert.equal(s.annual.max, 400 * 12);
-  assert.equal(s.firstYearMax, 700 + 18000 + 4800);
+  assert.equal(s.firstYearMax, 800 + 18000 + 4800);
 });
 
 test('skręt żołądka: profilaktyczna gastropeksja nie wchodzi do kosztu leczenia', () => {

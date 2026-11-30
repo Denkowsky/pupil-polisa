@@ -1,0 +1,67 @@
+{
+  "slug": "padaczka-idiopatyczna",
+  "name": "Padaczka idiopatyczna",
+  "nameAccusative": "padaczkę idiopatyczną",
+  "medicalTerm": "Epilepsia idiopathica",
+  "species": "dog",
+  "category": "neurologia",
+  "summary": "Napady padaczkowe bez uchwytnej przyczyny strukturalnej mózgu, zwykle zaczynające się między 6. miesiącem a 6. rokiem życia. Rozpoznanie wymaga wykluczenia innych przyczyn badaniami krwi, a często także rezonansem i badaniem płynu mózgowo-rdzeniowego. Leczenie przeciwpadaczkowe trwa do końca życia i ma zmniejszyć częstość napadów, nie wyleczyć chorobę.",
+  "costBreakdown": [
+    {
+      "item": "Badania krwi, kwasy żółciowe, badanie neurologiczne",
+      "costPLN": {
+        "min": 400,
+        "max": 900
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Rezonans magnetyczny i badanie płynu mózgowo-rdzeniowego",
+      "costPLN": {
+        "min": 2000,
+        "max": 3500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Leki przeciwpadaczkowe i oznaczenia poziomu leku",
+      "costPLN": {
+        "min": 80,
+        "max": 350
+      },
+      "basis": "miesiecznie"
+    },
+    {
+      "item": "Hospitalizacja przy stanie padaczkowym lub napadach gromadnych",
+      "costPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Diagnostyka po pierwszym napadzie jest zwykle refundowana, jeśli napad wystąpił po karencji dla chorób. Dożywotnie leczenie jest przewlekłe i rozliczane z limitu na leki.",
+    "keyOwuRisk": "Każdy wcześniejszy epizod drgawek odnotowany w dokumentacji, nawet bez rozpoznania, wystarczy do wyłączenia padaczki. Przy odnowieniu ubezpieczyciel może wpisać ją do wyłączeń jako przewlekłą."
+  },
+  "faq": [
+    {
+      "question": "Czy po pierwszym napadzie drgawek pies musi mieć rezonans?",
+      "answer": "Nie zawsze. U psa w typowym wieku, z prawidłowymi badaniami krwi i bez objawów między napadami, lekarz może rozpoznać padaczkę idiopatyczną bez MRI. Rezonans zaleca się przy nietypowym wieku zachorowania lub objawach neurologicznych."
+    },
+    {
+      "question": "Ile kosztuje rocznie leczenie padaczki u psa?",
+      "answer": "Zwykle 1000–4000 zł rocznie: leki, oznaczenia poziomu leku we krwi i kontrole. Przy padaczce lekoopornej z kilkoma lekami koszt rośnie, a każdy stan padaczkowy z hospitalizacją to dodatkowe 1500–4000 zł."
+    },
+    {
+      "question": "Czy pies z padaczką może kupić nową polisę?",
+      "answer": "Tak, ale padaczka i jej następstwa zostaną wyłączone jako schorzenie istniejące. Polisa nadal obejmie urazy, ortopedię i inne choroby, więc przy rasach z wieloma ryzykami wciąż może mieć sens."
+    }
+  ],
+  "seo": {
+    "title": "Padaczka u psa — koszt diagnostyki, leczenia i polisa",
+    "description": "Padaczka idiopatyczna u psa: MRI do 3500 zł, leki do 350 zł miesięcznie, hospitalizacja do 4000 zł. Rasy narażone i wyłączenia chorób przewlekłych w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

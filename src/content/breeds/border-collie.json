@@ -20,7 +20,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "U border collie padaczka bywa lekooporna i wymaga kilku leków jednocześnie. Diagnostyka po pierwszym napadzie może zostać pokryta, leczenie dożywotnie zwykle już nie."
+      "waitingPeriodNote": "U border collie padaczka bywa lekooporna i wymaga kilku leków jednocześnie. Diagnostyka po pierwszym napadzie może zostać pokryta, leczenie dożywotnie zwykle już nie.",
+      "conditionSlug": "padaczka-idiopatyczna"
     },
     {
       "name": "Wrażliwość na leki (mutacja MDR1)",

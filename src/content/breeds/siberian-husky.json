@@ -42,7 +42,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Diagnostyka po pierwszym napadzie bywa pokryta. Leczenie przewlekłe jest rozliczane z limitu na leki albo wyłączone przy odnowieniu."
+      "waitingPeriodNote": "Diagnostyka po pierwszym napadzie bywa pokryta. Leczenie przewlekłe jest rozliczane z limitu na leki albo wyłączone przy odnowieniu.",
+      "conditionSlug": "padaczka-idiopatyczna"
     },
     {
       "name": "Urazy i zaginięcie podczas ucieczki",

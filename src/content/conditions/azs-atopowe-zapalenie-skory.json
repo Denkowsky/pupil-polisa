@@ -53,6 +53,10 @@
     {
       "question": "Czy immunoterapia odczulająca mieści się w ubezpieczeniu psa?",
       "answer": "Rzadko. Odczulanie trwa miesiącami i jest leczeniem przewlekłym, więc większość OWU je wyłącza lub rozlicza z limitu na leki. Roczny koszt 1500–3000 zł zwykle pozostaje po stronie opiekuna."
+    },
+    {
+      "question": "Czym różni się alergia pokarmowa od atopii w kontekście ubezpieczenia?",
+      "answer": "Objawy są podobne, ale alergię pokarmową rozpoznaje się dietą eliminacyjną, a atopię po jej wykluczeniu. Dla ubezpieczyciela obie są chorobami przewlekłymi, a karma hipoalergiczna jest wyłączona jako żywienie w obu przypadkach."
     }
   ],
   "seo": {

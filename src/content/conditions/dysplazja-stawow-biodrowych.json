@@ -1,22 +1,22 @@
 {
   "slug": "dysplazja-stawow-biodrowych",
-  "name": "Dysplazja stawów biodrowych",
-  "nameAccusative": "dysplazję stawów biodrowych",
-  "medicalTerm": "Dysplasia coxae (hip dysplasia, HD)",
+  "name": "Dysplazja stawów biodrowych i łokciowych",
+  "nameAccusative": "dysplazję stawów biodrowych i łokciowych",
+  "medicalTerm": "Dysplasia coxae et cubiti (HD, ED)",
   "species": "both",
   "category": "ortopedia",
-  "summary": "Nieprawidłowy rozwój stawu biodrowego powoduje luźne dopasowanie głowy kości udowej do panewki. Niestabilność prowadzi do mikrourazów chrząstki i wtórnej choroby zwyrodnieniowej, która postępuje przez całe życie. O przebiegu decydują geny, tempo wzrostu i masa ciała w okresie dojrzewania.",
+  "summary": "Nieprawidłowy rozwój stawu biodrowego lub łokciowego powoduje, że powierzchnie stawowe nie pasują do siebie. W biodrze głowa kości udowej luźno siedzi w panewce, a w łokciu dochodzi do fragmentacji wyrostka dziobiastego lub niezrośnięcia wyrostka łokciowego. Niestabilność prowadzi do wtórnej choroby zwyrodnieniowej, której przebieg zależy od genów, tempa wzrostu i masy ciała w okresie dojrzewania.",
   "costBreakdown": [
     {
-      "item": "RTG stawów biodrowych w sedacji (ocena HD)",
+      "item": "RTG bioder i łokci w sedacji (ocena HD i ED)",
       "costPLN": {
-        "min": 300,
-        "max": 700
+        "min": 350,
+        "max": 800
       },
       "basis": "jednorazowo"
     },
     {
-      "item": "Potrójna osteotomia miednicy lub resekcja głowy kości udowej",
+      "item": "Osteotomia miednicy, resekcja głowy kości udowej lub artroskopia łokcia",
       "costPLN": {
         "min": 3000,
         "max": 8000
@@ -54,11 +54,15 @@
     {
       "question": "Endoproteza czy resekcja głowy kości udowej — co zwykle mieści się w polisie?",
       "answer": "Resekcja (3000–8000 zł) mieści się w sumie ubezpieczenia większości wariantów. Endoproteza jednego stawu kosztuje 10 000–18 000 zł i przekracza limity tańszych polis, a część OWU ma osobny, niższy limit na zabiegi ortopedyczne."
+    },
+    {
+      "question": "Czy dysplazja łokci jest traktowana w OWU tak samo jak dysplazja bioder?",
+      "answer": "Zwykle tak: obie są schorzeniami rozwojowymi z tą samą karencją ortopedyczną. Część OWU łączy je w jedno schorzenie z jednym limitem, co przy rasach wymagających operacji łokcia i biodra realnie obniża ochronę o połowę."
     }
   ],
   "seo": {
-    "title": "Dysplazja bioder u psa i kota — koszt leczenia",
-    "description": "Leczenie dysplazji stawów biodrowych w Polsce: od RTG za 300 zł po endoprotezę do 18 000 zł. Rasy narażone i karencje ortopedyczne w OWU."
+    "title": "Dysplazja bioder i łokci — koszt leczenia i polisa",
+    "description": "Dysplazja stawów biodrowych i łokciowych u psa i kota: RTG od 350 zł, operacje do 8000 zł, endoproteza do 18 000 zł. Rasy narażone i karencje w OWU."
   },
   "updatedAt": "2026-11-30"
 }

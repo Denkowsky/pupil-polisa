@@ -6,6 +6,7 @@ export const CONDITION_CATEGORIES = [
   'dermatologia',
   'neurologia',
   'nefrologia',
+  'okulistyka',
   'gastroenterologia',
   'zakazne',
   'inne',

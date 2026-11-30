@@ -53,6 +53,10 @@
     {
       "question": "Czy można ubezpieczyć kota, który przeszedł FIP?",
       "answer": "Zwykle tak, ale z wyłączeniem FIP i jego następstw jako schorzenia istniejącego. Część ubezpieczycieli wymaga też okresu bez objawów lub dokumentacji zakończenia leczenia przed przyjęciem kota do ochrony."
+    },
+    {
+      "question": "Ile trwa leczenie FIP i czy kot może zostać wyleczony?",
+      "answer": "Standardowa terapia przeciwwirusowa trwa 84 dni, a po niej następuje kilkutygodniowa obserwacja. Większość kotów leczonych od początku choroby wraca do zdrowia, choć zdarzają się nawroty wymagające ponownej terapii."
     }
   ],
   "seo": {

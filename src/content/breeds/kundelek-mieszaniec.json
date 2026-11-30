@@ -53,7 +53,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Objęte po karencji ortopedycznej. U średnich i dużych mieszańców to jedna z najczęstszych operacji ortopedycznych."
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. U średnich i dużych mieszańców to jedna z najczęstszych operacji ortopedycznych.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
     }
   ],
   "owuTraps": [

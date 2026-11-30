@@ -32,7 +32,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Objęte po karencji ortopedycznej. Muskularne, skoczne psy często zrywają więzadło także w drugim kolanie, co część OWU traktuje jako schorzenie dwustronne."
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. Muskularne, skoczne psy często zrywają więzadło także w drugim kolanie, co część OWU traktuje jako schorzenie dwustronne.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
     },
     {
       "name": "Ataksja móżdżkowa (NCL)",

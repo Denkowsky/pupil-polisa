@@ -1,0 +1,67 @@
+{
+  "slug": "pnn-przewlekla-choroba-nerek",
+  "name": "Przewlekła choroba nerek (PNN)",
+  "nameAccusative": "przewlekłą chorobę nerek (PNN)",
+  "medicalTerm": "Chronic Kidney Disease (CKD), klasyfikacja IRIS",
+  "species": "both",
+  "category": "nefrologia",
+  "summary": "Nerki stopniowo tracą nefrony, a objawy, takie jak wzmożone pragnienie, chudnięcie i wymioty, pojawiają się dopiero po utracie około dwóch trzecich ich funkcji. Choroby nie da się cofnąć: leczenie dietą, płynoterapią i lekami obniżającymi ciśnienie oraz białkomocz spowalnia jej postęp w kolejnych stadiach IRIS. To najczęstsza choroba przewlekła starszych kotów.",
+  "costBreakdown": [
+    {
+      "item": "Diagnostyka: krew z SDMA, badanie moczu, ciśnienie, USG",
+      "costPLN": {
+        "min": 400,
+        "max": 900
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Hospitalizacja i płynoterapia dożylna przy zaostrzeniu",
+      "costPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Leki: benazepryl lub telmisartan, wiązacze fosforanów",
+      "costPLN": {
+        "min": 100,
+        "max": 250
+      },
+      "basis": "miesiecznie"
+    },
+    {
+      "item": "Kontrole co 3–6 miesięcy",
+      "costPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "basis": "rocznie"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Diagnostyka i pierwsze zaostrzenie bywają refundowane jako zachorowanie po karencji, ale po rozpoznaniu PNN leczenie przechodzi do kategorii chorób przewlekłych.",
+    "keyOwuRisk": "Podwyższona kreatynina lub SDMA w badaniu sprzed umowy oznacza schorzenie istniejące. Dieta nerkowa, będąca podstawą leczenia, jest zawsze wyłączona jako żywienie, a starsze zwierzęta bywają nieodnawiane."
+  },
+  "faq": [
+    {
+      "question": "Czy badanie SDMA przed zakupem polisy dla starszego kota ma sens?",
+      "answer": "Zdrowotnie tak, bo wykrywa chorobę nerek wcześniej niż kreatynina. Ubezpieczeniowo to ryzyko: podwyższony wynik w dokumentacji przed umową wyłączy nefrologię. Wynik prawidłowy niczego nie zmienia w warunkach polisy."
+    },
+    {
+      "question": "Ile kosztuje rocznie leczenie przewlekłej choroby nerek u kota?",
+      "answer": "W stabilnym stadium 2000–4500 zł rocznie: leki, kontrole i dieta. Każde zaostrzenie z hospitalizacją to dodatkowe 1500–4000 zł. Dieta nerkowa, często 1500 zł rocznie, nie jest refundowana w żadnej polisie."
+    },
+    {
+      "question": "Czy pies też choruje na przewlekłą chorobę nerek?",
+      "answer": "Tak, choć rzadziej niż kot. U psów PNN częściej wynika z chorób kłębuszków nerkowych z białkomoczem, a u młodych psów z wrodzonych wad nerek. Zasady ubezpieczenia są te same: leczenie przewlekłe i dieta są najczęściej wyłączane."
+    }
+  ],
+  "seo": {
+    "title": "Przewlekła choroba nerek u kota — koszt leczenia",
+    "description": "PNN u kota i psa: diagnostyka do 900 zł, hospitalizacja do 4000 zł, leki co miesiąc. Rasy narażone i wyłączenia diety oraz chorób przewlekłych w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

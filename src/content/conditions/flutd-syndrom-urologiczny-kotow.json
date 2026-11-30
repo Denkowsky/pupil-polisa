@@ -1,0 +1,68 @@
+{
+  "slug": "flutd-syndrom-urologiczny-kotow",
+  "name": "Syndrom urologiczny kotów (FLUTD)",
+  "nameAccusative": "syndrom urologiczny kotów (FLUTD) i kamicę moczową",
+  "medicalTerm": "Feline Lower Urinary Tract Disease: idiopatyczne zapalenie pęcherza, kamica, czopy cewkowe",
+  "species": "cat",
+  "category": "nefrologia",
+  "summary": "FLUTD obejmuje choroby dolnych dróg moczowych kota: najczęściej idiopatyczne zapalenie pęcherza związane ze stresem, kamicę struwitową lub szczawianową i czopy blokujące cewkę. U kocurów zatkanie cewki moczowej w ciągu 24–48 godzin prowadzi do hiperkaliemii i ostrej niewydolności nerek. Nawroty są częste, dlatego leczenie obejmuje też zmianę diety i środowiska.",
+  "costBreakdown": [
+    {
+      "item": "Badanie moczu, posiew, USG pęcherza",
+      "costPLN": {
+        "min": 300,
+        "max": 700
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Udrożnienie cewki w znieczuleniu, cewnik, hospitalizacja",
+      "costPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Cystotomia z analizą kamieni",
+      "costPLN": {
+        "min": 2000,
+        "max": 4000
+      },
+      "basis": "jednorazowo",
+      "alternative": true
+    },
+    {
+      "item": "Uretrostomia przy nawrotach niedrożności",
+      "costPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": true,
+    "typicalWaitingPeriodNote": "Nagłe zatkanie cewki i kamica są objęte jako zachorowanie po karencji dla chorób (14–30 dni). Dieta urologiczna jest wyłączona niezależnie od zaleceń lekarza.",
+    "keyOwuRisk": "Po drugim lub trzecim epizodzie ubezpieczyciel może uznać FLUTD za chorobę przewlekłą i wyłączyć ją przy odnowieniu, zanim dojdzie do najdroższego zabiegu, czyli uretrostomii."
+  },
+  "faq": [
+    {
+      "question": "Dlaczego kocur z problemem z oddawaniem moczu wymaga pilnej wizyty?",
+      "answer": "Zatkana cewka w ciągu 1–2 dni powoduje wzrost potasu we krwi i ostrą niewydolność nerek. Kot, który bezskutecznie próbuje oddać mocz w kuwecie, wymaga pomocy tego samego dnia. Koszt udrożnienia z hospitalizacją to 1500–4500 zł."
+    },
+    {
+      "question": "Czy uretrostomia u kota jest refundowana z polisy?",
+      "answer": "Tak, jeśli FLUTD nie został wcześniej wyłączony jako choroba przewlekła. Zabieg kosztuje 3000–6000 zł i wykonuje się go zwykle po kilku nawrotach niedrożności — właśnie wtedy, gdy ubezpieczyciel może zmienić warunki przy odnowieniu."
+    },
+    {
+      "question": "Czy stres może wywołać zapalenie pęcherza u kota?",
+      "answer": "Tak. Idiopatyczne zapalenie pęcherza, najczęstsza postać FLUTD, wiąże się ze stresem: przeprowadzką, nowym zwierzęciem, brakiem dostępu do czystej kuwety. Leczenie obejmuje leki przeciwbólowe i zmiany środowiska, a nie tylko dietę."
+    }
+  ],
+  "seo": {
+    "title": "FLUTD i kamica u kota — koszt leczenia i polisa",
+    "description": "Syndrom urologiczny kotów: udrożnienie cewki 1500–4500 zł, cystotomia do 4000 zł, uretrostomia do 6000 zł. Rasy narażone i nawroty w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

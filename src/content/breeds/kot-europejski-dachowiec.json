@@ -20,7 +20,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Najczęstsza choroba kotów po 10. roku życia. Diagnostyka bywa refundowana, a dożywotnie leczenie ogranicza limit na leki; dieta nerkowa jest zawsze wyłączona."
+      "waitingPeriodNote": "Najczęstsza choroba kotów po 10. roku życia. Diagnostyka bywa refundowana, a dożywotnie leczenie ogranicza limit na leki; dieta nerkowa jest zawsze wyłączona.",
+      "conditionSlug": "pnn-przewlekla-choroba-nerek"
     },
     {
       "name": "Niedrożność cewki moczowej (FLUTD)",
@@ -31,7 +32,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Nagły stan, zwłaszcza u wykastrowanych kocurów. Objęty po karencji dla chorób, ale nawroty bywają kwalifikowane jako schorzenie przewlekłe."
+      "waitingPeriodNote": "Nagły stan, zwłaszcza u wykastrowanych kocurów. Objęty po karencji dla chorób, ale nawroty bywają kwalifikowane jako schorzenie przewlekłe.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
     },
     {
       "name": "Cukrzyca kotów",

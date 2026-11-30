@@ -4,7 +4,7 @@ import { ArrowRight } from '@lucide/astro';
 import PetArtwork from '@/components/icons/PetArtwork.astro';
 import RiskMeter from '@/components/RiskMeter.astro';
 import { maxTreatmentCost } from '@/lib/breeds';
-import { formatPLN, RISK_LABELS } from '@/lib/format';
+import { formatPLN, formatPLNRange, RISK_LABELS } from '@/lib/format';
 import { breedPath } from '@/lib/species';
 
 interface Props {
@@ -12,8 +12,10 @@ interface Props {
   /** Etykieta wyróżnienia nad kartą, np. „Najwyższe ryzyko w zestawieniu”. */
   highlight?: string | undefined;
   headingLevel?: 'h2' | 'h3';
+  /** Na stronie choroby: koszt leczenia tej choroby u danej rasy zamiast maksymalnego kosztu rasy. */
+  focus?: { label: string; range: { min: number; max: number }; annual: boolean } | undefined;
 }
-const { breed, highlight, headingLevel = 'h3' } = Astro.props;
+const { breed, highlight, headingLevel = 'h3', focus } = Astro.props;
 const d = breed.data;
 const max = maxTreatmentCost(breed);
 const Heading = headingLevel;
@@ -56,10 +58,22 @@ const href = breedPath(d.species, d.slug);
       <dt class="text-[11px] font-bold tracking-wide text-muted uppercase">Ryzyko</dt>
       <dd class="mt-1"><RiskMeter score={d.riskScore} compact /></dd>
     </div>
-    <div>
-      <dt class="text-[11px] font-bold tracking-wide text-muted uppercase">Max koszt leczenia</dt>
-      <dd class="num mt-0.5 font-black text-ink">{formatPLN(max.value)}</dd>
-    </div>
+    {
+      focus ? (
+        <div>
+          <dt class="text-[11px] font-bold tracking-wide text-muted uppercase">{focus.label}</dt>
+          <dd class="num mt-0.5 font-black text-ink">
+            {formatPLNRange(focus.range)}
+            {focus.annual && <span class="text-[11px] font-bold text-muted">/rok</span>}
+          </dd>
+        </div>
+      ) : (
+        <div>
+          <dt class="text-[11px] font-bold tracking-wide text-muted uppercase">Max koszt leczenia</dt>
+          <dd class="num mt-0.5 font-black text-ink">{formatPLN(max.value)}</dd>
+        </div>
+      )
+    }
   </dl>
 
   <p class="mt-auto flex items-center justify-between border-t border-rule pt-3 text-[14px] font-bold text-brand">

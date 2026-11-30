@@ -219,7 +219,7 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
       <p class="eyebrow text-center">Przeczytaj przed zakupem</p>
       <h2 id="pokrywa-h" class="section-title mt-2 text-center">Czy ubezpieczenie pokrywa {d.nameAccusative}?</h2>
       <div class="mt-8 grid gap-4 md:grid-cols-2">
-        <div class="card p-6">
+        <div class:list={['card border-t-4 p-6', cov.usuallyCovered ? 'border-t-brand' : 'border-t-amber']}>
           <span class:list={['inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)]', cov.usuallyCovered ? 'bg-tint text-brand' : 'bg-amber-tint text-amber']} aria-hidden="true">
             {cov.usuallyCovered ? <Check class="size-5" /> : <ShieldAlert class="size-5" />}
           </span>
@@ -228,7 +228,7 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
           </h3>
           <p class="mt-2 text-[14px] leading-relaxed text-soft">{cov.typicalWaitingPeriodNote}</p>
         </div>
-        <div class="card p-6">
+        <div class="card border-t-4 border-t-amber bg-amber-soft/60 p-6">
           <span class="icon-tile-warn" aria-hidden="true">
             <TriangleAlert class="size-5" />
           </span>
@@ -264,11 +264,17 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
             Rasy z naszej bazy, u których ta choroba należy do najczęstszych i najdroższych problemów zdrowotnych.
           </p>
           <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {affected.map((b) => (
-              <li class="min-w-0">
-                <BreedCard breed={b} />
-              </li>
-            ))}
+            {affected.map((b) => {
+              const own = b.data.commonConditions.find((c) => c.conditionSlug === d.slug);
+              return (
+                <li class="min-w-0">
+                  <BreedCard
+                    breed={b}
+                    focus={own ? { label: 'Leczenie u tej rasy', range: own.avgTreatmentCostPLN, annual: own.costBasis === 'annual' } : undefined}
+                  />
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

@@ -209,7 +209,8 @@ const conditions = defineCollection({
       /** Najczęstsza podstawa odmowy wypłaty w OWU. */
       keyOwuRisk: z.string().min(40).max(400),
     }),
-    faq: z.array(faqItem).min(2).max(3),
+    /** Dokładnie 3 pytania pod FAQPage. */
+    faq: z.array(faqItem).length(3),
     seo: z
       .object({
         title: z.string().max(65).optional(),

@@ -143,6 +143,10 @@ test('opisy i zapisy OWU chorób są unikalne', () => {
   }
 });
 
+test('każda choroba ma dokładnie 3 pytania FAQ (FAQPage)', () => {
+  for (const { data } of conditions) assert.equal(data.faq.length, 3, `Choroba "${data.slug}" ma ${data.faq.length} pytań FAQ`);
+});
+
 test('brak emoji w plikach chorób', () => {
   const emoji = /\p{Extended_Pictographic}/u;
   for (const { file } of conditions) {

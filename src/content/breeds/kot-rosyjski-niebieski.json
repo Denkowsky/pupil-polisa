@@ -20,7 +20,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Kastrowane koty rosyjskie o niskiej aktywności są narażone na kamicę. Zabieg jest objęty po karencji, dieta zapobiegająca nawrotom — nie."
+      "waitingPeriodNote": "Kastrowane koty rosyjskie o niskiej aktywności są narażone na kamicę. Zabieg jest objęty po karencji, dieta zapobiegająca nawrotom — nie.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
     },
     {
       "name": "Przewlekła niewydolność nerek",
@@ -31,7 +32,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Przy długości życia do 20 lat większość kotów rosyjskich dożywa wieku, w którym PNN jest częsta. O ochronie decydują warunki odnowienia polisy u kotów seniorów."
+      "waitingPeriodNote": "Przy długości życia do 20 lat większość kotów rosyjskich dożywa wieku, w którym PNN jest częsta. O ochronie decydują warunki odnowienia polisy u kotów seniorów.",
+      "conditionSlug": "pnn-przewlekla-choroba-nerek"
     },
     {
       "name": "Cukrzyca u kastratów z nadwagą",

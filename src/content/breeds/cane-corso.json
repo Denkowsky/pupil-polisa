@@ -55,7 +55,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Objęte po karencji ortopedycznej. U psa ważącego 50 kg koszt implantu i hospitalizacji jest wyższy niż u labradora."
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. U psa ważącego 50 kg koszt implantu i hospitalizacji jest wyższy niż u labradora.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
     }
   ],
   "owuTraps": [
