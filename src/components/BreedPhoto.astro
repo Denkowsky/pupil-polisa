@@ -1,0 +1,55 @@
+---
+/**
+ * Zdjęcie rasy z astro:assets (WebP, kilka szerokości, wymiary znane w buildzie, więc CLS = 0).
+ * Gdy pliku nie ma, pokazuje portret SVG gatunku na tonowanym tle w tych samych proporcjach.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import PetArtwork from '@/components/icons/PetArtwork.astro';
+import { breedPhoto } from '@/lib/breedPhotos';
+
+interface Props {
+  breed: CollectionEntry<'breeds'>;
+  /** Proporcje kadru jako klasa Tailwind, np. "aspect-[16/10]". */
+  aspect?: string;
+  widths: number[];
+  sizes: string;
+  /** Zdjęcie nad zgięciem (hero): ładowane od razu z wysokim priorytetem. */
+  priority?: boolean;
+  class?: string;
+}
+const { breed, aspect = 'aspect-[16/10]', widths, sizes, priority = false, class: className } = Astro.props;
+const d = breed.data;
+const img = breedPhoto(d.slug);
+const position = d.photo?.objectPosition ?? 'center';
+const alt = d.photo?.alt ?? `${d.name} — zdjęcie rasy`;
+---
+
+<div class:list={['relative overflow-hidden bg-paper', aspect, className]}>
+  {
+    img ? (
+      <Image
+        src={img}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        format="webp"
+        quality={78}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding={priority ? 'sync' : 'async'}
+        class="absolute inset-0 size-full object-cover"
+        style={`object-position:${position}`}
+      />
+    ) : (
+      <div
+        class:list={['absolute inset-0 flex items-center justify-center', d.species === 'dog' ? 'bg-tint' : 'bg-amber-soft']}
+        role="img"
+        aria-label={alt}
+      >
+        <PetArtwork variant="portrait" species={d.species} class="h-3/4 max-h-40 w-auto" />
+      </div>
+    )
+  }
+  <slot />
+</div>

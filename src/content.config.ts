@@ -77,6 +77,21 @@ const breeds = defineCollection({
     /** Inne nazwy i potoczne określenia rasy — używane przez wyszukiwarkę, nie są renderowane. */
     searchAliases: z.array(z.string().min(2)).max(10).default([]),
     faq: z.array(faqItem).min(3).max(4),
+    /**
+     * Zdjęcie rasy (plik src/assets/breeds/[slug].jpg, pobierany skryptem scripts/fetch-breed-photos.mjs).
+     * Metadane licencji pozwalają wyświetlić wymagany podpis autora (CC BY / CC BY-SA).
+     */
+    photo: z
+      .object({
+        alt: z.string().min(10).max(140),
+        credit: z.string().min(2).max(120),
+        license: z.string().min(2).max(40),
+        licenseUrl: z.url().optional(),
+        sourceUrl: z.url(),
+        /** Wartość CSS object-position, np. "center 30%", żeby kadr nie ucinał głowy. */
+        objectPosition: z.string().regex(/^(center|top|bottom|left|right|\d{1,3}%)( (center|top|bottom|\d{1,3}%))?$/).default('center'),
+      })
+      .optional(),
     /** Opcjonalne nadpisanie automatycznie generowanych meta tagów. */
     seo: z
       .object({

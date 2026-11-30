@@ -3,6 +3,8 @@
 @import '@fontsource/lato/700.css';
 @import '@fontsource/lato/900.css';
 @import '@fontsource/merriweather/900.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
 
 /*
  * Warm Editorial Insurtech: ciepłe tło alabastrowe, piaskowe sekcje, antracytowy tekst (stone),
@@ -12,6 +14,7 @@
 @theme {
   --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Tekst */
   --color-ink: #1c1917; /* stone-900: nagłówki, kwoty */
@@ -64,8 +67,10 @@
     letter-spacing: -0.01em;
   }
 
-  /* Kwoty i parametry: pogrubione Lato z cyframi tabelarycznymi, jak w kartach ofert JasnyPortfel. */
+  /* Kwoty i parametry: JetBrains Mono z cyframi tabelarycznymi — kwoty w PLN wyrównują się w kolumnach. */
   .num {
+    font-family: var(--font-mono);
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums lining-nums;
     font-feature-settings: 'tnum' 1, 'lnum' 1;
   }

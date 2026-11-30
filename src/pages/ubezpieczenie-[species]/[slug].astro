@@ -6,6 +6,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import RiskMeter from '@/components/RiskMeter.astro';
 import SizeBadge from '@/components/SizeBadge.astro';
+import BreedPhoto from '@/components/BreedPhoto.astro';
+import PhotoCredit from '@/components/PhotoCredit.astro';
 import ConditionsTable from '@/components/ConditionsTable.astro';
 import OwuTraps from '@/components/OwuTraps.astro';
 import FaqSection from '@/components/FaqSection.astro';
@@ -183,6 +185,18 @@ const metrics = [
         </div>
       </div>
 
+      <div class="order-first space-y-4 lg:order-none">
+      <figure class="card overflow-hidden p-2">
+        <BreedPhoto
+          breed={breed}
+          aspect="aspect-[4/3]"
+          widths={[480, 720, 960, 1280]}
+          sizes="(min-width: 1024px) 560px, 92vw"
+          priority
+          class="rounded-[calc(var(--radius-card)-6px)]"
+        />
+        {d.photo && <PhotoCredit photo={d.photo} class="px-2 pt-2 pb-1" />}
+      </figure>
       <aside aria-labelledby="top-choroby" class="card p-5 shadow-[var(--shadow-float)] sm:p-6">
         <h2 id="top-choroby" class="font-sans text-[12px] font-bold tracking-[0.1em] text-soft uppercase">
           3 najdroższe choroby typowe dla rasy
@@ -225,6 +239,7 @@ const metrics = [
           Ryzyko {RISK_LABELS[d.riskScore]?.toLowerCase()} · szczegóły i karencje niżej
         </p>
       </aside>
+      </div>
     </div>
   </section>
 

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { ArrowRight } from '@lucide/astro';
-import PetArtwork from '@/components/icons/PetArtwork.astro';
+import BreedPhoto from '@/components/BreedPhoto.astro';
 import RiskMeter from '@/components/RiskMeter.astro';
 import { maxTreatmentCost } from '@/lib/breeds';
 import { formatPLN, formatPLNRange, RISK_LABELS } from '@/lib/format';
@@ -24,26 +24,34 @@ const href = breedPath(d.species, d.slug);
 
 <article
   class:list={[
-    'card relative flex h-full flex-col p-5 transition-shadow hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none',
+    'card relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none',
     highlight && 'border-2 border-brand',
   ]}
   data-species={d.species}
 >
-  <div class="flex min-h-7 flex-wrap items-center gap-1.5">
-    {highlight && <span class="pill-highlight">{highlight}</span>}
-    <span class={d.riskScore >= 4 ? 'pill-warn' : 'pill-neutral'}>Ryzyko {RISK_LABELS[d.riskScore]?.toLowerCase()}</span>
-  </div>
-
-  <div class="mt-3 flex items-center gap-3">
-    <span class="icon-tile shrink-0" aria-hidden="true"><PetArtwork variant={d.species} class="size-6" /></span>
-    <div class="min-w-0">
-      <Heading class="text-[17px] leading-snug font-bold text-ink">
-        <a href={href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] hover:text-brand">
-          {d.name}
-        </a>
-      </Heading>
-      <p class="text-[13px] text-muted">{d.species === 'dog' ? 'Pies' : 'Kot'} · życie {d.avgLifespan}</p>
+  <BreedPhoto
+    breed={breed}
+    aspect="aspect-[16/10]"
+    widths={[360, 560, 760]}
+    sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
+    class="m-2 mb-0 rounded-[calc(var(--radius-card)-6px)]"
+  >
+    <div class="absolute inset-x-2.5 top-2.5 flex flex-wrap items-start justify-between gap-1.5">
+      {highlight ? <span class="pill-highlight shadow-sm">{highlight}</span> : <span />}
+      <span class:list={[d.riskScore >= 4 ? 'pill-warn' : 'pill-neutral', 'shadow-sm']}>
+        Ryzyko {RISK_LABELS[d.riskScore]?.toLowerCase()}
+      </span>
     </div>
+  </BreedPhoto>
+
+  <div class="flex flex-1 flex-col px-5 pt-4 pb-5">
+  <div class="min-w-0">
+    <Heading class="text-[17px] leading-snug font-bold text-ink">
+      <a href={href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] hover:text-brand">
+        {d.name}
+      </a>
+    </Heading>
+    <p class="text-[13px] text-muted">{d.species === 'dog' ? 'Pies' : 'Kot'} · życie {d.avgLifespan}</p>
   </div>
 
   <div class="mt-4 flex flex-wrap items-end justify-between gap-x-3 gap-y-1 rounded-[var(--radius-panel)] bg-tint px-4 py-3">
@@ -80,4 +88,5 @@ const href = breedPath(d.species, d.slug);
     <span class="mt-3">Porównaj polisy</span>
     <ArrowRight class="mt-3 size-4" aria-hidden="true" />
   </p>
+  </div>
 </article>

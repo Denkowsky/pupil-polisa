@@ -1,0 +1,32 @@
+---
+/** Podpis zdjęcia: autor, licencja i źródło (wymagane przez CC BY / CC BY-SA, przy CC0 i PD pokazywane dla przejrzystości). */
+import type { CollectionEntry } from 'astro:content';
+import { requiresAttribution } from '@/lib/breedPhotos';
+
+interface Props {
+  photo: NonNullable<CollectionEntry<'breeds'>['data']['photo']>;
+  class?: string;
+}
+const { photo, class: className } = Astro.props;
+const attribution = requiresAttribution(photo.license);
+---
+
+<figcaption class:list={['text-[11px] leading-snug text-muted', className]}>
+  Fot. {photo.credit}
+  {' · '}
+  {
+    photo.licenseUrl ? (
+      <a href={photo.licenseUrl} rel="license noopener" target="_blank" class="underline-offset-2 hover:text-ink hover:underline">
+        {photo.license}
+        <span class="sr-only"> (otwiera się w nowej karcie)</span>
+      </a>
+    ) : (
+      <span>{photo.license}</span>
+    )
+  }
+  {' · '}
+  <a href={photo.sourceUrl} rel="noopener" target="_blank" class="underline-offset-2 hover:text-ink hover:underline">
+    Wikimedia Commons<span class="sr-only"> (otwiera się w nowej karcie)</span>
+  </a>
+  {attribution && <span class="sr-only">. Licencja wymaga podania autora.</span>}
+</figcaption>
