@@ -1,0 +1,265 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowRight, Check, Clock, Scale, ShieldCheck, Stethoscope, TriangleAlert } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import InsurerCta from '@/components/InsurerCta.astro';
+import PendingBanner from '@/components/PendingBanner.astro';
+import { conditionPath } from '@/lib/conditions';
+import { formatPLN } from '@/lib/format';
+import {
+  COMPARISONS_HUB_PATH,
+  LIABILITY_TEXT,
+  PRODUCT_TYPE_LABELS,
+  RANKING_CRITERIA,
+  RANKING_OG_PATH,
+  RANKING_PATH,
+  allPairs,
+  comparisonPath,
+  deductibleText,
+  insurerPath,
+  maxEntryAge,
+  premiumFrom,
+  rankInsurers,
+  speciesText,
+} from '@/lib/insurers';
+import { breadcrumbNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+
+const insurers = await getCollection('insurers');
+const ranked = rankInsurers(insurers);
+const insurance = ranked.filter((i) => i.data.productType === 'insurance');
+const subscriptions = ranked.filter((i) => i.data.productType === 'vet-subscription');
+const pairs = allPairs(insurers);
+const year = new Date().getFullYear();
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Ranking ubezpieczeń', path: RANKING_PATH },
+];
+const site = Astro.site!;
+
+const title = `Ranking ubezpieczeń zdrowotnych dla psa i kota ${year}`;
+const description = `${insurers.length} ofert ubezpieczenia psa i kota w jednym zestawieniu: suma ubezpieczenia, udział własny, karencje, choroby przewlekłe. Polisy i abonamenty weterynaryjne osobno.`;
+
+const itemNode = (i: (typeof ranked)[number], position: number) => ({
+  '@type': 'ListItem',
+  position,
+  url: new URL(insurerPath(i.data.slug), site).href,
+  item: {
+    '@type': 'FinancialProduct',
+    name: i.data.productName,
+    category: PRODUCT_TYPE_LABELS[i.data.productType],
+    provider: { '@type': 'Organization', name: i.data.insurerName },
+    url: new URL(insurerPath(i.data.slug), site).href,
+  },
+});
+
+const jsonLd: JsonLdNode[] = [
+  breadcrumbNode(crumbs, site),
+  {
+    '@type': 'ItemList',
+    '@id': `${new URL(RANKING_PATH, site).href}#ubezpieczenia`,
+    name: 'Ranking ubezpieczeń kosztów leczenia psa i kota',
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: insurance.length,
+    itemListElement: insurance.map((i, idx) => itemNode(i, idx + 1)),
+  },
+  {
+    '@type': 'ItemList',
+    '@id': `${new URL(RANKING_PATH, site).href}#abonamenty`,
+    name: 'Abonamenty i pakiety weterynaryjne dla psa i kota',
+    numberOfItems: subscriptions.length,
+    itemListElement: subscriptions.map((i, idx) => itemNode(i, idx + 1)),
+  },
+];
+
+const sections = [
+  {
+    id: 'ubezpieczenia',
+    title: 'Pełne ubezpieczenia zdrowotne',
+    lead: 'Zwracają koszty leczenia i operacji do limitu sumy ubezpieczenia. Chronią przed dużym, nagłym rachunkiem: operacją, hospitalizacją, diagnostyką obrazową.',
+    items: insurance,
+  },
+  {
+    id: 'abonamenty',
+    title: 'Abonamenty i pakiety weterynaryjne',
+    lead: 'Stała miesięczna opłata za wizyty i profilaktykę w placówkach partnerskich, z dodaną częścią ubezpieczeniową. Inny produkt niż polisa: porównuj je osobno.',
+    items: subscriptions,
+  },
+];
+
+const steps = [
+  {
+    icon: ShieldCheck,
+    title: 'Limit sumy ubezpieczenia',
+    text: 'Operacja kręgosłupa, endoproteza biodra czy leczenie skrętu żołądka kosztują w Polsce 7 000–18 000 zł. Sprawdź, czy suma odnawia się co roku i czy każda wypłata jej nie pomniejsza.',
+    link: { href: conditionPath('dysplazja-stawow-biodrowych'), label: 'Ile kosztuje leczenie dysplazji' },
+  },
+  {
+    icon: Clock,
+    title: 'Karencja ortopedyczna',
+    text: 'Poza karencją na choroby wiele OWU ma osobną, dłuższą karencję na schorzenia stawów i więzadeł, np. 60 dni. U ras dużych i ras z problemem rzepki to najważniejszy zapis w umowie.',
+    link: { href: conditionPath('zerwanie-wiezadla-krzyzowego-ccl'), label: 'Zerwanie więzadła krzyżowego' },
+  },
+  {
+    icon: Stethoscope,
+    title: 'Choroby przewlekłe i wady wrodzone',
+    text: 'Atopia, choroby serca i nerek trwają latami, a wady wrodzone (dysplazja, BOAS) są często wyłączone. Szukaj zapisu o ochronie chorób przewlekłych i limitu na leki, a nie tylko składki.',
+    link: { href: conditionPath('azs-atopowe-zapalenie-skory'), label: 'Atopowe zapalenie skóry' },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage={RANKING_OG_PATH} ogImageAlt={`Ranking ${insurers.length} ofert ubezpieczenia psa i kota`} jsonLd={jsonLd}>
+  <section aria-labelledby="hero-h" class="container-page pt-6 pb-10 sm:pb-12">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mx-auto mt-6 max-w-3xl text-center">
+      <p class="eyebrow">Ranking {year}</p>
+      <h1 id="hero-h" class="mt-2 text-[2rem] leading-[1.15] text-balance sm:text-[2.6rem]">Ranking ubezpieczeń zdrowotnych dla psa i kota</h1>
+      <p class="mt-4 text-[16px] text-soft">
+        Wszystkie {insurers.length} oferty z naszej bazy w jednym miejscu, rozpisane na parametry z kart produktów i OWU. Polisy kosztów
+        leczenia i abonamenty weterynaryjne zestawiamy osobno, bo działają inaczej.
+      </p>
+    </div>
+    <div class="mx-auto mt-6 max-w-3xl rounded-[var(--radius-tile)] border border-rule bg-white p-4 text-[14px] text-soft">
+      <p>
+        <strong class="text-ink">Jak ustalamy kolejność:</strong>
+        {RANKING_CRITERIA.join(', potem ')}. Prowizja partnerska nie wpływa na miejsce w rankingu.
+        <a href="/metodologia/#niezaleznosc" class="link">Zasady</a>
+      </p>
+    </div>
+    <nav aria-label="Sekcje rankingu" class="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2">
+      {sections.map((s) => <a href={`#${s.id}`} class="pill-neutral hover:text-brand">{s.title} ({s.items.length})</a>)}
+      <a href="#jak-wybrac" class="pill-neutral hover:text-brand">Jak wybrać w 3 krokach</a>
+    </nav>
+  </section>
+
+  {
+    sections.map((s, si) => (
+      <section id={s.id} aria-labelledby={`${s.id}-h`} class:list={['scroll-mt-20 py-12 sm:py-14', si === 0 ? 'border-t-2 border-brand bg-paper' : '']}>
+        <div class="container-page max-w-5xl">
+          <h2 id={`${s.id}-h`} class="section-title text-center">{s.title}</h2>
+          <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] text-soft">{s.lead}</p>
+          <PendingBanner items={s.items.map((i) => ({ productName: i.data.productName, pendingFields: i.data.verification.pendingFields }))} class="mt-6" />
+          <ol class="mt-6 space-y-4">
+            {s.items.map(({ data: d }, idx) => {
+              const premium = premiumFrom(d);
+              const age = maxEntryAge(d);
+              const metrics = [
+                { label: 'Składka od', value: premium !== undefined ? `${formatPLN(premium)}/mies.` : 'brak danych' },
+                { label: 'Suma do', value: formatPLN(d.sumInsuredPLN.max) },
+                { label: 'Udział własny', value: deductibleText(d.deductible) },
+                { label: 'Karencja: choroby', value: d.waitingPeriodDays.illness === 0 ? 'brak' : `${d.waitingPeriodDays.illness} dni` },
+                { label: 'Wiek przyjęcia', value: age !== undefined ? `do ${age} lat` : 'brak danych' },
+                { label: 'OC opiekuna', value: LIABILITY_TEXT[d.thirdPartyLiability] },
+              ];
+              return (
+                <li class="card overflow-hidden">
+                  <article aria-labelledby={`r-${d.slug}`} class="grid gap-5 p-5 sm:p-6 lg:grid-cols-[1fr_260px] lg:gap-8">
+                    <div class="min-w-0">
+                      <div class="flex items-start gap-4">
+                        <span class="num flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-[18px] font-bold text-white" aria-label={`Miejsce ${idx + 1}`}>
+                          {idx + 1}
+                        </span>
+                        <div class="min-w-0">
+                          <h3 id={`r-${d.slug}`} class="text-[20px] font-black text-ink">
+                            <a href={insurerPath(d.slug)} class="hover:text-brand">{d.productName}</a>
+                          </h3>
+                          <p class="text-[13px] text-muted">
+                            {d.insurerName} · {speciesText(d.species)}
+                          </p>
+                        </div>
+                      </div>
+                      <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {metrics.map((m) => (
+                          <div class="flex flex-col-reverse rounded-[var(--radius-tile)] bg-tint px-3 py-2">
+                            <dd class:list={['text-[14px] font-bold text-ink', /\d/.test(m.value) && 'num']}>{m.value}</dd>
+                            <dt class="text-[11px] font-bold tracking-wide text-soft uppercase">{m.label}</dt>
+                          </div>
+                        ))}
+                      </dl>
+                      <div class="mt-4 grid gap-3 text-[14px] sm:grid-cols-2">
+                        <p class="flex gap-2 text-ink">
+                          <Check class="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+                          <span><span class="sr-only">Zaleta: </span>{d.pros[0]}</span>
+                        </p>
+                        <p class="flex gap-2 text-ink">
+                          <TriangleAlert class="mt-0.5 size-4 shrink-0 text-amber" aria-hidden="true" />
+                          <span><span class="sr-only">Haczyk: </span>{d.cons[0]}</span>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex flex-col justify-between gap-4 rounded-[var(--radius-tile)] bg-canvas p-4">
+                      <p class="text-[14px] leading-relaxed text-soft">
+                        <strong class="block text-[12px] tracking-wide text-ink uppercase">Dla kogo</strong>
+                        {d.bestFor}
+                      </p>
+                      <div>
+                        <InsurerCta href={d.affiliateUrl} productName={d.productName} note={false} />
+                        <a href={insurerPath(d.slug)} class="mt-3 flex items-center justify-center gap-1 text-[14px] font-bold text-brand hover:underline">
+                          Analiza OWU <ArrowRight class="size-4" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    ))
+  }
+
+  <p class="container-page max-w-5xl pb-2 text-center text-[12px] text-muted">
+    Przyciski „Sprawdź ofertę” to linki partnerskie: możemy otrzymać prowizję. Nie zmienia to ceny ani kolejności w rankingu.
+  </p>
+
+  <section id="jak-wybrac" aria-labelledby="jak-wybrac-h" class="scroll-mt-20 bg-paper py-14 sm:py-16">
+    <div class="container-page max-w-5xl">
+      <p class="eyebrow text-center">Przewodnik</p>
+      <h2 id="jak-wybrac-h" class="section-title mt-2 text-center">Jak wybrać ubezpieczenie w 3 krokach</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] text-soft">Trzy zapisy OWU, które najczęściej decydują o tym, czy polisa realnie zapłaci.</p>
+      <ol class="mt-8 grid gap-4 md:grid-cols-3">
+        {
+          steps.map((st, i) => (
+            <li class="card flex flex-col p-6">
+              <div class="flex items-center gap-3">
+                <span class="icon-tile size-10" aria-hidden="true"><st.icon class="size-5" /></span>
+                <span class="num text-[13px] font-bold text-muted">Krok {i + 1}</span>
+              </div>
+              <h3 class="mt-4 text-[17px] font-black text-ink">{st.title}</h3>
+              <p class="mt-2 flex-1 text-[14px] leading-relaxed text-soft">{st.text}</p>
+              <a href={st.link.href} class="mt-4 inline-flex items-center gap-1 text-[14px] font-bold text-brand hover:underline">
+                {st.link.label} <ArrowRight class="size-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="porownania-h" class="py-14 sm:py-16">
+    <div class="container-page max-w-5xl">
+      <h2 id="porownania-h" class="section-title text-center">Porównania 1:1</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] text-soft">Wahasz się między dwiema ofertami? Zobacz je parametr po parametrze.</p>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          pairs.map(([a, b]) => (
+            <li>
+              <a href={comparisonPath(a.data.slug, b.data.slug)} class="card flex items-center justify-between gap-4 p-4 font-bold text-ink transition-colors hover:border-brand hover:text-brand">
+                <span class="flex items-center gap-3">
+                  <span class="icon-tile size-9 shrink-0" aria-hidden="true"><Scale class="size-4" /></span>
+                  {a.data.productName} vs {b.data.productName}
+                </span>
+                <ArrowRight class="size-4 shrink-0" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-center"><a href={COMPARISONS_HUB_PATH} class="link">Wszystkie porównania</a></p>
+    </div>
+  </section>
+</BaseLayout>

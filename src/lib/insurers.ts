@@ -222,3 +222,33 @@ export function comparisonFaq(A: D, B: D): { question: string; answer: string }[
     },
   ];
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Ranking                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export const RANKING_PATH = '/ranking/';
+export const RANKING_OG_PATH = '/og/ranking.png';
+
+/** Kryteria kolejności rankingu — publikowane na stronie /ranking/ i w metodologii. */
+export const RANKING_CRITERIA = [
+  'najwyższa maksymalna suma ubezpieczenia',
+  'ochrona chorób przewlekłych',
+  'ochrona wad wrodzonych',
+  'krótsza karencja na choroby',
+] as const;
+
+/**
+ * Deterministyczna kolejność wyłącznie z parametrów OWU (bez prowizji i bez ręcznych punktów):
+ * suma ubezpieczenia ↓, choroby przewlekłe, wady wrodzone, karencja na choroby ↑, nazwa A–Z.
+ */
+export function rankInsurers<T extends { data: D }>(items: T[]): T[] {
+  return [...items].sort(
+    (x, y) =>
+      y.data.sumInsuredPLN.max - x.data.sumInsuredPLN.max ||
+      Number(y.data.coversChronicConditions) - Number(x.data.coversChronicConditions) ||
+      Number(y.data.coversCongenitalConditions) - Number(x.data.coversCongenitalConditions) ||
+      x.data.waitingPeriodDays.illness - y.data.waitingPeriodDays.illness ||
+      x.data.productName.localeCompare(y.data.productName, 'pl'),
+  );
+}

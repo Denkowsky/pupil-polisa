@@ -20,7 +20,7 @@ const menus = SPECIES_LIST.map((s) => ({
       <Logo />
     </a>
 
-    <nav aria-label="Główna nawigacja" class="hidden items-center gap-1 text-[15px] md:flex">
+    <nav aria-label="Główna nawigacja" class="hidden items-center gap-0.5 text-[14px] whitespace-nowrap lg:flex xl:gap-1 xl:text-[15px]">
       {
         menus.map((m) => (
           <div class="group relative">
@@ -62,19 +62,26 @@ const menus = SPECIES_LIST.map((s) => ({
         Choroby i koszty
       </a>
       <a
+        href="/ranking/"
+        aria-current={current.startsWith('/ranking/') ? 'page' : undefined}
+        class:list={['rounded-lg px-3 py-2 font-bold transition-colors', current.startsWith('/ranking/') ? 'text-brand' : 'text-ink hover:text-brand']}
+      >
+        Ranking
+      </a>
+      <a
         href="/ubezpieczyciele/"
         aria-current={current.startsWith('/ubezpieczyciel') || current.startsWith('/porownanie/') ? 'page' : undefined}
-        class:list={['rounded-lg px-3 py-2 font-bold transition-colors', current.startsWith('/ubezpieczyciel') || current.startsWith('/porownanie/') ? 'text-brand' : 'text-ink hover:text-brand']}
+        class:list={['rounded-lg px-3 py-2 font-bold transition-colors max-xl:hidden', current.startsWith('/ubezpieczyciel') || current.startsWith('/porownanie/') ? 'text-brand' : 'text-ink hover:text-brand']}
       >
         Ubezpieczyciele
       </a>
-      <a href="/metodologia/" class="rounded-lg px-3 py-2 font-bold text-ink transition-colors hover:text-brand max-xl:hidden">Jak porównujemy</a>
+      <a href="/metodologia/" class="rounded-lg px-3 py-2 font-bold text-ink transition-colors hover:text-brand max-2xl:hidden">Jak porównujemy</a>
       <a href="/#porownaj" class="ml-2 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-[14px] font-bold text-white transition-colors hover:bg-brand-strong">
         Porównaj polisy
       </a>
     </nav>
 
-    <details class="group relative md:hidden">
+    <details class="group relative lg:hidden">
       <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-rule bg-tint text-ink [&::-webkit-details-marker]:hidden">
         <Menu class="size-5" aria-hidden="true" />
         <span class="sr-only">Menu</span>
@@ -93,6 +100,7 @@ const menus = SPECIES_LIST.map((s) => ({
           ))
         }
         <a href="/choroby/" class="mt-2 block px-2 py-1.5 font-bold text-ink">Choroby i koszty</a>
+        <a href="/ranking/" class="block px-2 py-1.5 font-bold text-ink">Ranking ubezpieczeń</a>
         <a href="/ubezpieczyciele/" class="block px-2 py-1.5 font-bold text-ink">Ubezpieczyciele</a>
         <a href="/porownanie/" class="block px-2 py-1.5 font-bold text-ink">Porównania 1:1</a>
         <a href="/metodologia/" class="block px-2 py-1.5 font-bold text-ink">Jak porównujemy</a>

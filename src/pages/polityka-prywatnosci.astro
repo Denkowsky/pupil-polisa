@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import ProseSection from '@/components/ProseSection.astro';
+import { analyticsEnabled } from '@/config/analytics';
 import { LEGAL, missingAdministratorFields } from '@/config/legal';
 import { SITE } from '@/config/site';
 import { formatDate } from '@/lib/format';
@@ -70,14 +71,27 @@ const crumbs: Crumb[] = [
               <strong>Korespondencja e-mail</strong> — jeśli do nas napiszesz, przetwarzamy Twój adres i treść wiadomości,
               aby odpowiedzieć. Podstawa: art. 6 ust. 1 lit. f RODO.
             </li>
+            {
+              analyticsEnabled && (
+                <li>
+                  <strong>Statystyki odwiedzin bez plików cookie</strong> — korzystamy z Cloudflare Web Analytics, aby
+                  wiedzieć, które strony są czytane i jak szybko się ładują. Narzędzie nie zapisuje niczego na Twoim
+                  urządzeniu (bez cookies i pamięci przeglądarki), nie tworzy profilu użytkownika i nie śledzi Cię między
+                  stronami. Widzimy wyłącznie zbiorcze dane: odwiedzone adresy, stronę odsyłającą, typ przeglądarki
+                  i urządzenia, kraj oraz czas ładowania strony. Podstawa: prawnie uzasadniony interes administratora
+                  polegający na mierzeniu popularności treści i wydajności serwisu (art. 6 ust. 1 lit. f RODO).
+                </li>
+              )
+            }
           </ul>
           <p>Nie podejmujemy wobec Ciebie zautomatyzowanych decyzji i nie profilujemy użytkowników.</p>
         </ProseSection>
 
         <ProseSection id="cookies" title="Pliki cookie i pamięć przeglądarki">
           <p>
-            Serwis nie ustawia plików cookie analitycznych ani marketingowych. Dostawca hostingu może zapisać techniczne
-            pliki cookie służące ochronie przed ruchem botów — są niezbędne do działania strony i nie wymagają zgody.
+            Serwis nie ustawia plików cookie analitycznych ani marketingowych{analyticsEnabled ? ' — statystyki odwiedzin zbieramy bez cookies (opis wyżej)' : ''}.
+            Dostawca hostingu może zapisać techniczne pliki cookie służące ochronie przed ruchem botów — są niezbędne do
+            działania strony i nie wymagają zgody. Dlatego nie wyświetlamy banera zgody na cookies.
           </p>
         </ProseSection>
 

@@ -1,0 +1,19 @@
+# Przekierowania Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/redirects/)
+#
+# Przeniesienie z pupil-polisa.pages.dev na docelową domenę .pl
+# ------------------------------------------------------------------
+# UWAGA: plik _redirects obsługuje tylko ścieżki w obrębie tej samej domeny.
+# Reguła z pełnym adresem źródłowym (poniżej) NIE zadziała w Cloudflare Pages: przekierowania
+# na poziomie domeny nie są obsługiwane. Szablon zostaje jako dokumentacja docelowego mapowania.
+#
+# https://pupil-polisa.pages.dev/*  https://TWOJADOMENA.pl/:splat  301
+#
+# Jak to zrobić skutecznie (po podpięciu domeny w Pages → Custom domains):
+#   1. Cloudflare Dashboard → Rules → Bulk Redirects → Create list:
+#        source: pupil-polisa.pages.dev   target: https://TWOJADOMENA.pl   status: 301
+#        zaznacz: Preserve query string, Subpath matching, Preserve path suffix, Include subdomains
+#   2. Bulk Redirects → Create rule → wybierz tę listę → Deploy.
+#   3. W Pages → Settings → Environment variables ustaw SITE_URL=https://TWOJADOMENA.pl i zrób redeploy
+#      (canonical, sitemap i JSON-LD wskażą wtedy nową domenę).
+#
+# Przekierowania ścieżek w obrębie serwisu (format: /stara-sciezka/  /nowa-sciezka/  301):

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { maxTreatmentCost } from '@/lib/breeds';
 import { SPECIES_LABELS, conditionOgPath, summarizeCosts } from '@/lib/conditions';
 import { RISK_LABELS } from '@/lib/format';
-import { PRODUCT_TYPE_LABELS, allPairs, compareInsurers, comparisonOgPath, deductibleText, insurerOgPath, premiumFrom, speciesText } from '@/lib/insurers';
+import { PRODUCT_TYPE_LABELS, RANKING_OG_PATH, allPairs, compareInsurers, comparisonOgPath, deductibleText, insurerOgPath, premiumFrom, speciesText } from '@/lib/insurers';
 import { renderOgPng, type OgData } from '@/lib/og';
 import { SPECIES, breedOgPath, DEFAULT_OG_PATH } from '@/lib/species';
 
@@ -75,7 +75,16 @@ export const getStaticPaths = (async () => {
     return { params: { image: param(comparisonOgPath(a.data.slug, b.data.slug)) }, props: { data } };
   });
 
-  return [{ params: { image: param(DEFAULT_OG_PATH) }, props: { data: generic } }, ...breedImages, ...conditionImages, ...insurerImages, ...compareImages];
+  const ranking: OgData = {
+    kind: 'generic',
+    eyebrow: `Ranking ${new Date().getFullYear()} · ${insurers.length} ofert`,
+    title: 'Ranking ubezpieczeń zdrowotnych dla psa i kota',
+    subtitle: 'Polisy kosztów leczenia i abonamenty weterynaryjne, parametr po parametrze z OWU.',
+  };
+
+  return [
+    { params: { image: param(DEFAULT_OG_PATH) }, props: { data: generic } },
+    { params: { image: param(RANKING_OG_PATH) }, props: { data: ranking } }, ...breedImages, ...conditionImages, ...insurerImages, ...compareImages];
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;

@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import { SITE } from '@/config/site';
+import { CF_ANALYTICS_TOKEN, analyticsEnabled } from '@/config/analytics';
 import { DEFAULT_OG_PATH } from '@/lib/species';
 import { organizationNode, serializeJsonLd, websiteNode, type JsonLdNode } from '@/lib/schema';
 import SiteHeader from '@/components/SiteHeader.astro';
@@ -100,5 +101,16 @@ const graph = serializeJsonLd([organizationNode(site), websiteNode(site), ...jso
     </main>
     <SiteFooter />
     {stickyCta && <StickyCta />}
+    {
+      /* Cloudflare Web Analytics: bez cookies, asynchronicznie (defer) — nie blokuje renderowania ani LCP. */
+      analyticsEnabled && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+        />
+      )
+    }
   </body>
 </html>

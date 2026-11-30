@@ -65,3 +65,13 @@ test('podsumowanie i FAQ par są niepuste i unikalne między parami', () => {
     }
   }
 });
+
+test('ranking: deterministyczny, malejąco po sumie ubezpieczenia, obejmuje wszystkich', async () => {
+  const { rankInsurers } = await import('../src/lib/insurers.ts');
+  const ranked = rankInsurers(insurers);
+  assert.equal(ranked.length, insurers.length);
+  for (let i = 1; i < ranked.length; i++) {
+    assert.ok(ranked[i - 1]!.data.sumInsuredPLN.max >= ranked[i]!.data.sumInsuredPLN.max);
+  }
+  assert.deepEqual(rankInsurers([...insurers].reverse()).map((i) => i.id), ranked.map((i) => i.id));
+});

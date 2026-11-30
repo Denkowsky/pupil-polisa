@@ -4,7 +4,11 @@ import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE_URL = process.env.SITE_URL ?? 'https://ubezpieczalniazwierzakow.pl';
+/**
+ * Adres produkcyjny (canonical, sitemap, JSON-LD, OG). Po podpięciu domeny .pl ustaw w Cloudflare Pages
+ * zmienną środowiskową SITE_URL (np. https://twojadomena.pl) i zrób redeploy — bez zmian w kodzie.
+ */
+const SITE_URL = (process.env.SITE_URL || 'https://pupil-polisa.pages.dev').replace(/\/+$/, '');
 
 export default defineConfig({
   site: SITE_URL,
