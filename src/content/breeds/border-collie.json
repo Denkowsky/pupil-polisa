@@ -1,0 +1,105 @@
+{
+  "slug": "border-collie",
+  "name": "Border collie",
+  "nameGenitive": "border collie",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 55,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Epilepsia idiopathica — MRI, badanie płynu mózgowo-rdzeniowego, leki przeciwpadaczkowe",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U border collie padaczka bywa lekooporna i wymaga kilku leków jednocześnie. Diagnostyka po pierwszym napadzie może zostać pokryta, leczenie dożywotnie zwykle już nie."
+    },
+    {
+      "name": "Wrażliwość na leki (mutacja MDR1)",
+      "medicalTerm": "ABCB1-1Δ — test genetyczny, modyfikacja dawek, leczenie zatrucia iwermektyną lub loperamidem",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zatrucie lekiem podanym w standardowej dawce jest nagłym zachorowaniem objętym po karencji. Ubezpieczyciel może jednak badać, czy lek podano zgodnie z zaleceniem lekarza."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — RTG w sedacji, leczenie zachowawcze, resekcja lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przy psach sportowych i pasterskich objawy pojawiają się wcześnie. Polisy z rozszerzeniem o schorzenia rozwojowe stosują karencję ortopedyczną 60–180 dni.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Anomalia oka collie (CEA)",
+      "medicalTerm": "Collie Eye Anomaly — badanie okulistyczne szczeniąt, w ciężkich postaciach leczenie odwarstwienia siatkówki",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona wykrywana w badaniu szczeniąt w wieku 6–8 tygodni. Wynik w dokumentacji przed umową wyklucza ochronę, a OWU zwykle wyłączają ją jako wrodzoną."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Psie sporty a wyłączenia",
+      "detail": "Część OWU ogranicza ochronę urazów powstałych podczas zawodów sportowych lub pracy z owcami. Jeśli border collie startuje w agility, sprawdź, czy polisa nie wyłącza „udziału w zawodach i szkoleniach specjalistycznych”."
+    },
+    {
+      "title": "Mutacja MDR1 w dokumentacji",
+      "detail": "Wynik testu MDR1 nie jest chorobą i nie powinien wyłączać ochrony. Zdarza się jednak, że ubezpieczyciel pyta, czy lek podano z uwzględnieniem mutacji — zachowaj zalecenia lekarza na piśmie."
+    },
+    {
+      "title": "Padaczka lekooporna",
+      "detail": "Przy padaczce wymagającej dwóch lub trzech leków miesięczny koszt sięga 300–500 zł. Limit na leki rzędu 1000–2000 zł rocznie wyczerpie się w pierwszym półroczu leczenia."
+    }
+  ],
+  "relatedBreeds": [
+    "owczarek-niemiecki",
+    "siberian-husky",
+    "labrador-retriever",
+    "kundelek-mieszaniec"
+  ],
+  "searchAliases": [
+    "border",
+    "borderek",
+    "bc",
+    "border collie merle"
+  ],
+  "faq": [
+    {
+      "question": "Czy ubezpieczenie border collie obejmuje urazy z agility?",
+      "answer": "Zależy od OWU. Część polis wyłącza urazy powstałe podczas zawodów sportowych, inne obejmują je bez ograniczeń. Przy aktywnym psie to jeden z najważniejszych zapisów do sprawdzenia, bo zerwanie więzadła kosztuje 5000–9000 zł."
+    },
+    {
+      "question": "Czy test MDR1 jest potrzebny przy zakupie polisy dla border collie?",
+      "answer": "Ubezpieczyciele go nie wymagają. Wynik pomaga lekarzowi bezpiecznie dobrać leki, a zatrucie lekiem u psa z mutacją jest zwykle traktowane jako nagłe zachorowanie objęte ochroną."
+    },
+    {
+      "question": "Czy diagnostyka padaczki u border collie jest refundowana?",
+      "answer": "Tak, jeśli pierwszy napad wystąpił po karencji: MRI i badanie płynu kosztują łącznie 2000–3500 zł. Później padaczka staje się chorobą przewlekłą, a o ochronie decyduje limit na leki i warunki odnowienia polisy."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie border collie — koszt polisy i choroby",
+    "description": "Polisa dla border collie: 55–120 zł/mies., ryzyko 3/5. Koszty leczenia padaczki, dysplazji i zatruć lekami (MDR1) w PLN oraz wyłączenia sportowe w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

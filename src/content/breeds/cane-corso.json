@@ -1,0 +1,106 @@
+{
+  "slug": "cane-corso",
+  "name": "Cane corso",
+  "nameGenitive": "cane corso",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 4,
+  "avgLifespan": "9–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 90,
+    "max": 200
+  },
+  "commonConditions": [
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus — odprowadzenie, gastropeksja, intensywna terapia",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Rasa olbrzymia o głębokiej klatce piersiowej. Nagłe zachorowanie objęte po karencji, ale rachunek z OIOM często przekracza limit na jedno zdarzenie.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — osteotomia, resekcja lub endoproteza przy masie 45–50 kg",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 20000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U psów olbrzymich endoproteza jest droższa niż przeciętnie. Ochrona tylko przy rozszerzeniu o schorzenia rozwojowe i po karencji ortopedycznej.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Podwinięcie powieki",
+      "medicalTerm": "Entropium — chirurgiczna korekcja powiek (technika Hotza-Celsusa)",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada anatomiczna powiek, zwykle wykrywana u młodych psów. OWU traktują ją jako wrodzoną lub korekcyjną."
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO z implantem dla ras olbrzymich",
+      "avgTreatmentCostPLN": {
+        "min": 7000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. U psa ważącego 50 kg koszt implantu i hospitalizacji jest wyższy niż u labradora."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Limit na zdarzenie poniżej kosztu operacji",
+      "detail": "Skręt żołądka u cane corso z intensywną terapią kosztuje do 13 000 zł. Polisa z limitem 5000 zł na zdarzenie pokryje mniej niż połowę, nawet jeśli szkoda zostanie uznana."
+    },
+    {
+      "title": "Entropium jako zabieg korekcyjny",
+      "detail": "Korekcja powiek bywa wyłączana jako zabieg kosmetyczny, choć wskazaniem jest uszkadzanie rogówki przez rzęsy. Poproś lekarza o opis wskazań medycznych przed zgłoszeniem szkody."
+    },
+    {
+      "title": "OC przy psie olbrzymiej rasy",
+      "detail": "Cane corso nie jest w wykazie ras uznawanych za agresywne, ale część ubezpieczycieli różnicuje składkę OC według masy psa. Sprawdź sumę gwarancyjną OC — przy szkodzie osobowej 50 000 zł może nie wystarczyć."
+    }
+  ],
+  "relatedBreeds": [
+    "bernenski-pies-pasterski",
+    "bokser",
+    "owczarek-niemiecki",
+    "amstaff"
+  ],
+  "searchAliases": [
+    "cane",
+    "corso",
+    "kane korso",
+    "molos włoski"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje skręt żołądka u cane corso w całości?",
+      "answer": "Tylko przy wysokim limicie na zdarzenie. Operacja z gastropeksją i intensywną terapią kosztuje 6000–13 000 zł. Przy tej rasie warto wybierać wariant z sumą co najmniej 15 000 zł i bez niskich podlimitów."
+    },
+    {
+      "question": "Czy korekcja entropium u cane corso jest refundowana?",
+      "answer": "Zwykle nie, bo OWU traktują podwinięcie powiek jako wadę anatomiczną lub zabieg korekcyjny. Koszt 1200–3000 zł pokrywa najczęściej opiekun."
+    },
+    {
+      "question": "Dlaczego operacje ortopedyczne cane corso są droższe niż u labradora?",
+      "answer": "Implanty dla psów olbrzymich są większe i droższe, a znieczulenie i hospitalizacja psa ważącego 45–50 kg wymagają więcej leków. TPLO u cane corso to zwykle 7000–12 000 zł."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie cane corso — koszt polisy i choroby rasy",
+    "description": "Polisa dla cane corso: 90–200 zł/mies., ryzyko 4/5. Koszty leczenia skrętu żołądka, dysplazji i więzadeł w PLN oraz limity na zdarzenie w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

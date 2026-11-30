@@ -1,0 +1,105 @@
+{
+  "slug": "samoyed",
+  "name": "Samoyed",
+  "nameGenitive": "samoyeda",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Cukrzyca",
+      "medicalTerm": "Diabetes mellitus — insulinoterapia, krzywe glikemiczne, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Samoyedy chorują na cukrzycę częściej niż przeciętny pies. Pierwsza hospitalizacja może zostać pokryta, insulina i monitorowanie to leczenie przewlekłe."
+    },
+    {
+      "name": "Jaskra pierwotna",
+      "medicalTerm": "Glaucoma — leki obniżające ciśnienie, cyklofotokoagulacja laserowa, enukleacja",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Jaskra związana z dysplazją kąta przesączania ma podłoże dziedziczne. OWU mogą ją wyłączyć jako genetyczną mimo nagłego przebiegu."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — RTG, leczenie zachowawcze lub operacyjne",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Częsta u samoyedów. Ochrona tylko w polisach z rozszerzeniem o schorzenia rozwojowe, z karencją ortopedyczną.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Dziedziczna nefropatia",
+      "medicalTerm": "Samoyed hereditary glomerulopathy — badania moczu i krwi, dieta, leki nefroprotekcyjne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba sprzężona z płcią, ciężka u samców. Wyłączona jako genetyczna, a dieta nerkowa nie jest refundowana."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Cukrzyca i otyłość",
+      "detail": "Jeśli lekarz wskaże nadwagę jako czynnik cukrzycy, część OWU ograniczy odpowiedzialność. Wpisy z ważenia w książeczce pomagają wykazać, że pies nie był otyły."
+    },
+    {
+      "title": "Gęsta sierść i choroby skóry pod nią",
+      "detail": "Leczenie gorących plam i zakażeń skóry jest objęte, ale golenie i pielęgnacja sierści — nie. Przy samoyedzie granica między leczeniem a pielęgnacją bywa przedmiotem sporu."
+    },
+    {
+      "title": "Nefropatia u młodego samca",
+      "detail": "Dziedziczna nefropatia ujawnia się u samców przed 1. rokiem życia. Białkomocz wykryty przed umową lub w karencji zamyka drogę do refundacji leczenia nerek."
+    }
+  ],
+  "relatedBreeds": [
+    "siberian-husky",
+    "bernenski-pies-pasterski",
+    "shiba-inu",
+    "golden-retriever"
+  ],
+  "searchAliases": [
+    "samojed",
+    "sammy",
+    "samoyed biały",
+    "samojedzki"
+  ],
+  "faq": [
+    {
+      "question": "Czy leczenie cukrzycy u samoyeda jest refundowane?",
+      "answer": "Pierwsza hospitalizacja, np. z kwasicą ketonową, często tak. Insulina, paski i kontrole to leczenie przewlekłe, kosztujące 2500–5000 zł rocznie, które większość polis wyłącza lub rozlicza z limitu na leki."
+    },
+    {
+      "question": "Czy polisa pokryje leczenie jaskry u samoyeda?",
+      "answer": "Zależy od zapisów o chorobach dziedzicznych. Ostry atak wymaga leczenia w ciągu godzin, a laser kosztuje 2000–4000 zł. Jeśli OWU wyłączają choroby genetyczne, jaskra pierwotna może trafić do wyłączeń."
+    },
+    {
+      "question": "Czy samce samoyeda są droższe w ubezpieczeniu?",
+      "answer": "Ubezpieczyciele zwykle nie różnicują składki według płci. Ryzyko dziedzicznej nefropatii jest jednak wyższe u samców, więc warto zapytać hodowcę o badania moczu rodziców."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie samoyeda — koszt polisy i choroby rasy",
+    "description": "Polisa dla samoyeda: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia cukrzycy, jaskry i dysplazji w PLN oraz pułapki OWU przy chorobach dziedzicznych."
+  },
+  "updatedAt": "2026-11-30"
+}

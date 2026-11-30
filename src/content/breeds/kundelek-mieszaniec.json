@@ -1,0 +1,106 @@
+{
+  "slug": "kundelek-mieszaniec",
+  "name": "Kundelek (pies wielorasowy)",
+  "nameGenitive": "kundelka",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Urazy komunikacyjne i złamania",
+      "medicalTerm": "Osteosynteza, leczenie urazów klatki piersiowej i jamy brzusznej, hospitalizacja",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nieszczęśliwy wypadek z krótką karencją. To najczęstsza kosztowna szkoda u psów wielorasowych, zwłaszcza wychodzących bez smyczy."
+    },
+    {
+      "name": "Nowotwory wieku senioralnego",
+      "medicalTerm": "Diagnostyka obrazowa, zabieg chirurgiczny, histopatologia, ewentualnie chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji dla chorób, ale u psów po 8. roku życia część ubezpieczycieli podnosi udział własny lub ogranicza zakres onkologiczny."
+    },
+    {
+      "name": "Choroba przyzębia",
+      "medicalTerm": "Periodontopatia — skaling, ekstrakcje w znieczuleniu ogólnym, RTG stomatologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Prawie każdy pies po 5. roku życia wymaga zabiegów na zębach. Refundacja tylko w wariantach ze stomatologią chorobową, nigdy za profilaktyczny skaling."
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO, TTA lub technika zewnątrztorebkowa",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. U średnich i dużych mieszańców to jedna z najczęstszych operacji ortopedycznych."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wiek psa bez metryki",
+      "detail": "Przy psie ze schroniska wiek jest szacowany. Jeśli ubezpieczyciel uzna później, że pies był starszy niż deklarowany limit przyjęcia, może zakwestionować umowę. Zachowaj zaświadczenie lekarza o szacowanym wieku z dnia adopcji."
+    },
+    {
+      "title": "Masa docelowa i kategoria wielkości",
+      "detail": "Składka zależy od kategorii wielkości. Szczeniak w typie „mały” może wyrosnąć na psa 30 kg — wtedy polisa wyliczona dla małego psa może wymagać aktualizacji, a nieprawdziwe dane bywają podstawą do obniżenia wypłaty."
+    },
+    {
+      "title": "Historia sprzed adopcji",
+      "detail": "Dokumentacja ze schroniska trafia do historii zdrowia. Odnotowane tam zabiegi, urazy lub choroby mogą zostać uznane za schorzenia istniejące, nawet jeśli nie dawały objawów w nowym domu."
+    }
+  ],
+  "relatedBreeds": [
+    "labrador-retriever",
+    "border-collie",
+    "amstaff",
+    "beagle"
+  ],
+  "searchAliases": [
+    "kundel",
+    "kundelek",
+    "mieszaniec",
+    "pies wielorasowy",
+    "pies ze schroniska",
+    "burek"
+  ],
+  "faq": [
+    {
+      "question": "Czy psa ze schroniska bez metryki można ubezpieczyć?",
+      "answer": "Tak. Ubezpieczyciele przyjmują psy bez rodowodu, a wiek określa się na podstawie oceny lekarza. Warto mieć zaświadczenie o szacowanym wieku i masie z dnia adopcji, żeby uniknąć sporu o limit wieku przyjęcia."
+    },
+    {
+      "question": "Czy kundelek ma tańszą polisę niż pies rasowy?",
+      "answer": "Zwykle tak — składka 35–90 zł miesięcznie należy do najniższych, bo psy wielorasowe rzadziej mają choroby genetyczne. Główne koszty to urazy, nowotwory w starszym wieku i stomatologia."
+    },
+    {
+      "question": "Jak ustalić kategorię wielkości mieszańca do polisy?",
+      "answer": "Według przewidywanej masy dorosłego psa, a nie aktualnej masy szczenięcia. Lekarz może oszacować ją na podstawie łap, budowy i tempa wzrostu. Jeśli pies urośnie bardziej, zgłoś zmianę ubezpieczycielowi."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie kundelka — koszt polisy dla mieszańca",
+    "description": "Polisa dla kundelka (psa wielorasowego): 35–90 zł/mies., ryzyko 2/5. Koszty leczenia urazów, nowotworów i zębów w PLN oraz pułapki OWU przy wieku i wadze."
+  },
+  "updatedAt": "2026-11-30"
+}

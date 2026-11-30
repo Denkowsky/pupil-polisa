@@ -1,0 +1,103 @@
+{
+  "slug": "bokser",
+  "name": "Bokser",
+  "nameGenitive": "boksera",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 4,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 75,
+    "max": 160
+  },
+  "commonConditions": [
+    {
+      "name": "Arytmogenna kardiomiopatia prawej komory",
+      "medicalTerm": "Arrhythmogenic Right Ventricular Cardiomyopathy (ARVC) — EKG Holtera, echo serca, sotalol",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna choroba serca boksera z ryzykiem nagłej śmierci. Badanie Holterem po omdleniu bywa refundowane, ale leczenie przeciwarytmiczne jest przewlekłe."
+    },
+    {
+      "name": "Mastocytoma",
+      "medicalTerm": "Guz z komórek tucznych — wycięcie z marginesem, histopatologia, chemioterapia lub terapia celowana",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Bokser należy do ras z najwyższą częstością guzów skóry. Zabieg chirurgiczny jest objęty po karencji, leczenie uzupełniające ogranicza limit onkologiczny."
+    },
+    {
+      "name": "Spondyloza kręgosłupa",
+      "medicalTerm": "Spondylosis deformans — RTG, leki przeciwbólowe, fizjoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zmiany zwyrodnieniowe kręgosłupa narastają z wiekiem. Ubezpieczyciel może uznać je za proces starzenia, a nie chorobę, i odmówić leczenia przewlekłego."
+    },
+    {
+      "name": "Wrzód rogówki bokserów",
+      "medicalTerm": "Spontaneous Chronic Corneal Epithelial Defect (SCCED) — debridement, keratotomia kratkowa",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Typowe dla bokserów w średnim wieku niegojące się owrzodzenie. Objęte jako zachorowanie, ale nawroty w drugim oku bywają kwalifikowane jako kontynuacja."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Omdlenie jako pierwszy objaw choroby serca",
+      "detail": "Jeśli bokser zemdleje przed zawarciem umowy albo w karencji, ARVC zostanie wyłączona. Badanie Holterem u dorosłego boksera przed zakupem polisy daje wiedzę, ale nieprawidłowy wynik zamknie kardiologię."
+    },
+    {
+      "title": "Każdy guz to osobne zdarzenie",
+      "detail": "Bokserzy mają często kilka guzów skóry w ciągu życia. Sprawdź, czy limit onkologiczny jest roczny, czy na całe życie psa — przy tej rasie to różnica kilku tysięcy złotych."
+    },
+    {
+      "title": "Zwyrodnienie jako starzenie się",
+      "detail": "Wyłączenie „chorób wynikających z naturalnego procesu starzenia” może objąć spondylozę i choroby zwyrodnieniowe stawów u boksera po 8. roku życia."
+    }
+  ],
+  "relatedBreeds": [
+    "amstaff",
+    "buldog-angielski",
+    "cane-corso",
+    "golden-retriever"
+  ],
+  "searchAliases": [
+    "boxer",
+    "boksik",
+    "bokser niemiecki"
+  ],
+  "faq": [
+    {
+      "question": "Czy badanie Holterem u boksera jest refundowane z polisy?",
+      "answer": "Tak, jeśli lekarz kieruje na nie z powodu objawów, np. omdlenia lub arytmii wykrytej w badaniu. Badanie przesiewowe zdrowego psa jest profilaktyką i nie podlega refundacji. Koszt Holtera to 400–800 zł."
+    },
+    {
+      "question": "Czy ubezpieczenie pokrywa usunięcie guza skóry u boksera?",
+      "answer": "Tak, wycięcie guza z badaniem histopatologicznym jest objęte po karencji dla chorób. Koszt 2500–8000 zł zależy od lokalizacji i konieczności leczenia uzupełniającego, które ogranicza limit onkologiczny."
+    },
+    {
+      "question": "Czy bokser z rozpoznaną ARVC może kupić polisę?",
+      "answer": "Tak, ale z wyłączeniem chorób serca jako schorzenia istniejącego. Polisa nadal obejmie nowotwory, urazy i inne choroby, które u boksera są równie kosztowne."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie boksera — koszt polisy, serce i nowotwory",
+    "description": "Polisa dla boksera: 75–160 zł/mies., ryzyko 4/5. Koszty leczenia ARVC, guzów skóry i spondylozy w PLN oraz wyłączenia procesu starzenia w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

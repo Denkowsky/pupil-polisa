@@ -1,0 +1,105 @@
+{
+  "slug": "amstaff",
+  "name": "American staffordshire terrier (amstaff)",
+  "nameGenitive": "amstaffa",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — leki przeciwświądowe, leczenie zakażeń bakteryjnych skóry",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Amstaffy z krótką sierścią i jasną skórą często mają atopię z nawracającym ropnym zapaleniem skóry. Po rozpoznaniu leczenie trafia do kategorii przewlekłych.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 9500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. Muskularne, skoczne psy często zrywają więzadło także w drugim kolanie, co część OWU traktuje jako schorzenie dwustronne."
+    },
+    {
+      "name": "Ataksja móżdżkowa (NCL)",
+      "medicalTerm": "Neuronal ceroid lipofuscinosis — diagnostyka MRI i genetyczna, leczenie objawowe",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna ujawniająca się zwykle po 3. roku życia. Wyłączana jako genetyczna; test rodziców jest standardem w dobrych hodowlach."
+    },
+    {
+      "name": "Mastocytoma",
+      "medicalTerm": "Guz z komórek tucznych — wycięcie z marginesem, histopatologia, ewentualnie chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nowotwory skóry są częste u amstaffów. Leczenie chirurgiczne jest objęte po karencji, chemioterapię ogranicza często osobny limit onkologiczny."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Amstaff a pies w typie pit bulla",
+      "detail": "Amstaff nie jest w polskim wykazie ras uznawanych za agresywne, ale amerykański pit bull terrier jest. Jeśli pies bez rodowodu figuruje w dokumentacji jako „w typie pit bulla”, przy szkodzie z OC może pojawić się pytanie o zezwolenie gminy."
+    },
+    {
+      "title": "OC sprzedawane osobno od kosztów leczenia",
+      "detail": "Część ubezpieczycieli pyta o rasę przy OC opiekuna i różnicuje składkę dla psów w typie bull terriera, nawet jeśli polisa kosztów leczenia ma standardową cenę. Porównuj obie części osobno."
+    },
+    {
+      "title": "Drugie kolano po pierwszej wypłacie",
+      "detail": "Po operacji jednego więzadła część OWU wyłącza przy odnowieniu drugą kończynę. Przy amstaffie, który zrywa więzadła częściej niż przeciętny pies, ten zapis decyduje o kolejnych 5000–9000 zł."
+    }
+  ],
+  "relatedBreeds": [
+    "bokser",
+    "labrador-retriever",
+    "buldog-angielski",
+    "kundelek-mieszaniec"
+  ],
+  "searchAliases": [
+    "amstaff",
+    "amstaf",
+    "american staffordshire",
+    "am staff"
+  ],
+  "faq": [
+    {
+      "question": "Czy amstaff potrzebuje zezwolenia gminy i czy wpływa to na OC?",
+      "answer": "Nie — amstaff nie figuruje w wykazie ras uznawanych za agresywne, w przeciwieństwie do amerykańskiego pit bull teriera. OC opiekuna jest dostępne, choć część ubezpieczycieli pyta o rasę i może różnicować jego składkę."
+    },
+    {
+      "question": "Czy operacja TPLO u amstaffa jest objęta ubezpieczeniem?",
+      "answer": "Tak, zerwanie więzadła krzyżowego jest objęte większością polis po karencji ortopedycznej. Zabieg kosztuje 5500–9500 zł. Kluczowe jest sprawdzenie zapisu o schorzeniach dwustronnych przed zakupem polisy."
+    },
+    {
+      "question": "Czy leczenie zmian skórnych u amstaffa jest refundowane?",
+      "answer": "Pierwsze epizody ropnego zapalenia skóry — zwykle tak. Po rozpoznaniu atopii leczenie jest przewlekłe, a podejrzane guzki warto zawsze badać cytologicznie, bo mastocytoma u tej rasy jest częsta."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie amstaffa — koszt polisy, OC i choroby",
+    "description": "Polisa dla amstaffa: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia więzadła, atopii i nowotworów skóry w PLN oraz zasady OC i pułapki OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

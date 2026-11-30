@@ -1,0 +1,106 @@
+{
+  "slug": "buldog-angielski",
+  "name": "Buldog angielski",
+  "nameGenitive": "buldoga angielskiego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 5,
+  "avgLifespan": "8–10 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 90,
+    "max": 200
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół ras brachycefalicznych (BOAS)",
+      "medicalTerm": "Brachycephalic Obstructive Airway Syndrome — plastyka nozdrzy, skrócenie podniebienia, zabiegi na krtani",
+      "avgTreatmentCostPLN": {
+        "min": 3500,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U buldoga angielskiego BOAS współistnieje często ze zwężeniem tchawicy. Zabieg jest zwykle kwalifikowany jako leczenie wady wrodzonej i wyłączony.",
+      "conditionSlug": "boas"
+    },
+    {
+      "name": "Wypadnięcie gruczołu trzeciej powieki",
+      "medicalTerm": "Cherry eye — repozycja gruczołu techniką kieszonkową",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Pojawia się zwykle przed 2. rokiem życia. Ubezpieczyciele kwalifikują go jako wadę anatomiczną rasy, a usunięcie gruczołu zamiast repozycji grozi suchym okiem."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, rzadziej operacyjne ze względu na budowę",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Buldog angielski ma jedną z najwyższych częstości dysplazji. Jako schorzenie rozwojowe jest wyłączana lub obejmowana dopiero po długiej karencji ortopedycznej.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Zapalenie fałdów skórnych",
+      "medicalTerm": "Intertrigo — leczenie miejscowe, w nawrotach chirurgiczne usunięcie fałdów",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leczenie zakażeń fałdów bywa refundowane jako zachorowanie, ale ich chirurgiczne usunięcie OWU często uznają za zabieg korekcyjny."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Cesarskie cięcie wyłączone",
+      "detail": "Większość suk buldoga angielskiego rodzi przez cesarskie cięcie. Ciąża, poród i ich powikłania są w OWU standardowo wyłączone, więc koszt 2500–5000 zł pokrywa opiekun lub hodowca."
+    },
+    {
+      "title": "Krótsze życie, szybciej rosnąca składka",
+      "detail": "Przy średniej długości życia 8–10 lat buldog wchodzi w wiek senioralny wcześniej niż inne rasy. Ubezpieczyciele, którzy podnoszą składkę lub udział własny od 7. roku, robią to u tej rasy w połowie życia."
+    },
+    {
+      "title": "Budowa anatomiczna rasy w wyłączeniach",
+      "detail": "Zapis o wyłączeniu „chorób wynikających z cech budowy rasy” u buldoga angielskiego może objąć drogi oddechowe, oczy, fałdy skórne i stawy jednocześnie. Szukaj polisy bez takiego ogólnego wyłączenia."
+    }
+  ],
+  "relatedBreeds": [
+    "buldog-francuski",
+    "mops",
+    "bokser",
+    "amstaff"
+  ],
+  "searchAliases": [
+    "buldog",
+    "bulldog",
+    "english bulldog",
+    "buldożek angielski"
+  ],
+  "faq": [
+    {
+      "question": "Czy cesarskie cięcie u buldożki angielskiej jest refundowane?",
+      "answer": "Nie. Ciąża, poród i ich powikłania są wyłączone w praktycznie wszystkich polisach kosztów leczenia. Przy tej rasie cesarka jest normą, więc koszt 2500–5000 zł warto uwzględnić w planie hodowlanym."
+    },
+    {
+      "question": "Czy repozycja cherry eye u buldoga angielskiego mieści się w polisie?",
+      "answer": "Rzadko. Wypadnięcie gruczołu trzeciej powieki jest kwalifikowane jako wada anatomiczna rasy. Zabieg kosztuje 1000–2500 zł na oko i najczęściej pozostaje po stronie opiekuna."
+    },
+    {
+      "question": "Dlaczego składka dla buldoga angielskiego jest najwyższa wśród psów średnich?",
+      "answer": "Rasa łączy problemy oddechowe, ortopedyczne, okulistyczne i skórne, a jednocześnie ma krótką średnią długość życia. Ryzyko 5/5 przekłada się na składkę 90–200 zł miesięcznie."
+    }
+  ],
+  "seo": {
+    "title": "Ubezpieczenie buldoga angielskiego — koszt i choroby",
+    "description": "Polisa dla buldoga angielskiego: 90–200 zł/mies., ryzyko 5/5. Koszty leczenia BOAS, cherry eye i dysplazji w PLN oraz wyłączenia cech budowy rasy w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}
