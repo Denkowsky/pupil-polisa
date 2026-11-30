@@ -8,7 +8,7 @@ interface Props {
 const { crumbs } = Astro.props;
 ---
 
-<nav aria-label="Ścieżka nawigacji" class="text-sm text-slate-500">
+<nav aria-label="Ścieżka nawigacji" class="text-sm text-muted">
   <ol class="flex flex-wrap items-center gap-1">
     {
       crumbs.map((c, i) => {
@@ -16,11 +16,11 @@ const { crumbs } = Astro.props;
         return (
           <li class="flex items-center gap-1">
             {last ? (
-              <span aria-current="page" class="text-slate-900">{c.name}</span>
+              <span aria-current="page" class="text-ink">{c.name}</span>
             ) : (
               <>
-                <a href={c.path} class="hover:text-slate-900 hover:underline">{c.name}</a>
-                <ChevronRight class="size-3.5 text-slate-400" aria-hidden="true" />
+                <a href={c.path} class="hover:text-ink hover:underline">{c.name}</a>
+                <ChevronRight class="size-3.5 text-muted" aria-hidden="true" />
               </>
             )}
           </li>

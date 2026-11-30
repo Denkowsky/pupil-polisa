@@ -1,15 +1,16 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
-import { ArrowRight } from '@lucide/astro';
+import { FileSearch, Stethoscope, Wallet } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import RiskMeter from '@/components/RiskMeter.astro';
-import { SPECIES, SPECIES_LIST, breedPath, speciesHubPath, type Species } from '@/lib/species';
-import { formatPLNRange } from '@/lib/format';
-import { breadcrumbNode, type Crumb } from '@/lib/schema';
+import BreedGrid from '@/components/BreedGrid.astro';
 import BreedSearch from '@/components/islands/BreedSearch';
+import { maxTreatmentCost } from '@/lib/breeds';
+import { formatPLN } from '@/lib/format';
+import { breadcrumbNode, type Crumb } from '@/lib/schema';
 import { getSearchIndex } from '@/lib/searchIndex';
+import { SPECIES, SPECIES_LIST, speciesHubPath, type Species } from '@/lib/species';
 
 export const getStaticPaths = (() =>
   SPECIES_LIST.map((species) => ({
@@ -22,12 +23,22 @@ const sp = SPECIES[species];
 const breeds = (await getCollection('breeds', (b) => b.data.species === species)).sort(
   (a, b) => b.data.riskScore - a.data.riskScore || a.data.name.localeCompare(b.data.name, 'pl'),
 );
-
 const searchIndex = await getSearchIndex(species);
+
+const premiumMin = Math.min(...breeds.map((b) => b.data.estimatedMonthlyPremiumPLN.min));
+const premiumMax = Math.max(...breeds.map((b) => b.data.estimatedMonthlyPremiumPLN.max));
+const costliest = Math.max(...breeds.map((b) => maxTreatmentCost(b).value));
+
 const path = speciesHubPath(species);
 const crumbs: Crumb[] = [
   { name: 'Strona główna', path: '/' },
   { name: `Ubezpieczenie ${sp.genitive}`, path },
+];
+
+const stats = [
+  { icon: Wallet, label: 'Polisa miesięcznie', value: `${premiumMin}–${formatPLN(premiumMax)}` },
+  { icon: Stethoscope, label: 'Najdroższe leczenie w bazie', value: `do ${formatPLN(costliest)}` },
+  { icon: FileSearch, label: 'Ras z opisem pułapek OWU', value: String(breeds.length) },
 ];
 ---
 
@@ -36,43 +47,51 @@ const crumbs: Crumb[] = [
   description={`Składki, ryzyko weterynaryjne i koszty leczenia dla ${breeds.length} ras ${sp.genitivePlural}. Wybierz rasę i porównaj polisy kosztów leczenia.`}
   jsonLd={[breadcrumbNode(crumbs, Astro.site!)]}
 >
-  <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+  <section aria-labelledby="hub-h" class="container-page pt-6 pb-10">
     <Breadcrumbs crumbs={crumbs} />
-    <h1 class="mt-8 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-      Ubezpieczenie {sp.genitive} według rasy
-    </h1>
-    <p class="mt-3 max-w-prose text-slate-600">
-      Ryzyko 1–5 i orientacyjna składka miesięczna. Rasy posortowane od najwyższego ryzyka.
-    </p>
-
-    <div class="mt-8 max-w-xl">
-      <BreedSearch
-        client:load
-        breeds={searchIndex}
-        fixedSpecies={species}
-        label={`Znajdź rasę ${sp.genitive}`}
-        placeholder={species === 'dog' ? 'np. buldog, maltańczyk, owczarek' : 'np. maine coon, ragdoll, brytyjski'}
-      />
+    <div class="mt-6 grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h1 id="hub-h" class="text-[2rem] leading-tight sm:text-[2.5rem]">Ubezpieczenie {sp.genitive} według rasy</h1>
+        <p class="mt-3 max-w-prose text-[16px] text-soft">
+          Wybierz rasę, aby zobaczyć koszty leczenia jej typowych chorób, pułapki w OWU i porównanie polis.
+        </p>
+      </div>
+      <div class="card p-5">
+        <BreedSearch
+          client:load
+          breeds={searchIndex}
+          fixedSpecies={species}
+          label={`Znajdź rasę ${sp.genitive}`}
+          placeholder={species === 'dog' ? 'np. buldog, maltańczyk, owczarek' : 'np. maine coon, ragdoll, brytyjski'}
+        />
+      </div>
     </div>
-
-    <ul class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+    <dl class="mt-8 grid gap-3 sm:grid-cols-3">
       {
-        breeds.map((b) => (
-          <li>
-            <a
-              href={breedPath(species, b.data.slug)}
-              class="group grid items-center gap-3 py-5 transition-colors hover:bg-slate-50 sm:grid-cols-[1fr_auto_auto_auto] sm:gap-8 sm:px-2"
-            >
-              <span class="font-semibold text-slate-900">{b.data.name}</span>
-              <RiskMeter score={b.data.riskScore} />
-              <span class="text-sm text-slate-500">
-                <span class="num text-slate-900">{formatPLNRange(b.data.estimatedMonthlyPremiumPLN)}</span>/mies.
-              </span>
-              <ArrowRight class="hidden size-4 text-slate-400 group-hover:text-accent sm:block" aria-hidden="true" />
-            </a>
-          </li>
+        stats.map((s) => (
+          <div class="flex items-center gap-3 rounded-[var(--radius-tile)] bg-tint px-4 py-3">
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-panel)] bg-white text-brand" aria-hidden="true">
+              <s.icon class="size-5" />
+            </span>
+            <div class="flex flex-col-reverse">
+              <dt class="text-[13px] text-soft">{s.label}</dt>
+              <dd class="num text-[18px] font-black text-ink">{s.value}</dd>
+            </div>
+          </div>
         ))
       }
-    </ul>
-  </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="lista-h" class="bg-paper py-12 sm:py-16">
+    <div class="container-page">
+      <h2 id="lista-h" class="section-title text-center">Rasy {sp.genitivePlural} od najwyższego ryzyka</h2>
+      <p class="mx-auto mt-2 max-w-xl text-center text-[14px] text-soft">
+        Ryzyko łączy częstość chorób rasy z kosztem ich leczenia i tym, jak często OWU je wyłączają.
+      </p>
+      <div class="mt-8">
+        <BreedGrid breeds={breeds} highlightFirst="Najwyższe ryzyko" />
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -5,6 +5,7 @@ import { DEFAULT_OG_PATH } from '@/lib/species';
 import { organizationNode, serializeJsonLd, websiteNode, type JsonLdNode } from '@/lib/schema';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
+import StickyCta from '@/components/StickyCta.astro';
 
 interface Props {
   title: string;
@@ -17,6 +18,8 @@ interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  /** Dolny pasek z odnośnikiem do porównywarki (domyślnie włączony). */
+  stickyCta?: boolean;
   jsonLd?: JsonLdNode[];
   modifiedTime?: Date;
 }
@@ -29,6 +32,7 @@ const {
   ogImageAlt,
   ogType = 'website',
   noindex = false,
+  stickyCta = true,
   jsonLd = [],
   modifiedTime,
 } = Astro.props;
@@ -86,7 +90,7 @@ const graph = serializeJsonLd([organizationNode(site), websiteNode(site), ...jso
   <body class="flex min-h-dvh flex-col">
     <a
       href="#tresc"
-      class="sr-only z-50 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="sr-only z-50 rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
     >
       Przejdź do treści
     </a>
@@ -95,5 +99,6 @@ const graph = serializeJsonLd([organizationNode(site), websiteNode(site), ...jso
       <slot />
     </main>
     <SiteFooter />
+    {stickyCta && <StickyCta />}
   </body>
 </html>

@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'preact/hooks';
-import { Check, ExternalLink, FileText, X } from 'lucide-preact';
+import { ArrowUpRight, Check, ChevronDown, FileText, Lock, X } from 'lucide-preact';
 
 export type Deductible =
   | { type: 'none' }
@@ -81,54 +81,146 @@ const SORTS: Record<SortKey, { label: string; compare: (a: InsurerRow, b: Insure
   },
 };
 
-function YesNo({ value, yes, no }: { value: boolean; yes: string; no: string }) {
-  return value ? (
-    <span class="inline-flex items-center gap-1.5 text-accent">
-      <Check class="size-4 shrink-0" aria-hidden="true" />
-      {yes}
-    </span>
-  ) : (
-    <span class="inline-flex items-center gap-1.5 text-slate-500">
-      <X class="size-4 shrink-0" aria-hidden="true" />
-      {no}
-    </span>
+function Coverage({ value, label }: { value: boolean; label: string }) {
+  return (
+    <li class={`flex items-center gap-2 ${value ? 'text-ink' : 'text-muted'}`}>
+      {value ? (
+        <Check class="size-4 shrink-0 text-brand" aria-hidden="true" />
+      ) : (
+        <X class="size-4 shrink-0" aria-hidden="true" />
+      )}
+      <span>
+        <span class="sr-only">{value ? 'Obejmuje: ' : 'Nie obejmuje: '}</span>
+        {label}
+      </span>
+    </li>
   );
 }
 
-function OfferLinks({ row }: { row: InsurerRow }) {
+function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <a
-        href={row.affiliateUrl}
-        rel="sponsored nofollow noopener"
-        target="_blank"
-        class="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-accent-strong motion-reduce:transition-none"
-      >
-        Sprawdź ofertę
-        <ExternalLink class="size-3.5" aria-hidden="true" />
-        <span class="sr-only">{`${row.productName} (otwiera się w nowej karcie)`}</span>
-      </a>
-      {row.owuUrl && (
-        <a
-          href={row.owuUrl}
-          rel="nofollow noopener"
-          target="_blank"
-          class="inline-flex items-center gap-1 text-sm text-slate-600 underline-offset-2 hover:text-slate-900 hover:underline"
-        >
-          <FileText class="size-3.5" aria-hidden="true" />
-          OWU
-          <span class="sr-only">{`${row.productName} (otwiera się w nowej karcie)`}</span>
-        </a>
-      )}
+    <div>
+      <dt class="text-[11px] leading-tight font-bold tracking-wide break-words text-muted uppercase">{label}</dt>
+      <dd class="num mt-0.5 text-[14px] font-black text-ink">{value}</dd>
     </div>
   );
 }
 
-function VerificationNote({ row }: { row: InsurerRow }) {
+/** Etykiety nad kartą: wyróżnienie zależne od sortowania + cechy zakresu. */
+function badgesFor(row: InsurerRow, isFirst: boolean, sort: SortKey): { text: string; strong: boolean }[] {
+  const out: { text: string; strong: boolean }[] = [];
+  if (isFirst) {
+    const label =
+      sort === 'premium' ? 'Najniższa składka w zestawieniu' : sort === 'waiting' ? 'Najkrótsza karencja' : 'Najwyższa suma w zestawieniu';
+    out.push({ text: label, strong: true });
+  }
+  if (row.deductible.type === 'none') out.push({ text: 'Bez udziału własnego', strong: false });
+  if (row.coversChronicConditions) out.push({ text: 'Choroby przewlekłe', strong: false });
+  if (row.coversCongenitalConditions) out.push({ text: 'Wady wrodzone', strong: false });
+  return out;
+}
+
+function OfferCard({ row, isFirst, sort }: { row: InsurerRow; isFirst: boolean; sort: SortKey }) {
+  const seller = row.distributor ?? row.insurerName;
+  const badges = badgesFor(row, isFirst, sort);
   return (
-    <p class="mt-1 text-xs text-slate-500">
-      {row.verified && row.checkedAtLabel ? `Wg OWU, stan na ${row.checkedAtLabel}` : 'Parametry w trakcie weryfikacji z OWU'}
-    </p>
+    <article
+      id={row.slug}
+      aria-label={row.productName}
+      class={`flex h-full flex-col rounded-[var(--radius-card)] bg-white p-5 shadow-[var(--shadow-card)] ${
+        isFirst ? 'border-2 border-brand' : 'border border-rule'
+      }`}
+    >
+      {badges.length > 0 ? (
+        <ul class="flex min-h-7 flex-wrap gap-1.5" aria-label="Wyróżnienia">
+          {badges.map((b) => (
+            <li key={b.text} class={b.strong ? 'pill-highlight' : 'pill'}>
+              {b.text}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="min-h-7" aria-hidden="true" />
+      )}
+
+      <div class="mt-3 flex items-center gap-3">
+        <span
+          class="inline-flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-panel)] border border-rule bg-white text-[13px] font-black text-brand"
+          aria-hidden="true"
+        >
+          {seller.replace(/[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]/g, '').slice(0, 2).toUpperCase()}
+        </span>
+        <div class="min-w-0">
+          <h3 class="text-[16px] leading-snug font-bold text-ink">{row.productName}</h3>
+          <p class="truncate text-[13px] text-muted">
+            {row.insurerName}
+            {row.distributor && ` · przez ${row.distributor}`}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-end justify-between gap-x-3 gap-y-1 rounded-[var(--radius-panel)] bg-tint px-4 py-3">
+        <span class="text-[13px] font-bold text-soft">Suma ubezpieczenia</span>
+        <span class="num text-[1.6rem] leading-none font-black whitespace-nowrap text-ink">
+          do {pln.format(row.sumInsuredPLN.max)}
+          <span class="ml-1 text-base">zł</span>
+        </span>
+      </div>
+
+      <dl class="mt-4 grid grid-cols-3 gap-2 [&>div]:min-w-0">
+        <Stat label="Składka od" value={row.premiumFromPLN !== undefined ? `${pln.format(row.premiumFromPLN)} zł` : '—'} />
+        <Stat label="Udział własny" value={deductibleLabel(row.deductible)} />
+        <Stat label="Karencja" value={days(row.waitingPeriodDays.illness)} />
+      </dl>
+
+      <a
+        href={row.affiliateUrl}
+        rel="sponsored nofollow noopener"
+        target="_blank"
+        class="btn-primary mt-5 h-12 w-full text-[15px]"
+      >
+        Sprawdź ofertę
+        <ArrowUpRight class="size-4" aria-hidden="true" />
+        <span class="sr-only">{`${row.productName} (otwiera się w nowej karcie)`}</span>
+      </a>
+      <p class="mt-2 mb-4 flex items-start justify-center gap-1.5 text-center text-[12px] leading-snug text-muted">
+        <Lock class="mt-0.5 size-3 shrink-0" aria-hidden="true" />
+        Polisę kupisz na stronie: {seller}. Decyzję podejmuje ubezpieczyciel.
+      </p>
+
+      <details class="group mt-auto border-t border-rule pt-3">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink hover:text-brand [&::-webkit-details-marker]:hidden">
+          Szczegóły zakresu
+          <ChevronDown class="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+        </summary>
+        <div class="pt-3 text-[13px]">
+          <ul class="space-y-1.5">
+            <Coverage value={row.coversChronicConditions} label="Choroby przewlekłe" />
+            <Coverage value={row.coversCongenitalConditions} label="Wady wrodzone" />
+          </ul>
+          <dl class="mt-3 grid grid-cols-2 gap-3">
+            <Stat label="Karencja: wypadek" value={days(row.waitingPeriodDays.accident)} />
+            {row.waitingPeriodDays.orthopedic !== undefined && (
+              <Stat label="Karencja: ortopedia" value={days(row.waitingPeriodDays.orthopedic)} />
+            )}
+            <Stat label="Wiek max przyjęcia" value={row.maxEntryAgeYears !== undefined ? years(row.maxEntryAgeYears) : '—'} />
+            <Stat label="Limit na leki" value={row.medicationLimitPLN !== undefined ? formatPLN(row.medicationLimitPLN) : '—'} />
+          </dl>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted">
+            <span>
+              {row.verified && row.checkedAtLabel ? `Wg OWU, stan na ${row.checkedAtLabel}` : 'Parametry w trakcie weryfikacji z OWU'}
+            </span>
+            {row.owuUrl && (
+              <a href={row.owuUrl} rel="nofollow noopener" target="_blank" class="link inline-flex items-center gap-1">
+                <FileText class="size-3.5" aria-hidden="true" />
+                OWU
+                <span class="sr-only">{`${row.productName} (otwiera się w nowej karcie)`}</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </details>
+    </article>
   );
 }
 
@@ -157,34 +249,36 @@ export default function InsurerComparison({ rows, speciesGenitive }: Props) {
   };
 
   const filters = [
-    { id: 'chronic', label: 'Pokrywa choroby przewlekłe', checked: chronicOnly, set: setChronicOnly },
-    { id: 'deductible', label: 'Brak udziału własnego', checked: noDeductibleOnly, set: setNoDeductibleOnly },
-    { id: 'congenital', label: 'Pokrywa wady wrodzone', checked: congenitalOnly, set: setCongenitalOnly },
+    { id: 'chronic', label: 'Choroby przewlekłe', checked: chronicOnly, set: setChronicOnly },
+    { id: 'deductible', label: 'Bez udziału własnego', checked: noDeductibleOnly, set: setNoDeductibleOnly },
+    { id: 'congenital', label: 'Wady wrodzone', checked: congenitalOnly, set: setCongenitalOnly },
   ] as const;
 
   return (
-    <div class="space-y-4">
-      <div class="flex flex-col gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end lg:justify-between">
-        <fieldset>
-          <legend class="mb-2 text-xs font-medium tracking-wide text-slate-500 uppercase">Filtry</legend>
-          <div class="flex flex-wrap gap-2">
+    <div>
+      <div class="card flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <fieldset class="min-w-0">
+          <legend class="sr-only">Pokaż tylko polisy, które obejmują</legend>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="mr-1 text-[14px] font-bold text-ink" aria-hidden="true">
+              Pokaż tylko:
+            </span>
             {filters.map((f) => (
               <label
                 key={f.id}
                 for={`${uid}-${f.id}`}
-                class={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm select-none transition-colors motion-reduce:transition-none ${
-                  f.checked
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                class={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-[14px] font-bold select-none transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand motion-reduce:transition-none ${
+                  f.checked ? 'border-brand bg-brand text-white' : 'border-rule bg-white text-ink hover:border-brand'
                 }`}
               >
                 <input
                   id={`${uid}-${f.id}`}
                   type="checkbox"
-                  class="size-4 accent-white"
+                  class="sr-only"
                   checked={f.checked}
                   onChange={(e) => f.set(e.currentTarget.checked)}
                 />
+                {f.checked ? <Check class="size-4" aria-hidden="true" /> : null}
                 {f.label}
               </label>
             ))}
@@ -192,14 +286,14 @@ export default function InsurerComparison({ rows, speciesGenitive }: Props) {
         </fieldset>
 
         <div class="flex items-center gap-2">
-          <label for={`${uid}-sort`} class="text-sm whitespace-nowrap text-slate-500">
+          <label for={`${uid}-sort`} class="text-[14px] font-bold whitespace-nowrap text-ink">
             Sortuj:
           </label>
           <select
             id={`${uid}-sort`}
             value={sort}
             onChange={(e) => setSort(e.currentTarget.value as SortKey)}
-            class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900"
+            class="h-10 rounded-full border border-rule bg-white px-4 text-[14px] text-ink"
           >
             {(Object.keys(SORTS) as SortKey[]).map((k) => (
               <option key={k} value={k}>
@@ -210,146 +304,27 @@ export default function InsurerComparison({ rows, speciesGenitive }: Props) {
         </div>
       </div>
 
-      <p class="text-sm text-slate-600" role="status" aria-live="polite" aria-atomic="true">
-        <span class="num text-slate-900">{visible.length}</span> {offersLabel(visible.length)} z{' '}
+      <p class="mt-4 text-[14px] text-soft" role="status" aria-live="polite" aria-atomic="true">
+        <span class="num font-black text-ink">{visible.length}</span> {offersLabel(visible.length)} z{' '}
         <span class="num">{rows.length}</span>
         {activeFilters > 0 && ` · aktywne filtry: ${activeFilters}`}
       </p>
 
       {visible.length === 0 ? (
-        <div class="rounded-lg border border-dashed border-slate-300 px-6 py-10 text-center">
-          <p class="font-medium text-slate-900">Żadna polisa dla {speciesGenitive} nie spełnia wszystkich kryteriów.</p>
-          <button
-            type="button"
-            onClick={reset}
-            class="mt-3 text-sm font-semibold text-accent underline-offset-2 hover:underline"
-          >
+        <div class="card mt-4 px-6 py-10 text-center">
+          <p class="font-bold text-ink">Żadna polisa dla {speciesGenitive} nie spełnia wszystkich kryteriów.</p>
+          <button type="button" onClick={reset} class="btn-secondary mt-4 h-10">
             Wyczyść filtry
           </button>
         </div>
       ) : (
-        <>
-          {/* Desktop: tabela */}
-          <div class="hidden overflow-x-auto rounded-lg border border-slate-200 lg:block">
-            <table class="w-full border-collapse text-left text-sm">
-              <caption class="sr-only">Porównanie ubezpieczeń kosztów leczenia {speciesGenitive}</caption>
-              <thead class="bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
-                <tr>
-                  <th scope="col" class="px-4 py-3 font-medium">Polisa</th>
-                  <th scope="col" class="px-4 py-3 text-right font-medium">Składka od</th>
-                  <th scope="col" class="px-4 py-3 text-right font-medium">Suma ubezp.</th>
-                  <th scope="col" class="px-4 py-3 text-right font-medium">Udział własny</th>
-                  <th scope="col" class="px-4 py-3 font-medium">Karencja</th>
-                  <th scope="col" class="px-4 py-3 text-right font-medium">Wiek max</th>
-                  <th scope="col" class="px-4 py-3 font-medium">Zakres</th>
-                  <th scope="col" class="px-4 py-3 font-medium">
-                    <span class="sr-only">Linki</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200">
-                {visible.map((r) => (
-                  <tr key={r.slug} id={r.slug} class="align-top">
-                    <th scope="row" class="px-4 py-4 font-normal">
-                      <span class="block font-semibold text-slate-900">{r.productName}</span>
-                      <span class="block text-xs text-slate-500">
-                        {r.insurerName}
-                        {r.distributor && ` · przez ${r.distributor}`}
-                      </span>
-                      <VerificationNote row={r} />
-                    </th>
-                    <td class="num px-4 py-4 text-right whitespace-nowrap">
-                      {r.premiumFromPLN !== undefined ? `${formatPLN(r.premiumFromPLN)}/mc` : '—'}
-                    </td>
-                    <td class="num px-4 py-4 text-right whitespace-nowrap">
-                      {`do ${formatPLN(r.sumInsuredPLN.max)}`}
-                      {r.medicationLimitPLN !== undefined && (
-                        <span class="block text-xs text-slate-500">{`leki: ${formatPLN(r.medicationLimitPLN)}`}</span>
-                      )}
-                    </td>
-                    <td class="num px-4 py-4 text-right whitespace-nowrap">{deductibleLabel(r.deductible)}</td>
-                    <td class="px-4 py-4 whitespace-nowrap text-slate-600">
-                      <span class="block">
-                        Wypadek: <span class="num text-slate-900">{days(r.waitingPeriodDays.accident)}</span>
-                      </span>
-                      <span class="block">
-                        Choroba: <span class="num text-slate-900">{days(r.waitingPeriodDays.illness)}</span>
-                      </span>
-                      {r.waitingPeriodDays.orthopedic !== undefined && (
-                        <span class="block">
-                          Ortopedia: <span class="num text-slate-900">{days(r.waitingPeriodDays.orthopedic)}</span>
-                        </span>
-                      )}
-                    </td>
-                    <td class="num px-4 py-4 text-right whitespace-nowrap">
-                      {r.maxEntryAgeYears !== undefined ? years(r.maxEntryAgeYears) : '—'}
-                    </td>
-                    <td class="space-y-1 px-4 py-4">
-                      <YesNo value={r.coversChronicConditions} yes="Przewlekłe" no="Bez przewlekłych" />
-                      <br />
-                      <YesNo value={r.coversCongenitalConditions} yes="Wady wrodzone" no="Bez wad wrodzonych" />
-                    </td>
-                    <td class="px-4 py-4">
-                      <OfferLinks row={r} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile: karty */}
-          <ul class="space-y-3 lg:hidden">
-            {visible.map((r) => (
-              <li key={r.slug} class="rounded-lg border border-slate-200 p-4">
-                <p class="font-semibold text-slate-900">{r.productName}</p>
-                <p class="text-xs text-slate-500">
-                  {r.insurerName}
-                  {r.distributor && ` · przez ${r.distributor}`}
-                </p>
-                <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-slate-200 pt-4 text-sm">
-                  <div>
-                    <dt class="text-xs text-slate-500">Składka od</dt>
-                    <dd class="num">{r.premiumFromPLN !== undefined ? `${formatPLN(r.premiumFromPLN)}/mc` : '—'}</dd>
-                  </div>
-                  <div>
-                    <dt class="text-xs text-slate-500">Suma ubezpieczenia</dt>
-                    <dd class="num">{`do ${formatPLN(r.sumInsuredPLN.max)}`}</dd>
-                  </div>
-                  <div>
-                    <dt class="text-xs text-slate-500">Udział własny</dt>
-                    <dd class="num">{deductibleLabel(r.deductible)}</dd>
-                  </div>
-                  <div>
-                    <dt class="text-xs text-slate-500">Karencja (choroba)</dt>
-                    <dd class="num">
-                      {days(r.waitingPeriodDays.illness)}
-                      {r.waitingPeriodDays.orthopedic !== undefined && (
-                        <span class="block text-xs text-slate-500">{`ortopedia: ${days(r.waitingPeriodDays.orthopedic)}`}</span>
-                      )}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt class="text-xs text-slate-500">Wiek max przyjęcia</dt>
-                    <dd class="num">{r.maxEntryAgeYears !== undefined ? years(r.maxEntryAgeYears) : '—'}</dd>
-                  </div>
-                  <div>
-                    <dt class="text-xs text-slate-500">Limit na leki</dt>
-                    <dd class="num">{r.medicationLimitPLN !== undefined ? formatPLN(r.medicationLimitPLN) : '—'}</dd>
-                  </div>
-                </dl>
-                <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  <YesNo value={r.coversChronicConditions} yes="Choroby przewlekłe" no="Bez przewlekłych" />
-                  <YesNo value={r.coversCongenitalConditions} yes="Wady wrodzone" no="Bez wad wrodzonych" />
-                </div>
-                <VerificationNote row={r} />
-                <div class="mt-4">
-                  <OfferLinks row={r} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </>
+        <ul class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {visible.map((r, i) => (
+            <li key={r.slug} class="min-w-0">
+              <OfferCard row={r} isFirst={i === 0} sort={sort} />
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

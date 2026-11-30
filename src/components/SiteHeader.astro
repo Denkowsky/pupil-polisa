@@ -1,41 +1,86 @@
 ---
-import { ShieldCheck } from '@lucide/astro';
-import { SITE } from '@/config/site';
-import { SPECIES, SPECIES_LIST, speciesHubPath } from '@/lib/species';
+import { getCollection } from 'astro:content';
+import { ChevronDown, Menu } from '@lucide/astro';
+import Logo from '@/components/Logo.astro';
+import { SPECIES, SPECIES_LIST, breedPath, speciesHubPath } from '@/lib/species';
 
 const current = Astro.url.pathname;
+const breeds = (await getCollection('breeds')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'pl'));
+const menus = SPECIES_LIST.map((s) => ({
+  species: s,
+  label: s === 'dog' ? 'Psy' : 'Koty',
+  hub: speciesHubPath(s),
+  items: breeds.filter((b) => b.data.species === s).map((b) => ({ name: b.data.name, href: breedPath(s, b.data.slug) })),
+}));
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
-    <a href="/" class="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-slate-900">
-      <ShieldCheck class="size-5 text-accent" aria-hidden="true" stroke-width={2} />
-      <span>{SITE.name}</span>
+<header class="sticky top-0 z-40 border-b border-rule bg-white/95 backdrop-blur-sm supports-[backdrop-filter]:bg-white/90">
+  <div class="container-page flex h-[72px] items-center justify-between gap-4">
+    <a href="/" aria-label="Ubezpieczalnia Zwierzaków — strona główna">
+      <Logo />
     </a>
-    <nav aria-label="Główna nawigacja">
-      <ul class="flex items-center gap-1 text-sm">
-        {
-          SPECIES_LIST.map((s) => {
-            const href = speciesHubPath(s);
-            const active = current.startsWith(href);
-            return (
-              <li>
-                <a
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  class:list={[
-                    'rounded-md px-3 py-2 font-medium transition-colors',
-                    active ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:text-slate-900',
-                  ]}
-                >
-                  <span class="sm:hidden">{s === 'dog' ? 'Psy' : 'Koty'}</span>
-                  <span class="hidden sm:inline">Ubezpieczenie {SPECIES[s].genitive}</span>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
+
+    <nav aria-label="Główna nawigacja" class="hidden items-center gap-1 text-[15px] md:flex">
+      {
+        menus.map((m) => (
+          <div class="group relative">
+            <a
+              href={m.hub}
+              aria-current={current.startsWith(m.hub) ? 'page' : undefined}
+              class:list={[
+                'inline-flex items-center gap-1 rounded-lg px-3 py-2 font-bold transition-colors',
+                current.startsWith(m.hub) ? 'text-brand' : 'text-ink hover:text-brand',
+              ]}
+            >
+              Ubezpieczenie {SPECIES[m.species].genitive}
+              <ChevronDown class="size-4 text-muted transition-transform group-focus-within:rotate-180 group-hover:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+            </a>
+            <div class="invisible absolute top-full left-0 z-50 w-72 pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none">
+              <ul class="card p-2 shadow-[var(--shadow-float)]" aria-label={`Rasy: ${m.label.toLowerCase()}`}>
+                {m.items.map((i) => (
+                  <li>
+                    <a href={i.href} class="block rounded-lg px-3 py-2 text-[14px] text-ink hover:bg-tint hover:text-brand">
+                      {i.name}
+                    </a>
+                  </li>
+                ))}
+                <li class="mt-1 border-t border-rule pt-1">
+                  <a href={m.hub} class="block rounded-lg px-3 py-2 text-[14px] font-bold text-brand hover:bg-tint">
+                    Wszystkie rasy →
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+      <a href="/metodologia/" class="rounded-lg px-3 py-2 font-bold text-ink transition-colors hover:text-brand">Jak porównujemy</a>
+      <a href="/#porownaj" class="ml-2 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-[14px] font-bold text-white transition-colors hover:bg-brand-strong">
+        Porównaj polisy
+      </a>
     </nav>
+
+    <details class="group relative md:hidden">
+      <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg border border-rule bg-tint text-ink [&::-webkit-details-marker]:hidden">
+        <Menu class="size-5" aria-hidden="true" />
+        <span class="sr-only">Menu</span>
+      </summary>
+      <nav aria-label="Menu mobilne" class="card absolute top-12 right-0 z-50 w-[min(88vw,320px)] p-3 shadow-[var(--shadow-float)]">
+        {
+          menus.map((m) => (
+            <div class="border-b border-rule py-2 last:border-b-0">
+              <a href={m.hub} class="block px-2 py-1.5 font-bold text-ink">Ubezpieczenie {SPECIES[m.species].genitive}</a>
+              <ul class="grid grid-cols-2 gap-x-2">
+                {m.items.map((i) => (
+                  <li><a href={i.href} class="block truncate rounded-md px-2 py-1.5 text-[14px] text-soft hover:bg-tint">{i.name}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+        <a href="/metodologia/" class="mt-2 block px-2 py-1.5 font-bold text-ink">Jak porównujemy</a>
+        <a href="/#porownaj" class="btn-primary mt-2 h-11 w-full">Porównaj polisy</a>
+      </nav>
+    </details>
   </div>
 </header>

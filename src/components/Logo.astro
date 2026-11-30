@@ -1,0 +1,16 @@
+---
+import { ShieldCheck } from '@lucide/astro';
+import { SITE } from '@/config/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2.5', className]}>
+  <span class="inline-flex size-9 items-center justify-center rounded-[10px] bg-brand text-white shadow-[0_1px_0_#ffffff40_inset]" aria-hidden="true">
+    <ShieldCheck class="size-5" stroke-width={2.25} />
+  </span>
+  <span class="text-[1.35rem] leading-none font-black tracking-tight text-ink">{SITE.shortName}</span>
+</span>

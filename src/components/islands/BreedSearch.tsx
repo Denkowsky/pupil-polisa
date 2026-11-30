@@ -8,6 +8,8 @@ interface Props {
   breeds: SearchableBreed[];
   /** Gdy ustawione (strony hubów), wyszukiwarka jest zawężona do gatunku i nie pokazuje przełącznika. */
   fixedSpecies?: 'dog' | 'cat';
+  /** Ukrywa przełącznik gatunku, gdy strona ma własny filtr (np. siatka ras na stronie głównej). */
+  hideSpeciesFilter?: boolean;
   label?: string;
   placeholder?: string;
 }
@@ -31,6 +33,7 @@ const FILTERS: { value: SpeciesFilter; label: string }[] = [
 export default function BreedSearch({
   breeds,
   fixedSpecies,
+  hideSpeciesFilter = false,
   label = 'Znajdź rasę',
   placeholder = 'np. buldog, maltańczyk, maine coon',
 }: Props) {
@@ -108,16 +111,16 @@ export default function BreedSearch({
       }}
     >
       <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
-        <label for={`${uid}-input`} class="text-sm font-medium text-slate-900">
+        <label for={`${uid}-input`} class="text-[15px] font-bold text-ink">
           {label}
         </label>
-        {!fixedSpecies && (
-          <div role="radiogroup" aria-label="Gatunek" class="flex gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200 text-xs">
+        {!fixedSpecies && !hideSpeciesFilter && (
+          <div role="radiogroup" aria-label="Gatunek" class="flex gap-1 rounded-full border border-rule bg-white p-0.5 text-xs">
             {FILTERS.map((f) => (
               <label
                 key={f.value}
-                class={`cursor-pointer px-2.5 py-1 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-accent ${
-                  species === f.value ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 hover:text-slate-900'
+                class={`cursor-pointer rounded-full px-3 py-1 font-bold has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-brand ${
+                  species === f.value ? 'bg-brand text-white' : 'bg-white text-soft hover:text-ink'
                 }`}
               >
                 <input
@@ -139,7 +142,7 @@ export default function BreedSearch({
       </div>
 
       <div class="relative">
-        <Search class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+        <Search class="pointer-events-none absolute top-1/2 left-4.5 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
         <input
           ref={inputRef}
           id={`${uid}-input`}
@@ -163,7 +166,7 @@ export default function BreedSearch({
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
-          class="w-full rounded-md border border-slate-300 bg-white py-3 pr-4 pl-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
+          class="h-13 w-full rounded-full border border-rule bg-white pr-5 pl-11 text-base text-ink shadow-[var(--shadow-card)] placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none"
         />
 
         <ul
@@ -171,7 +174,7 @@ export default function BreedSearch({
           role="listbox"
           aria-label="Pasujące rasy"
           hidden={!expanded}
-          class="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-y-auto rounded-md border border-slate-200 bg-white py-1 shadow-sm"
+          class="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-[var(--radius-tile)] border border-rule bg-white p-1.5 shadow-[var(--shadow-float)]"
         >
           {results.map((r, i) => (
             <li
@@ -182,24 +185,24 @@ export default function BreedSearch({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => go(r)}
               onMouseMove={() => setActive(i)}
-              class={`flex cursor-pointer items-center justify-between gap-4 px-3.5 py-2.5 text-sm ${
-                i === active ? 'bg-slate-100' : ''
+              class={`flex cursor-pointer items-center justify-between gap-4 rounded-[10px] px-3.5 py-2.5 text-sm ${
+                i === active ? 'bg-tint' : ''
               }`}
             >
               <span>
-                <span class="font-medium text-slate-900">{r.name}</span>
-                {!fixedSpecies && <span class="ml-2 text-xs text-slate-500">{r.species === 'dog' ? 'pies' : 'kot'}</span>}
+                <span class="font-medium text-ink">{r.name}</span>
+                {!fixedSpecies && <span class="ml-2 text-xs text-muted">{r.species === 'dog' ? 'pies' : 'kot'}</span>}
               </span>
-              <span class="flex items-center gap-2 text-xs text-slate-500">
+              <span class="flex items-center gap-2 text-xs text-muted">
                 <span class="num">
                   {pln.format(r.premiumMin)}–{pln.format(r.premiumMax)}&nbsp;zł/mies.
                 </span>
-                <ArrowRight class={`size-3.5 ${i === active ? 'text-accent' : 'text-slate-300'}`} aria-hidden="true" />
+                <ArrowRight class={`size-3.5 ${i === active ? 'text-brand' : 'text-rule'}`} aria-hidden="true" />
               </span>
             </li>
           ))}
           {results.length === 0 && (
-            <li role="presentation" class="px-3.5 py-3 text-sm text-slate-600">
+            <li role="presentation" class="px-3.5 py-3 text-sm text-soft">
               Nie mamy jeszcze tej rasy w bazie.
             </li>
           )}

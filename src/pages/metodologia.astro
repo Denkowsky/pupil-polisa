@@ -39,23 +39,23 @@ const toc = [
 
     <div class="mt-8 grid gap-12 lg:grid-cols-[1fr_220px]">
       <article>
-        <h1 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Metodologia</h1>
-        <p class="mt-4 max-w-prose text-lg leading-relaxed text-slate-600">
+        <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Metodologia</h1>
+        <p class="mt-4 max-w-prose text-lg leading-relaxed text-soft">
           Opisujemy, skąd bierzemy liczby, które widzisz na stronach ras, i gdzie kończy się ich dokładność.
         </p>
 
-        <dl class="mt-8 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 text-sm">
+        <dl class="mt-8 grid max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-lg border border-rule bg-rule text-sm">
           <div class="bg-white p-4">
-            <dt class="text-slate-500">Ras w bazie</dt>
-            <dd class="num mt-1 text-xl text-slate-900">{breeds.length}</dd>
+            <dt class="text-muted">Ras w bazie</dt>
+            <dd class="num mt-1 text-xl text-ink">{breeds.length}</dd>
           </div>
           <div class="bg-white p-4">
-            <dt class="text-slate-500">Polis zweryfikowanych</dt>
-            <dd class="num mt-1 text-xl text-slate-900">{verifiedCount}/{insurers.length}</dd>
+            <dt class="text-muted">Polis zweryfikowanych</dt>
+            <dd class="num mt-1 text-xl text-ink">{verifiedCount}/{insurers.length}</dd>
           </div>
           <div class="bg-white p-4">
-            <dt class="text-slate-500">Aktualizacja ras</dt>
-            <dd class="num mt-1 text-xl text-slate-900">
+            <dt class="text-muted">Aktualizacja ras</dt>
+            <dd class="num mt-1 text-xl text-ink">
               <time datetime={lastBreedUpdate.toISOString().slice(0, 10)}>{lastBreedUpdate.toLocaleDateString('pl-PL')}</time>
             </dd>
           </div>
@@ -71,34 +71,34 @@ const toc = [
             </p>
           </ProseSection>
 
-          <div class="-mt-4 mb-10 overflow-hidden rounded-lg border border-slate-200">
+          <div class="-mt-4 mb-10 overflow-hidden rounded-lg border border-rule">
             <table class="w-full border-collapse text-left text-sm">
               <caption class="sr-only">Status weryfikacji polis w porównywarce</caption>
-              <thead class="bg-slate-50 text-xs font-medium tracking-wide text-slate-500 uppercase">
+              <thead class="bg-tint text-xs font-medium tracking-wide text-muted uppercase">
                 <tr>
                   <th scope="col" class="px-4 py-3 font-medium">Polisa</th>
                   <th scope="col" class="px-4 py-3 font-medium">Status</th>
                   <th scope="col" class="hidden px-4 py-3 font-medium sm:table-cell">Źródła</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
+              <tbody class="divide-y divide-rule">
                 {
                   sortedInsurers.map(({ data }) => {
                     const v = data.verification;
                     return (
                       <tr class="align-top">
                         <th scope="row" class="px-4 py-3 font-normal">
-                          <span class="block font-medium text-slate-900">{data.productName}</span>
-                          <span class="text-xs text-slate-500">{data.insurerName}</span>
+                          <span class="block font-medium text-ink">{data.productName}</span>
+                          <span class="text-xs text-muted">{data.insurerName}</span>
                         </th>
                         <td class="px-4 py-3">
                           {v.status === 'verified' && v.checkedAt ? (
-                            <span class="inline-flex items-center gap-1.5 text-accent">
+                            <span class="inline-flex items-center gap-1.5 text-brand">
                               <CircleCheck class="size-4" aria-hidden="true" />
                               Zweryfikowano {formatDate(v.checkedAt)}
                             </span>
                           ) : (
-                            <span class="inline-flex items-center gap-1.5 text-slate-600">
+                            <span class="inline-flex items-center gap-1.5 text-soft">
                               <Clock class="size-4" aria-hidden="true" />
                               W weryfikacji: <span class="num">{v.pendingFields.length}</span>{' '}
                               {plural(v.pendingFields.length, ['parametr', 'parametry', 'parametrów'])}
@@ -109,7 +109,7 @@ const toc = [
                           <ul class="space-y-1">
                             {v.sources.map((src, i) => (
                               <li>
-                                <a href={src} rel="nofollow noopener" target="_blank" class="text-slate-600 underline underline-offset-2 hover:text-slate-900">
+                                <a href={src} rel="nofollow noopener" target="_blank" class="text-soft underline underline-offset-2 hover:text-ink">
                                   {new URL(src).hostname.replace(/^www\./, '')}
                                   {v.sources.length > 1 && ` (${i + 1})`}
                                   <span class="sr-only"> (otwiera się w nowej karcie)</span>
@@ -151,7 +151,7 @@ const toc = [
               {
                 [1, 2, 3, 4, 5].map((n) => (
                   <li>
-                    <span class="num text-slate-900">{n}</span> — {RISK_LABELS[n]?.toLowerCase()}
+                    <span class="num text-ink">{n}</span> — {RISK_LABELS[n]?.toLowerCase()}
                   </li>
                 ))
               }
@@ -225,12 +225,12 @@ const toc = [
 
       <nav aria-label="Spis treści" class="hidden lg:block">
         <div class="sticky top-24">
-          <p class="mb-3 text-xs font-medium tracking-wide text-slate-500 uppercase">Na tej stronie</p>
-          <ul class="space-y-2 border-l border-slate-200 text-sm">
+          <p class="mb-3 text-xs font-medium tracking-wide text-muted uppercase">Na tej stronie</p>
+          <ul class="space-y-2 border-l border-rule text-sm">
             {
               toc.map((t) => (
                 <li>
-                  <a href={`#${t.id}`} class="-ml-px block border-l border-transparent pl-4 text-slate-600 hover:border-slate-900 hover:text-slate-900">
+                  <a href={`#${t.id}`} class="-ml-px block border-l border-transparent pl-4 text-soft hover:border-brand hover:text-ink">
                     {t.label}
                   </a>
                 </li>

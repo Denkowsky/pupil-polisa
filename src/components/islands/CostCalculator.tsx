@@ -37,15 +37,15 @@ function Segmented<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend class="mb-2 text-xs font-medium tracking-wide text-slate-500 uppercase">{legend}</legend>
-      <div class="grid auto-cols-fr grid-flow-col gap-px overflow-hidden rounded-md border border-slate-200 bg-slate-200">
+      <legend class="mb-2.5 text-[15px] font-bold text-ink">{legend}</legend>
+      <div class="flex flex-wrap gap-2">
         {options.map((o) => {
           const checked = o.value === value;
           return (
             <label
               key={o.value}
-              class={`relative cursor-pointer px-3 py-2.5 text-center text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-accent motion-reduce:transition-none ${
-                checked ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 hover:bg-slate-50'
+              class={`relative flex min-w-[6.5rem] flex-1 cursor-pointer flex-col items-center rounded-full border px-4 py-2 text-center transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand motion-reduce:transition-none ${
+                checked ? 'border-brand bg-brand text-white' : 'border-rule bg-tint text-ink hover:border-brand'
               }`}
             >
               <input
@@ -56,8 +56,8 @@ function Segmented<T extends string>({
                 onChange={() => onChange(o.value)}
                 class="sr-only"
               />
-              <span class="block font-medium">{o.label}</span>
-              <span class={`block text-xs ${checked ? 'text-slate-300' : 'text-slate-500'}`}>{o.hint}</span>
+              <span class="text-[14px] leading-tight font-bold">{o.label}</span>
+              <span class={`text-[12px] leading-tight ${checked ? 'text-white/80' : 'text-muted'}`}>{o.hint}</span>
             </label>
           );
         })}
@@ -100,22 +100,25 @@ export default function CostCalculator({ breedName, speciesGenitive, species, pr
       ? `Scenariusz „${condition.name}”: polisa zwraca ${formatPLN(result.refund)}, o ${formatPLN(result.netSavings)} więcej niż roczna składka.`
       : `Scenariusz „${condition.name}”: zwrot ${formatPLN(result.refund)} nie przekracza rocznej składki ${formatPLN(result.annualPremium)}.`;
 
+  const sign = result.covered ? (positive ? '+' : '−') : '';
+  const headline = result.covered ? formatPLN(Math.abs(result.netSavings)) : formatPLN(0);
+
   return (
-    <div class="grid overflow-hidden rounded-lg border border-slate-200 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div class="card grid overflow-hidden lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       {/* Parametry */}
-      <form class="space-y-6 border-b border-slate-200 p-5 sm:p-6 lg:border-r lg:border-b-0" onSubmit={(e) => e.preventDefault()}>
+      <form class="space-y-6 p-5 sm:p-7" onSubmit={(e) => e.preventDefault()}>
         <Segmented legend={`Wiek ${speciesGenitive}`} name={`${uid}-age`} value={age} options={ageOptions} onChange={setAge} />
         <Segmented legend="Poziom ochrony" name={`${uid}-cover`} value={cover} options={coverOptions} onChange={setCover} />
 
         <div>
-          <label for={`${uid}-condition`} class="mb-2 block text-xs font-medium tracking-wide text-slate-500 uppercase">
+          <label for={`${uid}-condition`} class="mb-2.5 block text-[15px] font-bold text-ink">
             Scenariusz leczenia
           </label>
           <select
             id={`${uid}-condition`}
             value={String(conditionIndex)}
             onChange={(e) => setConditionIndex(Number(e.currentTarget.value))}
-            class="w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900"
+            class="h-12 w-full rounded-full border border-rule bg-white px-4 text-[15px] text-ink"
           >
             {conditions.map((c, i) => (
               <option key={c.name} value={String(i)}>
@@ -123,9 +126,9 @@ export default function CostCalculator({ breedName, speciesGenitive, species, pr
               </option>
             ))}
           </select>
-          <p class="mt-2 text-xs text-slate-500">
+          <p class="mt-2 text-[13px] text-muted">
             Koszt leczenia w Polsce:{' '}
-            <span class="num text-slate-700">
+            <span class="num font-bold text-soft">
               {pln.format(condition.avgTreatmentCostPLN.min)}–{formatPLN(condition.avgTreatmentCostPLN.max)}
             </span>
             {annualNote}. Do wyliczeń przyjmujemy środek widełek.
@@ -134,78 +137,81 @@ export default function CostCalculator({ breedName, speciesGenitive, species, pr
       </form>
 
       {/* Wynik */}
-      <div class="bg-slate-50 p-5 sm:p-6">
+      <div class="border-t border-rule bg-sheet p-5 sm:p-7 lg:border-t-0 lg:border-l">
         <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {summary}
         </p>
 
-        <div class="flex items-baseline justify-between gap-4 border-b border-slate-200 pb-4">
-          <span class="text-sm text-slate-600">Bilans w roku leczenia</span>
-          <span
-            class={`num text-3xl ${!result.covered ? 'text-slate-900' : positive ? 'text-accent' : 'text-slate-900'}`}
-            aria-hidden="true"
-          >
-            {result.covered ? `${positive ? '+' : '−'}${formatPLN(Math.abs(result.netSavings))}` : formatPLN(0)}
-          </span>
-        </div>
+        <p class="text-[12px] font-bold tracking-[0.1em] text-soft uppercase">Bilans w roku leczenia</p>
+        <p class={`num mt-1 font-serif text-[2.6rem] leading-none font-black sm:text-[3rem] ${positive && result.covered ? 'text-brand' : 'text-ink'}`} aria-hidden="true">
+          {sign}
+          {headline}
+        </p>
 
-        <dl class="divide-y divide-slate-200 text-sm">
-          <div class="flex justify-between gap-4 py-3">
-            <dt class="text-slate-600">Koszt leczenia{annualNote}</dt>
-            <dd class="num text-slate-900">{formatPLN(result.treatmentCost)}</dd>
+        <dl class="mt-5 grid grid-cols-3 gap-3 border-y border-rule py-4">
+          <div>
+            <dt class="text-[12px] text-muted">Zwrot z polisy</dt>
+            <dd class="num text-[15px] font-black text-ink">{formatPLN(result.refund)}</dd>
           </div>
-          <div class="flex justify-between gap-4 py-3">
-            <dt class="text-slate-600">
-              Zwrot z polisy <span class="text-slate-400">({Math.round(ASSUMPTIONS.reimbursementRate * 100)}%)</span>
-            </dt>
-            <dd class="num text-slate-900">{formatPLN(result.refund)}</dd>
+          <div>
+            <dt class="text-[12px] text-muted">Składka roczna</dt>
+            <dd class="num text-[15px] font-black text-ink">{formatPLN(result.annualPremium)}</dd>
           </div>
-          <div class="flex justify-between gap-4 py-3">
-            <dt class="text-slate-600">
-              Udział własny <span class="text-slate-400">({100 - Math.round(ASSUMPTIONS.reimbursementRate * 100)}%)</span>
-            </dt>
-            <dd class="num text-slate-900">{formatPLN(result.ownShare)}</dd>
-          </div>
-          {result.aboveLimit > 0 && (
-            <div class="flex justify-between gap-4 py-3">
-              <dt class="text-slate-600">Ponad limit sumy ubezpieczenia</dt>
-              <dd class="num text-slate-900">{formatPLN(result.aboveLimit)}</dd>
-            </div>
-          )}
-          <div class="flex justify-between gap-4 py-3">
-            <dt class="text-slate-600">
-              Składka roczna <span class="num text-slate-400">({formatPLN(result.monthlyPremium)}/mies.)</span>
-            </dt>
-            <dd class="num text-slate-900">{formatPLN(result.annualPremium)}</dd>
-          </div>
-          <div class="flex justify-between gap-4 py-3 font-medium">
-            <dt class="text-slate-900">Łącznie płacisz z polisą</dt>
-            <dd class="num text-slate-900">{formatPLN(result.outOfPocketWithPolicy)}</dd>
-          </div>
-          <div class="flex justify-between gap-4 py-3">
-            <dt class="text-slate-600">Bez polisy</dt>
-            <dd class="num text-slate-900">{formatPLN(result.treatmentCost)}</dd>
+          <div>
+            <dt class="text-[12px] text-muted">Koszt leczenia{annualNote}</dt>
+            <dd class="num text-[15px] font-black text-ink">{formatPLN(result.treatmentCost)}</dd>
           </div>
         </dl>
 
+        <div class="mt-4 rounded-[var(--radius-panel)] bg-tint p-4">
+          <dl class="space-y-2 text-[14px]">
+            <div class="flex justify-between gap-4">
+              <dt class="text-soft">
+                Udział własny <span class="text-muted">({100 - Math.round(ASSUMPTIONS.reimbursementRate * 100)}%)</span>
+              </dt>
+              <dd class="num font-bold text-ink">{formatPLN(result.ownShare)}</dd>
+            </div>
+            {result.aboveLimit > 0 && (
+              <div class="flex justify-between gap-4">
+                <dt class="text-soft">Ponad limit sumy ubezpieczenia</dt>
+                <dd class="num font-bold text-ink">{formatPLN(result.aboveLimit)}</dd>
+              </div>
+            )}
+            <div class="flex justify-between gap-4">
+              <dt class="text-soft">
+                Składka <span class="num text-muted">({formatPLN(result.monthlyPremium)}/mies.)</span>
+              </dt>
+              <dd class="num font-bold text-ink">{formatPLN(result.annualPremium)}</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-t border-rule pt-2 text-[15px]">
+              <dt class="font-bold text-ink">Łącznie płacisz z polisą</dt>
+              <dd class="num font-black text-ink">{formatPLN(result.outOfPocketWithPolicy)}</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-soft">Bez polisy</dt>
+              <dd class="num font-bold text-ink">{formatPLN(result.treatmentCost)}</dd>
+            </div>
+          </dl>
+        </div>
+
         {!result.covered ? (
-          <p class="mt-4 flex gap-2 rounded-md border border-slate-200 bg-white p-3 text-sm text-slate-700">
-            <TriangleAlert class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p class="mt-4 flex gap-2 rounded-[var(--radius-panel)] border border-rule bg-white p-3 text-[14px] text-soft">
+            <TriangleAlert class="mt-0.5 size-4 shrink-0 text-ink" aria-hidden="true" />
             To schorzenie jest często wyłączone w OWU. Zwrot jest możliwy tylko w polisie obejmującej wady wrodzone lub
             choroby przewlekłe.
           </p>
         ) : (
           result.refund > 0 && (
-            <p class="mt-4 text-sm text-slate-600">
+            <p class="mt-4 text-[14px] text-soft">
               Jedna wypłata pokrywa{' '}
-              <span class="num text-slate-900">{decimal.format(result.yearsOfPremiumsCovered)}</span>{' '}
+              <span class="num font-black text-ink">{decimal.format(result.yearsOfPremiumsCovered)}</span>{' '}
               roku składek.
             </p>
           )
         )}
 
-        <details class="mt-4 text-xs text-slate-500">
-          <summary class="inline-flex cursor-pointer items-center gap-1 hover:text-slate-700">
+        <details class="mt-4 text-[13px] text-muted">
+          <summary class="inline-flex cursor-pointer items-center gap-1 hover:text-ink">
             <Info class="size-3.5" aria-hidden="true" />
             Założenia kalkulatora
           </summary>

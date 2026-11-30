@@ -1,0 +1,47 @@
+---
+import { ArrowRight, X } from '@lucide/astro';
+---
+
+<aside
+  id="sticky-cta"
+  aria-label="Skrót do porównywarki"
+  class="fixed inset-x-0 bottom-0 z-30 bg-brand text-white"
+  hidden
+>
+  <div class="container-page flex items-center justify-center gap-2 py-3 pr-12 text-center text-[14px]">
+    <span>Polisę dla psa lub kota porównasz w kilka minut.</span>
+    <a href="/#porownaj" class="inline-flex items-center gap-1 font-bold whitespace-nowrap underline-offset-2 hover:underline">
+      Porównaj teraz <ArrowRight class="size-4" aria-hidden="true" />
+    </a>
+  </div>
+  <button
+    type="button"
+    data-dismiss
+    class="absolute top-1/2 right-3 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
+  >
+    <X class="size-4" aria-hidden="true" />
+    <span class="sr-only">Zamknij pasek</span>
+  </button>
+</aside>
+
+<script>
+  const KEY = 'uz-sticky-cta-dismissed';
+  const bar = document.getElementById('sticky-cta');
+  let dismissed = false;
+  try {
+    dismissed = sessionStorage.getItem(KEY) === '1';
+  } catch {
+    /* pamięć przeglądarki niedostępna — pasek po prostu się pokaże */
+  }
+  if (bar && !dismissed) {
+    bar.hidden = false;
+    bar.querySelector('[data-dismiss]')?.addEventListener('click', () => {
+      bar.hidden = true;
+      try {
+        sessionStorage.setItem(KEY, '1');
+      } catch {
+        /* ignorujemy */
+      }
+    });
+  }
+</script>

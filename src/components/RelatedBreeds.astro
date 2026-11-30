@@ -1,8 +1,6 @@
 ---
-import { ArrowRight } from '@lucide/astro';
 import type { CollectionEntry } from 'astro:content';
-import { formatPLNRange } from '@/lib/format';
-import { breedPath } from '@/lib/species';
+import BreedCard from '@/components/BreedCard.astro';
 
 interface Props {
   breeds: CollectionEntry<'breeds'>[];
@@ -10,25 +8,11 @@ interface Props {
 const { breeds } = Astro.props;
 ---
 
-<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
   {
     breeds.map((b) => (
-      <li class="rounded-lg border border-slate-200 bg-white">
-        <a
-          href={breedPath(b.data.species, b.data.slug)}
-          class="group flex h-full flex-col justify-between gap-4 rounded-lg p-5 transition-colors hover:bg-slate-50"
-        >
-          <span class="font-semibold text-slate-900">Ubezpieczenie {b.data.nameGenitive}</span>
-          <span class="flex items-center justify-between text-sm text-slate-500">
-            <span>
-              <span class="num text-slate-900">{formatPLNRange(b.data.estimatedMonthlyPremiumPLN)}</span>/mies.
-            </span>
-            <ArrowRight
-              class="size-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transition-none"
-              aria-hidden="true"
-            />
-          </span>
-        </a>
+      <li>
+        <BreedCard breed={b} />
       </li>
     ))
   }

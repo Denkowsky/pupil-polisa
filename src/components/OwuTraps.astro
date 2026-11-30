@@ -8,23 +8,21 @@ interface Props {
 const { traps } = Astro.props;
 ---
 
-<div class="rounded-lg border border-slate-200 border-l-4 border-l-slate-900 bg-slate-50 p-5 sm:p-6">
-  <ol class="space-y-5">
-    {
-      traps.map((t, i) => (
-        <li class="flex gap-4">
-          <span class="num mt-0.5 shrink-0 text-sm text-slate-400" aria-hidden="true">
+<ol class="grid gap-4 md:grid-cols-3">
+  {
+    traps.map((t, i) => (
+      <li class="card flex flex-col p-6">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)] bg-badge text-lime" aria-hidden="true">
+            <TriangleAlert class="size-5" />
+          </span>
+          <span class="num font-serif text-[1.6rem] font-black text-rule" aria-hidden="true">
             {String(i + 1).padStart(2, '0')}
           </span>
-          <div>
-            <h3 class="flex items-center gap-2 font-semibold text-slate-900">
-              <TriangleAlert class="size-4 shrink-0 text-slate-700" aria-hidden="true" />
-              {t.title}
-            </h3>
-            <p class="mt-1 leading-relaxed text-slate-600">{t.detail}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
-</div>
+        </div>
+        <h3 class="mt-4 text-[16px] leading-snug font-bold text-ink">{t.title}</h3>
+        <p class="mt-2 text-[14px] leading-relaxed text-soft">{t.detail}</p>
+      </li>
+    ))
+  }
+</ol>

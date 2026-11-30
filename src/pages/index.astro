@@ -1,53 +1,297 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, BadgeCheck, Cat, Dog, FileSearch, Lock, Scale, Stethoscope, Wallet } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { SITE } from '@/config/site';
-import { SPECIES, SPECIES_LIST, speciesHubPath } from '@/lib/species';
+import BreedGrid from '@/components/BreedGrid.astro';
+import RiskMeter from '@/components/RiskMeter.astro';
 import BreedSearch from '@/components/islands/BreedSearch';
+import { SITE } from '@/config/site';
+import { maxTreatmentCost, conditionsByCost } from '@/lib/breeds';
+import { formatPLN, formatPLNRange, plural } from '@/lib/format';
+import { faqNode } from '@/lib/schema';
 import { getSearchIndex } from '@/lib/searchIndex';
+import { SPECIES, SPECIES_LIST, breedPath, speciesHubPath } from '@/lib/species';
 
-const breeds = await getCollection('breeds');
-const insurers = await getCollection('insurers');
-const searchIndex = await getSearchIndex();
+const [breeds, insurers, searchIndex] = await Promise.all([getCollection('breeds'), getCollection('insurers'), getSearchIndex()]);
+const byRisk = [...breeds].sort(
+  (a, b) => b.data.riskScore - a.data.riskScore || maxTreatmentCost(b).value - maxTreatmentCost(a).value,
+);
 const countFor = (s: (typeof SPECIES_LIST)[number]) => breeds.filter((b) => b.data.species === s).length;
+const conditionCount = breeds.reduce((n, b) => n + b.data.commonConditions.length, 0);
+const lastUpdate = new Date(Math.max(...breeds.map((b) => b.data.updatedAt.getTime())));
+const insurerNames = [...new Set(insurers.map((i) => i.data.distributor ?? i.data.insurerName.replace(/\s+(SA|T\.U\. SA|TU SA)$/, '')))].sort(
+  (a, b) => a.localeCompare(b, 'pl'),
+);
+
+// Karta poglądowa w hero: rasa o najwyższym ryzyku i jej najdroższe schorzenia.
+const example = byRisk[0]!;
+const exampleTop = conditionsByCost(example).slice(0, 3);
+
+const tiles = SPECIES_LIST.map((s) => ({
+  species: s,
+  label: s === 'dog' ? 'Pies' : 'Kot',
+  icon: s === 'dog' ? Dog : Cat,
+  href: speciesHubPath(s),
+  count: countFor(s),
+}));
+
+const faq = [
+  {
+    question: 'Czy Ubezpieczalnia Zwierzaków jest ubezpieczycielem albo agentem?',
+    answer:
+      'Nie. Jesteśmy serwisem informacyjnym: porównujemy parametry polis i koszty leczenia. Nie zawieramy umów i nie doradzamy indywidualnie. Polisę kupujesz bezpośrednio na stronie ubezpieczyciela lub pośrednika.',
+  },
+  {
+    question: 'Skąd pochodzą koszty leczenia podane przy rasach?',
+    answer:
+      'To orientacyjne widełki z cenników polskich przychodni i klinik weterynaryjnych, obejmujące diagnostykę, zabieg i opiekę po zabiegu. Przy każdej rasie podajemy datę aktualizacji, a zasady opisujemy na stronie Metodologia.',
+  },
+  {
+    question: 'Jak ustalacie kolejność polis w porównywarce?',
+    answer:
+      'Domyślnie od najwyższej sumy ubezpieczenia. Możesz ją zmienić na najniższą składkę albo najkrótszą karencję na choroby. Prowizja partnerska nie zmienia kolejności ani opisu polisy.',
+  },
+  {
+    question: 'Czy muszę podać dane, żeby zobaczyć porównanie?',
+    answer:
+      'Nie. Porównywarka i kalkulator działają bez logowania i bez podawania danych osobowych. Dane podajesz dopiero ubezpieczycielowi, jeśli zdecydujesz się na zakup polisy.',
+  },
+];
+
+const features = [
+  {
+    icon: Wallet,
+    title: 'Koszty leczenia w złotówkach',
+    text: 'Przy każdej rasie pokazujemy, ile kosztuje leczenie jej typowych chorób — nie tylko ile wynosi składka.',
+  },
+  {
+    icon: FileSearch,
+    title: 'Pułapki z OWU na wierzchu',
+    text: 'Wypisujemy wyłączenia, które najczęściej blokują wypłatę dla danej rasy: wady wrodzone, karencje, limity na leki.',
+  },
+  {
+    icon: Scale,
+    title: 'Kolejność bez prowizji',
+    text: 'Polisy układamy według jawnych kryteriów. Wynagrodzenie od partnera nie zmienia kolejności ani opisu.',
+  },
+];
 ---
 
-<BaseLayout title={`${SITE.name} — ubezpieczenia psów i kotów według rasy`} description={SITE.defaultDescription}>
-  <section class="border-b border-slate-200 bg-slate-50">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-balance text-slate-900 sm:text-5xl">
-        Ile kosztuje polisa dla Twojego zwierzęcia i co realnie pokryje
+<BaseLayout
+  title={`Ubezpieczenie psa i kota — porównanie polis według rasy`}
+  description={SITE.defaultDescription}
+  jsonLd={[faqNode(faq)]}
+>
+  <!-- HERO -->
+  <section aria-labelledby="hero-h" class="container-page grid items-center gap-10 pt-8 pb-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-12 lg:pb-16">
+    <div>
+      <h1 id="hero-h" class="text-[2rem] leading-[1.15] sm:text-[2.6rem]">
+        Porównaj ubezpieczenia psów i kotów. <span class="text-brand">Z kosztami leczenia w złotówkach.</span>
       </h1>
-      <p class="mt-5 max-w-prose text-lg text-slate-600">
-        Składki według rasy, koszty leczenia w PLN i wyłączenia z OWU, które decydują o wypłacie.
+
+      <form action={speciesHubPath('dog')} method="get" class="mt-7" data-species-picker>
+        <fieldset>
+          <legend class="mb-3 text-[16px] text-soft">Kogo chcesz ubezpieczyć?</legend>
+          <div class="grid grid-cols-2 gap-3">
+            {
+              tiles.map((t, i) => (
+                <label class="relative flex cursor-pointer flex-col items-center gap-1.5 rounded-[var(--radius-tile)] border border-rule bg-white px-4 py-5 text-center shadow-[var(--shadow-card)] transition-colors hover:border-brand has-[:checked]:border-2 has-[:checked]:border-brand has-[:checked]:bg-tint has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand motion-reduce:transition-none">
+                  <input
+                    type="radio"
+                    name="gatunek"
+                    value={t.href}
+                    checked={i === 0}
+                    class="absolute top-3 left-3 size-4 accent-[var(--color-brand)]"
+                  />
+                  <t.icon class="size-7 text-brand" aria-hidden="true" stroke-width={1.75} />
+                  <span class="text-[16px] font-bold text-ink">{t.label}</span>
+                  <span class="num text-[13px] text-muted">
+                    {t.count} {plural(t.count, ['rasa', 'rasy', 'ras'])}
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <button type="submit" class="btn-primary mt-4 h-14 w-full text-[17px]">
+          Porównaj polisy <ArrowRight class="size-5" aria-hidden="true" />
+        </button>
+      </form>
+      <p class="mt-3 text-center text-[13px] text-muted">
+        Liczymy, ile kosztuje leczenie typowych chorób rasy i ile zwróci polisa. Bez logowania i bez podawania danych.
       </p>
-      <div class="mt-10 max-w-xl">
-        <BreedSearch client:load breeds={searchIndex} />
+    </div>
+
+    <!-- Karta poglądowa zamiast zdjęcia: realne dane z bazy -->
+    <aside aria-label={`Przykład: ${example.data.name}`} class="card relative p-5 shadow-[var(--shadow-float)] sm:p-6">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="pill-highlight">Najwyższe ryzyko w zestawieniu</span>
+        <span class="pill">{example.data.species === 'dog' ? 'Pies' : 'Kot'}</span>
       </div>
-      <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-sm text-slate-500">
-        <div><dt>Ras w bazie</dt><dd class="num text-2xl text-slate-900">{breeds.length}</dd></div>
-        <div><dt>Polis w porównaniu</dt><dd class="num text-2xl text-slate-900">{insurers.length}</dd></div>
+      <p class="mt-4 font-serif text-[1.5rem] leading-tight font-black text-ink">{example.data.name}</p>
+      <div class="mt-2"><RiskMeter score={example.data.riskScore} /></div>
+
+      <div class="mt-5 flex items-end justify-between gap-4 rounded-[var(--radius-panel)] bg-tint px-4 py-4">
+        <span class="text-[14px] font-bold text-soft">Polisa miesięcznie</span>
+        <span class="num text-[2rem] leading-none font-black text-ink">
+          {formatPLNRange(example.data.estimatedMonthlyPremiumPLN)}
+        </span>
+      </div>
+
+      <p class="mt-5 text-[11px] font-bold tracking-wide text-muted uppercase">Najdroższe choroby rasy</p>
+      <ul class="mt-2 divide-y divide-rule">
+        {
+          exampleTop.map((c) => (
+            <li class="flex items-center justify-between gap-4 py-2.5 text-[14px]">
+              <span class="flex items-center gap-2 text-ink">
+                <Stethoscope class="size-4 shrink-0 text-brand" aria-hidden="true" />
+                {c.name.replace(/\s*\(.*\)$/, '')}
+              </span>
+              <span class="num font-black whitespace-nowrap text-ink">do {formatPLN(c.avgTreatmentCostPLN.max)}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={breedPath(example.data.species, example.data.slug)} class="btn-primary mt-5 h-12 w-full">
+        Zobacz porównanie dla tej rasy <ArrowRight class="size-4" aria-hidden="true" />
+      </a>
+      <p class="mt-3 flex items-center justify-center gap-1.5 text-[12px] text-muted">
+        <Lock class="size-3.5" aria-hidden="true" /> Dane z naszej bazy, aktualizacja {lastUpdate.toLocaleDateString('pl-PL')}
+      </p>
+    </aside>
+  </section>
+
+  <!-- PASEK UBEZPIECZYCIELI -->
+  <div class="border-t-2 border-brand">
+    <div class="container-page py-6">
+      <p class="text-center text-[12px] font-bold tracking-[0.12em] text-soft uppercase">Porównujemy polisy m.in. tych ubezpieczycieli</p>
+      <ul class="mt-4 flex flex-wrap justify-center gap-2.5">
+        {
+          insurerNames.map((n) => (
+            <li class="rounded-[var(--radius-panel)] border border-rule bg-white px-4 py-2.5 text-[14px] font-bold text-ink shadow-[var(--shadow-card)]">
+              {n}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- RASY / POLICZ OD RAZU -->
+  <section id="porownaj" aria-labelledby="porownaj-h" class="bg-paper py-14 sm:py-20">
+    <div class="container-page">
+      <p class="eyebrow text-center">Sprawdź od razu</p>
+      <h2 id="porownaj-h" class="section-title mt-2 text-center">Ile kosztuje polisa dla Twojej rasy?</h2>
+      <div class="card mx-auto mt-8 max-w-2xl p-5 sm:p-6">
+        <BreedSearch client:load breeds={searchIndex} label="Wpisz rasę" hideSpeciesFilter />
+      </div>
+      <div class="mt-10">
+        <BreedGrid breeds={byRisk} speciesFilter highlightFirst="Najwyższe ryzyko" />
+      </div>
+      <p class="mt-6 flex items-start justify-center gap-2 text-center text-[13px] text-muted">
+        Rasy uporządkowane od najwyższego ryzyka weterynaryjnego. Skalę 1–5 opisujemy w <a href="/metodologia/#ryzyko" class="link">metodologii</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- DLACZEGO -->
+  <section aria-labelledby="dlaczego-h" class="py-14 sm:py-20">
+    <div class="container-page">
+      <p class="eyebrow text-center">Poznaj Ubezpieczalnię</p>
+      <h2 id="dlaczego-h" class="section-title mt-2 text-center">Dlaczego warto porównywać z nami?</h2>
+      <ul class="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+        {
+          features.map((f) => (
+            <li class="card p-6">
+              <span class="icon-tile" aria-hidden="true"><f.icon class="size-5" /></span>
+              <h3 class="mt-4 text-[17px] font-bold text-ink">{f.title}</h3>
+              <p class="mt-2 text-[14px] leading-relaxed text-soft">{f.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- KATALOG -->
+  <section aria-labelledby="katalog-h" class="bg-paper py-14 sm:py-16">
+    <div class="container-page text-center">
+      <h2 id="katalog-h" class="section-title">Katalog, który regularnie sprawdzamy</h2>
+      <dl class="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-y-8 sm:grid-cols-4">
+        <div class="flex flex-col-reverse">
+          <dt class="text-[14px] text-soft">ras psów i kotów</dt>
+          <dd class="num font-serif text-[2rem] font-black text-ink">{breeds.length}</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-[14px] text-soft">chorób z kosztami leczenia</dt>
+          <dd class="num font-serif text-[2rem] font-black text-ink">{conditionCount}</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-[14px] text-soft">polis w porównaniu</dt>
+          <dd class="num font-serif text-[2rem] font-black text-ink">{insurers.length}</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-[14px] text-soft">ostatnia aktualizacja danych</dt>
+          <dd class="font-serif text-[2rem] font-black text-ink">
+            <time datetime={lastUpdate.toISOString().slice(0, 10)}>{lastUpdate.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })}</time>
+          </dd>
+        </div>
       </dl>
     </div>
   </section>
 
-  <div class="mx-auto grid max-w-6xl gap-px px-4 pt-16 sm:grid-cols-2 sm:px-6">
-    {
-      SPECIES_LIST.map((s) => (
-        <a
-          href={speciesHubPath(s)}
-          class="group flex items-center justify-between border border-slate-200 p-6 transition-colors hover:bg-slate-50"
-        >
-          <span>
-            <span class="block text-lg font-semibold text-slate-900">Ubezpieczenie {SPECIES[s].genitive}</span>
-            <span class="text-sm text-slate-500">
-              <span class="num">{countFor(s)}</span> {SPECIES[s].breedsLabel.toLowerCase()}
-            </span>
-          </span>
-          <ArrowRight class="size-5 text-slate-400 group-hover:text-accent" aria-hidden="true" />
-        </a>
-      ))
-    }
-  </div>
+  <!-- BANER -->
+  <section aria-labelledby="baner-h" class="py-14 sm:py-16">
+    <div class="container-page text-center">
+      <h2 id="baner-h" class="section-title">Nie wiesz, czy polisa się opłaca?</h2>
+      <p class="mx-auto mt-3 max-w-xl text-[15px] text-soft">
+        Na stronie każdej rasy policzysz bilans: roczną składkę zestawioną z kosztem leczenia jednej z jej typowych chorób.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        {
+          SPECIES_LIST.map((s, i) => (
+            <a href={speciesHubPath(s)} class:list={[i === 0 ? 'btn-primary' : 'btn-secondary', 'h-12']}>
+              Rasy {SPECIES[s].genitivePlural}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="jak-h" class="bg-paper py-14 sm:py-20">
+    <div class="container-page max-w-3xl">
+      <h2 id="jak-h" class="section-title text-center">Jak działa porównywarka?</h2>
+      <div class="mt-8 space-y-3">
+        {
+          faq.map((f) => (
+            <details class="card group px-5 open:pb-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-ink [&::-webkit-details-marker]:hidden">
+                <h3 class="text-[15px]">{f.question}</h3>
+                <span class="icon-tile size-8 shrink-0 text-lg leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span>
+              </summary>
+              <p class="max-w-prose text-[15px] leading-relaxed text-soft">{f.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="mt-6 flex items-center justify-center gap-2 text-[14px] text-soft">
+        <BadgeCheck class="size-4 text-brand" aria-hidden="true" />
+        Więcej o źródłach danych: <a href="/metodologia/" class="link">metodologia</a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  // Kafelki gatunku zmieniają adres formularza; bez JS formularz prowadzi do psów.
+  const form = document.querySelector<HTMLFormElement>('[data-species-picker]');
+  form?.addEventListener('submit', (e) => {
+    const picked = form.querySelector<HTMLInputElement>('input[name="gatunek"]:checked');
+    if (picked) {
+      e.preventDefault();
+      window.location.assign(picked.value);
+    }
+  });
+</script>

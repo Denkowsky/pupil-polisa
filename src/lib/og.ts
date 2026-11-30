@@ -7,21 +7,22 @@ import { SITE } from '@/config/site';
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
+/** Paleta zgodna z src/styles/global.css (system wspólny z JasnyPortfel). */
 const C = {
   bg: '#FFFFFF',
-  panel: '#F8FAFC',
-  border: '#E2E8F0',
-  text: '#0F172A',
-  muted: '#64748B',
-  faint: '#CBD5E1',
-  accent: '#0F766E',
+  panel: '#F7F7ED',
+  tint: '#EDF2E5',
+  border: '#D5E0D2',
+  text: '#142820',
+  muted: '#42574E',
+  accent: '#0B6746',
 } as const;
 
 /* -------------------------------------------------------------------------- */
 /*  Fonty                                                                      */
 /* -------------------------------------------------------------------------- */
 
-type FontWeight = 500 | 600 | 700;
+type FontWeight = 700 | 900;
 interface SatoriFont {
   name: string;
   data: Buffer;
@@ -34,22 +35,22 @@ interface SatoriFont {
  * Podzbiory latin i latin-ext (ą, ę, ł, ś, ż…) muszą mieć RÓŻNE nazwy rodzin i być podane
  * jako lista fallbacków w font-family; przy tej samej nazwie satori bierze tylko pierwszy plik.
  */
-const SANS = 'Jakarta, Jakarta Ext';
-const MONO = 'Mono, Mono Ext';
+const SANS = 'Lato, Lato Ext';
+const SERIF = 'Serif, Serif Ext';
 const FONT_FILES: { name: string; pkg: string; file: string; weight: FontWeight }[] = [
-  ...([600, 700] as const).flatMap((weight) =>
+  ...([700, 900] as const).flatMap((weight) =>
     (['latin', 'latin-ext'] as const).map((subset) => ({
-      name: subset === 'latin' ? 'Jakarta' : 'Jakarta Ext',
-      pkg: '@fontsource/plus-jakarta-sans',
-      file: `plus-jakarta-sans-${subset}-${weight}-normal.woff`,
+      name: subset === 'latin' ? 'Lato' : 'Lato Ext',
+      pkg: '@fontsource/lato',
+      file: `lato-${subset}-${weight}-normal.woff`,
       weight,
     })),
   ),
   ...(['latin', 'latin-ext'] as const).map((subset) => ({
-    name: subset === 'latin' ? 'Mono' : 'Mono Ext',
-    pkg: '@fontsource/jetbrains-mono',
-    file: `jetbrains-mono-${subset}-500-normal.woff`,
-    weight: 500 as const,
+    name: subset === 'latin' ? 'Serif' : 'Serif Ext',
+    pkg: '@fontsource/merriweather',
+    file: `merriweather-${subset}-900-normal.woff`,
+    weight: 900 as const,
   })),
 ];
 
@@ -117,8 +118,8 @@ function header(): Node {
     el(
       'div',
       { alignItems: 'center', gap: 14 },
-      el('div', { width: 36, height: 36, borderRadius: 8, background: C.accent }),
-      el('div', { fontSize: 26, fontWeight: 600, color: C.text }, SITE.name),
+      el('div', { width: 40, height: 40, borderRadius: 10, background: C.accent }),
+      el('div', { fontSize: 30, fontWeight: 900, color: C.text, letterSpacing: -0.5 }, SITE.shortName),
     ),
   );
 }
@@ -133,9 +134,9 @@ function metric(label: string, value: Node | string, note: string, width: number
       background: C.bg,
       borderRight: `1px solid ${C.border}`,
     },
-    el('div', { fontSize: 20, color: C.muted, fontWeight: 600 }, label),
+    el('div', { fontSize: 20, color: C.muted, fontWeight: 700 }, label),
     typeof value === 'string'
-      ? el('div', { marginTop: 14, fontSize: 44, color: C.text, fontFamily: MONO }, value)
+      ? el('div', { marginTop: 14, fontSize: 44, color: C.text, fontFamily: SANS, fontWeight: 900 }, value)
       : value,
     el('div', { marginTop: 10, fontSize: 18, color: C.muted }, note),
   );
@@ -145,12 +146,12 @@ function riskValue(score: number): Node {
   return el(
     'div',
     { marginTop: 14, alignItems: 'center', gap: 18 },
-    el('div', { fontSize: 44, color: C.text, fontFamily: MONO }, `${score}/5`),
+    el('div', { fontSize: 44, color: C.text, fontFamily: SANS, fontWeight: 900 }, `${score}/5`),
     el(
       'div',
       { gap: 6 },
       ...[1, 2, 3, 4, 5].map((n) =>
-        el('div', { width: 26, height: 12, borderRadius: 2, background: n <= score ? C.text : C.border }),
+        el('div', { width: 26, height: 12, borderRadius: 6, background: n <= score ? C.accent : C.border }),
       ),
     ),
   );
@@ -176,12 +177,12 @@ function breedCard(d: BreedOgData): Node {
     el(
       'div',
       { flexDirection: 'column', marginTop: 44 },
-      el('div', { fontSize: 28, color: C.muted, fontWeight: 600 }, d.eyebrow),
-      el('div', { marginTop: 4, fontSize: 76, fontWeight: 700, color: C.text, letterSpacing: -2, lineHeight: 1.05 }, d.title),
+      el('div', { fontSize: 28, color: C.muted, fontWeight: 700 }, d.eyebrow),
+      el('div', { marginTop: 4, fontSize: 72, fontWeight: 900, fontFamily: SERIF, color: C.text, letterSpacing: -1, lineHeight: 1.1 }, d.title),
     ),
     el(
       'div',
-      { marginTop: 'auto', border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden', width: inner },
+      { marginTop: 'auto', border: `1px solid ${C.border}`, borderRadius: 18, overflow: 'hidden', width: inner, background: C.bg },
       metric('Ryzyko weterynaryjne', riskValue(d.riskScore), d.riskLabel, col),
       metric('Max koszt leczenia', formatPLN(d.maxTreatmentCostPLN), d.maxTreatmentCondition, col),
       metric(
@@ -200,8 +201,8 @@ function genericCard(d: GenericOgData): Node {
     el(
       'div',
       { flexDirection: 'column', marginTop: 'auto' },
-      el('div', { fontSize: 28, color: C.muted, fontWeight: 600 }, d.eyebrow),
-      el('div', { marginTop: 8, fontSize: 68, fontWeight: 700, color: C.text, letterSpacing: -2, lineHeight: 1.08, maxWidth: 1000 }, d.title),
+      el('div', { fontSize: 28, color: C.muted, fontWeight: 700 }, d.eyebrow),
+      el('div', { marginTop: 8, fontSize: 62, fontWeight: 900, fontFamily: SERIF, color: C.text, letterSpacing: -1, lineHeight: 1.15, maxWidth: 1000 }, d.title),
       el('div', { marginTop: 20, fontSize: 28, color: C.muted, maxWidth: 900, lineHeight: 1.4 }, d.subtitle),
     ),
   );

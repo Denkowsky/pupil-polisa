@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BreedCard from '@/components/BreedCard.astro';
+
+interface Props {
+  breeds: CollectionEntry<'breeds'>[];
+  /** Pokazuje przełącznik Wszystkie / Psy / Koty (działa bez JavaScriptu). */
+  speciesFilter?: boolean;
+  highlightFirst?: string;
+  id?: string;
+}
+const { breeds, speciesFilter = false, highlightFirst, id = 'rasy' } = Astro.props;
+const counts = {
+  all: breeds.length,
+  dog: breeds.filter((b) => b.data.species === 'dog').length,
+  cat: breeds.filter((b) => b.data.species === 'cat').length,
+};
+const options = [
+  { value: 'all', label: 'Wszystkie', count: counts.all },
+  { value: 'dog', label: 'Psy', count: counts.dog },
+  { value: 'cat', label: 'Koty', count: counts.cat },
+] as const;
+---
+
+<div class="breed-grid" data-filter-root>
+  {
+    speciesFilter && (
+      <fieldset class="mb-6 flex justify-center">
+        <legend class="sr-only">Pokaż rasy</legend>
+        <div class="inline-flex gap-1 rounded-full border border-rule bg-white p-1 shadow-[var(--shadow-card)]">
+          {options.map((o, i) => (
+            <label class="cursor-pointer rounded-full px-4 py-2 text-[14px] font-bold text-soft transition-colors has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand motion-reduce:transition-none">
+              <input type="radio" name={`${id}-species`} value={o.value} checked={i === 0} class="sr-only" />
+              {o.label} <span class="num font-normal opacity-80">{o.count}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      breeds.map((b, i) => (
+        <li data-species={b.data.species}>
+          <BreedCard breed={b} highlight={i === 0 ? highlightFirst : undefined} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .breed-grid:has(input[value='dog']:checked) li[data-species='cat'],
+  .breed-grid:has(input[value='cat']:checked) li[data-species='dog'] {
+    display: none;
+  }
+</style>

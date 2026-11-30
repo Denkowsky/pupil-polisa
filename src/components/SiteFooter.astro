@@ -1,52 +1,54 @@
 ---
-import { SITE } from '@/config/site';
+import { getCollection } from 'astro:content';
+import Logo from '@/components/Logo.astro';
 import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
-import { SPECIES, SPECIES_LIST, speciesHubPath } from '@/lib/species';
+import { SITE } from '@/config/site';
+import { SPECIES, SPECIES_LIST, breedPath, speciesHubPath } from '@/lib/species';
 
 const year = new Date().getFullYear();
-const links = [
-  { href: '/metodologia/', label: 'Metodologia' },
-  { href: '/polityka-prywatnosci/', label: 'Polityka prywatności' },
-];
+const breeds = (await getCollection('breeds')).sort((a, b) => a.data.name.localeCompare(b.data.name, 'pl'));
 ---
 
-<footer class="mt-24 border-t border-slate-200 bg-slate-50">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm text-slate-600 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
+<footer class="border-t border-rule bg-white pb-24 text-[14px] text-soft">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
     <div class="space-y-4">
-      <p class="font-semibold text-slate-900">{SITE.name}</p>
-      <AffiliateDisclosure variant="footer" />
-      <p class="max-w-prose leading-relaxed">
-        Koszty leczenia są orientacyjne. Wiążące są zawsze aktualne OWU i karta produktu ubezpieczyciela.
+      <Logo />
+      <p class="max-w-sm leading-relaxed">
+        Porównujemy polisy kosztów leczenia psów i kotów. Pokazujemy koszty w złotówkach i zapisy OWU, które decydują o wypłacie.
       </p>
     </div>
-    <nav aria-label="Rasy">
-      <p class="mb-3 font-semibold text-slate-900">Porównania</p>
+    {
+      SPECIES_LIST.map((s) => (
+        <nav aria-label={`Ubezpieczenie ${SPECIES[s].genitive}`}>
+          <p class="mb-3 font-bold text-ink">
+            <a href={speciesHubPath(s)} class="hover:text-brand">Ubezpieczenie {SPECIES[s].genitive}</a>
+          </p>
+          <ul class="space-y-2">
+            {breeds
+              .filter((b) => b.data.species === s)
+              .map((b) => (
+                <li>
+                  <a href={breedPath(s, b.data.slug)} class="hover:text-brand hover:underline">{b.data.name}</a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      ))
+    }
+    <nav aria-label="Serwis">
+      <p class="mb-3 font-bold text-ink">Serwis</p>
       <ul class="space-y-2">
-        {
-          SPECIES_LIST.map((s) => (
-            <li>
-              <a href={speciesHubPath(s)} class="hover:text-slate-900 hover:underline">
-                Ubezpieczenie {SPECIES[s].genitive}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <nav aria-label="Informacje">
-      <p class="mb-3 font-semibold text-slate-900">Serwis</p>
-      <ul class="space-y-2">
-        {
-          links.map((l) => (
-            <li>
-              <a href={l.href} class="hover:text-slate-900 hover:underline">{l.label}</a>
-            </li>
-          ))
-        }
+        <li><a href="/metodologia/" class="hover:text-brand hover:underline">Metodologia</a></li>
+        <li><a href="/metodologia/#niezaleznosc" class="hover:text-brand hover:underline">Jak ustalamy kolejność</a></li>
+        <li><a href="/polityka-prywatnosci/" class="hover:text-brand hover:underline">Polityka prywatności</a></li>
       </ul>
     </nav>
   </div>
-  <div class="border-t border-slate-200">
-    <p class="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-500 sm:px-6">&copy; {year} {SITE.name}</p>
+  <div class="container-page">
+    <div class="rounded-[var(--radius-tile)] bg-paper p-5 text-[13px]">
+      <AffiliateDisclosure variant="footer" />
+      <p class="mt-2 leading-relaxed">Koszty leczenia są orientacyjne. Wiążące są zawsze aktualne OWU i karta produktu ubezpieczyciela.</p>
+    </div>
+    <p class="py-6 text-[13px] text-muted">&copy; {year} {SITE.name}</p>
   </div>
 </footer>

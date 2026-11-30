@@ -1,40 +1,67 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/plus-jakarta-sans';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/lato/900.css';
+@import '@fontsource/merriweather/900.css';
 
+/*
+ * System wizualny wspólny z JasnyPortfel: papierowe tło sekcji, leśna zieleń jako jedyny akcent,
+ * Merriweather 900 w nagłówkach, Lato w treści, karty 16–18 px z miękkim, zielonkawym cieniem.
+ */
 @theme {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
 
-  /* Jedyny kolor akcentowy: głęboka zieleń (teal-700). Kontrast z bielą 5.47:1 (AA). */
-  --color-accent: #0f766e;
-  --color-accent-strong: #115e59;
-  --color-accent-soft: #f0fdfa;
+  /* Paleta */
+  --color-ink: #142820; /* nagłówki, kwoty */
+  --color-body: #1a1a1a; /* tekst */
+  --color-soft: #42574e; /* tekst drugorzędny */
+  --color-muted: #6b7a72; /* podpisy */
+  --color-forest: #142e25; /* ciemne tła */
+  --color-brand: #0b6746; /* CTA, linki, aktywne stany — kontrast z bielą 6.9:1 */
+  --color-brand-strong: #08523a;
+  --color-badge: #1d5d28; /* tło wyróżnionej etykiety */
+  --color-lime: #d9f394; /* tekst na wyróżnionej etykiecie */
+  --color-paper: #f7f7ed; /* tło co drugiej sekcji */
+  --color-sheet: #fffef9;
+  --color-tint: #edf2e5; /* panele, wybrane kafelki */
+  --color-rule: #d5e0d2; /* linie i obramowania */
+
+  --radius-card: 18px;
+  --radius-tile: 16px;
+  --radius-panel: 12px;
+
+  --shadow-card: 0 1px 0 #ffffffb3 inset, 0 1px 2px #1428200f, 0 2px 6px -2px #12382914;
+  --shadow-card-hover: 0 1px 0 #ffffffb3 inset, 0 1px 2px #1428200d, 0 8px 20px -10px #12382938, 0 24px 48px -30px #12382959;
+  --shadow-float: 0 1px 0 #fffc inset, 0 2px 4px #1428200d, 0 18px 36px -16px #12382947, 0 48px 80px -48px #12382973;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    @apply bg-white font-sans text-slate-900 antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-white font-sans text-[15px] leading-relaxed text-body antialiased;
   }
 
-  /* Kwoty i parametry: cyfry tabelaryczne, żeby kolumny się wyrównywały. */
+  h1,
+  h2 {
+    @apply font-serif font-black text-ink;
+    letter-spacing: -0.01em;
+  }
+
+  /* Kwoty i parametry: pogrubione Lato z cyframi tabelarycznymi, jak w kartach ofert JasnyPortfel. */
   .num {
-    @apply font-mono;
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: 'zero' 0;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-brand);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 6px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -51,5 +78,47 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.14em] text-brand uppercase;
+  }
+
+  .section-title {
+    @apply font-serif text-[1.75rem] leading-tight font-black text-balance text-ink sm:text-[2.4rem];
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-rule bg-white shadow-[var(--shadow-card)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 font-bold text-white transition-colors hover:bg-brand-strong motion-reduce:transition-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-rule bg-white px-5 font-bold text-ink transition-colors hover:border-brand hover:text-brand motion-reduce:transition-none;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full border border-rule bg-tint px-2.5 py-1 text-xs font-bold text-brand;
+  }
+
+  .pill-highlight {
+    @apply inline-flex items-center gap-1 rounded-full bg-badge px-2.5 py-1 text-xs font-bold text-lime;
+  }
+
+  .icon-tile {
+    @apply inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)] bg-tint text-brand;
+  }
+
+  .link {
+    @apply font-bold text-brand underline-offset-2 hover:underline;
   }
 }
