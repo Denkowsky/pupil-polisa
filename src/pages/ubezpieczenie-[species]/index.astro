@@ -5,6 +5,7 @@ import { FileSearch, Stethoscope, Wallet } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import BreedGrid from '@/components/BreedGrid.astro';
+import PetArtwork from '@/components/icons/PetArtwork.astro';
 import BreedSearch from '@/components/islands/BreedSearch';
 import { maxTreatmentCost } from '@/lib/breeds';
 import { formatPLN } from '@/lib/format';
@@ -50,11 +51,14 @@ const stats = [
   <section aria-labelledby="hub-h" class="container-page pt-6 pb-10">
     <Breadcrumbs crumbs={crumbs} />
     <div class="mt-6 grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
-      <div>
+      <div class="flex items-start gap-5">
+        <PetArtwork variant="portrait" species={species} class="hidden size-24 shrink-0 sm:block lg:size-28" />
+        <div>
         <h1 id="hub-h" class="text-[2rem] leading-tight sm:text-[2.5rem]">Ubezpieczenie {sp.genitive} według rasy</h1>
         <p class="mt-3 max-w-prose text-[16px] text-soft">
           Wybierz rasę, aby zobaczyć koszty leczenia jej typowych chorób, pułapki w OWU i porównanie polis.
         </p>
+        </div>
       </div>
       <div class="card p-5">
         <BreedSearch

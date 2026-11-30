@@ -1,10 +1,11 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getCollection } from 'astro:content';
-import { ArrowDown, CalendarCheck, Cat, Dog, HeartPulse, Stethoscope, Wallet } from '@lucide/astro';
+import { ArrowDown, CalendarCheck, HeartPulse, Stethoscope, Wallet } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import RiskMeter from '@/components/RiskMeter.astro';
+import SizeBadge from '@/components/SizeBadge.astro';
 import ConditionsTable from '@/components/ConditionsTable.astro';
 import OwuTraps from '@/components/OwuTraps.astro';
 import FaqSection from '@/components/FaqSection.astro';
@@ -138,18 +139,15 @@ const metrics = [
 
     <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12 [&>*]:min-w-0">
       <div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="pill">
-            {d.species === 'dog' ? <Dog class="size-3.5" aria-hidden="true" /> : <Cat class="size-3.5" aria-hidden="true" />}
-            {d.species === 'dog' ? 'Pies' : 'Kot'}
-          </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <SizeBadge species={d.species} size={d.sizeCategory} />
           <span class="pill">Dane z <time datetime={d.updatedAt.toISOString().slice(0, 10)}>{formatDate(d.updatedAt)}</time></span>
         </div>
         <h1 id="hero-heading" class="mt-4 text-[2rem] leading-[1.15] text-balance sm:text-[2.6rem]">
           Ubezpieczenie {d.nameGenitive}
         </h1>
 
-        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[var(--radius-tile)] bg-tint px-5 py-4">
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[var(--radius-tile)] border border-amber/20 bg-amber-soft px-5 py-4">
           <span class="text-[14px] font-bold text-soft">Ryzyko weterynaryjne</span>
           <span class="num font-serif text-[1.8rem] leading-none font-black text-ink">
             {d.riskScore}<span class="text-[1.1rem] text-muted">/5</span>
@@ -208,7 +206,7 @@ const metrics = [
                       )}
                       <p class="mt-1">
                         {c.coveredUsually ? <span class="pill">Zwykle w zakresie polisy</span> : (
-                          <span class="inline-flex rounded-full border border-rule bg-white px-2.5 py-1 text-xs font-bold whitespace-nowrap text-soft">Często wyłączone w OWU</span>
+                          <span class="pill-warn whitespace-nowrap">Często wyłączone w OWU</span>
                         )}
                       </p>
                     </div>

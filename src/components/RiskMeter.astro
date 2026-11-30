@@ -22,7 +22,7 @@ const label = RISK_LABELS[score] ?? '';
   >
     {
       [1, 2, 3, 4, 5].map((n) => (
-        <span class:list={['h-2 w-4 rounded-full', n <= score ? 'bg-brand' : 'bg-rule']} aria-hidden="true" />
+        <span class:list={['h-2 w-4 rounded-full', n <= score ? 'bg-amber' : 'bg-rule']} aria-hidden="true" />
       ))
     }
   </div>

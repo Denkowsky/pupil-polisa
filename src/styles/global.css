@@ -5,35 +5,47 @@
 @import '@fontsource/merriweather/900.css';
 
 /*
- * System wizualny wspólny z JasnyPortfel: papierowe tło sekcji, leśna zieleń jako jedyny akcent,
- * Merriweather 900 w nagłówkach, Lato w treści, karty 16–18 px z miękkim, zielonkawym cieniem.
+ * Warm Editorial Insurtech: ciepłe tło alabastrowe, piaskowe sekcje, antracytowy tekst (stone),
+ * weterynaryjna zieleń jako jedyny kolor akcji i bursztyn wyłącznie dla ryzyk i ostrzeżeń OWU.
+ * Kontrast (WCAG): tekst #1C1917 / tło 16.5:1, soft 7.2:1, muted 5.2:1, biel na zieleni 7.1:1.
  */
 @theme {
   --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-serif: 'Merriweather', Georgia, 'Times New Roman', serif;
 
-  /* Paleta */
-  --color-ink: #142820; /* nagłówki, kwoty */
-  --color-body: #1a1a1a; /* tekst */
-  --color-soft: #42574e; /* tekst drugorzędny */
-  --color-muted: #6b7a72; /* podpisy */
-  --color-forest: #142e25; /* ciemne tła */
-  --color-brand: #0b6746; /* CTA, linki, aktywne stany — kontrast z bielą 6.9:1 */
-  --color-brand-strong: #08523a;
-  --color-badge: #1d5d28; /* tło wyróżnionej etykiety */
-  --color-lime: #d9f394; /* tekst na wyróżnionej etykiecie */
-  --color-paper: #f7f7ed; /* tło co drugiej sekcji */
-  --color-sheet: #fffef9;
-  --color-tint: #edf2e5; /* panele, wybrane kafelki */
-  --color-rule: #d5e0d2; /* linie i obramowania */
+  /* Tekst */
+  --color-ink: #1c1917; /* stone-900: nagłówki, kwoty */
+  --color-body: #1c1917;
+  --color-soft: #57534e; /* stone-600 */
+  --color-muted: #6f6862; /* 5.2:1 na alabastrze */
 
-  --radius-card: 18px;
-  --radius-tile: 16px;
-  --radius-panel: 12px;
+  /* Tła */
+  --color-canvas: #faf8f5; /* tło strony */
+  --color-paper: #f2efe9; /* piaskowe sekcje */
+  --color-sheet: #fffdf9; /* panele w kartach */
+  --color-rule: #e7e5e4; /* stone-200 */
+  --color-forest: #14532d;
 
-  --shadow-card: 0 1px 0 #ffffffb3 inset, 0 1px 2px #1428200f, 0 2px 6px -2px #12382914;
-  --shadow-card-hover: 0 1px 0 #ffffffb3 inset, 0 1px 2px #1428200d, 0 8px 20px -10px #12382938, 0 24px 48px -30px #12382959;
-  --shadow-float: 0 1px 0 #fffc inset, 0 2px 4px #1428200d, 0 18px 36px -16px #12382947, 0 48px 80px -48px #12382973;
+  /* Akcent główny: zieleń */
+  --color-brand: #166534;
+  --color-brand-strong: #14532d;
+  --color-tint: #f0fdf4; /* jasny zielony tint paneli i zaznaczeń */
+  --color-tint-strong: #dcfce7;
+
+  /* Akcent ciepły: bursztyn (ryzyka, pułapki OWU) */
+  --color-amber: #b45309;
+  --color-amber-ink: #92400e; /* tekst na tincie bursztynowym: 6.4:1 */
+  --color-amber-tint: #fef3c7;
+  --color-amber-soft: #fffbeb;
+
+
+  --radius-card: 22px;
+  --radius-tile: 18px;
+  --radius-panel: 14px;
+
+  --shadow-card: 0 1px 0 #ffffffb3 inset, 0 1px 2px #1c19170d, 0 2px 8px -3px #1c191714;
+  --shadow-card-hover: 0 1px 0 #ffffffb3 inset, 0 1px 2px #1c19170d, 0 10px 24px -12px #1c191733, 0 24px 48px -32px #1c191740;
+  --shadow-float: 0 1px 0 #fffc inset, 0 2px 4px #1c19170d, 0 18px 36px -18px #1c191738, 0 44px 72px -48px #1c191750;
 }
 
 @layer base {
@@ -43,7 +55,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-[15px] leading-relaxed text-body antialiased;
+    @apply bg-canvas font-sans text-[15px] leading-relaxed text-body antialiased;
   }
 
   h1,
@@ -95,7 +107,7 @@
   }
 
   .card {
-    @apply rounded-[var(--radius-card)] border border-rule bg-white shadow-[var(--shadow-card)];
+    @apply rounded-[var(--radius-card)] border border-rule/80 bg-white shadow-[var(--shadow-card)];
   }
 
   .btn-primary {
@@ -107,11 +119,23 @@
   }
 
   .pill {
-    @apply inline-flex items-center gap-1 rounded-full border border-rule bg-tint px-2.5 py-1 text-xs font-bold text-brand;
+    @apply inline-flex items-center gap-1 rounded-full border border-brand/15 bg-tint px-3 py-1 text-xs font-bold text-brand;
   }
 
   .pill-highlight {
-    @apply inline-flex items-center gap-1 rounded-full bg-badge px-2.5 py-1 text-xs font-bold text-lime;
+    @apply inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white;
+  }
+
+  .pill-neutral {
+    @apply inline-flex items-center gap-1 rounded-full border border-rule bg-white px-3 py-1 text-xs font-bold text-soft;
+  }
+
+  .pill-warn {
+    @apply inline-flex items-center gap-1 rounded-full border border-amber/25 bg-amber-soft px-3 py-1 text-xs font-bold text-amber-ink;
+  }
+
+  .icon-tile-warn {
+    @apply inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)] bg-amber-tint text-amber;
   }
 
   .icon-tile {

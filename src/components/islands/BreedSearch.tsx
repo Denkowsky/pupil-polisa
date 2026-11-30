@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
 import { ArrowRight, Search } from 'lucide-preact';
 import { searchBreeds, type SearchableBreed } from '@/lib/search';
+import { CatIcon, DogIcon, SpeciesIcon } from '@/components/icons/pets';
 
 type SpeciesFilter = 'all' | 'dog' | 'cat';
 
@@ -134,7 +135,11 @@ export default function BreedSearch({
                   }}
                   class="sr-only"
                 />
-                {f.label}
+                <span class="inline-flex items-center gap-1">
+                  {f.value === 'dog' && <DogIcon class="size-3.5" />}
+                  {f.value === 'cat' && <CatIcon class="size-3.5" />}
+                  {f.label}
+                </span>
               </label>
             ))}
           </div>
@@ -190,8 +195,17 @@ export default function BreedSearch({
               }`}
             >
               <span>
-                <span class="font-medium text-ink">{r.name}</span>
-                {!fixedSpecies && <span class="ml-2 text-xs text-muted">{r.species === 'dog' ? 'pies' : 'kot'}</span>}
+                <span class="flex items-center gap-2.5">
+                  <span
+                    class={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg ${
+                      r.species === 'dog' ? 'bg-tint text-brand' : 'bg-amber-soft text-amber'
+                    }`}
+                  >
+                    <SpeciesIcon species={r.species} class="size-4.5" />
+                  </span>
+                  <span class="font-bold text-ink">{r.name}</span>
+                  <span class="sr-only">{r.species === 'dog' ? ', pies' : ', kot'}</span>
+                </span>
               </span>
               <span class="flex items-center gap-2 text-xs text-muted">
                 <span class="num">

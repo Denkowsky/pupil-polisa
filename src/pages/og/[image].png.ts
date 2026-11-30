@@ -16,6 +16,7 @@ export const getStaticPaths = (async () => {
     const max = maxTreatmentCost(b);
     const data: OgData = {
       kind: 'breed',
+      species: b.data.species,
       eyebrow: `Ubezpieczenie ${SPECIES[b.data.species].genitive}`,
       title: b.data.name,
       riskScore: b.data.riskScore,
@@ -38,6 +39,7 @@ export const getStaticPaths = (async () => {
     const cost = summarizeCosts(c);
     const data: OgData = {
       kind: 'condition',
+      species: c.data.species,
       eyebrow: `Choroby i koszty leczenia · ${SPECIES_LABELS[c.data.species]}`,
       title: c.data.name,
       firstYearMaxPLN: cost.firstYearMax,

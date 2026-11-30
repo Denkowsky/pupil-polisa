@@ -1,0 +1,28 @@
+---
+/** Badge gatunku i wielkości rasy: cztery sylwetki rosnącej wielkości, aktywna wyróżniona. */
+import PetArtwork from '@/components/icons/PetArtwork.astro';
+import { SIZE_LABELS, SIZE_ORDER, SIZE_PX, type SizeCategory } from '@/components/icons/petPaths';
+
+interface Props {
+  species: 'dog' | 'cat';
+  size: SizeCategory;
+}
+const { species, size } = Astro.props;
+const speciesLabel = species === 'dog' ? 'Pies' : 'Kot';
+const label = `${speciesLabel}, wielkość: ${SIZE_LABELS[size]}`;
+---
+
+<div class="inline-flex items-center gap-3 rounded-full border border-rule/80 bg-white py-1.5 pr-4 pl-2 shadow-[var(--shadow-card)]" role="img" aria-label={label}>
+  <span class="flex items-end gap-0.5" aria-hidden="true">
+    {
+      SIZE_ORDER.map((s) => (
+        <span style={`width:${SIZE_PX[s]}px;height:${SIZE_PX[s]}px`} class:list={[s === size ? 'text-brand' : 'text-[#c8c2bc]']}>
+          <PetArtwork variant={species} class="size-full" strokeWidth={s === size ? 1.75 : 1.5} />
+        </span>
+      ))
+    }
+  </span>
+  <span class="text-[13px] font-bold text-ink" aria-hidden="true">
+    {speciesLabel} · {SIZE_LABELS[size]}
+  </span>
+</div>

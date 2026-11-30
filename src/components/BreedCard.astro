@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { ArrowRight, Cat, Dog } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
+import PetArtwork from '@/components/icons/PetArtwork.astro';
 import RiskMeter from '@/components/RiskMeter.astro';
 import { maxTreatmentCost } from '@/lib/breeds';
 import { formatPLN, RISK_LABELS } from '@/lib/format';
@@ -16,7 +17,6 @@ const { breed, highlight, headingLevel = 'h3' } = Astro.props;
 const d = breed.data;
 const max = maxTreatmentCost(breed);
 const Heading = headingLevel;
-const Icon = d.species === 'dog' ? Dog : Cat;
 const href = breedPath(d.species, d.slug);
 ---
 
@@ -29,11 +29,11 @@ const href = breedPath(d.species, d.slug);
 >
   <div class="flex min-h-7 flex-wrap items-center gap-1.5">
     {highlight && <span class="pill-highlight">{highlight}</span>}
-    <span class="pill">Ryzyko {RISK_LABELS[d.riskScore]?.toLowerCase()}</span>
+    <span class={d.riskScore >= 4 ? 'pill-warn' : 'pill-neutral'}>Ryzyko {RISK_LABELS[d.riskScore]?.toLowerCase()}</span>
   </div>
 
   <div class="mt-3 flex items-center gap-3">
-    <span class="icon-tile shrink-0" aria-hidden="true"><Icon class="size-5" /></span>
+    <span class="icon-tile shrink-0" aria-hidden="true"><PetArtwork variant={d.species} class="size-6" /></span>
     <div class="min-w-0">
       <Heading class="text-[17px] leading-snug font-bold text-ink">
         <a href={href} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] hover:text-brand">

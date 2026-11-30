@@ -124,7 +124,7 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="pill">{CATEGORY_LABELS[d.category]}</span>
           <span class="pill">{SPECIES_LABELS[d.species]}</span>
-          <span class="inline-flex items-center gap-1 rounded-full border border-rule bg-white px-2.5 py-1 text-xs font-bold text-soft">
+          <span class="pill-neutral">
             <CalendarCheck class="size-3.5" aria-hidden="true" />
             <time datetime={d.updatedAt.toISOString().slice(0, 10)}>{formatDate(d.updatedAt)}</time>
           </span>
@@ -154,14 +154,14 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
         <div
           class:list={[
             'mt-4 flex gap-3 rounded-[var(--radius-panel)] p-4',
-            cov.usuallyCovered ? 'bg-tint' : 'border border-rule bg-sheet',
+            cov.usuallyCovered ? 'border border-brand/15 bg-tint' : 'border border-amber/25 bg-amber-soft',
           ]}
         >
           {
             cov.usuallyCovered ? (
               <ShieldCheck class="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
             ) : (
-              <ShieldAlert class="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
+              <ShieldAlert class="mt-0.5 size-5 shrink-0 text-amber" aria-hidden="true" />
             )
           }
           <div>
@@ -220,7 +220,7 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
       <h2 id="pokrywa-h" class="section-title mt-2 text-center">Czy ubezpieczenie pokrywa {d.nameAccusative}?</h2>
       <div class="mt-8 grid gap-4 md:grid-cols-2">
         <div class="card p-6">
-          <span class:list={['inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)]', cov.usuallyCovered ? 'bg-tint text-brand' : 'bg-badge text-lime']} aria-hidden="true">
+          <span class:list={['inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)]', cov.usuallyCovered ? 'bg-tint text-brand' : 'bg-amber-tint text-amber']} aria-hidden="true">
             {cov.usuallyCovered ? <Check class="size-5" /> : <ShieldAlert class="size-5" />}
           </span>
           <h3 class="mt-4 text-[16px] font-bold text-ink">
@@ -229,7 +229,7 @@ const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax
           <p class="mt-2 text-[14px] leading-relaxed text-soft">{cov.typicalWaitingPeriodNote}</p>
         </div>
         <div class="card p-6">
-          <span class="inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)] bg-badge text-lime" aria-hidden="true">
+          <span class="icon-tile-warn" aria-hidden="true">
             <TriangleAlert class="size-5" />
           </span>
           <h3 class="mt-4 text-[16px] font-bold text-ink">Kiedy ubezpieczyciel odmówi wypłaty</h3>

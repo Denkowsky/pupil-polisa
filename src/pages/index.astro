@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import { ArrowRight, BadgeCheck, Cat, Dog, FileSearch, Lock, Scale, Stethoscope, Wallet } from '@lucide/astro';
+import { ArrowRight, BadgeCheck, FileSearch, Lock, Scale, Stethoscope, Wallet } from '@lucide/astro';
+import PetArtwork from '@/components/icons/PetArtwork.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BreedGrid from '@/components/BreedGrid.astro';
 import RiskMeter from '@/components/RiskMeter.astro';
@@ -35,7 +36,6 @@ const exampleTop = conditionsByCost(example).slice(0, 3);
 const tiles = SPECIES_LIST.map((s) => ({
   species: s,
   label: s === 'dog' ? 'Pies' : 'Kot',
-  icon: s === 'dog' ? Dog : Cat,
   href: speciesHubPath(s),
   count: countFor(s),
 }));
@@ -108,7 +108,7 @@ const features = [
                     checked={i === 0}
                     class="absolute top-3 left-3 size-4 accent-[var(--color-brand)]"
                   />
-                  <t.icon class="size-7 text-brand" aria-hidden="true" stroke-width={1.75} />
+                  <PetArtwork variant={t.species} class="size-10 text-brand" />
                   <span class="text-[16px] font-bold text-ink">{t.label}</span>
                   <span class="num text-[13px] text-muted">
                     {t.count} {plural(t.count, ['rasa', 'rasy', 'ras'])}
@@ -128,7 +128,9 @@ const features = [
     </div>
 
     <!-- Karta poglądowa zamiast zdjęcia: realne dane z bazy -->
-    <aside aria-label={`Przykład: ${example.data.name}`} class="card relative p-5 shadow-[var(--shadow-float)] sm:p-6">
+    <div class="relative">
+      <PetArtwork variant="duo" class="mx-auto -mb-10 block w-[min(100%,300px)]" />
+      <aside aria-label={`Przykład: ${example.data.name}`} class="card relative p-5 shadow-[var(--shadow-float)] sm:p-6">
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="pill-highlight">Najwyższe ryzyko w zestawieniu</span>
         <span class="pill">{example.data.species === 'dog' ? 'Pies' : 'Kot'}</span>
@@ -164,6 +166,7 @@ const features = [
         <Lock class="size-3.5" aria-hidden="true" /> Dane z naszej bazy, aktualizacja {lastUpdate.toLocaleDateString('pl-PL')}
       </p>
     </aside>
+    </div>
   </section>
 
   <!-- PASEK UBEZPIECZYCIELI -->

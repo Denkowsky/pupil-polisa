@@ -1,0 +1,96 @@
+---
+/**
+ * Autorskie ilustracje zwierząt (line-art, obrys 1.5).
+ * - dog / cat / paw — ikony 24×24 w kolorze bieżącego tekstu,
+ * - mark — sygnet marki (tarcza z łapą),
+ * - portrait — pojedyncza głowa psa lub kota na tle koła (huby gatunków),
+ * - duo — kompozycja psa i kota do hero strony głównej.
+ * Wszystkie warianty są dekoracyjne (aria-hidden), chyba że podano `label`.
+ */
+import { CAT, DOG, MARK, PAW_FILLS, type PetShape } from './petPaths';
+
+type Variant = 'dog' | 'cat' | 'paw' | 'mark' | 'portrait' | 'duo';
+
+interface Props {
+  variant: Variant;
+  /** Gatunek dla wariantu portrait. */
+  species?: 'dog' | 'cat';
+  class?: string;
+  /** Gdy podane, grafika jest ogłaszana czytnikom ekranu. */
+  label?: string;
+  strokeWidth?: number;
+}
+
+const { variant, species = 'dog', class: className, label, strokeWidth = 1.5 } = Astro.props;
+const role = label ? 'img' : undefined;
+const ariaLabel = label;
+const ariaHidden = label ? undefined : ('true' as const);
+const shapeFor = (s: 'dog' | 'cat'): PetShape => (s === 'dog' ? DOG : CAT);
+---
+
+{
+  (variant === 'dog' || variant === 'cat') && (
+    <svg viewBox="0 0 24 24" class={className} fill="none" stroke="currentColor" stroke-width={strokeWidth} stroke-linecap="round" stroke-linejoin="round" role={role} aria-label={ariaLabel} aria-hidden={ariaHidden}>
+      {shapeFor(variant).strokes.map((d) => <path d={d} />)}
+      {shapeFor(variant).fills.map((d) => <path d={d} fill="currentColor" stroke="none" />)}
+    </svg>
+  )
+}
+
+{
+  variant === 'paw' && (
+    <svg viewBox="0 0 24 24" class={className} fill="currentColor" role={role} aria-label={ariaLabel} aria-hidden={ariaHidden}>
+      {PAW_FILLS.map((d) => <path d={d} />)}
+    </svg>
+  )
+}
+
+{
+  variant === 'mark' && (
+    <svg viewBox="0 0 32 32" class={className} role={role} aria-label={ariaLabel} aria-hidden={ariaHidden}>
+      <rect width="32" height="32" rx="9" fill="var(--color-brand)" />
+      <path d={MARK.shield} fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+      {MARK.paw.map((d) => <path d={d} fill="#fff" />)}
+    </svg>
+  )
+}
+
+{
+  variant === 'portrait' && (
+    <svg viewBox="0 0 120 120" class={className} role={role} aria-label={ariaLabel} aria-hidden={ariaHidden}>
+      <circle cx="60" cy="60" r="58" fill={species === 'dog' ? 'var(--color-tint)' : 'var(--color-amber-soft)'} />
+      <circle cx="60" cy="60" r="58" fill="none" stroke={species === 'dog' ? 'var(--color-tint-strong)' : 'var(--color-amber-tint)'} stroke-width="1.5" />
+      <g transform="translate(18 16) scale(3.5)" stroke="var(--color-ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        {shapeFor(species).strokes.map((d) => <path d={d} stroke-width="0.6" />)}
+        {shapeFor(species).fills.map((d) => <path d={d} fill="var(--color-ink)" stroke="none" />)}
+      </g>
+    </svg>
+  )
+}
+
+{
+  variant === 'duo' && (
+    <svg viewBox="0 0 260 170" class={className} role={role} aria-label={ariaLabel} aria-hidden={ariaHidden}>
+      <circle cx="96" cy="88" r="70" fill="var(--color-tint)" stroke="var(--color-tint-strong)" stroke-width="1.5" />
+      <circle cx="186" cy="100" r="56" fill="var(--color-amber-soft)" stroke="var(--color-amber-tint)" stroke-width="1.5" />
+      <g transform="translate(46 34) scale(4.2)" fill="none" stroke="var(--color-ink)" stroke-linecap="round" stroke-linejoin="round">
+        {DOG.strokes.map((d) => <path d={d} stroke-width="0.5" />)}
+        {DOG.fills.map((d) => <path d={d} fill="var(--color-ink)" stroke="none" />)}
+      </g>
+      <g transform="translate(146 58) scale(3.4)" fill="none" stroke="var(--color-ink)" stroke-linecap="round" stroke-linejoin="round">
+        {CAT.strokes.map((d) => <path d={d} stroke-width="0.6" />)}
+        {CAT.fills.map((d) => <path d={d} fill="var(--color-ink)" stroke="none" />)}
+      </g>
+      {[
+        [20, 148, -24, 0.95],
+        [44, 128, -14, 0.85],
+        [222, 34, 22, 0.85],
+        [244, 14, 30, 0.75],
+      ].map(([x, y, r, s]) => (
+        <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} fill="var(--color-brand)" opacity="0.3">
+          {PAW_FILLS.map((d) => <path d={d} transform="translate(-12 -12)" />)}
+        </g>
+      ))}
+    </svg>
+  )
+}
