@@ -54,6 +54,13 @@ const menus = SPECIES_LIST.map((s) => ({
           </div>
         ))
       }
+      <a
+        href="/choroby/"
+        aria-current={current.startsWith('/choroby/') ? 'page' : undefined}
+        class:list={['rounded-lg px-3 py-2 font-bold transition-colors', current.startsWith('/choroby/') ? 'text-brand' : 'text-ink hover:text-brand']}
+      >
+        Choroby i koszty
+      </a>
       <a href="/metodologia/" class="rounded-lg px-3 py-2 font-bold text-ink transition-colors hover:text-brand">Jak porównujemy</a>
       <a href="/#porownaj" class="ml-2 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-[14px] font-bold text-white transition-colors hover:bg-brand-strong">
         Porównaj polisy
@@ -78,7 +85,8 @@ const menus = SPECIES_LIST.map((s) => ({
             </div>
           ))
         }
-        <a href="/metodologia/" class="mt-2 block px-2 py-1.5 font-bold text-ink">Jak porównujemy</a>
+        <a href="/choroby/" class="mt-2 block px-2 py-1.5 font-bold text-ink">Choroby i koszty</a>
+        <a href="/metodologia/" class="block px-2 py-1.5 font-bold text-ink">Jak porównujemy</a>
         <a href="/#porownaj" class="btn-primary mt-2 h-11 w-full">Porównaj polisy</a>
       </nav>
     </details>

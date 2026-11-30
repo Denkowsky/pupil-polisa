@@ -1,0 +1,64 @@
+{
+  "slug": "skret-zoladka-gdv",
+  "name": "Skręt żołądka (GDV)",
+  "nameAccusative": "skręt żołądka (GDV)",
+  "medicalTerm": "Gastric Dilatation-Volvulus",
+  "species": "dog",
+  "category": "gastroenterologia",
+  "summary": "Żołądek wypełniony gazem i treścią rozszerza się i obraca wokół własnej osi, zamykając wpust i odźwiernik. Ucisk na duże naczynia jamy brzusznej wywołuje wstrząs, a niedokrwienie ściany żołądka i śledziony prowadzi do martwicy w ciągu kilku godzin. Ryzyko dotyczy głównie dużych psów o głębokiej klatce piersiowej.",
+  "costBreakdown": [
+    {
+      "item": "RTG i stabilizacja: płynoterapia, odbarczenie żołądka",
+      "costPLN": {
+        "min": 800,
+        "max": 2000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Operacja odprowadzenia skrętu z gastropeksją",
+      "costPLN": {
+        "min": 3500,
+        "max": 7000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Intensywna terapia i hospitalizacja",
+      "costPLN": {
+        "min": 1000,
+        "max": 3000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Profilaktyczna gastropeksja (zabieg planowy)",
+      "costPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "basis": "jednorazowo",
+      "prevention": true
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": true,
+    "typicalWaitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób (14–30 dni). Profilaktyczna gastropeksja jest zabiegiem planowym i nie podlega refundacji.",
+    "keyOwuRisk": "Ograniczeniem jest suma ubezpieczenia na zdarzenie: przy limicie 5000 zł operacja z intensywną terapią zostanie pokryta tylko częściowo. Zgłoś szkodę z pełną dokumentacją z dyżuru."
+  },
+  "faq": [
+    {
+      "question": "Jakie objawy mogą oznaczać skręt żołądka u psa?",
+      "answer": "Typowe są bezowocne próby wymiotów, szybko narastające rozdęcie brzucha, ślinienie, niepokój i przyspieszony oddech, często po posiłku lub wysiłku. To stan nagły: liczy się czas dojazdu do lecznicy z dyżurem chirurgicznym."
+    },
+    {
+      "question": "Czy profilaktyczna gastropeksja obniża składkę lub wpływa na polisę?",
+      "answer": "Nie obniża składki i nie jest refundowana, bo to zabieg planowy. Zmniejsza natomiast ryzyko nawrotu skrętu, a ubezpieczyciele nie traktują przebytej gastropeksji jako przeszkody w zawarciu umowy."
+    }
+  ],
+  "seo": {
+    "title": "Skręt żołądka u psa — koszt operacji i polisa",
+    "description": "Skręt żołądka (GDV) u psa: operacja z gastropeksją i intensywną terapią 5300–12 000 zł. Rasy narażone, rozbicie kosztów i limity na zdarzenie w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

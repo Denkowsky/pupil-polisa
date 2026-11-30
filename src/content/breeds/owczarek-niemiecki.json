@@ -20,7 +20,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": false,
-      "waitingPeriodNote": "Kwalifikowana jako choroba rozwojowa. Nawet w polisach, które ją obejmują, obowiązuje karencja ortopedyczna (najczęściej 60–180 dni)."
+      "waitingPeriodNote": "Kwalifikowana jako choroba rozwojowa. Nawet w polisach, które ją obejmują, obowiązuje karencja ortopedyczna (najczęściej 60–180 dni).",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
     },
     {
       "name": "Skręt żołądka",
@@ -31,7 +32,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób (14–30 dni). Bez operacji w ciągu kilku godzin pies umiera — liczy się szybkie zgłoszenie szkody po zabiegu."
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób (14–30 dni). Bez operacji w ciągu kilku godzin pies umiera — liczy się szybkie zgłoszenie szkody po zabiegu.",
+      "conditionSlug": "skret-zoladka-gdv"
     },
     {
       "name": "Zewnątrzwydzielnicza niewydolność trzustki",

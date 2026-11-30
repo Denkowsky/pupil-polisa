@@ -31,7 +31,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Dotyka większości cavalierów po 10. roku życia. Leczenie trwa do końca życia, więc nawet objęta ochroną choroba szybko wyczerpuje limit na leki."
+      "waitingPeriodNote": "Dotyka większości cavalierów po 10. roku życia. Leczenie trwa do końca życia, więc nawet objęta ochroną choroba szybko wyczerpuje limit na leki.",
+      "conditionSlug": "mvd-niedomykalnosc-zastawki-mitralnej"
     },
     {
       "name": "Wysiękowe zapalenie ucha środkowego (PSOM)",

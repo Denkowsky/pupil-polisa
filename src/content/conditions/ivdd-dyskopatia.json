@@ -1,0 +1,63 @@
+{
+  "slug": "ivdd-dyskopatia",
+  "name": "Dyskopatia (IVDD)",
+  "nameAccusative": "dyskopatię (IVDD)",
+  "medicalTerm": "Intervertebral Disc Disease, typ Hansen I i II",
+  "species": "dog",
+  "category": "neurologia",
+  "summary": "Jądro miażdżyste krążka międzykręgowego przedwcześnie wapnieje i nagle przemieszcza się do kanału kręgowego (typ Hansen I) albo krążek stopniowo się uwypukla (typ Hansen II). Przemieszczony materiał uciska rdzeń kręgowy, powodując ból, niedowład, a w ciężkich przypadkach utratę czucia głębokiego. Rasy chondrodystroficzne chorują najczęściej między 3. a 7. rokiem życia.",
+  "costBreakdown": [
+    {
+      "item": "Tomografia komputerowa lub rezonans kręgosłupa",
+      "costPLN": {
+        "min": 1500,
+        "max": 3000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Hemilaminektomia lub ventral slot",
+      "costPLN": {
+        "min": 4500,
+        "max": 10000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Hospitalizacja pooperacyjna",
+      "costPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Rehabilitacja i hydroterapia",
+      "costPLN": {
+        "min": 300,
+        "max": 800
+      },
+      "basis": "miesiecznie"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": true,
+    "typicalWaitingPeriodNote": "Objęta jako zachorowanie po karencji, najczęściej 14–30 dni, o ile w dokumentacji nie ma wcześniejszych epizodów bólu kręgosłupa.",
+    "keyOwuRisk": "Ubezpieczyciel odmówi, jeśli ból pleców leczono zachowawczo przed zawarciem umowy. Rehabilitacja po zabiegu bywa wyłączona albo ograniczona niskim limitem."
+  },
+  "faq": [
+    {
+      "question": "Ile czasu jest na operację przy dyskopatii z porażeniem kończyn?",
+      "answer": "Przy utracie zdolności chodzenia rokowanie jest najlepsze, gdy zabieg odbywa się w ciągu 24–48 godzin. Utrata czucia głębokiego w łapach to stan nagły. Polisa nie przyspieszy decyzji, ale wysoka suma ubezpieczenia ułatwia zgodę na diagnostykę od razu."
+    },
+    {
+      "question": "Czy leczenie zachowawcze dyskopatii jest refundowane tak samo jak operacja?",
+      "answer": "Tak, jeśli jest leczeniem zachorowania po karencji: wizyty, leki przeciwbólowe i przeciwzapalne mieszczą się w zakresie. Problem pojawia się później — epizod leczony zachowawczo staje się punktem odniesienia przy kolejnych roszczeniach i przy odnowieniu polisy."
+    }
+  ],
+  "seo": {
+    "title": "Dyskopatia u psa — koszt operacji i ubezpieczenie",
+    "description": "Operacja dyskopatii (IVDD) w Polsce: tomografia do 3000 zł, zabieg do 10 000 zł, rehabilitacja co miesiąc. Rasy narażone i zapisy OWU o kręgosłupie."
+  },
+  "updatedAt": "2026-11-30"
+}

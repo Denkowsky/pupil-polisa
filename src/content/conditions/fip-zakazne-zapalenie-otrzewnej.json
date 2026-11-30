@@ -1,0 +1,63 @@
+{
+  "slug": "fip-zakazne-zapalenie-otrzewnej",
+  "name": "Zakaźne zapalenie otrzewnej (FIP)",
+  "nameAccusative": "zakaźne zapalenie otrzewnej (FIP)",
+  "medicalTerm": "Feline Infectious Peritonitis",
+  "species": "cat",
+  "category": "zakazne",
+  "summary": "FIP rozwija się, gdy powszechny u kotów koronawirus jelitowy zmutuje i zacznie namnażać się w makrofagach. Zakażone komórki roznoszą wirusa po organizmie, wywołując zapalenie naczyń z wysiękiem w jamach ciała (postać wysiękowa) lub zmiany ziarniniakowe w narządach i układzie nerwowym (postać sucha). Choroba dotyczy najczęściej młodych kotów z hodowli i domów wielokocich.",
+  "costBreakdown": [
+    {
+      "item": "Diagnostyka: badanie płynu, proteinogram, USG, PCR",
+      "costPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Terapia przeciwwirusowa (84 dni)",
+      "costPLN": {
+        "min": 4000,
+        "max": 12000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Hospitalizacja w ostrej fazie choroby",
+      "costPLN": {
+        "min": 1000,
+        "max": 3000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Badania kontrolne w trakcie terapii",
+      "costPLN": {
+        "min": 500,
+        "max": 1200
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Diagnostyka bywa refundowana jako zachorowanie po karencji. Zwrot za terapię przeciwwirusową zależy od statusu rejestracji leku i zapisów o lekach stosowanych poza wskazaniami.",
+    "keyOwuRisk": "Wyłączenie leków niezarejestrowanych lub stosowanych poza wskazaniami może zablokować zwrot za najdroższą część leczenia. Część OWU wyłącza też choroby zakaźne u kotów bez aktualnych szczepień podstawowych."
+  },
+  "faq": [
+    {
+      "question": "Czy kot z FIP zaraża inne koty w domu?",
+      "answer": "Sama zmutowana postać wirusa rzadko przenosi się między kotami. Współlokatorzy mają jednak zwykle kontakt z tym samym koronawirusem jelitowym przez wspólne kuwety, więc lekarze zalecają obserwację pozostałych kotów i higienę kuwet."
+    },
+    {
+      "question": "Czy można ubezpieczyć kota, który przeszedł FIP?",
+      "answer": "Zwykle tak, ale z wyłączeniem FIP i jego następstw jako schorzenia istniejącego. Część ubezpieczycieli wymaga też okresu bez objawów lub dokumentacji zakończenia leczenia przed przyjęciem kota do ochrony."
+    }
+  ],
+  "seo": {
+    "title": "FIP u kota — koszt leczenia i ubezpieczenie",
+    "description": "FIP u kota: diagnostyka do 1500 zł, terapia przeciwwirusowa 4000–12 000 zł, hospitalizacja do 3000 zł. Rasy narażone i wyłączenia leków w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

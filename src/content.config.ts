@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CONDITION_CATEGORIES } from './lib/conditionCategories';
 
 /* -------------------------------------------------------------------------- */
 /*  Wspólne typy                                                              */
@@ -41,6 +42,8 @@ const condition = z.object({
   coveredUsually: z.boolean(),
   /** Karencja, wyłączenia, warunki — konkretnie, 1–2 zdania. */
   waitingPeriodNote: z.string().min(10),
+  /** Slug strony w klastrze /choroby/ — gdy ustawiony, nazwa w tabeli rasy linkuje do tej strony. */
+  conditionSlug: slug.optional(),
 });
 
 const faqItem = z.object({
@@ -170,4 +173,51 @@ const insurers = defineCollection({
   }),
 });
 
-export const collections = { breeds, insurers };
+/* -------------------------------------------------------------------------- */
+/*  Kolekcja: conditions (klaster /choroby/)                                  */
+/* -------------------------------------------------------------------------- */
+
+
+const costItem = z.object({
+  /** Pozycja rachunku, np. „Echo serca z konsultacją kardiologiczną”. */
+  item: z.string().min(5).max(90),
+  costPLN: plnRange,
+  basis: z.enum(['jednorazowo', 'rocznie', 'miesiecznie']),
+  /** Alternatywa dla poprzedniej pozycji (np. endoproteza zamiast resekcji) — w sumie liczy się droższa z nich. */
+  alternative: z.boolean().default(false),
+  /** Zabieg planowy lub profilaktyczny, pokazywany w tabeli, ale nie wliczany do kosztu leczenia. */
+  prevention: z.boolean().default(false),
+});
+
+const conditions = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/conditions' }),
+  schema: z.object({
+    slug,
+    /** Polska nazwa choroby. */
+    name: z.string().min(3).max(80),
+    /** Nazwa w bierniku do nagłówków: „Rasy szczególnie narażone na <nameAccusative>”. */
+    nameAccusative: z.string().min(3).max(80),
+    medicalTerm: z.string().min(3).max(120),
+    species: z.enum(['dog', 'cat', 'both']),
+    category: z.enum(CONDITION_CATEGORIES),
+    /** Mechanizm choroby: 2–3 zdania, bez wstępów. */
+    summary: z.string().min(150).max(700),
+    costBreakdown: z.array(costItem).min(3).max(4),
+    insuranceCoverage: z.object({
+      usuallyCovered: z.boolean(),
+      typicalWaitingPeriodNote: z.string().min(40).max(400),
+      /** Najczęstsza podstawa odmowy wypłaty w OWU. */
+      keyOwuRisk: z.string().min(40).max(400),
+    }),
+    faq: z.array(faqItem).min(2).max(3),
+    seo: z
+      .object({
+        title: z.string().max(65).optional(),
+        description: z.string().min(70).max(160).optional(),
+      })
+      .default({}),
+    updatedAt: z.coerce.date(),
+  }),
+});
+
+export const collections = { breeds, insurers, conditions };

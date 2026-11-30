@@ -31,7 +31,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Choroba dziedziczna prowadząca do przewlekłej niewydolności nerek. Wyłączona jako genetyczna i przewlekła w większości OWU."
+      "waitingPeriodNote": "Choroba dziedziczna prowadząca do przewlekłej niewydolności nerek. Wyłączona jako genetyczna i przewlekła w większości OWU.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
     },
     {
       "name": "Kardiomiopatia przerostowa (HCM)",
@@ -42,7 +43,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "U brytyjczyków często przebiega bezobjawowo do pierwszego zatoru. Badanie przesiewowe echo przed umową ujawnia chorobę, która trafi do wyłączeń."
+      "waitingPeriodNote": "U brytyjczyków często przebiega bezobjawowo do pierwszego zatoru. Badanie przesiewowe echo przed umową ujawnia chorobę, która trafi do wyłączeń.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
     },
     {
       "name": "Cukrzyca kotów",

@@ -109,7 +109,16 @@ export interface GenericOgData {
   subtitle: string;
 }
 
-export type OgData = BreedOgData | GenericOgData;
+export interface ConditionOgData {
+  kind: 'condition';
+  eyebrow: string;
+  title: string;
+  firstYearMaxPLN: number;
+  oneOffRangePLN: { min: number; max: number };
+  usuallyCovered: boolean;
+}
+
+export type OgData = BreedOgData | GenericOgData | ConditionOgData;
 
 function header(): Node {
   return el(
@@ -208,8 +217,31 @@ function genericCard(d: GenericOgData): Node {
   );
 }
 
+function conditionCard(d: ConditionOgData): Node {
+  const inner = OG_WIDTH - 2 * PAD_X;
+  const col = Math.floor(inner / 3);
+  // Długie nazwy chorób zmniejszamy, żeby zmieściły się w dwóch liniach.
+  const titleSize = d.title.length > 34 ? 54 : 66;
+  return frame(
+    header(),
+    el(
+      'div',
+      { flexDirection: 'column', marginTop: 36 },
+      el('div', { fontSize: 28, color: C.muted, fontWeight: 700 }, d.eyebrow),
+      el('div', { marginTop: 4, fontSize: titleSize, fontWeight: 900, fontFamily: SERIF, color: C.text, letterSpacing: -1, lineHeight: 1.12, maxWidth: inner }, d.title),
+    ),
+    el(
+      'div',
+      { marginTop: 'auto', border: `1px solid ${C.border}`, borderRadius: 18, overflow: 'hidden', width: inner, background: C.bg },
+      metric('Pierwszy rok leczenia', `do ${formatPLN(d.firstYearMaxPLN)}`, 'diagnostyka, zabieg i leki', col),
+      metric('Leczenie jednorazowe', `${pln.format(d.oneOffRangePLN.min)}–${pln.format(d.oneOffRangePLN.max)}`, 'zł, polskie kliniki', col),
+      metric('Polisa zwykle', d.usuallyCovered ? 'pokrywa' : 'wyłącza', d.usuallyCovered ? 'po karencji dla chorób' : 'sprawdź zapisy OWU', inner - 2 * col),
+    ),
+  );
+}
+
 export async function renderOgPng(data: OgData): Promise<Uint8Array> {
-  const tree = data.kind === 'breed' ? breedCard(data) : genericCard(data);
+  const tree = data.kind === 'breed' ? breedCard(data) : data.kind === 'condition' ? conditionCard(data) : genericCard(data);
   // satori typuje wejście jako ReactNode; nasze węzły mają identyczny kształt { type, props }.
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], {
     width: OG_WIDTH,

@@ -54,6 +54,18 @@
       "costBasis": "annual",
       "coveredUsually": false,
       "waitingPeriodNote": "Pierwszy epizod jest zwykle refundowany. Po kilku nawrotach ubezpieczyciel kwalifikuje schorzenie jako przewlekłe i wyłącza je przy odnowieniu."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — leki przeciwświądowe, immunoterapia swoista, leczenie zakażeń wtórnych",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U goldenów często towarzyszy nawracającym zapaleniom uszu. Po rozpoznaniu atopii leczenie jest dożywotnie, więc o realnej ochronie decyduje limit na leki.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
     }
   ],
   "owuTraps": [

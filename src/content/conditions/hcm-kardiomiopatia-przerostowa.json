@@ -1,0 +1,63 @@
+{
+  "slug": "hcm-kardiomiopatia-przerostowa",
+  "name": "Kardiomiopatia przerostowa (HCM)",
+  "nameAccusative": "kardiomiopatię przerostową (HCM)",
+  "medicalTerm": "Hypertrophic Cardiomyopathy",
+  "species": "cat",
+  "category": "kardiologia",
+  "summary": "Mięsień lewej komory serca grubieje i sztywnieje, przez co komora gorzej się rozkurcza i napełnia. Rosnące ciśnienie powiększa lewy przedsionek, co prowadzi do obrzęku płuc i sprzyja zakrzepom, które mogą zablokować tętnice kończyn tylnych (zator aortalny). U wielu kotów choroba długo nie daje objawów, a pierwszym sygnałem bywa nagła duszność lub porażenie tylnych łap.",
+  "costBreakdown": [
+    {
+      "item": "Echo serca z konsultacją kardiologiczną",
+      "costPLN": {
+        "min": 350,
+        "max": 700
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Hospitalizacja przy obrzęku płuc lub zatorze aortalnym",
+      "costPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Leki przeciwzakrzepowe i kardiologiczne",
+      "costPLN": {
+        "min": 80,
+        "max": 250
+      },
+      "basis": "miesiecznie"
+    },
+    {
+      "item": "Kontrolne echo serca",
+      "costPLN": {
+        "min": 350,
+        "max": 700
+      },
+      "basis": "rocznie"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Rozpoznanie po karencji dla chorób (14–30 dni) nie wystarcza, jeśli OWU wyłączają choroby dziedziczne — HCM jest w większości polis zaliczana właśnie do tej grupy.",
+    "keyOwuRisk": "Wyłączenie obejmuje często także powikłania choroby wyłączonej, więc ubezpieczyciel może odmówić pokrycia zatoru aortalnego lub obrzęku płuc u kota z rozpoznaną HCM."
+  },
+  "faq": [
+    {
+      "question": "Czy przesiewowe echo serca kota przed zakupem polisy może zaszkodzić?",
+      "answer": "Może, jeśli wykaże pogrubienie ściany komory — wtedy HCM trafi do wyłączeń jako choroba znana przed umową. Prawidłowy wynik niczego nie zmienia w warunkach polisy. Badanie ma sens przede wszystkim zdrowotny i hodowlany, nie ubezpieczeniowy."
+    },
+    {
+      "question": "Czy leki na HCM pokrywa suma ubezpieczenia czy limit na leki?",
+      "answer": "W polisach, które obejmują HCM, leki rozlicza się zwykle z odrębnego limitu na leki, a nie z sumy na leczenie. Przy 80–250 zł miesięcznie limit 1000 zł rocznie wystarcza na 4–12 miesięcy terapii."
+    }
+  ],
+  "seo": {
+    "title": "HCM u kota — koszt leczenia i ubezpieczenie",
+    "description": "Kardiomiopatia przerostowa u kota: echo serca 350–700 zł, hospitalizacja przy zatorze do 7000 zł, leki co miesiąc. Rasy narażone i wyłączenia w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

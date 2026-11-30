@@ -20,7 +20,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": false,
-      "waitingPeriodNote": "Klasyfikowana jako choroba rozwojowa lub dziedziczna. Część polis obejmuje ją dopiero po 12 miesiącach nieprzerwanej ochrony, większość wyłącza całkowicie."
+      "waitingPeriodNote": "Klasyfikowana jako choroba rozwojowa lub dziedziczna. Część polis obejmuje ją dopiero po 12 miesiącach nieprzerwanej ochrony, większość wyłącza całkowicie.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
     },
     {
       "name": "Kardiomiopatia przerostowa (HCM)",
@@ -31,7 +32,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Choroba dziedziczna o przebiegu przewlekłym (mutacja MYBPC3-A31P). Ochrona zwykle tylko wtedy, gdy nie stwierdzono jej przed polisą i OWU nie wyłączają chorób genetycznych."
+      "waitingPeriodNote": "Choroba dziedziczna o przebiegu przewlekłym (mutacja MYBPC3-A31P). Ochrona zwykle tylko wtedy, gdy nie stwierdzono jej przed polisą i OWU nie wyłączają chorób genetycznych.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
     },
     {
       "name": "Niedrożność cewki moczowej",

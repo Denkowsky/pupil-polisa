@@ -20,7 +20,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": false,
-      "waitingPeriodNote": "Leki stosowane w leczeniu FIP bywają niedostępne jako zarejestrowane produkty weterynaryjne, a OWU wyłączają leki niezarejestrowane. Diagnostyka może zostać pokryta."
+      "waitingPeriodNote": "Leki stosowane w leczeniu FIP bywają niedostępne jako zarejestrowane produkty weterynaryjne, a OWU wyłączają leki niezarejestrowane. Diagnostyka może zostać pokryta.",
+      "conditionSlug": "fip-zakazne-zapalenie-otrzewnej"
     },
     {
       "name": "Kardiomiopatia przerostowa (HCM)",
@@ -31,7 +32,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Mutacja charakterystyczna dla ragdolli. Dziedziczna i przewlekła — wyłączona w większości OWU, także gdy objawy pojawią się po latach ochrony."
+      "waitingPeriodNote": "Mutacja charakterystyczna dla ragdolli. Dziedziczna i przewlekła — wyłączona w większości OWU, także gdy objawy pojawią się po latach ochrony.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
     },
     {
       "name": "Niedrożność jelit z kłaczków",

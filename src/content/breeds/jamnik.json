@@ -20,7 +20,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Objęta jako zachorowanie po karencji, jeśli wcześniej nie było epizodów bólu pleców. Przy porażeniu kończyn operacja w ciągu 24–48 godzin decyduje o rokowaniu."
+      "waitingPeriodNote": "Objęta jako zachorowanie po karencji, jeśli wcześniej nie było epizodów bólu pleców. Przy porażeniu kończyn operacja w ciągu 24–48 godzin decyduje o rokowaniu.",
+      "conditionSlug": "ivdd-dyskopatia"
     },
     {
       "name": "Zespół Cushinga",

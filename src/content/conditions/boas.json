@@ -1,0 +1,67 @@
+{
+  "slug": "boas",
+  "name": "Zespół ras brachycefalicznych (BOAS)",
+  "nameAccusative": "zespół ras brachycefalicznych (BOAS)",
+  "medicalTerm": "Brachycephalic Obstructive Airway Syndrome",
+  "species": "dog",
+  "category": "oddechowe",
+  "summary": "Skrócona czaszka przy niezmienionej ilości tkanek miękkich zwęża drogi oddechowe: nozdrza są szczelinowe, podniebienie miękkie zbyt długie, a przewlekłe podciśnienie wywija kieszonki krtaniowe i może prowadzić do zapaści krtani. Pies kompensuje to wysiłkiem oddechowym, co sprzyja przegrzaniu, refluksowi i zachłystowemu zapaleniu płuc. Leczeniem z wyboru jest chirurgiczne poszerzenie dróg oddechowych, najlepiej przed 2. rokiem życia.",
+  "costBreakdown": [
+    {
+      "item": "Endoskopia krtani i RTG klatki piersiowej",
+      "costPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Plastyka nozdrzy i skrócenie podniebienia miękkiego",
+      "costPLN": {
+        "min": 2500,
+        "max": 5500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Usunięcie wywiniętych kieszonek krtaniowych",
+      "costPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Hospitalizacja i kontrola po zabiegu",
+      "costPLN": {
+        "min": 400,
+        "max": 1200
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Nawet przy polisie zawartej dla szczenięcia operacja jest zwykle traktowana jako leczenie wady wrodzonej, a nie zachorowanie po karencji.",
+    "keyOwuRisk": "Wyłączenie wad wrodzonych i anatomicznych obejmuje szczelinowe nozdrza i wydłużone podniebienie. Odmowę ułatwia każdy wpis o chrapaniu, duszności lub nietolerancji wysiłku sprzed zawarcia umowy."
+  },
+  "faq": [
+    {
+      "question": "W jakim wieku najlepiej operować BOAS?",
+      "answer": "Najczęściej między 6. miesiącem a 2. rokiem życia, zanim przewlekłe podciśnienie uszkodzi krtań. Zabieg wykonany wcześnie jest prostszy i tańszy, bo zwykle nie wymaga usuwania kieszonek krtaniowych. O terminie decyduje lekarz po ocenie endoskopowej."
+    },
+    {
+      "question": "Czy plastyka nozdrzy wykonana przy kastracji będzie refundowana?",
+      "answer": "Nie. Kastracja jest zabiegiem planowym, a poszerzenie nozdrzy większość OWU kwalifikuje jako leczenie wady wrodzonej. Połączenie obu zabiegów obniża koszt znieczulenia, ale nie zamienia rachunku w szkodę."
+    },
+    {
+      "question": "Ile trwa powrót do formy po operacji dróg oddechowych psa?",
+      "answer": "Pierwsze 24–48 godzin pies spędza zwykle w lecznicy pod obserwacją z powodu ryzyka obrzęku krtani. Pełna rekonwalescencja trwa 2–3 tygodnie, w tym czasie zaleca się szelki zamiast obroży i ograniczenie wysiłku."
+    }
+  ],
+  "seo": {
+    "title": "BOAS u psa — koszt operacji i ubezpieczenie",
+    "description": "Operacja BOAS w Polsce: 4000–9700 zł z diagnostyką i hospitalizacją. Rasy narażone, rozbicie kosztów i zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-11-30"
+}

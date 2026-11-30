@@ -1,0 +1,63 @@
+{
+  "slug": "zwichniecie-rzepki",
+  "name": "Zwichnięcie rzepki",
+  "nameAccusative": "zwichnięcie rzepki",
+  "medicalTerm": "Luxatio patellae (najczęściej przyśrodkowe)",
+  "species": "dog",
+  "category": "ortopedia",
+  "summary": "Płytki bloczek kości udowej i nieprawidłowe ustawienie guzowatości piszczeli sprawiają, że rzepka wyskakuje z rowka, najczęściej w stronę przyśrodkową. Stopnie I–IV opisują, czy rzepka wraca samoistnie, czy pozostaje zwichnięta na stałe. Przewlekła luksacja przyspiesza zwyrodnienie kolana i zwiększa ryzyko zerwania więzadła krzyżowego.",
+  "costBreakdown": [
+    {
+      "item": "Badanie ortopedyczne i RTG kolan",
+      "costPLN": {
+        "min": 250,
+        "max": 600
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Operacja jednego kolana (pogłębienie bloczka, transpozycja guzowatości)",
+      "costPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Kontrole i RTG pooperacyjne",
+      "costPLN": {
+        "min": 300,
+        "max": 700
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Fizjoterapia po zabiegu",
+      "costPLN": {
+        "min": 200,
+        "max": 500
+      },
+      "basis": "miesiecznie"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Jeśli polisa obejmuje schorzenia rozwojowe, zabieg jest zwykle refundowany dopiero po karencji ortopedycznej wynoszącej 60–180 dni.",
+    "keyOwuRisk": "Luksacja I stopnia odnotowana przy rutynowym badaniu szczenięcia jest dla ubezpieczyciela schorzeniem istniejącym, nawet jeśli nigdy nie dawała objawów."
+  },
+  "faq": [
+    {
+      "question": "Który stopień zwichnięcia rzepki wymaga operacji?",
+      "answer": "Stopień I zwykle obserwuje się bez zabiegu. Przy II stopniu decyzja zależy od kulawizny i wieku psa. Stopnie III i IV operuje się najczęściej, zwłaszcza u młodych psów, bo przewlekła luksacja niszczy chrząstkę stawową."
+    },
+    {
+      "question": "Czy operacja drugiego kolana zostanie objęta tą samą polisą?",
+      "answer": "Nie zawsze. Część OWU traktuje schorzenia dwustronne jako jedno zdarzenie z jednym limitem albo po pierwszej wypłacie wyłącza drugą kończynę przy odnowieniu. Ten zapis warto sprawdzić przed zakupem, bo luksacja często dotyczy obu kolan."
+    }
+  ],
+  "seo": {
+    "title": "Zwichnięcie rzepki u psa — koszt operacji",
+    "description": "Operacja zwichnięcia rzepki u psa: 3000–6000 zł za kolano, RTG od 250 zł, fizjoterapia co miesiąc. Rasy narażone i karencje ortopedyczne w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

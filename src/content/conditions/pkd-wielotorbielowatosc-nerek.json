@@ -1,0 +1,63 @@
+{
+  "slug": "pkd-wielotorbielowatosc-nerek",
+  "name": "Wielotorbielowatość nerek (PKD)",
+  "nameAccusative": "wielotorbielowatość nerek (PKD)",
+  "medicalTerm": "Polycystic Kidney Disease (mutacja PKD1)",
+  "species": "cat",
+  "category": "nefrologia",
+  "summary": "Mutacja genu PKD1, dziedziczona autosomalnie dominująco, powoduje powstawanie torbieli w nerkach już od urodzenia. Torbiele powiększają się z wiekiem i wypierają czynny miąższ, prowadząc do przewlekłej choroby nerek zwykle między 3. a 10. rokiem życia. Chorobę wykrywa test genetyczny lub USG nerek, a leczenie spowalnia jej postęp.",
+  "costBreakdown": [
+    {
+      "item": "Test genetyczny PKD1",
+      "costPLN": {
+        "min": 100,
+        "max": 250
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "USG jamy brzusznej i badania krwi z SDMA",
+      "costPLN": {
+        "min": 400,
+        "max": 800
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Dieta nerkowa i leki nefroprotekcyjne",
+      "costPLN": {
+        "min": 150,
+        "max": 400
+      },
+      "basis": "miesiecznie"
+    },
+    {
+      "item": "Hospitalizacja i płynoterapia przy zaostrzeniu",
+      "costPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Choroba genetyczna obecna od urodzenia — nawet ujawniona po latach ochrony jest zwykle kwalifikowana jako wrodzona lub dziedziczna.",
+    "keyOwuRisk": "Dodatni wynik testu PKD1 w dokumentacji przed umową oznacza wyłączenie. Dieta weterynaryjna nie jest refundowana nawet wtedy, gdy samo leczenie nerek jest objęte ochroną."
+  },
+  "faq": [
+    {
+      "question": "Czy każdy kot z mutacją PKD1 zachoruje na niewydolność nerek?",
+      "answer": "Każdy kot z mutacją ma torbiele, ale tempo choroby jest różne. U części kotów nerki pracują prawidłowo przez wiele lat, u innych niewydolność rozwija się przed 7. rokiem życia. Dlatego zaleca się regularne USG i badania krwi."
+    },
+    {
+      "question": "Jak często badać nerki kota z PKD?",
+      "answer": "Zwykle co 6–12 miesięcy: badanie krwi z SDMA i kreatyniną, badanie moczu i pomiar ciśnienia. Przy postępie choroby lekarz skraca odstępy. Roczny koszt samych kontroli to zwykle 400–1000 zł."
+    }
+  ],
+  "seo": {
+    "title": "PKD u kota — koszt leczenia nerek i ubezpieczenie",
+    "description": "Wielotorbielowatość nerek u kota: test PKD1 od 100 zł, USG i badania do 800 zł, dieta i leki co miesiąc. Rasy narażone i wyłączenia chorób genetycznych."
+  },
+  "updatedAt": "2026-11-30"
+}

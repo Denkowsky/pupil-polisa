@@ -2,6 +2,7 @@
 import { Check, X } from '@lucide/astro';
 import type { CollectionEntry } from 'astro:content';
 import { formatPLNRange } from '@/lib/format';
+import { conditionPath } from '@/lib/conditions';
 
 interface Props {
   conditions: CollectionEntry<'breeds'>['data']['commonConditions'];
@@ -26,8 +27,19 @@ const { conditions, caption } = Astro.props;
         conditions.map((c) => (
           <tr class="grid gap-2 px-5 py-5 align-top md:table-row md:p-0">
             <th scope="row" class="font-normal md:px-5 md:py-5">
-              <span class="block text-[15px] font-bold text-ink">{c.name}</span>
+              {c.conditionSlug ? (
+                <a href={conditionPath(c.conditionSlug)} class="block text-[15px] font-bold text-brand underline-offset-2 hover:underline">
+                  {c.name}
+                </a>
+              ) : (
+                <span class="block text-[15px] font-bold text-ink">{c.name}</span>
+              )}
               <span class="mt-1 block text-[13px] leading-relaxed text-muted">{c.medicalTerm}</span>
+              {c.conditionSlug && (
+                <a href={conditionPath(c.conditionSlug)} class="mt-1.5 inline-block text-[12px] font-bold text-brand hover:underline">
+                  Koszty leczenia i ubezpieczenie →
+                </a>
+              )}
             </th>
             <td class="md:px-5 md:py-5 md:text-right">
               <span class="num text-[17px] font-black whitespace-nowrap text-ink">{formatPLNRange(c.avgTreatmentCostPLN)}</span>

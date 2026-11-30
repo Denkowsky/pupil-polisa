@@ -31,7 +31,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": false,
-      "waitingPeriodNote": "U mopsa zabieg jest często łączony z usunięciem wywiniętych kieszonek krtaniowych. Większość OWU kwalifikuje całość jako leczenie wady wrodzonej."
+      "waitingPeriodNote": "U mopsa zabieg jest często łączony z usunięciem wywiniętych kieszonek krtaniowych. Większość OWU kwalifikuje całość jako leczenie wady wrodzonej.",
+      "conditionSlug": "boas"
     },
     {
       "name": "Wypadnięcie gałki ocznej",

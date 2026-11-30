@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ArrowRight, HeartPulse } from '@lucide/astro';
+import { CATEGORY_LABELS, SPECIES_LABELS, conditionPath, summarizeCosts } from '@/lib/conditions';
+import { formatPLN } from '@/lib/format';
+
+interface Props {
+  condition: CollectionEntry<'conditions'>;
+  breedCount: number;
+}
+const { condition, breedCount } = Astro.props;
+const d = condition.data;
+const cost = summarizeCosts(condition);
+---
+
+<article
+  class="card relative flex h-full flex-col p-5 transition-shadow hover:shadow-[var(--shadow-card-hover)] motion-reduce:transition-none"
+  data-species={d.species}
+  data-category={d.category}
+>
+  <div class="flex min-h-7 flex-wrap items-center gap-1.5">
+    <span class="pill">{CATEGORY_LABELS[d.category]}</span>
+    <span class="inline-flex rounded-full border border-rule bg-white px-2.5 py-1 text-xs font-bold text-soft">{SPECIES_LABELS[d.species]}</span>
+  </div>
+
+  <div class="mt-3 flex items-start gap-3">
+    <span class="icon-tile shrink-0" aria-hidden="true"><HeartPulse class="size-5" /></span>
+    <div class="min-w-0">
+      <h3 class="text-[17px] leading-snug font-bold text-ink">
+        <a href={conditionPath(d.slug)} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] hover:text-brand">
+          {d.name}
+        </a>
+      </h3>
+      <p class="truncate text-[13px] text-muted">{d.medicalTerm}</p>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-end justify-between gap-x-3 gap-y-1 rounded-[var(--radius-panel)] bg-tint px-4 py-3">
+    <span class="text-[13px] font-bold text-soft">Pierwszy rok leczenia</span>
+    <span class="num text-[1.5rem] leading-none font-black whitespace-nowrap text-ink">do {formatPLN(cost.firstYearMax)}</span>
+  </div>
+
+  <dl class="mt-4 grid grid-cols-2 gap-3 text-[13px]">
+    <div>
+      <dt class="text-[11px] font-bold tracking-wide text-muted uppercase">Polisa zwykle</dt>
+      <dd class="mt-0.5 font-black text-ink">{d.insuranceCoverage.usuallyCovered ? 'Pokrywa' : 'Często wyłączone'}</dd>
+    </div>
+    <div>
+      <dt class="text-[11px] font-bold tracking-wide text-muted uppercase">Rasy w bazie</dt>
+      <dd class="num mt-0.5 font-black text-ink">{breedCount}</dd>
+    </div>
+  </dl>
+
+  <p class="mt-auto flex items-center justify-between border-t border-rule pt-3 text-[14px] font-bold text-brand">
+    <span class="mt-3">Koszty i ubezpieczenie</span>
+    <ArrowRight class="mt-3 size-4" aria-hidden="true" />
+  </p>
+</article>

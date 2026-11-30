@@ -42,7 +42,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Występuje u kotów syberyjskich rzadziej niż u maine coonów, ale bywa rozpoznawana w badaniach przesiewowych. Zwykle wyłączona jako dziedziczna."
+      "waitingPeriodNote": "Występuje u kotów syberyjskich rzadziej niż u maine coonów, ale bywa rozpoznawana w badaniach przesiewowych. Zwykle wyłączona jako dziedziczna.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
     },
     {
       "name": "Nadczynność tarczycy",

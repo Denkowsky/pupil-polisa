@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { ArrowDown, CalendarCheck, Cat, Dog, HeartPulse, Stethoscope, Wallet } from '@lucide/astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
@@ -10,15 +10,22 @@ import OwuTraps from '@/components/OwuTraps.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import RelatedBreeds from '@/components/RelatedBreeds.astro';
 import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
-import InsurerComparison, { type InsurerRow } from '@/components/islands/InsurerComparison';
+import InsurerComparison from '@/components/islands/InsurerComparison';
 import CostCalculator from '@/components/islands/CostCalculator';
 import { SPECIES, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
 import { conditionsByCost, maxTreatmentCost, resolveRelatedBreeds } from '@/lib/breeds';
 import { formatDate, formatPLN, formatPLNRange, RISK_LABELS } from '@/lib/format';
 import { breadcrumbNode, faqNode, insurerProductsNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+import { conditionPath } from '@/lib/conditions';
+import { toInsurerRow } from '@/lib/insurerRows';
 
 export const getStaticPaths = (async () => {
-  const [breeds, insurers] = await Promise.all([getCollection('breeds'), getCollection('insurers')]);
+  const [breeds, insurers, conditions] = await Promise.all([
+    getCollection('breeds'),
+    getCollection('insurers'),
+    getCollection('conditions'),
+  ]);
+  const conditionIds = new Set(conditions.map((c) => c.id));
 
   const ids = new Set(breeds.map((b) => b.id));
   for (const b of breeds) {
@@ -28,6 +35,12 @@ export const getStaticPaths = (async () => {
     const missing = b.data.relatedBreeds.filter((slug) => !ids.has(slug));
     if (missing.length > 0) {
       throw new Error(`Rasa "${b.id}" linkuje do nieistniejących ras: ${missing.join(', ')}.`);
+    }
+    const missingConditions = b.data.commonConditions
+      .map((c) => c.conditionSlug)
+      .filter((slug): slug is string => slug !== undefined && !conditionIds.has(slug));
+    if (missingConditions.length > 0) {
+      throw new Error(`Rasa "${b.id}" linkuje do nieistniejących chorób: ${missingConditions.join(', ')}.`);
     }
   }
 
@@ -67,25 +80,7 @@ const crumbs: Crumb[] = [
   { name: d.name, path },
 ];
 
-const toRow = (i: CollectionEntry<'insurers'>): InsurerRow => ({
-  slug: i.data.slug,
-  insurerName: i.data.insurerName,
-  productName: i.data.productName,
-  distributor: i.data.distributor,
-  premiumFromPLN: i.data.monthlyPremiumFromPLN[d.species],
-  sumInsuredPLN: i.data.sumInsuredPLN,
-  deductible: i.data.deductible,
-  waitingPeriodDays: i.data.waitingPeriodDays,
-  maxEntryAgeYears: i.data.maxEntryAgeYears[d.species],
-  coversChronicConditions: i.data.coversChronicConditions,
-  coversCongenitalConditions: i.data.coversCongenitalConditions,
-  medicationLimitPLN: i.data.medicationLimitPLN,
-  affiliateUrl: i.data.affiliateUrl,
-  owuUrl: i.data.owuUrl,
-  verified: i.data.verification.status === 'verified',
-  checkedAtLabel: i.data.verification.checkedAt ? formatDate(i.data.verification.checkedAt) : undefined,
-});
-const rows = insurers.map(toRow);
+const rows = insurers.map((i) => toInsurerRow(i, d.species));
 
 const jsonLd: JsonLdNode[] = [
   {
@@ -204,7 +199,13 @@ const metrics = [
                       {i + 1}.
                     </span>
                     <div>
-                      <p class="font-bold text-ink">{c.name}</p>
+                      {c.conditionSlug ? (
+                        <a href={conditionPath(c.conditionSlug)} class="font-bold text-ink underline decoration-rule underline-offset-4 hover:text-brand hover:decoration-brand">
+                          {c.name}
+                        </a>
+                      ) : (
+                        <p class="font-bold text-ink">{c.name}</p>
+                      )}
                       <p class="mt-1">
                         {c.coveredUsually ? <span class="pill">Zwykle w zakresie polisy</span> : (
                           <span class="inline-flex rounded-full border border-rule bg-white px-2.5 py-1 text-xs font-bold whitespace-nowrap text-soft">Często wyłączone w OWU</span>

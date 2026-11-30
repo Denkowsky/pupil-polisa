@@ -20,7 +20,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Jedna z najczęstszych chorób serca u sfinksów, z wczesnym początkiem (2–4 lata). Dziedziczna — zwykle wyłączona."
+      "waitingPeriodNote": "Jedna z najczęstszych chorób serca u sfinksów, z wczesnym początkiem (2–4 lata). Dziedziczna — zwykle wyłączona.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
     },
     {
       "name": "Wrodzona miopatia",

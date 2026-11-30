@@ -53,7 +53,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "U bengali występuje częściej niż u kotów bez rasy, choć bez znanej mutacji testowanej rutynowo. Zwykle wyłączona jako dziedziczna."
+      "waitingPeriodNote": "U bengali występuje częściej niż u kotów bez rasy, choć bez znanej mutacji testowanej rutynowo. Zwykle wyłączona jako dziedziczna.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
     }
   ],
   "owuTraps": [

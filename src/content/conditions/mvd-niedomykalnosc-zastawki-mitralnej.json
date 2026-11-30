@@ -1,0 +1,63 @@
+{
+  "slug": "mvd-niedomykalnosc-zastawki-mitralnej",
+  "name": "Choroba zwyrodnieniowa zastawki mitralnej (MVD)",
+  "nameAccusative": "chorobę zwyrodnieniową zastawki mitralnej (MVD)",
+  "medicalTerm": "Myxomatous Mitral Valve Disease",
+  "species": "dog",
+  "category": "kardiologia",
+  "summary": "Płatki zastawki mitralnej ulegają śluzakowatemu zwyrodnieniu, pogrubiają się i przestają szczelnie się zamykać. Krew cofa się do lewego przedsionka, który stopniowo się powiększa, aż do rozwoju zastoinowej niewydolności serca z obrzękiem płuc. Choroba dotyczy głównie małych ras i postępuje latami, a leczenie rozpoczęte w fazie B2 opóźnia wystąpienie niewydolności.",
+  "costBreakdown": [
+    {
+      "item": "Echo serca i RTG klatki piersiowej",
+      "costPLN": {
+        "min": 400,
+        "max": 900
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Pimobendan i diuretyki",
+      "costPLN": {
+        "min": 150,
+        "max": 400
+      },
+      "basis": "miesiecznie"
+    },
+    {
+      "item": "Kontrolne echo serca",
+      "costPLN": {
+        "min": 400,
+        "max": 800
+      },
+      "basis": "rocznie"
+    },
+    {
+      "item": "Hospitalizacja przy obrzęku płuc",
+      "costPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Jeśli szmer nie był odnotowany przed umową, część polis obejmuje diagnostykę po karencji dla chorób, a leczenie przewlekłe ogranicza limit na leki.",
+    "keyOwuRisk": "Wpis o szmerze serca w książeczce sprzed zawarcia umowy wystarczy, by całą kardiologię uznać za schorzenie istniejące — łącznie z lekami i kontrolnym echo."
+  },
+  "faq": [
+    {
+      "question": "Czy pies ze szmerem serca może dostać polisę kosztów leczenia?",
+      "answer": "Zwykle tak, ale z wyłączeniem chorób serca. Ubezpieczyciel przyjmie psa, a kardiologię wpisze do wyłączeń jako schorzenie istniejące. Polisa nadal chroni przed wypadkami i innymi chorobami."
+    },
+    {
+      "question": "Od kiedy pies z MVD potrzebuje stałych leków?",
+      "answer": "Według przyjętych standardów kardiologicznych leczenie pimobendanem rozpoczyna się w fazie B2, gdy echo lub RTG pokazują powiększenie serca, jeszcze przed objawami niewydolności. Od tego momentu koszt leków to zwykle 150–400 zł miesięcznie."
+    }
+  ],
+  "seo": {
+    "title": "MVD u psa — koszt leczenia serca i ubezpieczenie",
+    "description": "Choroba zastawki mitralnej u psa: echo serca 400–900 zł, leki 150–400 zł miesięcznie, hospitalizacja do 4000 zł. Rasy narażone i wyłączenia w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

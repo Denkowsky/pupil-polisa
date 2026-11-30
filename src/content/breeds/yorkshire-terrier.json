@@ -54,6 +54,18 @@
       "costBasis": "one-off",
       "coveredUsually": false,
       "waitingPeriodNote": "Zabieg planowy, kwalifikowany jako stomatologia profilaktyczna. Bywa łączony z kastracją, co obniża koszt znieczulenia."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Luksacja rzepki przyśrodkowa — pogłębienie bloczka kości udowej, transpozycja guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U yorków bywa łączone z chorobą Legga-Calvégo-Perthesa w tej samej kończynie. Ubezpieczyciel może uznać oba schorzenia za rozwojowe i wyłączyć całą ortopedię tylnej łapy.",
+      "conditionSlug": "zwichniecie-rzepki"
     }
   ],
   "owuTraps": [

@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getCollection } from 'astro:content';
 import { maxTreatmentCost } from '@/lib/breeds';
+import { SPECIES_LABELS, conditionOgPath, summarizeCosts } from '@/lib/conditions';
 import { RISK_LABELS } from '@/lib/format';
 import { renderOgPng, type OgData } from '@/lib/og';
 import { SPECIES, breedOgPath, DEFAULT_OG_PATH } from '@/lib/species';
@@ -9,7 +10,7 @@ import { SPECIES, breedOgPath, DEFAULT_OG_PATH } from '@/lib/species';
 const param = (path: string) => path.replace(/^\/og\//, '').replace(/\.png$/, '');
 
 export const getStaticPaths = (async () => {
-  const breeds = await getCollection('breeds');
+  const [breeds, conditions] = await Promise.all([getCollection('breeds'), getCollection('conditions')]);
 
   const breedImages = breeds.map((b) => {
     const max = maxTreatmentCost(b);
@@ -33,7 +34,20 @@ export const getStaticPaths = (async () => {
     subtitle: 'Składki według rasy, koszty leczenia w PLN i wyłączenia z OWU.',
   };
 
-  return [{ params: { image: param(DEFAULT_OG_PATH) }, props: { data: generic } }, ...breedImages];
+  const conditionImages = conditions.map((c) => {
+    const cost = summarizeCosts(c);
+    const data: OgData = {
+      kind: 'condition',
+      eyebrow: `Choroby i koszty leczenia · ${SPECIES_LABELS[c.data.species]}`,
+      title: c.data.name,
+      firstYearMaxPLN: cost.firstYearMax,
+      oneOffRangePLN: cost.oneOff,
+      usuallyCovered: c.data.insuranceCoverage.usuallyCovered,
+    };
+    return { params: { image: param(conditionOgPath(c.data.slug)) }, props: { data } };
+  });
+
+  return [{ params: { image: param(DEFAULT_OG_PATH) }, props: { data: generic } }, ...breedImages, ...conditionImages];
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;

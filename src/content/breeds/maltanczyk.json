@@ -31,7 +31,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": false,
-      "waitingPeriodNote": "Kwalifikowane jako schorzenie rozwojowe. Jeśli polisa je obejmuje, zwykle dopiero po wydłużonej karencji ortopedycznej (60–180 dni)."
+      "waitingPeriodNote": "Kwalifikowane jako schorzenie rozwojowe. Jeśli polisa je obejmuje, zwykle dopiero po wydłużonej karencji ortopedycznej (60–180 dni).",
+      "conditionSlug": "zwichniecie-rzepki"
     },
     {
       "name": "Ostre zapalenie trzustki",

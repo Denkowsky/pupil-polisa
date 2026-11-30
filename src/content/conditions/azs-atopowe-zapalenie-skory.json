@@ -1,0 +1,63 @@
+{
+  "slug": "azs-atopowe-zapalenie-skory",
+  "name": "Atopowe zapalenie skóry (AZS)",
+  "nameAccusative": "atopowe zapalenie skóry (AZS)",
+  "medicalTerm": "Canine Atopic Dermatitis (CAD)",
+  "species": "dog",
+  "category": "dermatologia",
+  "summary": "Genetycznie uwarunkowana nadwrażliwość na alergeny środowiskowe, takie jak roztocza i pyłki, połączona z uszkodzoną barierą naskórkową. Świąd prowadzi do drapania i wtórnych zakażeń bakteryjnych i drożdżakowych, najczęściej łap, uszu i pach. Choroby nie da się wyleczyć — terapia kontroluje świąd przez całe życie.",
+  "costBreakdown": [
+    {
+      "item": "Diagnostyka: cytologia, zeskrobiny, testy alergiczne",
+      "costPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "basis": "jednorazowo"
+    },
+    {
+      "item": "Leki przeciwświądowe (oklacytynib lub lokiwetmab)",
+      "costPLN": {
+        "min": 200,
+        "max": 500
+      },
+      "basis": "miesiecznie"
+    },
+    {
+      "item": "Immunoterapia swoista (odczulanie)",
+      "costPLN": {
+        "min": 1500,
+        "max": 3000
+      },
+      "basis": "rocznie"
+    },
+    {
+      "item": "Leczenie zaostrzenia z zakażeniem skóry lub ucha",
+      "costPLN": {
+        "min": 300,
+        "max": 900
+      },
+      "basis": "jednorazowo"
+    }
+  ],
+  "insuranceCoverage": {
+    "usuallyCovered": false,
+    "typicalWaitingPeriodNote": "Pierwszy epizod świądu po karencji bywa refundowany jako zachorowanie, ale po rozpoznaniu atopii leczenie staje się przewlekłe.",
+    "keyOwuRisk": "Limit na leki rzędu 1000 zł rocznie wyczerpuje się po 2–5 miesiącach terapii. Karmy hipoalergiczne i szampony lecznicze są wyłączone jako żywienie i pielęgnacja."
+  },
+  "faq": [
+    {
+      "question": "Czy testy alergiczne u psa są refundowane z polisy?",
+      "answer": "W części polis tak, jako diagnostyka zachorowania po karencji. Ubezpieczyciele odmawiają, gdy test jest wykonywany planowo, bez udokumentowanych objawów, albo gdy wcześniejsze epizody świądu są w dokumentacji sprzed umowy."
+    },
+    {
+      "question": "Czy immunoterapia odczulająca mieści się w ubezpieczeniu psa?",
+      "answer": "Rzadko. Odczulanie trwa miesiącami i jest leczeniem przewlekłym, więc większość OWU je wyłącza lub rozlicza z limitu na leki. Roczny koszt 1500–3000 zł zwykle pozostaje po stronie opiekuna."
+    }
+  ],
+  "seo": {
+    "title": "AZS u psa — koszt leczenia alergii i ubezpieczenie",
+    "description": "Atopowe zapalenie skóry u psa: diagnostyka do 1500 zł, leki 200–500 zł miesięcznie, odczulanie do 3000 zł rocznie. Rasy narażone i limity leków w OWU."
+  },
+  "updatedAt": "2026-11-30"
+}

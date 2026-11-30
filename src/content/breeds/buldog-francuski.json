@@ -20,7 +20,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": false,
-      "waitingPeriodNote": "Zwężenie nozdrzy i wydłużone podniebienie są zwykle kwalifikowane jako wady wrodzone. Nawet przy braku diagnozy przed zakupem zabieg często jest poza ochroną."
+      "waitingPeriodNote": "Zwężenie nozdrzy i wydłużone podniebienie są zwykle kwalifikowane jako wady wrodzone. Nawet przy braku diagnozy przed zakupem zabieg często jest poza ochroną.",
+      "conditionSlug": "boas"
     },
     {
       "name": "Dyskopatia",
@@ -31,7 +32,8 @@
       },
       "costBasis": "one-off",
       "coveredUsually": true,
-      "waitingPeriodNote": "Objęta jako zachorowanie po upływie karencji (najczęściej 14–30 dni). Wcześniejsze epizody bólu kręgosłupa w książeczce zdrowia oznaczają schorzenie istniejące."
+      "waitingPeriodNote": "Objęta jako zachorowanie po upływie karencji (najczęściej 14–30 dni). Wcześniejsze epizody bólu kręgosłupa w książeczce zdrowia oznaczają schorzenie istniejące.",
+      "conditionSlug": "ivdd-dyskopatia"
     },
     {
       "name": "Atopowe zapalenie skóry",
@@ -42,7 +44,8 @@
       },
       "costBasis": "annual",
       "coveredUsually": false,
-      "waitingPeriodNote": "Leczenie dożywotnie. Polisy ograniczają je limitem na leki albo wyłączają choroby przewlekłe — sprawdź oba zapisy."
+      "waitingPeriodNote": "Leczenie dożywotnie. Polisy ograniczają je limitem na leki albo wyłączają choroby przewlekłe — sprawdź oba zapisy.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
     },
     {
       "name": "Wrzód rogówki",

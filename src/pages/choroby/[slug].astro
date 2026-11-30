@@ -1,0 +1,302 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+import { ArrowDown, CalendarCheck, Check, ShieldAlert, ShieldCheck, TriangleAlert } from '@lucide/astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import BreedCard from '@/components/BreedCard.astro';
+import ConditionCard from '@/components/ConditionCard.astro';
+import FaqSection from '@/components/FaqSection.astro';
+import AffiliateDisclosure from '@/components/AffiliateDisclosure.astro';
+import InsurerComparison from '@/components/islands/InsurerComparison';
+import {
+  BASIS_LABELS,
+  CATEGORY_LABELS,
+  CONDITIONS_HUB_PATH,
+  SPECIES_LABELS,
+  breedsWithCondition,
+  conditionOgPath,
+  conditionPath,
+  summarizeCosts,
+} from '@/lib/conditions';
+import { formatDate, formatPLN, formatPLNRange } from '@/lib/format';
+import { toInsurerRow } from '@/lib/insurerRows';
+import { breadcrumbNode, faqNode, type Crumb, type JsonLdNode } from '@/lib/schema';
+import type { Species } from '@/lib/species';
+
+export const getStaticPaths = (async () => {
+  const [conditions, breeds, insurers] = await Promise.all([
+    getCollection('conditions'),
+    getCollection('breeds'),
+    getCollection('insurers'),
+  ]);
+
+  for (const c of conditions) {
+    if (c.data.slug !== c.id) throw new Error(`Pole "slug" (${c.data.slug}) musi być równe nazwie pliku (${c.id}.json).`);
+  }
+
+  return conditions.map((condition) => {
+    const affected = breedsWithCondition(condition, breeds);
+    // Porównywarka dla gatunku choroby; przy „both” — gatunek, który dominuje wśród narażonych ras.
+    const dogShare = affected.filter((b) => b.data.species === 'dog').length;
+    const species: Species =
+      condition.data.species === 'both' ? (dogShare >= affected.length - dogShare ? 'dog' : 'cat') : condition.data.species;
+    const related = conditions
+      .filter((o) => o.id !== condition.id)
+      .map((o) => ({
+        o,
+        score:
+          (o.data.category === condition.data.category ? 0 : 10) +
+          (o.data.species === condition.data.species || o.data.species === 'both' || condition.data.species === 'both' ? 0 : 5),
+      }))
+      .sort((a, b) => a.score - b.score || a.o.data.name.localeCompare(b.o.data.name, 'pl'))
+      .slice(0, 3)
+      .map(({ o }) => ({ condition: o, breedCount: breedsWithCondition(o, breeds).length }));
+
+    return {
+      params: { slug: condition.data.slug },
+      props: {
+        condition,
+        affected,
+        species,
+        related,
+        rows: insurers.filter((i) => i.data.species.includes(species)).map((i) => toInsurerRow(i, species)),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { condition, affected, species, related, rows } = Astro.props;
+const d = condition.data;
+const cost = summarizeCosts(condition);
+const cov = d.insuranceCoverage;
+
+const site = Astro.site!;
+const path = conditionPath(d.slug);
+const pageUrl = new URL(path, site).href;
+const shortName = d.name.replace(/\s*\(.*\)$/, '');
+
+const title = d.seo.title ?? `${shortName} — koszt leczenia i ubezpieczenie`;
+const description =
+  d.seo.description ??
+  `${d.name}: koszty leczenia w Polsce od ${formatPLN(cost.oneOff.min)} do ${formatPLN(cost.firstYearMax)} w pierwszym roku. Rasy narażone i zapisy OWU.`;
+
+const crumbs: Crumb[] = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Choroby i koszty', path: CONDITIONS_HUB_PATH },
+  { name: shortName, path },
+];
+
+const jsonLd: JsonLdNode[] = [
+  {
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: 'pl-PL',
+    isPartOf: { '@id': new URL('/#website', site).href },
+    dateModified: d.updatedAt.toISOString(),
+    about: { '@type': 'Thing', name: d.name, alternateName: d.medicalTerm },
+  },
+  breadcrumbNode(crumbs, site),
+  faqNode(d.faq),
+];
+
+const ogAlt = `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax)}, polisa ${cov.usuallyCovered ? 'zwykle pokrywa' : 'często wyłącza'} leczenie`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  ogImage={conditionOgPath(d.slug)}
+  ogImageAlt={ogAlt}
+  jsonLd={jsonLd}
+  modifiedTime={d.updatedAt}
+>
+  <!-- HERO -->
+  <section aria-labelledby="hero-h" class="container-page pt-6 pb-12 sm:pb-16">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12 [&>*]:min-w-0">
+      <div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="pill">{CATEGORY_LABELS[d.category]}</span>
+          <span class="pill">{SPECIES_LABELS[d.species]}</span>
+          <span class="inline-flex items-center gap-1 rounded-full border border-rule bg-white px-2.5 py-1 text-xs font-bold text-soft">
+            <CalendarCheck class="size-3.5" aria-hidden="true" />
+            <time datetime={d.updatedAt.toISOString().slice(0, 10)}>{formatDate(d.updatedAt)}</time>
+          </span>
+        </div>
+        <h1 id="hero-h" class="mt-4 text-[2rem] leading-[1.15] text-balance sm:text-[2.6rem]">{d.name}: koszt leczenia i ubezpieczenie</h1>
+        <p class="mt-2 text-[14px] text-muted">{d.medicalTerm}</p>
+        <p class="mt-5 max-w-prose text-[16px] leading-relaxed text-soft">{d.summary}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#koszty" class="btn-primary h-12">Rozbicie kosztów <ArrowDown class="size-4" aria-hidden="true" /></a>
+          <a href="#czy-pokrywa" class="btn-secondary h-12">Czy polisa to pokrywa?</a>
+        </div>
+      </div>
+
+      <aside aria-label="Podsumowanie kosztów" class="card self-start p-5 shadow-[var(--shadow-float)] sm:p-6">
+        <p class="text-[12px] font-bold tracking-[0.1em] text-soft uppercase">Pierwszy rok leczenia w Polsce</p>
+        <p class="num mt-1 font-serif text-[2.4rem] leading-none font-black text-ink sm:text-[2.8rem]">do {formatPLN(cost.firstYearMax)}</p>
+        <dl class="mt-5 grid grid-cols-2 gap-3 border-y border-rule py-4">
+          <div>
+            <dt class="text-[12px] text-muted">Leczenie jednorazowe</dt>
+            <dd class="num text-[15px] font-black text-ink">{formatPLNRange(cost.oneOff)}</dd>
+          </div>
+          <div>
+            <dt class="text-[12px] text-muted">Leczenie przewlekłe</dt>
+            <dd class="num text-[15px] font-black text-ink">{cost.annual.max > 0 ? `${formatPLNRange(cost.annual)}/rok` : 'nie dotyczy'}</dd>
+          </div>
+        </dl>
+        <div
+          class:list={[
+            'mt-4 flex gap-3 rounded-[var(--radius-panel)] p-4',
+            cov.usuallyCovered ? 'bg-tint' : 'border border-rule bg-sheet',
+          ]}
+        >
+          {
+            cov.usuallyCovered ? (
+              <ShieldCheck class="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+            ) : (
+              <ShieldAlert class="mt-0.5 size-5 shrink-0 text-ink" aria-hidden="true" />
+            )
+          }
+          <div>
+            <p class="font-bold text-ink">{cov.usuallyCovered ? 'Polisy zwykle pokrywają leczenie' : 'Polisy często wyłączają leczenie'}</p>
+            <p class="mt-1 text-[14px] leading-relaxed text-soft">{cov.typicalWaitingPeriodNote}</p>
+          </div>
+        </div>
+        <a href="#porownanie-polis" class="btn-primary mt-4 h-12 w-full">Porównaj polisy</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ROZBICIE KOSZTÓW -->
+  <section aria-labelledby="koszty-h" id="koszty" class="scroll-mt-24 border-t-2 border-brand bg-paper py-14 sm:py-20">
+    <div class="container-page max-w-5xl">
+      <p class="eyebrow text-center">Rachunek w polskiej klinice</p>
+      <h2 id="koszty-h" class="section-title mt-2 text-center">Ile kosztuje leczenie: {shortName.toLowerCase()}</h2>
+      <div class="card mt-8 overflow-hidden">
+        <table class="w-full border-collapse text-left text-[14px]">
+          <caption class="sr-only">Rozbicie kosztów leczenia: {d.name}</caption>
+          <thead class="bg-tint text-[12px] font-bold tracking-wide text-soft uppercase">
+            <tr>
+              <th scope="col" class="px-5 py-3.5">Pozycja</th>
+              <th scope="col" class="px-5 py-3.5 text-right">Koszt</th>
+              <th scope="col" class="hidden px-5 py-3.5 text-right sm:table-cell">Rozliczenie</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule">
+            {
+              d.costBreakdown.map((i) => (
+                <tr>
+                  <th scope="row" class="px-5 py-4 font-bold text-ink">
+                    {i.item}
+                    {i.alternative && <span class="ml-2 inline-flex rounded-full border border-rule bg-white px-2 py-0.5 align-middle text-[11px] text-soft">zamiast poprzedniej</span>}
+                    {i.prevention && <span class="ml-2 inline-flex rounded-full border border-rule bg-white px-2 py-0.5 align-middle text-[11px] text-soft">profilaktyka, poza sumą</span>}
+                    <span class="mt-0.5 block text-[12px] font-normal text-muted sm:hidden">{BASIS_LABELS[i.basis]}</span>
+                  </th>
+                  <td class="num px-5 py-4 text-right text-[16px] font-black whitespace-nowrap text-ink">{formatPLNRange(i.costPLN)}</td>
+                  <td class="hidden px-5 py-4 text-right text-soft sm:table-cell">{BASIS_LABELS[i.basis]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-center text-[13px] text-muted">
+        Górna granica pierwszego roku zakłada pełną ścieżkę leczenia: przy pozycjach alternatywnych liczymy droższą, a zabiegów profilaktycznych nie wliczamy.
+      </p>
+    </div>
+  </section>
+
+  <!-- CZY POLISA POKRYWA -->
+  <section aria-labelledby="pokrywa-h" id="czy-pokrywa" class="scroll-mt-24 py-14 sm:py-20">
+    <div class="container-page max-w-5xl">
+      <p class="eyebrow text-center">Przeczytaj przed zakupem</p>
+      <h2 id="pokrywa-h" class="section-title mt-2 text-center">Czy ubezpieczenie pokrywa {d.nameAccusative}?</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="card p-6">
+          <span class:list={['inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)]', cov.usuallyCovered ? 'bg-tint text-brand' : 'bg-badge text-lime']} aria-hidden="true">
+            {cov.usuallyCovered ? <Check class="size-5" /> : <ShieldAlert class="size-5" />}
+          </span>
+          <h3 class="mt-4 text-[16px] font-bold text-ink">
+            {cov.usuallyCovered ? 'Zwykle tak — po karencji' : 'Często nie — sprawdź wyłączenia'}
+          </h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-soft">{cov.typicalWaitingPeriodNote}</p>
+        </div>
+        <div class="card p-6">
+          <span class="inline-flex size-11 items-center justify-center rounded-[var(--radius-panel)] bg-badge text-lime" aria-hidden="true">
+            <TriangleAlert class="size-5" />
+          </span>
+          <h3 class="mt-4 text-[16px] font-bold text-ink">Kiedy ubezpieczyciel odmówi wypłaty</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-soft">{cov.keyOwuRisk}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORÓWNYWARKA -->
+  <section aria-labelledby="porownanie-h" id="porownanie-polis" class="scroll-mt-24 bg-paper py-14 sm:py-20">
+    <div class="container-page">
+      <p class="eyebrow text-center">Porównaj polisy</p>
+      <h2 id="porownanie-h" class="section-title mt-2 text-center">Polisy dla {species === 'dog' ? 'psa' : 'kota'} w zestawieniu</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] text-soft">
+        Przy tej chorobie zwróć uwagę na filtry „{cov.usuallyCovered ? 'Bez udziału własnego' : 'Wady wrodzone'}” i „Choroby przewlekłe” oraz na limit na leki w szczegółach polisy.
+      </p>
+      <div class="mx-auto mt-6 max-w-4xl"><AffiliateDisclosure /></div>
+      <div class="mt-6">
+        <InsurerComparison client:visible rows={rows} speciesGenitive={species === 'dog' ? 'psa' : 'kota'} />
+      </div>
+    </div>
+  </section>
+
+  <!-- RASY NARAŻONE -->
+  {
+    affected.length > 0 && (
+      <section aria-labelledby="rasy-h" class="py-14 sm:py-20">
+        <div class="container-page">
+          <h2 id="rasy-h" class="section-title text-center">Rasy szczególnie narażone na {d.nameAccusative}</h2>
+          <p class="mx-auto mt-3 max-w-2xl text-center text-[15px] text-soft">
+            Rasy z naszej bazy, u których ta choroba należy do najczęstszych i najdroższych problemów zdrowotnych.
+          </p>
+          <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {affected.map((b) => (
+              <li class="min-w-0">
+                <BreedCard breed={b} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-h" class="bg-paper py-14 sm:py-20">
+    <div class="container-page max-w-3xl">
+      <h2 id="faq-h" class="section-title text-center">Pytania: {shortName.toLowerCase()} a ubezpieczenie</h2>
+      <div class="mt-8"><FaqSection items={d.faq} /></div>
+    </div>
+  </section>
+
+  <!-- POWIĄZANE CHOROBY -->
+  <section aria-labelledby="inne-h" class="py-14 sm:py-20">
+    <div class="container-page">
+      <h2 id="inne-h" class="section-title text-center">Sprawdź też koszty leczenia innych chorób</h2>
+      <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          related.map((r) => (
+            <li class="min-w-0">
+              <ConditionCard condition={r.condition} breedCount={r.breedCount} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-center"><a href={CONDITIONS_HUB_PATH} class="link">Wszystkie choroby i koszty →</a></p>
+    </div>
+  </section>
+</BaseLayout>
