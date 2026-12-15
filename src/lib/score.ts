@@ -20,7 +20,7 @@ export const SCORE_CRITERIA: Criterion[] = [
   { label: 'Suma ubezpieczenia', weight: 30, rule: 'Pełna liczba punktów od 20 000 zł rocznie, niżej proporcjonalnie.', field: 'sumInsuredPLN', value: (d) => unit(sumRank(d) / 20000) },
   {
     label: 'Udział własny', weight: 15, rule: 'Brak udziału to pełne punkty, 50% rachunku albo 500 zł od szkody to zero. Przy udziale do wyboru liczymy najwyższy zwrot.', field: 'deductible',
-    value: ({ deductible: x }) => (x.type === 'none' ? 1 : x.type === 'fixed' ? unit(1 - x.valuePLN / 500) : unit(1 - (x.type === 'choice' ? 100 - Math.max(...x.reimbursementPercent) : x.value) / 50)),
+    value: ({ deductible: x }) => (x === null ? 0 : x.type === 'none' ? 1 : x.type === 'fixed' ? unit(1 - x.valuePLN / 500) : unit(1 - (x.type === 'choice' ? 100 - Math.max(...x.reimbursementPercent) : x.value) / 50)),
   },
   { label: 'Choroby przewlekłe', weight: 15, rule: 'Punkty, jeśli polisa je obejmuje.', field: 'coversChronicConditions', value: (d) => Number(d.coversChronicConditions) },
   { label: 'Wady wrodzone', weight: 10, rule: 'Punkty, jeśli polisa je obejmuje.', field: 'coversCongenitalConditions', value: (d) => Number(d.coversCongenitalConditions) },
@@ -30,8 +30,8 @@ export const SCORE_CRITERIA: Criterion[] = [
     value: (d) => unit(1 - (d.waitingPeriodDays.orthopedic ?? d.waitingPeriodDays.illness ?? 180) / 180),
   },
   { label: 'Wiek przyjęcia', weight: 5, rule: 'Pełne punkty, jeśli umowę można zawrzeć aż do 12. urodzin.', field: 'entryBeforeBirthday', value: (d, s) => unit(((s ? d.entryBeforeBirthday[s] : entryLimit(d)) ?? 0) / 12) },
-  { label: 'OC opiekuna', weight: 5, rule: 'W cenie: pełne punkty, za dopłatą: połowa.', field: 'thirdPartyLiability', value: (d) => ({ included: 1, optional: 0.5, none: 0 })[d.thirdPartyLiability] },
-  { label: 'Limit na leki', weight: 5, rule: 'Brak odrębnego limitu to pełne punkty, niższy limit to mniej punktów.', field: 'medicationLimitPLN', value: (d) => unit((d.medicationLimitPLN ?? d.sumInsuredPLN.max) / d.sumInsuredPLN.max) },
+  { label: 'OC opiekuna', weight: 5, rule: 'W cenie: pełne punkty, za dopłatą: połowa.', field: 'thirdPartyLiability', value: (d) => (d.thirdPartyLiability ? { included: 1, optional: 0.5, none: 0 }[d.thirdPartyLiability] : 0) },
+  { label: 'Limit na leki', weight: 5, rule: 'Brak odrębnego limitu to pełne punkty, niższy limit to mniej punktów.', field: 'medicationLimitPLN', value: (d) => (d.sumInsuredPLN ? unit((d.medicationLimitPLN ?? d.sumInsuredPLN.max) / d.sumInsuredPLN.max) : 0) },
 ];
 
 /**

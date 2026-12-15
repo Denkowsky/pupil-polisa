@@ -66,8 +66,8 @@
     "waitingPeriodDays": "6 miesięcy także na dyskopatię, padaczkę, zaćmę i AZS",
     "medicationLimitPLN": "bez kwoty; przy długim leczeniu zwykle do 2 miesięcy"
   },
+  "mark": "B",
   "verification": {
-    "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
       "affiliateUrl"
@@ -77,6 +77,7 @@
       "https://lapopieke.pl/wp-content/uploads/2026/07/Karta-produktu-barkibu.pdf",
       "https://www.cashless.pl/19257-barkibu-poland"
     ],
-    "notes": "OWU wersja 06/2026: art. 2 pkt 21 i art. 7 pkt 8 (karencje, przewlekłe), art. 6 (wiek), art. 7 pkt 3 (leki), art. 9 pkt 20 a (wady wrodzone). OC nie występuje w OWU. Składka: Cashless 9.07.2026."
+    "notes": "OWU wersja 06/2026: art. 2 pkt 21 i art. 7 pkt 8 (karencje, przewlekłe), art. 6 (wiek), art. 7 pkt 3 (leki), art. 9 pkt 20 a (wady wrodzone). OC nie występuje w OWU. Składka: Cashless 9.07.2026.",
+    "checkedAt": "2026-12-15"
   }
 }

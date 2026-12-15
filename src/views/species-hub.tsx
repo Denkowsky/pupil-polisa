@@ -12,7 +12,7 @@ import { breadcrumbNode, itemListNode } from '@/lib/schema';
 import { getSearchIndex } from '@/lib/searchIndex';
 import { SPECIES, breedPath, speciesHubPath, type Species } from '@/lib/species';
 
-export function SpeciesHubView({ species }: { species: Species }) {
+export async function SpeciesHubView({ species }: { species: Species }) {
   const path = speciesHubPath(species);
   const sp = SPECIES[species];
   const breeds = new Map(getBreeds().filter((b) => b.data.species === species).map((b) => [breedPath(species, b.id), b]));
@@ -32,7 +32,7 @@ export function SpeciesHubView({ species }: { species: Species }) {
     <>
       <PageHeader
         crumbs={crumbs}
-        title={findPage(path)!.h1}
+        title={(await findPage(path))!.h1}
         lead={`Wybierz rasę, a zobaczysz koszty leczenia jej typowych chorób, zapisy OWU, na które warto uważać, i oferty dla ${sp.genitive}.`}
       >
         <Stats

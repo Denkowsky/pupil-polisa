@@ -144,8 +144,8 @@ export const insurerSchema = z.object({
       .object({ dog: z.number().positive().optional(), cat: z.number().positive().optional() })
       .default({}),
     /** `unlimitedOption`: ubezpieczyciel sprzedaje też wariant bez rocznego limitu. */
-    sumInsuredPLN: z.object({ min: z.number().int().nonnegative(), max: z.number().int().positive(), unlimitedOption: z.boolean().optional() }).refine((r) => r.max >= r.min, { message: 'max musi być >= min' }),
-    deductible,
+    sumInsuredPLN: z.object({ min: z.number().int().nonnegative(), max: z.number().int().positive(), unlimitedOption: z.boolean().optional() }).refine((r) => r.max >= r.min, { message: 'max musi być >= min' }).nullable(),
+    deductible: deductible.nullable(),
     /** `null`: źródła nie podają wartości. */
     waitingPeriodDays: z.object({
       accident: z.number().int().nonnegative().nullable(),
@@ -162,18 +162,24 @@ export const insurerSchema = z.object({
     coversChronicConditions: z.boolean().nullable(),
     coversCongenitalConditions: z.boolean().nullable(),
     /** OC opiekuna: w cenie, za dopłatą albo brak. */
-    thirdPartyLiability: z.enum(['included', 'optional', 'none']),
+    thirdPartyLiability: z.enum(['included', 'optional', 'none']).nullable(),
     /** Polisa ubezpieczeniowa (zwrot kosztów leczenia) albo abonament weterynaryjny (pakiet usług w placówkach partnerskich). */
     productType: z.enum(['insurance', 'vet-subscription']),
     /** Konkretne zalety oparte na OWU / karcie produktu. */
-    pros: z.array(z.string().min(15).max(160)).min(3).max(4),
+    pros: z.array(z.string().min(3).max(160)).max(6),
     /** Haczyki i ograniczenia OWU. */
-    cons: z.array(z.string().min(15).max(180)).min(2).max(3),
+    cons: z.array(z.string().min(3).max(180)).max(6),
     /** Jedno zdanie: dla jakiego opiekuna i zwierzęcia produkt ma największy sens. */
-    bestFor: z.string().min(40).max(220),
+    bestFor: z.string().max(220),
     /** Dwa zdania o zgłaszaniu szkody i rozliczeniu. */
-    claimProcessSummary: z.string().min(60).max(400),
-    faq: z.array(faqItem).length(3),
+    claimProcessSummary: z.string().max(400),
+    faq: z.array(faqItem).max(6),
+    /** Symbol marki w panelu, 1–3 znaki. */
+    mark: z.string().min(1).max(3).default('?'),
+    /** Przykład wyliczenia, np. ile zwróci polisa przy konkretnym rachunku. */
+    example: z.string().max(2000).default(''),
+    /** Opłaty poza składką, np. abonament albo opłata za raty. */
+    additionalCosts: z.string().max(1000).default(''),
     /** Odrębny limit na leki, jeśli występuje w OWU. */
     medicationLimitPLN: z.number().int().positive().optional(),
     /** Link afiliacyjny — renderowany z rel="sponsored nofollow noopener". */
@@ -183,22 +189,16 @@ export const insurerSchema = z.object({
     notes: z.partialRecord(z.enum(INSURER_VERIFIABLE_FIELDS), z.string().min(3).max(120)).default({}),
     verification: z
       .object({
-        /** 'verified' wyłącznie po sprawdzeniu wszystkich parametrów w aktualnym OWU / karcie produktu. */
-        status: z.enum(['verified', 'pending']),
-        /** Pola, których wartości nie potwierdzono w źródle — do ręcznej weryfikacji. */
+        /** Pola, których wartości nie potwierdzono w źródle: do ręcznej weryfikacji. */
         pendingFields: z.array(z.enum(INSURER_VERIFIABLE_FIELDS)).default([]),
         checkedAt: z.coerce.date().optional(),
         /** Źródła, z których pochodzą potwierdzone wartości. */
-        sources: z.array(z.url()).default([]),
+        sources: z.array(z.url({ protocol: /^https$/ })).max(10).default([]),
         /** Kontekst dla redakcji (nie jest renderowany na stronie). */
-        notes: z.string().optional(),
+        notes: z.string().max(2000).default(''),
       })
-      .refine((v) => v.status !== 'verified' || (v.pendingFields.length === 0 && v.checkedAt !== undefined), {
-        message: "Status 'verified' wymaga pustego pendingFields i daty checkedAt.",
-      })
-      .refine((v) => v.status !== 'pending' || v.pendingFields.length > 0, {
-        message: "Status 'pending' wymaga wskazania co najmniej jednego pola w pendingFields.",
-      }),
+      // Status wynika z danych: „sprawdzona” wymaga potwierdzenia wszystkich pól i daty.
+      .transform((v) => ({ ...v, status: v.pendingFields.length === 0 && v.checkedAt ? ('verified' as const) : ('pending' as const) })),
   });
 
 /* -------------------------------------------------------------------------- */

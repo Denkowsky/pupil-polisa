@@ -69,8 +69,8 @@
     "medicationLimitPLN": "w wyższych wariantach 1000 albo 2500 zł",
     "thirdPartyLiability": "suma od 20 000 do 200 000 zł"
   },
+  "mark": "G",
   "verification": {
-    "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
       "sumInsuredPLN",
@@ -86,6 +86,7 @@
       "https://bezpieczny.pl/ubezpieczenie-psa",
       "https://www.generali.pl/media/Prosto_o_Generali_z_mysla_o_Twoim_psie_przewodnik_639f20a72d.pdf"
     ],
-    "notes": "OWU od 13.02.2026: rozdz. 4 (wskaźnik zwrotu), rozdz. 6 ust. 8 (ortopedia 2 mies.), rozdz. 7 (wyłączenia). Sumy i limity leków: strona bezpieczny.pl. Udział własny i wiek: przewodnik Generali. Chorób przewlekłych i wad wrodzonych OWU nie wymienia: do wyjaśnienia."
+    "notes": "OWU od 13.02.2026: rozdz. 4 (wskaźnik zwrotu), rozdz. 6 ust. 8 (ortopedia 2 mies.), rozdz. 7 (wyłączenia). Sumy i limity leków: strona bezpieczny.pl. Udział własny i wiek: przewodnik Generali. Chorób przewlekłych i wad wrodzonych OWU nie wymienia: do wyjaśnienia.",
+    "checkedAt": "2026-12-15"
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Test panelu na prawdziwej bazie i zbudowanej aplikacji: npm run build && npm run test:admin.
+ * Test panelu na prawdziwej bazie: npm run test:admin. Sam buduje aplikację, bo strony ofert powstają z bazy.
  * Tworzy osobną bazę o losowej nazwie i usuwa tylko ją. Wymaga lokalnego PostgreSQL z prawem tworzenia baz.
  */
 import nextEnv from '@next/env';
@@ -38,7 +38,7 @@ async function serve(mode, port) {
 function client(origin) {
   let cookie = '';
   const call = async (path, body, headers = {}) => {
-    const r = await fetch(`${origin}/api/admin/${path}/`, { method: body === undefined ? 'GET' : 'POST', headers: { ...(cookie && { cookie }), ...(body !== undefined && { origin }), ...headers }, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) });
+    const r = await fetch(`${origin}/api/admin/${path.includes('?') ? path : `${path}/`}`, { method: body === undefined ? 'GET' : 'POST', headers: { ...(cookie && { cookie }), ...(body !== undefined && { origin }), ...headers }, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) });
     const set = r.headers.get('set-cookie');
     if (set) cookie = set.split(';')[0].endsWith('=') ? '' : set.split(';')[0];
     return { status: r.status, set, headers: r.headers, data: await r.json() };
@@ -56,6 +56,9 @@ try {
   const migrate = spawn(process.execPath, ['--conditions=react-server', '--import', 'tsx', 'scripts/migrate.ts'], { env, stdio: 'inherit' });
   assert.equal((await once(migrate, 'exit'))[0], 0, 'migracje');
   const db = postgres(target.href, { max: 1 });
+
+  const build = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'build'], { env: { ...env, NODE_ENV: undefined }, stdio: ['ignore', 'ignore', 'inherit'] });
+  assert.equal((await once(build, 'exit'))[0], 0, 'budowanie');
 
   const prod = await serve('start', 3121);
   const a = client(prod);
@@ -163,6 +166,95 @@ try {
   assert.ok(logs.every((l, i) => i === 0 || logs[i - 1].createdAt >= l.createdAt) && logs.length <= 100);
   assert.equal(logs.find((l) => l.action === 'user.created').name, 'Redaktor');
   step('historia zmian zapisuje logowania i zmiany w zespole, od najnowszych');
+
+  const page = async (path) => {
+    const r = await fetch(`${prod}${path}`);
+    return { status: r.status, html: (await r.text()).replaceAll('\u00a0', ' ') };
+  };
+  const offersOf = async (c = a) => (await c.call('offers')).data.offers;
+  const bySlug = async (slug) => (await offersOf()).find((o) => o.slug === slug);
+  const save = (c, input, existing, validUntil = null) => c.call('offers', { action: 'save', input, validUntil, ...(existing && { existing }) });
+  const publication = (c, ...steps) => c.call('offers', { action: 'publication', steps });
+
+  const seeded = await offersOf();
+  assert.equal(seeded.length, 5);
+  assert.ok(seeded.every((o) => o.status === 'published' && o.revision === 1));
+  const again = spawn(process.execPath, ['--conditions=react-server', '--import', 'tsx', 'scripts/migrate.ts'], { env, stdio: 'ignore' });
+  assert.equal((await once(again, 'exit'))[0], 0);
+  assert.equal((await offersOf()).length, 5);
+  assert.equal((await client(prod).call('offers')).status, 401);
+  step('pięć ofert startowych trafia do bazy raz, ponowna migracja ich nie powiela');
+
+  const pzu = await bySlug('pzu-dla-psa-i-kota');
+  const before = await page('/ubezpieczyciel/pzu-dla-psa-i-kota/');
+  assert.ok(before.html.includes('20% rachunku'));
+  const draft = { ...pzu.input, deductible: { type: 'percent', value: 15 } };
+  await e.call('auth', { action: 'login', email: editor.email, password: editor.password });
+  assert.equal((await save(e, draft, { slug: pzu.slug, revision: 1 })).data.revision, 2);
+  assert.ok(!(await page('/ubezpieczyciel/pzu-dla-psa-i-kota/')).html.includes('15% rachunku'));
+  assert.equal((await publication(e, { slug: pzu.slug, revision: 2, action: 'publish' })).status, 403);
+  assert.equal((await publication(e, { slug: pzu.slug, revision: 2, action: 'archive' })).status, 403);
+  step('redaktor zapisuje szkic, strona się nie zmienia, a publikacja i wycofanie są dla niego zamknięte');
+
+  assert.equal((await save(a, draft, { slug: pzu.slug, revision: 1 })).status, 409);
+  assert.equal((await publication(a, { slug: pzu.slug, revision: 1, action: 'publish' })).status, 409);
+  const saves = await Promise.all([save(a, draft, { slug: pzu.slug, revision: 2 }), save(e, pzu.input, { slug: pzu.slug, revision: 2 })]);
+  assert.deepEqual(saves.map((x) => x.status).sort(), [200, 409]);
+  if (saves[0].status !== 200) assert.equal((await save(a, draft, { slug: pzu.slug, revision: 3 })).status, 200);
+  const { revision } = await bySlug(pzu.slug);
+  assert.equal((await publication(a, { slug: pzu.slug, revision, action: 'publish' })).status, 200);
+  for (const path of ['/ubezpieczyciel/pzu-dla-psa-i-kota/', '/ranking/', '/ubezpieczenie-psa/beagle/', '/choroby/boas/', '/porownanie/barkibu-vs-pzu-dla-psa-i-kota/']) assert.ok((await page(path)).html.includes('15% rachunku'), path);
+  assert.equal((await publication(a, { slug: pzu.slug, revision, action: 'publish' })).status, 409);
+  step('konflikt wersji nie nadpisuje cudzej pracy, a publikacja od razu zmienia wszystkie strony z ofertą');
+
+  for (const bad of [{ affiliateUrl: 'javascript:alert(1)' }, { affiliateUrl: 'http://example.test/' }, { productName: '' }, { species: [] }, { sumInsuredPLN: { min: 5, max: 1 } }, { nieznane: 1 }]) assert.equal((await save(a, { ...pzu.input, ...bad })).status, 400, JSON.stringify(bad));
+  assert.equal((await a.call('offers', 'x'.repeat(70_000))).status, 413);
+  step('błędne dane i linki inne niż https są odrzucane');
+
+  const blank = { ...pzu.input, productName: 'Łapa Test <script>alert(1)</script>', insurerName: 'Testowy', monthlyPremiumFromPLN: {}, sumInsuredPLN: null, deductible: null, waitingPeriodDays: { accident: null, illness: null }, entryBeforeBirthday: {}, coversChronicConditions: null, coversCongenitalConditions: null, thirdPartyLiability: null, medicationLimitPLN: undefined, notes: {}, faq: [], bestFor: '' };
+  const created = await save(a, blank);
+  assert.equal(created.status, 201);
+  const { slug } = created.data;
+  assert.equal(slug, 'lapa-test-script-alert-1-script');
+  assert.equal((await page(`/ubezpieczyciel/${slug}/`)).status, 404);
+  assert.equal((await publication(a, { slug, revision: 1, action: 'publish' })).status, 409, 'brak opisu blokuje publikację');
+  await save(a, { ...blank, bestFor: 'Opis testowy' }, { slug, revision: 1 });
+  assert.equal((await publication(a, { slug, revision: 2, action: 'publish' }, { slug: 'barkibu', revision: 99, action: 'archive' })).status, 409);
+  assert.equal((await bySlug(slug)).status, 'draft', 'nieudany pakiet niczego nie zmienia');
+  assert.equal((await publication(a, { slug, revision: 2, action: 'publish' }, { slug: 'barkibu', revision: 1, action: 'archive' })).status, 200);
+  const fresh2 = await page(`/ubezpieczyciel/${slug}/`);
+  assert.equal(fresh2.status, 200);
+  assert.ok(fresh2.html.includes('nie podano') && !fresh2.html.includes('<script>alert(1)'));
+  for (const path of ['/', '/ranking/', '/ubezpieczyciele/', '/porownanie/', `/porownanie/${slug}-vs-pzu-dla-psa-i-kota/`, '/ubezpieczenie-kota/maine-coon/', '/metodologia/']) assert.equal((await page(path)).status, 200, path);
+  assert.equal((await fetch(`${prod}/og/ubezpieczyciel-${slug}.png`)).headers.get('content-type'), 'image/png');
+  assert.ok((await page('/sitemap.xml')).html.includes(`/ubezpieczyciel/${slug}/`));
+  step('pakiet zmian zapisuje się cały albo wcale; puste pola strona pokazuje jako „nie podano”');
+
+  assert.equal((await page('/ubezpieczyciel/barkibu/')).status, 404);
+  assert.equal((await page('/porownanie/barkibu-vs-pzu-dla-psa-i-kota/')).status, 404);
+  assert.ok(!(await page('/ranking/')).html.includes('Barkibu'));
+  assert.equal((await publication(a, { slug: 'barkibu', revision: 1, action: 'archive' })).status, 409);
+  assert.equal((await publication(a, { slug: 'barkibu', revision: 1, action: 'publish' })).status, 200);
+  assert.ok((await page('/ranking/')).html.includes('Barkibu'));
+  step('wycofana oferta znika ze strony i można ją przywrócić');
+
+  const past = new Date(Date.now() - 60_000).toISOString();
+  await save(a, { ...blank, bestFor: 'Opis' }, { slug, revision: 2 }, past);
+  assert.equal((await publication(a, { slug, revision: 3, action: 'publish' })).status, 409);
+  await db`UPDATE offer_versions SET valid_until = now() - interval '1 second' WHERE version = 2 AND offer_id = (SELECT id FROM offers WHERE slug = ${slug})`;
+  // Dowolna publikacja odświeża dane; bez niej strona sprawdza ważność co 10 minut.
+  await publication(a, { slug: 'barkibu', revision: 1, action: 'archive' });
+  assert.equal((await page(`/ubezpieczyciel/${slug}/`)).status, 404);
+  assert.equal((await bySlug(slug)).publishedExpired, true);
+  step('wygasła oferta znika ze strony i nie da się jej opublikować');
+
+  const { history } = (await a.call('offers/?slug=' + pzu.slug)).data;
+  assert.equal(history.length, revision);
+  assert.equal(history.at(-1).input.deductible.value, 20);
+  assert.equal(history.at(-2).author, 'Redaktor');
+  const offerLogs = (await a.call('audit')).data.logs.map((l) => l.action);
+  for (const action of ['offer.seeded', 'offer.created', 'offer.updated', 'offer.published', 'offer.archived']) assert.ok(offerLogs.includes(action), action);
+  step('historia pokazuje wszystkie wersje z autorem i warunkami');
 
   const old = a.copy();
   await db`UPDATE admin_sessions SET expires_at = now() - interval '1 second' WHERE user_id = ${id(editor.email)}`;

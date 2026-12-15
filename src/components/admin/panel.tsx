@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUpRight, FileClock, LogOut, Menu, ShieldCheck, Users, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, FileClock, LogOut, Menu, ShieldCheck, Tags, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
@@ -9,6 +9,7 @@ import { ROLE_LABELS, type AdminIdentity, type AuthState } from '@/lib/admin';
 import { api } from './api';
 import { AuditView } from './audit-view';
 import { Login, PanelUnavailable, Setup } from './login';
+import { OffersView } from './offers/offers-view';
 import { PanelContext, TaskMessages, useTask } from './panel-context';
 import { SecurityView } from './security-view';
 import { UsersView } from './users-view';
@@ -24,6 +25,7 @@ interface Tab {
 
 /** Kolejne moduły dopisujemy tutaj: menu, okruszki, nagłówek i adres ?tab= powstają z tej listy. */
 const TABS: [Tab, ...Tab[]] = [
+  { id: 'offers', label: 'Oferty', lead: 'Przygotuj szkic, sprawdź warunki i link, a potem opublikuj wybraną wersję.', icon: Tags, view: OffersView },
   { id: 'audit', label: 'Historia zmian', lead: 'Kto, kiedy i co zmienił w panelu.', icon: FileClock, view: AuditView },
   { id: 'security', label: 'Bezpieczeństwo', lead: 'Zabezpiecz swoje konto kodem z telefonu.', icon: ShieldCheck, view: SecurityView },
   { id: 'users', label: 'Użytkownicy', lead: 'Redaktor przygotowuje szkice, Administrator publikuje i zarządza zespołem.', icon: Users, view: UsersView, adminOnly: true },

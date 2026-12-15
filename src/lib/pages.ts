@@ -46,10 +46,10 @@ export function clip(text: string, max = 160): string {
  * Spis wszystkich publicznych stron: źródło metadanych, mapy strony i testu zgodności adresów.
  * Dodanie rasy, choroby albo polisy automatycznie dodaje tu jej strony.
  */
-export const getPages = cache((): PageInfo[] => {
+export const getPages = cache(async (): Promise<PageInfo[]> => {
   const breeds = getBreeds();
   const conditions = getConditions();
-  const insurers = getInsurers();
+  const insurers = await getInsurers();
   const pairs = allPairs(insurers);
 
   return [
@@ -153,8 +153,8 @@ export const getPages = cache((): PageInfo[] => {
   ];
 });
 
-export function findPage(path: string): PageInfo | undefined {
-  return getPages().find((page) => page.path === path);
+export async function findPage(path: string): Promise<PageInfo | undefined> {
+  return (await getPages()).find((page) => page.path === path);
 }
 
 /** Sufiks marki tylko wtedy, gdy cały tytuł mieści się w ok. 60 znakach widocznych w wynikach wyszukiwania. */
@@ -163,8 +163,8 @@ function titleWithBrand(title: string): string {
   return full.length <= 60 ? full : title;
 }
 
-export function pageMetadata(path: string): Metadata {
-  const page = findPage(path);
+export async function pageMetadata(path: string): Promise<Metadata> {
+  const page = await findPage(path);
   if (!page) return {};
   const title = titleWithBrand(page.title);
   const image = page.image ?? { path: DEFAULT_OG_PATH, alt: SITE.tagline };

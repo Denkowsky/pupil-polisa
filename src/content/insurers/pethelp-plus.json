@@ -67,8 +67,9 @@
     "waitingPeriodDays": "choroby w wariancie MAXI; 60 dni karencji dotyczy kradzieży i śmierci zwierzęcia",
     "thirdPartyLiability": "do 50 000 zł"
   },
+  "mark": "P+",
+  "additionalCosts": "Opłata za abonament PETHELP jest osobna i zależy od wybranego pakietu usług weterynaryjnych.",
   "verification": {
-    "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
       "coversCongenitalConditions",
@@ -78,6 +79,7 @@
       "https://pethelp.pl/wp-content/uploads/2025/06/WU_PETHELP-rev.pdf",
       "https://pethelp.pl/en/offer/insurance/"
     ],
-    "notes": "WU od 11.12.2023: § 2 pkt 16, 17 i 35, § 4 (wiek), § 5 ust. 7 (zakres), § 6 ust. 1 (udział), § 14 (początek ochrony), § 15 ust. 3 (sumy, leki, OC). Składka: strona PETHELP, która pierwszy wariant opisuje niejednoznacznie."
+    "notes": "WU od 11.12.2023: § 2 pkt 16, 17 i 35, § 4 (wiek), § 5 ust. 7 (zakres), § 6 ust. 1 (udział), § 14 (początek ochrony), § 15 ust. 3 (sumy, leki, OC). Składka: strona PETHELP, która pierwszy wariant opisuje niejednoznacznie.",
+    "checkedAt": "2026-12-15"
   }
 }

@@ -6,7 +6,7 @@ import { getInsurers } from '@/lib/content';
 import { mismatch, offerPrice, orderOffers, parseAge, parseSpecies, toOffers } from '@/lib/offers';
 import { SCORE_CRITERIA, scopeScore } from '@/lib/score';
 
-const insurers = getInsurers();
+const insurers = await getInsurers();
 const offers = toOffers(insurers);
 const verified = (slug: string) => {
   const data = structuredClone(insurers.find((i) => i.id === slug)!.data);

@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cache } from 'react';
 import type { z } from 'zod';
+import { publishedOffers } from '@/server/public-offers';
 import { breedSchema, conditionSchema, insurerSchema, type BreedData, type ConditionData, type InsurerData } from '@/content/schema';
 
 /** Wpis z katalogu treści: `id` to nazwa pliku bez rozszerzenia, `data` to dane po walidacji Zod. */
@@ -33,4 +34,8 @@ function load<S extends z.ZodType<{ slug: string }>>(collection: string, schema:
 
 export const getBreeds = cache((): BreedEntry[] => load('breeds', breedSchema));
 export const getConditions = cache((): ConditionEntry[] => load('conditions', conditionSchema));
-export const getInsurers = cache((): InsurerEntry[] => load('insurers', insurerSchema));
+/** Oferty startowe z repozytorium. Trafiają do bazy przy pierwszej migracji, potem zmienia się je w panelu. */
+export const getSeedInsurers = cache((): InsurerEntry[] => load('insurers', insurerSchema));
+
+/** Oferty widoczne na stronie: opublikowane w panelu, a bez skonfigurowanej bazy startowe. */
+export const getInsurers = cache(async (): Promise<InsurerEntry[]> => (process.env.DATABASE_URL ? publishedOffers() : getSeedInsurers()));

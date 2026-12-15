@@ -12,13 +12,13 @@ import { maxTreatmentCost } from '@/lib/breeds';
 import { SPECIES_LABELS, conditionPath, summarizeCosts } from '@/lib/conditions';
 import { getBreeds, getConditions, getInsurers } from '@/lib/content';
 import { formatPLN, plural } from '@/lib/format';
-import { insurerPath, rankInsurers } from '@/lib/insurers';
+import { insurerPath, rankInsurers, sumText } from '@/lib/insurers';
 import { findPage, pageMetadata } from '@/lib/pages';
 import { faqNode } from '@/lib/schema';
 import { getSearchIndex } from '@/lib/searchIndex';
 import { SPECIES, SPECIES_LIST, speciesHubPath } from '@/lib/species';
 
-export const metadata = pageMetadata('/');
+export const generateMetadata = () => pageMetadata('/');
 
 const SHORTCUTS = [
   { href: '/ubezpieczenie-psa/labrador-retriever/', label: 'Polisa dla labradora' },
@@ -55,10 +55,10 @@ const FAQ = [
 
 const count = (n: number, forms: readonly [string, string, string]) => `${n} ${plural(n, forms)}`;
 
-export default function HomePage() {
+export default async function HomePage() {
   const breeds = getBreeds();
   const conditions = getConditions();
-  const insurers = rankInsurers(getInsurers());
+  const insurers = rankInsurers(await getInsurers());
   const featured = SPECIES_LIST.map((species) => ({
     species,
     breeds: breeds
@@ -73,7 +73,7 @@ export default function HomePage() {
     <>
       <section aria-labelledby="hero-h" className="na-ciemnym bg-szary text-white">
         <div className="kontener pt-10 pb-12 md:pt-12 md:pb-14">
-          <h1 id="hero-h">{findPage('/')!.h1}</h1>
+          <h1 id="hero-h">{(await findPage('/'))!.h1}</h1>
           <p className="mt-4 text-jasny md:mt-5">Porównaj zakres, limity i cenę w jednym miejscu. Bezpłatnie.</p>
           <p className="mt-1 mb-5 font-semibold">
             {count(insurers.length, ['oferta', 'oferty', 'ofert'])}, {count(breeds.length, ['rasa', 'rasy', 'ras'])} i {count(conditions.length, ['choroba', 'choroby', 'chorób'])} z kosztami leczenia
@@ -93,7 +93,7 @@ export default function HomePage() {
             {insurers.map(({ data: d }) => (
               <li key={d.slug} className="flex items-center justify-between gap-4 border-b border-linia py-3.5">
                 <div className="min-w-0"><Link className="link font-semibold" href={insurerPath(d.slug)}>{d.productName}</Link><p className="drobny">{d.insurerName}</p></div>
-                <Badge>{d.sumInsuredPLN.unlimitedOption ? 'także bez limitu' : `do ${formatPLN(d.sumInsuredPLN.max)}`}</Badge>
+                <Badge>{d.sumInsuredPLN?.unlimitedOption ? 'także bez limitu' : sumText(d.sumInsuredPLN)}</Badge>
               </li>
             ))}
           </ul>

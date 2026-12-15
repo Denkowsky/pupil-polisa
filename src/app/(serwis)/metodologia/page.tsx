@@ -14,12 +14,12 @@ import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode } from '@/lib/schema';
 
 const PATH = '/metodologia/';
-export const metadata = pageMetadata(PATH);
+export const generateMetadata = () => pageMetadata(PATH);
 
 const decimal = (n: number) => String(n).replace('.', ',');
 
-export default function MethodologyPage() {
-  const insurers = [...getInsurers()].sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
+export default async function MethodologyPage() {
+  const insurers = [...(await getInsurers())].sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
   const breeds = getBreeds();
   const updated = new Date(Math.max(...breeds.map((b) => b.data.updatedAt.getTime())));
   const refund = Math.round(ASSUMPTIONS.reimbursementRate * 100);
@@ -28,7 +28,7 @@ export default function MethodologyPage() {
 
   return (
     <>
-      <PageHeader crumbs={crumbs} title={findPage(PATH)!.h1} lead="Piszemy, skąd mamy liczby, jak powstaje ranking i gdzie kończy się dokładność naszych danych.">
+      <PageHeader crumbs={crumbs} title={(await findPage(PATH))!.h1} lead="Piszemy, skąd mamy liczby, jak powstaje ranking i gdzie kończy się dokładność naszych danych.">
         <Stats
           items={[
             { label: 'Oferty sprawdzone w OWU', value: `${insurers.filter((i) => i.data.verification.status === 'verified').length} z ${insurers.length}` },

@@ -1,7 +1,7 @@
 import type { InsurerData } from '@/content/schema';
 import type { InsurerEntry } from '@/lib/content';
 import { plural } from '@/lib/format';
-import { LIABILITY_TEXT, UNKNOWN, coverText, deductibleNote, deductibleText, rankInsurers, speciesText, sumRank, sumText } from '@/lib/insurers';
+import { UNKNOWN, coverText, deductibleNote, deductibleText, liabilityText, rankInsurers, speciesText, sumRank, sumText } from '@/lib/insurers';
 import { scopeScore } from '@/lib/score';
 import type { Species } from '@/lib/species';
 
@@ -42,8 +42,8 @@ export interface Offer {
   chronic: boolean;
   congenital: boolean;
   facts: [label: string, value: string, note?: string | undefined][];
-  pro: string;
-  con: string;
+  pro?: string | undefined;
+  con?: string | undefined;
   url: string;
   pending: string[];
 }
@@ -64,7 +64,7 @@ export function toOffer({ data: d }: InsurerEntry): Offer {
     score: { dog: scopeScore(d, 'dog'), cat: scopeScore(d, 'cat'), any: scopeScore(d) },
     sumMax: sumRank(d),
     illnessWaiting: d.waitingPeriodDays.illness,
-    noDeductible: d.deductible.type === 'none',
+    noDeductible: d.deductible?.type === 'none',
     chronic: d.coversChronicConditions === true,
     congenital: d.coversCongenitalConditions === true,
     facts: [
@@ -73,10 +73,10 @@ export function toOffer({ data: d }: InsurerEntry): Offer {
       ['Karencja na choroby', days(d.waitingPeriodDays.illness)],
       ['Choroby przewlekłe', coverText(d.coversChronicConditions), d.notes.coversChronicConditions],
       ['Wady wrodzone', coverText(d.coversCongenitalConditions)],
-      ['OC opiekuna', LIABILITY_TEXT[d.thirdPartyLiability], d.notes.thirdPartyLiability],
+      ['OC opiekuna', liabilityText(d.thirdPartyLiability), d.notes.thirdPartyLiability],
     ],
-    pro: d.pros[0]!,
-    con: d.cons[0]!,
+    pro: d.pros[0],
+    con: d.cons[0],
     url: d.affiliateUrl,
     pending: d.verification.pendingFields.map((f) => FIELD_LABELS[f]),
   };

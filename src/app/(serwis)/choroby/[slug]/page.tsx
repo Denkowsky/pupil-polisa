@@ -33,7 +33,7 @@ export default async function ConditionPage({ params }: Props) {
   if (!condition) notFound();
   const d = condition.data;
   const path = conditionPath(slug);
-  const page = findPage(path)!;
+  const page = (await findPage(path))!;
   const cost = summarizeCosts(condition);
   const cover = d.insuranceCoverage;
   const affected = breedsWithCondition(condition, getBreeds());
@@ -108,7 +108,7 @@ export default async function ConditionPage({ params }: Props) {
         title={`Które oferty przyjmą ${species === 'dog' ? 'psa' : 'kota'}?`}
         lead={<>Przy tej chorobie sprawdź ochronę chorób przewlekłych{cover.usuallyCovered ? '' : ', wad wrodzonych'} i limit na leki. {COMMISSION_NOTE}</>}
       >
-        <OfferComparison offers={toOffers(getInsurers())} species={species} />
+        <OfferComparison offers={toOffers(await getInsurers())} species={species} />
       </Section>
 
       {affected.length > 0 && (

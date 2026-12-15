@@ -1,6 +1,6 @@
 # SpokojnyOgon
 
-Porównywarka polis dla psów i kotów: Next.js (App Router), TypeScript, Tailwind CSS. Panel działa na PostgreSQL, a oferty przejdą do bazy w etapie 5.
+Porównywarka polis dla psów i kotów: Next.js (App Router), TypeScript, Tailwind CSS. Panel i oferty działają na PostgreSQL, rasy i choroby są w plikach.
 
 ```bash
 npm install
@@ -53,7 +53,7 @@ Adres: `/admin/`. Kod: `src/components/admin` (interfejs), `src/app/api/admin` (
 Uruchomienie na własnym komputerze (wymaga Dockera):
 
 1. `npm run db:configure` tworzy `.env.local` z losowym hasłem bazy i kluczem MFA.
-2. `npm run db:up` uruchamia PostgreSQL, a `npm run db:migrate` tworzy tabele.
+2. `npm run db:up` uruchamia PostgreSQL, a `npm run db:migrate` tworzy tabele i przenosi oferty startowe.
 3. `npm run dev` i strona http://localhost:3000/admin/, gdzie powstaje pierwsze konto.
 
 Produkcja (Vercel z bazą PostgreSQL, np. Neon):
@@ -64,4 +64,11 @@ Produkcja (Vercel z bazą PostgreSQL, np. Neon):
 
 Zmiana schematu: edytuj `src/db/schema.ts`, uruchom `npm run db:generate`, a potem `npm run db:migrate`.
 
-Test na prawdziwej bazie: `npm run build && npm run test:admin`. Tworzy osobną bazę i usuwa ją po zakończeniu.
+Test na prawdziwej bazie: `npm run test:admin`. Sam buduje aplikację, tworzy osobną bazę i usuwa ją po zakończeniu.
+
+### Oferty
+
+- Z ustawionym `DATABASE_URL` strona pokazuje oferty opublikowane w panelu. Bez niego czyta pliki `src/content/insurers`, więc projekt da się zbudować bez bazy.
+- Pliki trafiają do bazy tylko raz, gdy katalog w bazie jest pusty. Późniejsze zmiany plików nie wpływają na stronę, która ma bazę.
+- Kolejność przy wdrożeniu: najpierw `npm run db:migrate`, potem budowanie strony.
+- Publikacja i wycofanie odświeżają strony od razu. Utratę ważności strona sprawdza co 10 minut.

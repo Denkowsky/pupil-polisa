@@ -8,16 +8,16 @@ import { COMPARISONS_HUB_PATH, INSURERS_HUB_PATH, allPairs, compareInsurers, com
 import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode, itemListNode } from '@/lib/schema';
 
-export const metadata = pageMetadata(COMPARISONS_HUB_PATH);
+export const generateMetadata = () => pageMetadata(COMPARISONS_HUB_PATH);
 
-export default function ComparisonsPage() {
-  const pairs = allPairs(getInsurers()).map(([{ data: a }, { data: b }]) => ({ a, b, wins: countWins(compareInsurers(a, b)), path: comparisonPath(a.slug, b.slug) }));
+export default async function ComparisonsPage() {
+  const pairs = allPairs(await getInsurers()).map(([{ data: a }, { data: b }]) => ({ a, b, wins: countWins(compareInsurers(a, b)), path: comparisonPath(a.slug, b.slug) }));
   const crumbs = [{ name: 'Strona główna', path: '/' }, { name: 'Porównania', path: COMPARISONS_HUB_PATH }];
   return (
     <>
       <PageHeader
         crumbs={crumbs}
-        title={findPage(COMPARISONS_HUB_PATH)!.h1}
+        title={(await findPage(COMPARISONS_HUB_PATH))!.h1}
         lead={<>Wybierz dwie oferty i zobacz je obok siebie, parametr po parametrze. Opisy każdej z nich są w dziale <Link className="link" href={INSURERS_HUB_PATH}>Ubezpieczyciele</Link>.</>}
       />
       <Section id="lista" tone="mgla" title="Wszystkie porównania" lead="Przy każdej ofercie podajemy, ile parametrów ma korzystniejszych od drugiej.">

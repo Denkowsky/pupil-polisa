@@ -8,20 +8,20 @@ import { selectOffers, toOffers } from '@/lib/offers';
 import { getOgCards } from '@/lib/og';
 import { clip, getPages } from '@/lib/pages';
 
-const offers = toOffers(getInsurers());
+const offers = toOffers(await getInsurers());
 
-test('każda strona z własnym obrazem ma go na liście generowanych obrazów', () => {
-  const cards = getOgCards();
-  const images = getPages().flatMap((p) => p.image?.path ?? []);
+test('każda strona z własnym obrazem ma go na liście generowanych obrazów', async () => {
+  const cards = await getOgCards();
+  const images = (await getPages()).flatMap((p) => p.image?.path ?? []);
   assert.deepEqual(images.filter((path) => !cards.has(path)), []);
   assert.equal(new Set(images).size, images.length);
 });
 
-test('opisy stron mieszczą się w 160 znakach i nie urywają się w połowie słowa', () => {
+test('opisy stron mieszczą się w 160 znakach i nie urywają się w połowie słowa', async () => {
   assert.equal(clip('Krótki opis.'), 'Krótki opis.');
   assert.equal(clip('Pierwsze zdanie jest tu. Drugie już nie', 30), 'Pierwsze zdanie jest tu.');
   assert.equal(clip('jedno bardzo długie zdanie, bez kropki', 27), 'jedno bardzo długie zdanie…');
-  for (const p of getPages()) assert.ok(p.description.length <= 161, `${p.path}: ${p.description.length}`);
+  for (const p of await getPages()) assert.ok(p.description.length <= 161, `${p.path}: ${p.description.length}`);
 });
 
 test('porównanie pokazuje tylko oferty dla gatunku i spełniające wszystkie filtry', () => {
@@ -38,8 +38,8 @@ test('kolejność w porównaniu odpowiada wyborowi, a oferty bez ceny są na ko�
   assert.deepEqual(prices, [...prices].sort((a, b) => (a === b ? 0 : a - b)));
 });
 
-test('parametry oferty oznaczają każde pole, które czeka na potwierdzenie w OWU', () => {
-  for (const { data } of getInsurers()) {
+test('parametry oferty oznaczają każde pole, które czeka na potwierdzenie w OWU', async () => {
+  for (const { data } of await getInsurers()) {
     const pending = insurerParams(data).filter((p) => p.pending).length;
     const visible = data.verification.pendingFields.filter((f) => !['affiliateUrl', 'owuUrl', 'productName'].includes(f));
     assert.ok(pending >= visible.length, data.slug);

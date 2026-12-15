@@ -11,15 +11,15 @@ import { OFFER_GROUPS } from '@/lib/offers';
 import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode, itemListNode } from '@/lib/schema';
 
-export const metadata = pageMetadata(INSURERS_HUB_PATH);
+export const generateMetadata = () => pageMetadata(INSURERS_HUB_PATH);
 
-export default function InsurersPage() {
-  const byName = [...getInsurers()].sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
+export default async function InsurersPage() {
+  const byName = [...(await getInsurers())].sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
   const groups = OFFER_GROUPS.map((g) => ({ ...g, items: byName.filter((i) => i.data.productType === g.type) })).filter((g) => g.items.length > 0);
   const crumbs = [{ name: 'Strona główna', path: '/' }, { name: 'Ubezpieczyciele', path: INSURERS_HUB_PATH }];
   return (
     <>
-      <PageHeader crumbs={crumbs} title={findPage(INSURERS_HUB_PATH)!.h1} lead="Każdą ofertę rozpisujemy na parametry z karty produktu i OWU: co pokrywa, czego nie obejmuje i komu pasuje. Kolejność jest alfabetyczna.">
+      <PageHeader crumbs={crumbs} title={(await findPage(INSURERS_HUB_PATH))!.h1} lead="Każdą ofertę rozpisujemy na parametry z karty produktu i OWU: co pokrywa, czego nie obejmuje i komu pasuje. Kolejność jest alfabetyczna.">
         <div className="mt-6 flex flex-wrap gap-2">
           <ButtonLink href="/ranking/">Zobacz ranking</ButtonLink>
           <ButtonLink variant="drugi" href={COMPARISONS_HUB_PATH}>Porównaj dwie oferty</ButtonLink>

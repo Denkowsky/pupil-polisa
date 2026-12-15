@@ -15,7 +15,7 @@ import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode, type JsonLdNode } from '@/lib/schema';
 import { getSearchIndex } from '@/lib/searchIndex';
 
-export const metadata = pageMetadata(RANKING_PATH);
+export const generateMetadata = () => pageMetadata(RANKING_PATH);
 
 const STEPS = [
   {
@@ -38,11 +38,11 @@ const STEPS = [
   },
 ];
 
-export default function RankingPage() {
-  const insurers = rankInsurers(getInsurers());
+export default async function RankingPage() {
+  const insurers = rankInsurers(await getInsurers());
   const offers = toOffers(insurers);
   const breeds = getSearchIndex().map((b) => ({ name: b.name, species: b.species, slug: b.path.split('/').at(-2)! }));
-  const page = findPage(RANKING_PATH)!;
+  const page = (await findPage(RANKING_PATH))!;
   const crumbs = [{ name: 'Strona główna', path: '/' }, { name: 'Ranking ubezpieczeń', path: RANKING_PATH }];
   const list = (type: 'insurance' | 'vet-subscription', id: string, name: string): JsonLdNode => {
     const items = insurers.filter((i) => i.data.productType === type);

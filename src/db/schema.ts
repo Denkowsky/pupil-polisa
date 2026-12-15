@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import type { OfferInput } from '../lib/offer-input';
 
 const moment = () => timestamp({ withTimezone: true });
 
@@ -61,4 +62,39 @@ export const auditLogs = pgTable(
     createdAt: moment().defaultNow().notNull(),
   },
   (t) => [index('audit_logs_created_idx').on(t.createdAt)],
+);
+
+export const publicationStatus = pgEnum('publication_status', ['draft', 'published', 'archived']);
+
+export const offers = pgTable(
+  'offers',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    /** Adres oferty na stronie. Nie zmienia się po utworzeniu. */
+    slug: text().notNull().unique(),
+    status: publicationStatus().default('draft').notNull(),
+    currentRevision: integer().default(1).notNull(),
+    publishedRevision: integer(),
+    createdAt: moment().defaultNow().notNull(),
+  },
+  (t) => [
+    check('offer_revision_bounds', sql`${t.currentRevision} > 0 AND (${t.publishedRevision} IS NULL OR ${t.publishedRevision} BETWEEN 1 AND ${t.currentRevision})`),
+    check('offer_published_has_revision', sql`${t.status} <> 'published' OR ${t.publishedRevision} IS NOT NULL`),
+  ],
+);
+
+/** Każdy zapis to nowy wiersz: historii nie nadpisujemy. */
+export const offerVersions = pgTable(
+  'offer_versions',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    offerId: uuid().notNull().references(() => offers.id),
+    version: integer().notNull(),
+    input: jsonb().$type<OfferInput>().notNull(),
+    validUntil: moment(),
+    authorId: uuid().references(() => adminUsers.id),
+    createdAt: moment().defaultNow().notNull(),
+    publishedAt: moment(),
+  },
+  (t) => [uniqueIndex('offer_version_unique').on(t.offerId, t.version)],
 );

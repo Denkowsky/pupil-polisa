@@ -18,20 +18,19 @@ import { absoluteUrl, breadcrumbNode, faqNode, webPageNode } from '@/lib/schema'
 
 type Props = PageProps<'/porownanie/[pair]'>;
 
-const pairs = () => allPairs(getInsurers()).map(([a, b]) => ({ slug: pairSlug(a.id, b.id), a: a.data, b: b.data }));
+const pairs = async () => allPairs(await getInsurers()).map(([a, b]) => ({ slug: pairSlug(a.id, b.id), a: a.data, b: b.data }));
 const pathOf = (pair: string) => `${COMPARISONS_HUB_PATH}${pair}/`;
 
-export const dynamicParams = false;
-export const generateStaticParams = () => pairs().map(({ slug }) => ({ pair: slug }));
+export const generateStaticParams = async () => (await pairs()).map(({ slug }) => ({ pair: slug }));
 export const generateMetadata = async ({ params }: Props) => pageMetadata(pathOf((await params).pair));
 
 export default async function ComparisonPage({ params }: Props) {
   const { pair } = await params;
-  const all = pairs();
+  const all = await pairs();
   const match = all.find((p) => p.slug === pair);
   if (!match) notFound();
   const { a, b } = match;
-  const page = findPage(pathOf(pair))!;
+  const page = (await findPage(pathOf(pair)))!;
   const rows = compareInsurers(a, b);
   const wins = countWins(rows);
   const faq = comparisonFaq(a, b);

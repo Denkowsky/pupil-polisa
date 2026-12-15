@@ -10,9 +10,9 @@ import { formatPLN } from '@/lib/format';
 import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode, itemListNode } from '@/lib/schema';
 
-export const metadata = pageMetadata(CONDITIONS_HUB_PATH);
+export const generateMetadata = () => pageMetadata(CONDITIONS_HUB_PATH);
 
-export default function ConditionsPage() {
+export default async function ConditionsPage() {
   const conditions = [...getConditions()].sort((a, b) => summarizeCosts(b).firstYearMax - summarizeCosts(a).firstYearMax);
   const top = conditions[0]!;
   const size = (category: string) => conditions.filter((c) => c.data.category === category).length;
@@ -22,7 +22,7 @@ export default function ConditionsPage() {
   const crumbs = [{ name: 'Strona główna', path: '/' }, { name: 'Choroby i koszty leczenia', path: CONDITIONS_HUB_PATH }];
   return (
     <>
-      <PageHeader crumbs={crumbs} title={findPage(CONDITIONS_HUB_PATH)!.h1} lead="Rozbijamy rachunek z polskiej kliniki na pozycje i pokazujemy, które zapisy OWU decydują o wypłacie.">
+      <PageHeader crumbs={crumbs} title={(await findPage(CONDITIONS_HUB_PATH))!.h1} lead="Rozbijamy rachunek z polskiej kliniki na pozycje i pokazujemy, które zapisy OWU decydują o wypłacie.">
         <Stats
           items={[
             { label: 'Choroby w bazie', value: conditions.length },

@@ -67,8 +67,8 @@
     "thirdPartyLiability": "od wariantu Plus",
     "medicationLimitPLN": "w wariancie Premium 2500 zł"
   },
+  "mark": "P",
   "verification": {
-    "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
       "sumInsuredPLN",
@@ -83,6 +83,7 @@
       "https://kociapolisa.pl/",
       "https://www.psy.pl/zycie-z-psem/ranking-ubezpieczen-pies-wrzesien-2026"
     ],
-    "notes": "OWU UZ/183/2026 z 28.07.2026: klauzula 1 § 3 (przewlekłe), § 4 (karencja, wiek), § 5 (udział własny, leki). Sumy, OC i składki od pośredników. OWU nie zawiera wyłączenia wad wrodzonych wprost: do wyjaśnienia."
+    "notes": "OWU UZ/183/2026 z 28.07.2026: klauzula 1 § 3 (przewlekłe), § 4 (karencja, wiek), § 5 (udział własny, leki). Sumy, OC i składki od pośredników. OWU nie zawiera wyłączenia wad wrodzonych wprost: do wyjaśnienia.",
+    "checkedAt": "2026-12-15"
   }
 }

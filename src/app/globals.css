@@ -238,6 +238,7 @@
     @apply m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-y-auto rounded-karta border border-linia bg-white p-6 text-atrament;
     overscroll-behavior: contain;
   }
+  .okno-szerokie { @apply max-w-[900px] overflow-x-clip p-4 sm:p-6; }
   .okno::backdrop { background: rgb(29 39 49 / 0.55); overflow: hidden; overscroll-behavior: contain; }
 
   /* --- dłuższy tekst --- */

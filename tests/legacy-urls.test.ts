@@ -12,7 +12,7 @@ interface LegacyPage {
   h1: string;
 }
 const legacy = JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', 'legacy-pages.json'), 'utf8')) as LegacyPage[];
-const pages = new Map(getPages().map((p) => [p.path, p]));
+const pages = new Map((await getPages()).map((p) => [p.path, p]));
 /** Zapis wzorca zamienił twarde spacje w kwotach na zwykłe. */
 const plainSpaces = (text: string) => text.replace(/\s+/g, ' ').trim();
 const withoutBrand = (title: string) => title.replace(/ \| [^|]+$/, '');
@@ -25,8 +25,8 @@ test('każdy dotychczasowy adres istnieje w nowym serwisie', () => {
   assert.deepEqual(legacy.map((p) => p.path).filter((path) => !pages.has(path)), []);
 });
 
-test('adresy w spisie stron są unikalne i kończą się ukośnikiem', () => {
-  const all = getPages().map((p) => p.path);
+test('adresy w spisie stron są unikalne i kończą się ukośnikiem', async () => {
+  const all = (await getPages()).map((p) => p.path);
   assert.equal(new Set(all).size, all.length);
   for (const path of all) assert.match(path, /^\/(?:[a-z0-9-]+\/)*$/);
 });

@@ -16,8 +16,8 @@ export interface OgCard { eyebrow: string; title: string; facts: [label: string,
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-export const getOgCards = cache((): Map<string, OgCard> => {
-  const insurers = getInsurers();
+export const getOgCards = cache(async (): Promise<Map<string, OgCard>> => {
+  const insurers = await getInsurers();
   return new Map<string, OgCard>([
     [DEFAULT_OG_PATH, { eyebrow: 'Bezpłatna porównywarka', title: SITE.tagline.replace(/\.$/, ''), facts: [] }],
     [RANKING_OG_PATH, { eyebrow: 'Ranking', title: 'Ranking ubezpieczeń dla psa i kota', facts: [] }],

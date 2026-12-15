@@ -64,8 +64,8 @@
     "sumInsuredPLN": "5000 albo 10 000 zł",
     "thirdPartyLiability": "do 50 000 zł"
   },
+  "mark": "E",
   "verification": {
-    "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
       "sumInsuredPLN",

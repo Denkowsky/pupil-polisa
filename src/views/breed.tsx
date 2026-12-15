@@ -31,14 +31,14 @@ export const breedParams = (species: Species) =>
 
 const basis = (costBasis: 'one-off' | 'annual') => (costBasis === 'annual' ? 'rocznie' : 'jednorazowo');
 
-export function BreedView({ species, slug }: { species: Species; slug: string }) {
+export async function BreedView({ species, slug }: { species: Species; slug: string }) {
   const breeds = getBreeds();
   const breed = breeds.find((b) => b.id === slug && b.data.species === species);
   if (!breed) notFound();
   const d = breed.data;
   const path = breedPath(species, slug);
-  const page = findPage(path)!;
-  const insurers = rankInsurers(getInsurers().filter((i) => i.data.species.includes(species)));
+  const page = (await findPage(path))!;
+  const insurers = rankInsurers((await getInsurers()).filter((i) => i.data.species.includes(species)));
   const conditions = conditionsByCost(breed);
   const related = resolveRelatedBreeds(breed, breeds, 3);
   const max = maxTreatmentCost(breed);

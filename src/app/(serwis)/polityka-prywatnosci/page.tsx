@@ -9,9 +9,9 @@ import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode } from '@/lib/schema';
 
 const PATH = '/polityka-prywatnosci/';
-export const metadata = pageMetadata(PATH);
+export const generateMetadata = () => pageMetadata(PATH);
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
   const missing = missingAdministratorFields();
   if (missing.length > 0) console.warn(`[polityka-prywatnosci] Brak danych administratora w src/config/legal.ts: ${missing.join(', ')}. Uzupełnij przed publikacją.`);
   const admin: Record<'name' | 'address' | 'taxId' | 'email', string> = LEGAL.administrator;
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
   const crumbs = [{ name: 'Strona główna', path: '/' }, { name: 'Polityka prywatności', path: PATH }];
   return (
     <>
-      <PageHeader crumbs={crumbs} title={findPage(PATH)!.h1} lead="Nie zakładasz u nas konta i nie podajesz danych osobowych. Przetwarzamy tylko to, co jest potrzebne, żeby pokazać Ci stronę.">
+      <PageHeader crumbs={crumbs} title={(await findPage(PATH))!.h1} lead="Nie zakładasz u nas konta i nie podajesz danych osobowych. Przetwarzamy tylko to, co jest potrzebne, żeby pokazać Ci stronę.">
         <p className="mt-3 text-[16px] text-lupek">Obowiązuje od <time dateTime={LEGAL.privacyPolicyEffectiveFrom}>{formatDate(new Date(LEGAL.privacyPolicyEffectiveFrom))}</time></p>
       </PageHeader>
       <Article

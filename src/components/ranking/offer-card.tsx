@@ -40,8 +40,8 @@ export function OfferCard({ offer, position, species, heading: Heading = 'h3' }:
             {offer.facts.map(([label, value, note]) => <div key={label}><dt className="drobny">{label}</dt><dd className="text-[16px] leading-6 font-semibold">{value}{note && <span className="drobny block font-normal">{note}</span>}</dd></div>)}
           </dl>
           <div className="mt-4 grid gap-2 text-[16px] leading-6 md:grid-cols-2 md:gap-5">
-            <p className="flex gap-2"><Check size={18} className="mt-[3px] shrink-0 text-szary" aria-hidden /><span><span className="sr-only">Zaleta: </span>{offer.pro}</span></p>
-            <p className="flex gap-2"><TriangleAlert size={18} className="mt-[3px] shrink-0 text-czerwien" aria-hidden /><span><span className="sr-only">Ograniczenie: </span>{offer.con}</span></p>
+            {offer.pro && <p className="flex gap-2"><Check size={18} className="mt-[3px] shrink-0 text-szary" aria-hidden /><span><span className="sr-only">Zaleta: </span>{offer.pro}</span></p>}
+            {offer.con && <p className="flex gap-2"><TriangleAlert size={18} className="mt-[3px] shrink-0 text-czerwien" aria-hidden /><span><span className="sr-only">Ograniczenie: </span>{offer.con}</span></p>}
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <a className="btn btn-akcja" href={offer.url} target="_blank" rel={OFFER_LINK_REL}>Zobacz ofertę<ArrowUpRight size={18} aria-hidden /><span className="sr-only">: {offer.name} (nowa karta)</span></a>

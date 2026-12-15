@@ -40,7 +40,11 @@ const days = (n: number | null) => (n === null ? UNKNOWN : n === 0 ? 'brak (od 1
 /** Wewnątrz zdania, gdzie dopisek w nawiasie by przeszkadzał. */
 const inSentence = (n: number | null) => (n === 0 ? 'bez karencji' : days(n));
 
+export const UNKNOWN = 'do wyjaśnienia';
+export const NOT_GIVEN = 'nie podano';
+
 export function deductibleText(d: D['deductible']): string {
+  if (d === null) return NOT_GIVEN;
   if (d.type === 'none') return 'Brak';
   if (d.type === 'percent') return `${d.value}% rachunku`;
   if (d.type === 'fixed') return `${money(d.valuePLN)} od szkody`;
@@ -50,17 +54,18 @@ export function deductibleText(d: D['deductible']): string {
 
 /** Szczegół pod wartością, gdy samo „Do wyboru” nie wystarcza. */
 export const deductibleNote = (d: D['deductible']): string | undefined =>
-  d.type === 'choice' ? `np. ${d.annualPLN.map(money).join(' lub ')} na okres umowy i zwrot ${d.reimbursementPercent.join(', ')}%` : undefined;
+  d?.type === 'choice' ? `np. ${d.annualPLN.map(money).join(' lub ')} na okres umowy i zwrot ${d.reimbursementPercent.join(', ')}%` : undefined;
 
-export const UNKNOWN = 'do wyjaśnienia';
 export const coverText = (value: boolean | null): string => (value === null ? UNKNOWN : value ? 'Tak' : 'Nie');
-export const sumText = (s: D['sumInsuredPLN']): string => `do ${money(s.max)}${s.unlimitedOption ? ' lub bez limitu' : ''}`;
+export const sumText = (s: D['sumInsuredPLN']): string => s === null ? NOT_GIVEN : `do ${money(s.max)}${s.unlimitedOption ? ' lub bez limitu' : ''}`;
 
-export const LIABILITY_TEXT: Record<D['thirdPartyLiability'], string> = {
+export const LIABILITY_TEXT: Record<NonNullable<D['thirdPartyLiability']>, string> = {
   included: 'W pakiecie',
   optional: 'Za dopłatą',
   none: 'Brak',
 };
+
+export const liabilityText = (l: D['thirdPartyLiability']): string => (l === null ? NOT_GIVEN : LIABILITY_TEXT[l]);
 
 export function speciesText(s: D['species']): string {
   return s.includes('dog') && s.includes('cat') ? 'Psy i koty' : s.includes('dog') ? 'Tylko psy' : 'Tylko koty';
@@ -102,7 +107,7 @@ export function insurerParams(d: D): { label: string; value: string; note?: stri
     row('Ubezpieczyciel', d.insurerName, 'insurerName', d.distributor ? `sprzedaż: ${d.distributor}` : undefined),
     row('Zwierzęta', speciesText(d.species), 'species'),
     row('Składka miesięcznie', premiumText(d) ?? 'po wycenie u ubezpieczyciela', 'monthlyPremiumFromPLN'),
-    row('Suma ubezpieczenia', d.sumInsuredPLN.min === d.sumInsuredPLN.max ? sumText(d.sumInsuredPLN) : `od ${money(d.sumInsuredPLN.min)} ${sumText(d.sumInsuredPLN)}`, 'sumInsuredPLN'),
+    row('Suma ubezpieczenia', d.sumInsuredPLN === null || d.sumInsuredPLN.min === d.sumInsuredPLN.max ? sumText(d.sumInsuredPLN) : `od ${money(d.sumInsuredPLN.min)} ${sumText(d.sumInsuredPLN)}`, 'sumInsuredPLN'),
     row('Udział własny', deductibleText(d.deductible), 'deductible', deductibleNote(d.deductible) ?? d.notes.deductible),
     row('Karencja na wypadki', wait(d.waitingPeriodDays.accident), 'waitingPeriodDays', undefined),
     row('Karencja na choroby', wait(d.waitingPeriodDays.illness), 'waitingPeriodDays', d.waitingPeriodDays.orthopedic === undefined ? d.notes.waitingPeriodDays : undefined),
@@ -114,7 +119,7 @@ export function insurerParams(d: D): { label: string; value: string; note?: stri
       dog === undefined && cat === undefined ? noData : dog === cat || dog === undefined || cat === undefined ? `przed ${dog ?? cat}. urodzinami` : `pies przed ${dog}., kot przed ${cat}. urodzinami`,
       'entryBeforeBirthday',
     ),
-    row('OC opiekuna', LIABILITY_TEXT[d.thirdPartyLiability], 'thirdPartyLiability'),
+    row('OC opiekuna', liabilityText(d.thirdPartyLiability), 'thirdPartyLiability'),
     row('Limit na leki', d.medicationLimitPLN !== undefined ? money(d.medicationLimitPLN) : noData, 'medicationLimitPLN'),
   ];
 }
@@ -149,6 +154,7 @@ const lower = (x: number | null | undefined, y: number | null | undefined): Winn
 const bool = (x: boolean | null, y: boolean | null): Winner => (x === null || y === null ? null : x === y ? 'tie' : x ? 'a' : 'b');
 
 function deductibleWinner(a: D['deductible'], b: D['deductible']): Winner {
+  if (a === null || b === null) return null;
   if (a.type === 'none' && b.type === 'none') return 'tie';
   if (a.type === 'none') return 'a';
   if (b.type === 'none') return 'b';
@@ -162,7 +168,7 @@ function deductibleWinner(a: D['deductible'], b: D['deductible']): Winner {
 }
 
 /** Wariant bez limitu wygrywa z każdą kwotą. */
-export const sumRank = (d: D) => (d.sumInsuredPLN.unlimitedOption ? Infinity : d.sumInsuredPLN.max);
+export const sumRank = (d: D): number => (d.sumInsuredPLN === null ? 0 : d.sumInsuredPLN.unlimitedOption ? Infinity : d.sumInsuredPLN.max);
 
 const LIABILITY_RANK = { included: 2, optional: 1, none: 0 } as const;
 
@@ -184,7 +190,7 @@ export function compareInsurers(A: D, B: D): CompareRow[] {
       winner: A.notes?.monthlyPremiumFromPLN || B.notes?.monthlyPremiumFromPLN ? null : lower(premiumFrom(A), premiumFrom(B)),
       pending: pend('monthlyPremiumFromPLN'),
     },
-    { key: 'sum', label: 'Suma ubezpieczenia', a: sumText(A.sumInsuredPLN), b: sumText(B.sumInsuredPLN), winner: higher(sumRank(A), sumRank(B)), pending: pend('sumInsuredPLN') },
+    { key: 'sum', label: 'Suma ubezpieczenia', a: sumText(A.sumInsuredPLN), b: sumText(B.sumInsuredPLN), winner: higher(A.sumInsuredPLN && sumRank(A), B.sumInsuredPLN && sumRank(B)), pending: pend('sumInsuredPLN') },
     { key: 'deductible', label: 'Udział własny', a: deductibleText(A.deductible), b: deductibleText(B.deductible), winner: deductibleWinner(A.deductible, B.deductible), pending: pend('deductible') },
     { key: 'illness', label: 'Karencja na choroby', a: days(A.waitingPeriodDays.illness), b: days(B.waitingPeriodDays.illness), winner: lower(A.waitingPeriodDays.illness, B.waitingPeriodDays.illness), pending: pend('waitingPeriodDays') },
     {
@@ -198,7 +204,7 @@ export function compareInsurers(A: D, B: D): CompareRow[] {
     { key: 'chronic', label: 'Choroby przewlekłe', a: coverText(A.coversChronicConditions), b: coverText(B.coversChronicConditions), winner: bool(A.coversChronicConditions, B.coversChronicConditions), pending: pend('coversChronicConditions') },
     { key: 'congenital', label: 'Wady wrodzone', a: coverText(A.coversCongenitalConditions), b: coverText(B.coversCongenitalConditions), winner: bool(A.coversCongenitalConditions, B.coversCongenitalConditions), pending: pend('coversCongenitalConditions') },
     { key: 'age', label: 'Wiek przy zawarciu umowy', a: ea !== undefined ? `przed ${ea}. urodzinami` : 'brak danych', b: eb !== undefined ? `przed ${eb}. urodzinami` : 'brak danych', winner: higher(ea, eb), pending: pend('entryBeforeBirthday') },
-    { key: 'liability', label: 'OC opiekuna', a: LIABILITY_TEXT[A.thirdPartyLiability], b: LIABILITY_TEXT[B.thirdPartyLiability], winner: higher(LIABILITY_RANK[A.thirdPartyLiability], LIABILITY_RANK[B.thirdPartyLiability]), pending: pend('thirdPartyLiability') },
+    { key: 'liability', label: 'OC opiekuna', a: liabilityText(A.thirdPartyLiability), b: liabilityText(B.thirdPartyLiability), winner: higher(A.thirdPartyLiability && LIABILITY_RANK[A.thirdPartyLiability], B.thirdPartyLiability && LIABILITY_RANK[B.thirdPartyLiability]), pending: pend('thirdPartyLiability') },
     {
       key: 'meds',
       label: 'Limit na leki',
@@ -243,11 +249,13 @@ export function differenceSummary(A: D, B: D): string[] {
     const ins = A.productType === 'vet-subscription' ? nb : na;
     out.push(`${sub} to abonament weterynaryjny z częścią ubezpieczeniową, a ${ins} — klasyczna polisa zwracająca koszty leczenia. Porównuj je pod kątem tego, czy liczy się profilaktyka w placówkach partnerskich, czy ochrona przed dużym rachunkiem.`);
   }
-  if (sumRank(A) !== sumRank(B)) {
+  if (!A.sumInsuredPLN || !B.sumInsuredPLN) {
+    // Bez obu kwot nie ma czego porównać.
+  } else if (sumRank(A) !== sumRank(B)) {
     const [hi, lo] = sumRank(A) > sumRank(B) ? [A, B] : [B, A];
-    out.push(`${hi.productName} ma wyższą maksymalną sumę ubezpieczenia (${sumText(hi.sumInsuredPLN)} wobec ${money(lo.sumInsuredPLN.max)}), co ma znaczenie przy operacjach ortopedycznych i onkologii.`);
+    out.push(`${hi.productName} ma wyższą maksymalną sumę ubezpieczenia (${sumText(hi.sumInsuredPLN)} wobec ${sumText(lo.sumInsuredPLN)}), co ma znaczenie przy operacjach ortopedycznych i onkologii.`);
   } else {
-    out.push(`Obie oferty mają tę samą maksymalną sumę ubezpieczenia: ${money(A.sumInsuredPLN.max)}.`);
+    out.push(`Obie oferty mają tę samą maksymalną sumę ubezpieczenia: ${sumText(A.sumInsuredPLN)}.`);
   }
   const wa = A.waitingPeriodDays.illness;
   const wb = B.waitingPeriodDays.illness;
@@ -273,7 +281,7 @@ export function differenceSummary(A: D, B: D): string[] {
     const narrow = A.species.length < B.species.length ? A : B;
     out.push(`${narrow.productName} ubezpiecza ${narrow.species.includes('dog') ? 'wyłącznie psy' : 'wyłącznie koty'}.`);
   }
-  if (A.thirdPartyLiability !== B.thirdPartyLiability) {
+  if (A.thirdPartyLiability && B.thirdPartyLiability && A.thirdPartyLiability !== B.thirdPartyLiability) {
     out.push(`OC opiekuna: ${na} — ${LIABILITY_TEXT[A.thirdPartyLiability].toLowerCase()}, ${nb} — ${LIABILITY_TEXT[B.thirdPartyLiability].toLowerCase()}.`);
   }
   return out;
@@ -295,9 +303,11 @@ export function comparisonFaq(A: D, B: D): { question: string; answer: string }[
   return [
     {
       question: `${na} czy ${nb} — która oferta ma wyższy limit na leczenie?`,
-      answer: sameSum
-        ? `Obie mają maksymalną sumę ubezpieczenia ${money(A.sumInsuredPLN.max)}. O różnicy w wypłacie decydują wtedy udział własny (${deductibleText(A.deductible)} wobec ${deductibleText(B.deductible)}) i odrębne limity, np. na leki.`
-        : `${hiSum.productName}: ${sumText(hiSum.sumInsuredPLN)}, wobec ${money(loSum.sumInsuredPLN.max)} w ${loSum.productName}. Przy operacji kręgosłupa lub endoprotezie za 10 000–18 000 zł ta różnica realnie decyduje o dopłacie.`,
+      answer: !A.sumInsuredPLN || !B.sumInsuredPLN
+        ? [A, B].map((x) => `${x.productName}: ${sumText(x.sumInsuredPLN)}.`).join(' ')
+        : sameSum
+        ? `Obie mają maksymalną sumę ubezpieczenia ${sumText(A.sumInsuredPLN)}. O różnicy w wypłacie decydują wtedy udział własny (${deductibleText(A.deductible)} wobec ${deductibleText(B.deductible)}) i odrębne limity, np. na leki.`
+        : `${hiSum.productName}: ${sumText(hiSum.sumInsuredPLN)}, wobec ${sumText(loSum.sumInsuredPLN)} w ${loSum.productName}. Przy operacji kręgosłupa lub endoprotezie za 10 000–18 000 zł ta różnica realnie decyduje o dopłacie.`,
     },
     {
       question: `W której ofercie, ${na} czy ${nb}, ochrona na choroby zaczyna się szybciej?`,

@@ -20,16 +20,15 @@ import { breadcrumbNode, faqNode, webPageNode } from '@/lib/schema';
 
 type Props = PageProps<'/ubezpieczyciel/[slug]'>;
 
-export const dynamicParams = false;
-export const generateStaticParams = () => getInsurers().map(({ data }) => ({ slug: data.slug }));
+export const generateStaticParams = async () => (await getInsurers()).map(({ data }) => ({ slug: data.slug }));
 export const generateMetadata = async ({ params }: Props) => pageMetadata(insurerPath((await params).slug));
 
 export default async function InsurerPage({ params }: Props) {
   const { slug } = await params;
-  const insurers = getInsurers();
+  const insurers = await getInsurers();
   const d = insurers.find((i) => i.id === slug)?.data;
   if (!d) notFound();
-  const page = findPage(insurerPath(slug))!;
+  const page = (await findPage(insurerPath(slug)))!;
   const subscription = d.productType === 'vet-subscription';
   const rivals = insurers.filter((i) => i.id !== slug).sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
   const breeds = recommendBreedsFor(d.productType, d.species, getBreeds());
@@ -77,6 +76,12 @@ export default async function InsurerPage({ params }: Props) {
               </tbody>
             </table>
           </Card>
+          {(d.additionalCosts || d.example) && (
+            <div className="grid gap-5 md:grid-cols-2">
+              {d.additionalCosts && <Card><h3>Dodatkowe opłaty</h3><p className="mt-1.5 text-[16px] leading-[26px] whitespace-pre-line">{d.additionalCosts}</p></Card>}
+              {d.example && <Card><h3>Przykład</h3><p className="mt-1.5 text-[16px] leading-[26px] whitespace-pre-line">{d.example}</p></Card>}
+            </div>
+          )}
           {status === 'verified' && checkedAt && <p className="drobny">Sprawdzone w OWU {formatDate(checkedAt)}.</p>}
         </div>
       </Section>
@@ -111,12 +116,10 @@ export default async function InsurerPage({ params }: Props) {
         <ul className="grid gap-3 sm:grid-cols-2">
           {rivals.map((r) => <li key={r.id}><CardLink className="h-full px-5 py-4 text-[16px] leading-6 font-semibold" href={comparisonPath(slug, r.id)}>{d.productName} i {r.data.productName}</CardLink></li>)}
         </ul>
-      </Section>
-
-      <Section id="pytania" tone="mgla" title="Częste pytania">
-        <Accordion label="Częste pytania" items={d.faq} />
         <p className="mt-5"><Link className="link" href="/ranking/">Zobacz tę ofertę w rankingu</Link></p>
       </Section>
+
+      {d.faq.length > 0 && <Section id="pytania" tone="mgla" title="Częste pytania"><Accordion label="Częste pytania" items={d.faq} /></Section>}
       <JsonLd
         nodes={[
           webPageNode(page, siteOrigin, {
@@ -128,7 +131,7 @@ export default async function InsurerPage({ params }: Props) {
             ...(d.owuUrl ? { termsOfService: d.owuUrl } : {}),
           }),
           breadcrumbNode(crumbs, siteOrigin),
-          faqNode(d.faq),
+          ...(d.faq.length > 0 ? [faqNode(d.faq)] : []),
         ]}
       />
     </>

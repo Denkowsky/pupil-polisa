@@ -42,7 +42,12 @@ export function useTask() {
     },
     [onSignedOut, signedIn],
   );
-  return { busy, error, success, run };
+  /** Komunikat po operacji wykonanej w oknie, które już się zamknęło. */
+  const announce = useCallback((message: string) => {
+    setError('');
+    setSuccess(message);
+  }, []);
+  return { busy, error, success, run, announce };
 }
 
 /** Dane pobierane po otwarciu zakładki, z możliwością ponowienia. */
