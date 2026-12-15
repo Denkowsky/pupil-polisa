@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { allPairs, compareInsurers, comparisonFaq, differenceSummary, pairSlug } from '../src/lib/insurers.ts';
 
 const dir = join(import.meta.dirname, '..', 'src', 'content', 'insurers');

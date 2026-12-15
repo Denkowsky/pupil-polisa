@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { normalizeForSearch, searchBreeds, type SearchableBreed } from '../src/lib/search.ts';
 
 const b = (name: string, keywords = ''): SearchableBreed => ({ name, keywords, path: '/', species: 'dog', premiumMin: 1, premiumMax: 2 });

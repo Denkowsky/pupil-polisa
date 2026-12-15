@@ -15,8 +15,8 @@ export const LEGAL = {
   privacyPolicyEffectiveFrom: '2026-11-20',
   /** Dostawca hostingu przetwarzający logi serwera. */
   hosting: {
-    name: 'Cloudflare, Inc.',
-    privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+    name: 'Vercel Inc.',
+    privacyUrl: 'https://vercel.com/legal/privacy-policy',
   },
 } as const;
 

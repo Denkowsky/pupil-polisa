@@ -2,9 +2,9 @@
  * Logika klastra ubezpieczycieli: ścieżki, pary porównań 1-na-1 i deterministyczne porównanie parametrów.
  * Bez importów runtime z Astro — testowalne w node:test.
  */
-import type { CollectionEntry } from 'astro:content';
+import type { InsurerEntry } from '@/lib/content';
 
-export type Insurer = CollectionEntry<'insurers'>;
+export type Insurer = InsurerEntry;
 type D = Insurer['data'];
 
 export const INSURERS_HUB_PATH = '/ubezpieczyciele/';

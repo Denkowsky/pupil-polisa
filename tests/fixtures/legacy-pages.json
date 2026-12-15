@@ -1,0 +1,1454 @@
+[
+ {
+  "path": "/choroby/azs-atopowe-zapalenie-skory/",
+  "title": "AZS u psa — koszt leczenia alergii i ubezpieczenie",
+  "description": "Atopowe zapalenie skóry u psa: diagnostyka do 1500 zł, leki 200–500 zł miesięcznie, odczulanie do 3000 zł rocznie. Rasy narażone i limity leków w OWU.",
+  "h1": "Atopowe zapalenie skóry (AZS): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/boas/",
+  "title": "BOAS u psa — koszt operacji i ubezpieczenie",
+  "description": "Operacja BOAS w Polsce: 4000–9700 zł z diagnostyką i hospitalizacją. Rasy narażone, rozbicie kosztów i zapisy OWU, które blokują wypłatę.",
+  "h1": "Zespół ras brachycefalicznych (BOAS): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/dysplazja-stawow-biodrowych/",
+  "title": "Dysplazja bioder i łokci — koszt leczenia i polisa",
+  "description": "Dysplazja stawów biodrowych i łokciowych u psa i kota: RTG od 350 zł, operacje do 8000 zł, endoproteza do 18 000 zł. Rasy narażone i karencje w OWU.",
+  "h1": "Dysplazja stawów biodrowych i łokciowych: koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/fip-zakazne-zapalenie-otrzewnej/",
+  "title": "FIP u kota — koszt leczenia i ubezpieczenie",
+  "description": "FIP u kota: diagnostyka do 1500 zł, terapia przeciwwirusowa 4000–12 000 zł, hospitalizacja do 3000 zł. Rasy narażone i wyłączenia leków w OWU.",
+  "h1": "Zakaźne zapalenie otrzewnej (FIP): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/flutd-syndrom-urologiczny-kotow/",
+  "title": "FLUTD i kamica u kota — koszt leczenia i polisa",
+  "description": "Syndrom urologiczny kotów: udrożnienie cewki 1500–4500 zł, cystotomia do 4000 zł, uretrostomia do 6000 zł. Rasy narażone i nawroty w OWU.",
+  "h1": "Syndrom urologiczny kotów (FLUTD): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/hcm-kardiomiopatia-przerostowa/",
+  "title": "HCM u kota — koszt leczenia i ubezpieczenie",
+  "description": "Kardiomiopatia przerostowa u kota: echo serca 350–700 zł, hospitalizacja przy zatorze do 7000 zł, leki co miesiąc. Rasy narażone i wyłączenia w OWU.",
+  "h1": "Kardiomiopatia przerostowa (HCM): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/",
+  "title": "Choroby psów i kotów — koszty leczenia i ubezpieczenie",
+  "description": "Koszty leczenia 14 najdroższych chorób psów i kotów w Polsce: diagnostyka, operacje, leki. Kiedy polisa pokrywa leczenie, a kiedy OWU je wyłączają.",
+  "h1": "Choroby psów i kotów: koszty leczenia i ubezpieczenie",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ItemList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/ivdd-dyskopatia/",
+  "title": "Dyskopatia u psa — koszt operacji i ubezpieczenie",
+  "description": "Operacja dyskopatii (IVDD) w Polsce: tomografia do 3000 zł, zabieg do 10 000 zł, rehabilitacja co miesiąc. Rasy narażone i zapisy OWU o kręgosłupie.",
+  "h1": "Dyskopatia (IVDD): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/mvd-niedomykalnosc-zastawki-mitralnej/",
+  "title": "MVD u psa — koszt leczenia serca i ubezpieczenie",
+  "description": "Choroba zastawki mitralnej u psa: echo serca 400–900 zł, leki 150–400 zł miesięcznie, hospitalizacja do 4000 zł. Rasy narażone i wyłączenia w OWU.",
+  "h1": "Choroba zwyrodnieniowa zastawki mitralnej (MVD): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/padaczka-idiopatyczna/",
+  "title": "Padaczka u psa — koszt diagnostyki, leczenia i polisa",
+  "description": "Padaczka idiopatyczna u psa: MRI do 3500 zł, leki do 350 zł miesięcznie, hospitalizacja do 4000 zł. Rasy narażone i wyłączenia chorób przewlekłych w OWU.",
+  "h1": "Padaczka idiopatyczna: koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/pkd-wielotorbielowatosc-nerek/",
+  "title": "PKD u kota — koszt leczenia nerek i ubezpieczenie",
+  "description": "Wielotorbielowatość nerek u kota: test PKD1 od 100 zł, USG i badania do 800 zł, dieta i leki co miesiąc. Rasy narażone i wyłączenia chorób genetycznych.",
+  "h1": "Wielotorbielowatość nerek (PKD): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/pnn-przewlekla-choroba-nerek/",
+  "title": "Przewlekła choroba nerek u kota — koszt leczenia",
+  "description": "PNN u kota i psa: diagnostyka do 900 zł, hospitalizacja do 4000 zł, leki co miesiąc. Rasy narażone i wyłączenia diety oraz chorób przewlekłych w OWU.",
+  "h1": "Przewlekła choroba nerek (PNN): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/skret-zoladka-gdv/",
+  "title": "Skręt żołądka u psa — koszt operacji i polisa",
+  "description": "Skręt żołądka (GDV) u psa: operacja z gastropeksją i intensywną terapią 5300–12 000 zł. Rasy narażone, rozbicie kosztów i limity na zdarzenie w OWU.",
+  "h1": "Skręt żołądka (GDV): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/zerwanie-wiezadla-krzyzowego-ccl/",
+  "title": "Zerwanie więzadła krzyżowego u psa — koszt TPLO",
+  "description": "Zerwanie więzadła krzyżowego (CCL) u psa: TPLO lub TTA 5000–10 000 zł, RTG i rehabilitacja. Rasy narażone i zapisy OWU o drugim kolanie.",
+  "h1": "Zerwanie więzadła krzyżowego przedniego (CCL): koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/choroby/zwichniecie-rzepki/",
+  "title": "Zwichnięcie rzepki u psa — koszt operacji",
+  "description": "Operacja zwichnięcia rzepki u psa: 3000–6000 zł za kolano, RTG od 250 zł, fizjoterapia co miesiąc. Rasy narażone i karencje ortopedyczne w OWU.",
+  "h1": "Zwichnięcie rzepki: koszt leczenia i ubezpieczenie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "ListItem",
+   "Organization",
+   "Question",
+   "Thing",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/",
+  "title": "Ubezpieczenie psa i kota — porównanie polis według rasy",
+  "description": "Porównanie ubezpieczeń kosztów leczenia psów i kotów w Polsce: składki według rasy, koszty leczenia w PLN i pułapki w OWU.",
+  "h1": "Porównaj ubezpieczenia psów i kotów. Z kosztami leczenia w złotówkach.",
+  "jsonLd": [
+   "Answer",
+   "FAQPage",
+   "Organization",
+   "Question",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/metodologia/",
+  "title": "Metodologia — skąd pochodzą dane o polisach i kosztach",
+  "description": "Jak zbieramy parametry polis z OWU, jak szacujemy koszty leczenia w PLN, co oznacza skala ryzyka 1–5 i na jakich założeniach działa kalkulator.",
+  "h1": "Metodologia",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/polityka-prywatnosci/",
+  "title": "Polityka prywatności | Ubezpieczalnia Zwierzaków",
+  "description": "Jakie dane przetwarza serwis Ubezpieczalnia Zwierzaków, w jakim celu, komu je powierzamy i jakie prawa przysługują Ci na podstawie RODO.",
+  "h1": "Polityka prywatności",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/barkibu-vs-bezpieczny-generali/",
+  "title": "Barkibu vs Generali. Z myślą o Twoim psie — porównanie warunków i limitów",
+  "description": "Barkibu czy Generali. Z myślą o Twoim psie? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. Obie oferty mają tę s",
+  "h1": "Barkibu vs Generali. Z myślą o Twoim psie — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/barkibu-vs-pethelp-plus/",
+  "title": "Barkibu vs PETHELP+ (abonament z ubezpieczeniem) — porównanie warunków i limitów",
+  "description": "Barkibu czy PETHELP+ (abonament z ubezpieczeniem)? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. PETHELP+ (abon",
+  "h1": "Barkibu vs PETHELP+ (abonament z ubezpieczeniem) — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/barkibu-vs-pzu-dla-psa-i-kota/",
+  "title": "Barkibu vs PZU Dla Psa i Kota — porównanie warunków i limitów",
+  "description": "Barkibu czy PZU Dla Psa i Kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. PZU Dla Psa i Kota ma wyższą maks",
+  "h1": "Barkibu vs PZU Dla Psa i Kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/barkibu-vs-tu-europa-pies-i-kot/",
+  "title": "Barkibu vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "description": "Barkibu czy Ubezpieczenie psa i kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. Obie oferty mają tę samą ma",
+  "h1": "Barkibu vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/bezpieczny-generali-vs-pethelp-plus/",
+  "title": "Generali. Z myślą o Twoim psie vs PETHELP+ (abonament z ubezpieczeniem) — porównanie warunków i limitów",
+  "description": "Generali. Z myślą o Twoim psie czy PETHELP+ (abonament z ubezpieczeniem)? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlek",
+  "h1": "Generali. Z myślą o Twoim psie vs PETHELP+ (abonament z ubezpieczeniem) — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/bezpieczny-generali-vs-pzu-dla-psa-i-kota/",
+  "title": "Generali. Z myślą o Twoim psie vs PZU Dla Psa i Kota — porównanie warunków i limitów",
+  "description": "Generali. Z myślą o Twoim psie czy PZU Dla Psa i Kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. PZU Dla Ps",
+  "h1": "Generali. Z myślą o Twoim psie vs PZU Dla Psa i Kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/bezpieczny-generali-vs-tu-europa-pies-i-kot/",
+  "title": "Generali. Z myślą o Twoim psie vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "description": "Generali. Z myślą o Twoim psie czy Ubezpieczenie psa i kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. Obie",
+  "h1": "Generali. Z myślą o Twoim psie vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/",
+  "title": "Porównania ubezpieczeń psa i kota 1:1",
+  "description": "10 porównań ofert ubezpieczenia psa i kota parami: składka, suma, udział własny, karencje, choroby przewlekłe i OC obok siebie.",
+  "h1": "Porównania ubezpieczeń psa i kota",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ItemList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/pethelp-plus-vs-pzu-dla-psa-i-kota/",
+  "title": "PETHELP+ (abonament z ubezpieczeniem) vs PZU Dla Psa i Kota — porównanie warunków i limitów",
+  "description": "PETHELP+ (abonament z ubezpieczeniem) czy PZU Dla Psa i Kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. PET",
+  "h1": "PETHELP+ (abonament z ubezpieczeniem) vs PZU Dla Psa i Kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/pethelp-plus-vs-tu-europa-pies-i-kot/",
+  "title": "PETHELP+ (abonament z ubezpieczeniem) vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "description": "PETHELP+ (abonament z ubezpieczeniem) czy Ubezpieczenie psa i kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i O",
+  "h1": "PETHELP+ (abonament z ubezpieczeniem) vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/porownanie/pzu-dla-psa-i-kota-vs-tu-europa-pies-i-kot/",
+  "title": "PZU Dla Psa i Kota vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "description": "PZU Dla Psa i Kota czy Ubezpieczenie psa i kota? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. PZU Dla Psa i Ko",
+  "h1": "PZU Dla Psa i Kota vs Ubezpieczenie psa i kota — porównanie warunków i limitów",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ranking/",
+  "title": "Ranking ubezpieczeń zdrowotnych dla psa i kota 2026",
+  "description": "5 ofert ubezpieczenia psa i kota w jednym zestawieniu: suma ubezpieczenia, udział własny, karencje, choroby przewlekłe. Polisy i abonamenty weterynaryjne osobno.",
+  "h1": "Ranking ubezpieczeń zdrowotnych dla psa i kota",
+  "jsonLd": [
+   "BreadcrumbList",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/",
+  "title": "Ubezpieczenie kota według rasy — koszty i ryzyko",
+  "description": "Składki, ryzyko weterynaryjne i koszty leczenia dla 13 ras kotów. Wybierz rasę i porównaj polisy kosztów leczenia.",
+  "h1": "Ubezpieczenie kota według rasy",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-abisynski/",
+  "title": "Ubezpieczenie kota abisyńskiego — koszt polisy i choroby",
+  "description": "Polisa dla kota abisyńskiego: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia amyloidozy nerek, dziąseł i anemii w PLN oraz pułapki OWU przy testach genetycznych.",
+  "h1": "Ubezpieczenie kota abisyńskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-bengalski/",
+  "title": "Ubezpieczenie kota bengalskiego — koszt polisy i choroby",
+  "description": "Polisa dla kota bengalskiego: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia złamań, IBD i PK-def w PLN oraz wyłączenia chorób genetycznych w OWU.",
+  "h1": "Ubezpieczenie kota bengalskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-brytyjski-krotkowlosy/",
+  "title": "Ubezpieczenie kota brytyjskiego — koszt, PKD i HCM w OWU",
+  "description": "Polisa dla kota brytyjskiego krótkowłosego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia zatoru, PKD i cukrzycy w PLN oraz wyłączenia następstw chorób.",
+  "h1": "Ubezpieczenie kota brytyjskiego krótkowłosego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-devon-rex/",
+  "title": "Ubezpieczenie devon rexa — koszt polisy i choroby rasy",
+  "description": "Polisa dla devon rexa: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia HCM, miopatii i rzepki w PLN oraz pułapki OWU przy chorobach ujawnianych w karencji.",
+  "h1": "Ubezpieczenie devon rexa",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-europejski-dachowiec/",
+  "title": "Ubezpieczenie dachowca — koszt polisy dla kota europejskiego",
+  "description": "Polisa dla kota europejskiego (dachowca): 30–80 zł/mies., ryzyko 2/5. Koszty leczenia nerek, FLUTD i urazów w PLN oraz pułapki OWU przy kotach wychodzących.",
+  "h1": "Ubezpieczenie kota europejskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-norweski-lesny/",
+  "title": "Ubezpieczenie kota norweskiego leśnego — koszt i choroby",
+  "description": "Polisa dla kota norweskiego leśnego: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia HCM, dysplazji i glikogenozy w PLN oraz pułapki OWU przy chorobach kociąt.",
+  "h1": "Ubezpieczenie kota norweskiego leśnego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-perski/",
+  "title": "Ubezpieczenie kota perskiego — koszt polisy, PKD i oczy",
+  "description": "Polisa dla kota perskiego: 45–110 zł/mies., ryzyko 4/5. Koszty leczenia PKD, sekwestru rogówki i brachycefalii w PLN oraz wyłączenia cech budowy rasy.",
+  "h1": "Ubezpieczenie kota perskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-rosyjski-niebieski/",
+  "title": "Ubezpieczenie kota rosyjskiego — koszt polisy i choroby",
+  "description": "Polisa dla kota rosyjskiego niebieskiego: 30–75 zł/mies., ryzyko 2/5. Koszty leczenia kamicy, nerek i cukrzycy w PLN oraz limity wieku przy odnowieniu.",
+  "h1": "Ubezpieczenie kota rosyjskiego niebieskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-syberyjski/",
+  "title": "Ubezpieczenie kota syberyjskiego — koszt polisy i choroby",
+  "description": "Polisa dla kota syberyjskiego: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia urazów po upadku, FCGS i nadczynności tarczycy w PLN oraz pułapki OWU.",
+  "h1": "Ubezpieczenie kota syberyjskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/kot-szkocki-zwislouchy/",
+  "title": "Ubezpieczenie kota szkockiego — OCD, HCM i pułapki OWU",
+  "description": "Polisa dla kota szkockiego zwisłouchego: 50–120 zł/mies., ryzyko 5/5. Osteochondrodysplazja jako wyłączona wada wrodzona, koszty HCM i PKD w PLN.",
+  "h1": "Ubezpieczenie kota szkockiego zwisłouchego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/maine-coon/",
+  "title": "Ubezpieczenie maine coona — koszt, HCM i pułapki OWU",
+  "description": "Polisa dla maine coona: 40–110 zł/mies., ryzyko 3/5. Koszty leczenia dysplazji, HCM i FLUTD w PLN oraz wyłączenia chorób dziedzicznych w OWU.",
+  "h1": "Ubezpieczenie maine coona",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/ragdoll/",
+  "title": "Ubezpieczenie ragdolla — koszt polisy, FIP i HCM w OWU",
+  "description": "Polisa dla ragdolla: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia FIP, kamicy i niedrożności jelit w PLN oraz wyłączenia leków niezarejestrowanych.",
+  "h1": "Ubezpieczenie ragdolla",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-kota/sfinks/",
+  "title": "Ubezpieczenie sfinksa — koszt polisy, HCM i choroby skóry",
+  "description": "Polisa dla sfinksa kanadyjskiego: 45–110 zł/mies., ryzyko 4/5. Koszty leczenia HCM, miopatii i oparzeń w PLN oraz wyłączenia pielęgnacji skóry w OWU.",
+  "h1": "Ubezpieczenie sfinksa kanadyjskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/amstaff/",
+  "title": "Ubezpieczenie amstaffa — koszt polisy, OC i choroby",
+  "description": "Polisa dla amstaffa: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia więzadła, atopii i nowotworów skóry w PLN oraz zasady OC i pułapki OWU.",
+  "h1": "Ubezpieczenie amstaffa",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/beagle/",
+  "title": "Ubezpieczenie beagle'a — koszt polisy i choroby rasy",
+  "description": "Polisa dla beagle'a: 50–110 zł/mies., ryzyko 3/5. Koszty leczenia dyskopatii, padaczki i ciał obcych w PLN oraz limity leków i zdarzeń w OWU.",
+  "h1": "Ubezpieczenie beagle'a",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/bernenski-pies-pasterski/",
+  "title": "Ubezpieczenie berneńczyka — koszt polisy i nowotwory",
+  "description": "Polisa dla berneńskiego psa pasterskiego: 100–220 zł/mies., ryzyko 5/5. Koszty leczenia nowotworów, dysplazji i skrętu żołądka w PLN oraz limity wieku.",
+  "h1": "Ubezpieczenie berneńskiego psa pasterskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/bokser/",
+  "title": "Ubezpieczenie boksera — koszt polisy, serce i nowotwory",
+  "description": "Polisa dla boksera: 75–160 zł/mies., ryzyko 4/5. Koszty leczenia ARVC, guzów skóry i spondylozy w PLN oraz wyłączenia procesu starzenia w OWU.",
+  "h1": "Ubezpieczenie boksera",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/border-collie/",
+  "title": "Ubezpieczenie border collie — koszt polisy i choroby",
+  "description": "Polisa dla border collie: 55–120 zł/mies., ryzyko 3/5. Koszty leczenia padaczki, dysplazji i zatruć lekami (MDR1) w PLN oraz wyłączenia sportowe w OWU.",
+  "h1": "Ubezpieczenie border collie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/buldog-angielski/",
+  "title": "Ubezpieczenie buldoga angielskiego — koszt i choroby",
+  "description": "Polisa dla buldoga angielskiego: 90–200 zł/mies., ryzyko 5/5. Koszty leczenia BOAS, cherry eye i dysplazji w PLN oraz wyłączenia cech budowy rasy w OWU.",
+  "h1": "Ubezpieczenie buldoga angielskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/buldog-francuski/",
+  "title": "Ubezpieczenie buldoga francuskiego — koszt i pułapki OWU",
+  "description": "Polisa dla buldoga francuskiego: 70–160 zł/mies., ryzyko 5/5. Koszty leczenia BOAS, dyskopatii i AZS w PLN oraz wyłączenia, które blokują wypłatę.",
+  "h1": "Ubezpieczenie buldoga francuskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/cane-corso/",
+  "title": "Ubezpieczenie cane corso — koszt polisy i choroby rasy",
+  "description": "Polisa dla cane corso: 90–200 zł/mies., ryzyko 4/5. Koszty leczenia skrętu żołądka, dysplazji i więzadeł w PLN oraz limity na zdarzenie w OWU.",
+  "h1": "Ubezpieczenie cane corso",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/cavalier-king-charles-spaniel/",
+  "title": "Ubezpieczenie cavaliera — koszt polisy, MVD i syringomielia",
+  "description": "Polisa dla cavaliera king charles spaniela: 70–150 zł/mies., ryzyko 5/5. Koszty leczenia serca, syringomielii i uszu w PLN oraz pułapki OWU.",
+  "h1": "Ubezpieczenie cavaliera king charles spaniela",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/chihuahua/",
+  "title": "Ubezpieczenie chihuahua — koszt polisy i choroby rasy",
+  "description": "Polisa dla chihuahua: 35–85 zł/mies., ryzyko 3/5. Koszty leczenia tchawicy, rzepki i wodogłowia w PLN oraz wyłączenia wad wrodzonych w OWU.",
+  "h1": "Ubezpieczenie chihuahua",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/cocker-spaniel-angielski/",
+  "title": "Ubezpieczenie cocker spaniela — koszt polisy i choroby",
+  "description": "Polisa dla cocker spaniela angielskiego: 55–120 zł/mies., ryzyko 4/5. Koszty leczenia uszu, IMHA i kamicy w PLN oraz pułapki OWU przy nawrotach.",
+  "h1": "Ubezpieczenie cocker spaniela angielskiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/golden-retriever/",
+  "title": "Ubezpieczenie golden retrievera — koszt i onkologia w OWU",
+  "description": "Polisa dla golden retrievera: 70–150 zł/mies., ryzyko 4/5. Koszty leczenia chłoniaka, naczyniakomięsaka i wad serca w PLN oraz limity onkologiczne.",
+  "h1": "Ubezpieczenie golden retrievera",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/",
+  "title": "Ubezpieczenie psa według rasy — koszty i ryzyko",
+  "description": "Składki, ryzyko weterynaryjne i koszty leczenia dla 27 ras psów. Wybierz rasę i porównaj polisy kosztów leczenia.",
+  "h1": "Ubezpieczenie psa według rasy",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/jack-russell-terrier/",
+  "title": "Ubezpieczenie jack russell terriera — koszt i choroby",
+  "description": "Polisa dla jack russell terriera: 40–85 zł/mies., ryzyko 2/5. Koszty leczenia soczewki, rzepki i urazów w PLN oraz pułapki OWU przy testach genetycznych.",
+  "h1": "Ubezpieczenie jack russell terriera",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/jamnik/",
+  "title": "Ubezpieczenie jamnika — koszt polisy i dyskopatia w OWU",
+  "description": "Polisa dla jamnika: 50–120 zł/mies., ryzyko 4/5. Koszty operacji dyskopatii, zespołu Cushinga i kamicy w PLN oraz wyłączenia rehabilitacji w OWU.",
+  "h1": "Ubezpieczenie jamnika",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/kundelek-mieszaniec/",
+  "title": "Ubezpieczenie kundelka — koszt polisy dla mieszańca",
+  "description": "Polisa dla kundelka (psa wielorasowego): 35–90 zł/mies., ryzyko 2/5. Koszty leczenia urazów, nowotworów i zębów w PLN oraz pułapki OWU przy wieku i wadze.",
+  "h1": "Ubezpieczenie kundelka",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/labrador-retriever/",
+  "title": "Ubezpieczenie labradora — koszt polisy, TPLO i pułapki OWU",
+  "description": "Polisa dla labradora: 60–140 zł/mies., ryzyko 3/5. Koszty operacji więzadła, ciała obcego i dysplazji łokcia w PLN oraz zapisy o kolanach w OWU.",
+  "h1": "Ubezpieczenie labradora retrievera",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/maltanczyk/",
+  "title": "Ubezpieczenie maltańczyka — koszt polisy i choroby rasy",
+  "description": "Polisa dla maltańczyka: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia PDA, rzepki i zapalenia trzustki w PLN oraz pułapki OWU przy wadach wrodzonych.",
+  "h1": "Ubezpieczenie maltańczyka",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/mops/",
+  "title": "Ubezpieczenie mopsa — koszt polisy, NME i pułapki OWU",
+  "description": "Polisa dla mopsa: 65–150 zł/mies., ryzyko 5/5. Koszty leczenia NME, BOAS i urazów oka w PLN oraz zapisy OWU, które blokują wypłatę.",
+  "h1": "Ubezpieczenie mopsa",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/owczarek-niemiecki/",
+  "title": "Ubezpieczenie owczarka niemieckiego — koszt i choroby",
+  "description": "Polisa dla owczarka niemieckiego: 80–170 zł/mies., ryzyko 4/5. Koszty leczenia dysplazji, skrętu żołądka i EPI w PLN oraz karencje ortopedyczne w OWU.",
+  "h1": "Ubezpieczenie owczarka niemieckiego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/pomeranian-szpic-miniaturowy/",
+  "title": "Ubezpieczenie pomeraniana — koszt polisy i choroby",
+  "description": "Polisa dla szpica miniaturowego (pomeraniana): 40–90 zł/mies., ryzyko 3/5. Koszty leczenia tchawicy, rzepki i łysienia X w PLN oraz pułapki OWU.",
+  "h1": "Ubezpieczenie szpica miniaturowego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/pudel-miniaturowy/",
+  "title": "Ubezpieczenie pudla miniaturowego — koszt i choroby",
+  "description": "Polisa dla pudla miniaturowego: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia choroby Addisona, rzepki i PRA w PLN oraz pułapki OWU przy chorobach przewlekłych.",
+  "h1": "Ubezpieczenie pudla miniaturowego",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/samoyed/",
+  "title": "Ubezpieczenie samoyeda — koszt polisy i choroby rasy",
+  "description": "Polisa dla samoyeda: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia cukrzycy, jaskry i dysplazji w PLN oraz pułapki OWU przy chorobach dziedzicznych.",
+  "h1": "Ubezpieczenie samoyeda",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/shiba-inu/",
+  "title": "Ubezpieczenie shiba inu — koszt polisy, jaskra i AZS",
+  "description": "Polisa dla shiba inu: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia jaskry, atopii i rzepki w PLN oraz pułapki OWU przy chorobach oczu.",
+  "h1": "Ubezpieczenie shiba inu",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/shih-tzu/",
+  "title": "Ubezpieczenie shih tzu — koszt polisy i choroby rasy",
+  "description": "Polisa dla shih tzu: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia BOAS, rogówki i dysplazji nerek w PLN oraz pułapki OWU przy budowie oka.",
+  "h1": "Ubezpieczenie shih tzu",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/siberian-husky/",
+  "title": "Ubezpieczenie husky — koszt polisy, zaćma i urazy",
+  "description": "Polisa dla siberian husky: 50–110 zł/mies., ryzyko 2/5. Koszty leczenia zaćmy, padaczki i urazów w PLN oraz pułapki OWU przy ucieczkach i suplementach.",
+  "h1": "Ubezpieczenie siberian husky",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/west-highland-white-terrier/",
+  "title": "Ubezpieczenie westie — koszt polisy, AZS i choroby płuc",
+  "description": "Polisa dla west highland white terriera: 50–115 zł/mies., ryzyko 4/5. Koszty leczenia atopii, zwłóknienia płuc i CMO w PLN oraz limity leków w OWU.",
+  "h1": "Ubezpieczenie west highland white terriera",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczenie-psa/yorkshire-terrier/",
+  "title": "Ubezpieczenie yorka — koszt polisy, tchawica i pułapki OWU",
+  "description": "Polisa dla yorkshire terriera: 40–95 zł/mies., ryzyko 3/5. Koszty stentu tchawicy, przetoki wątrobowej i chorób stawu biodrowego w PLN.",
+  "h1": "Ubezpieczenie yorkshire terriera",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ItemList",
+   "ListItem",
+   "Offer",
+   "Organization",
+   "Question",
+   "UnitPriceSpecification",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczyciel/barkibu/",
+  "title": "Barkibu — opinia, warunki OWU i haczyki",
+  "description": "Barkibu (Nordic Guarantee Försäkringsaktiebolag): ubezpieczenie kosztów leczenia, suma do 10 000 zł, udział własny 20% rachunku. Zalety, ograniczenia OWU i poró",
+  "h1": "Barkibu",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczyciel/bezpieczny-generali/",
+  "title": "Generali. Z myślą o Twoim psie — opinia, warunki OWU i haczyki",
+  "description": "Generali. Z myślą o Twoim psie (Generali T.U. SA): ubezpieczenie kosztów leczenia, suma do 10 000 zł, udział własny 10% rachunku. Zalety, ograniczenia OWU i por",
+  "h1": "Generali. Z myślą o Twoim psie",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczyciel/pethelp-plus/",
+  "title": "PETHELP+ (abonament z ubezpieczeniem) — opinia, warunki OWU i haczyki",
+  "description": "PETHELP+ (abonament z ubezpieczeniem) (UNIQA TU SA): abonament weterynaryjny z ubezpieczeniem, suma do 8000 zł, udział własny brak. Zalety, ograniczenia OWU i p",
+  "h1": "PETHELP+ (abonament z ubezpieczeniem)",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczyciel/pzu-dla-psa-i-kota/",
+  "title": "PZU Dla Psa i Kota — opinia, warunki OWU i haczyki",
+  "description": "PZU Dla Psa i Kota (PZU SA): ubezpieczenie kosztów leczenia, suma do 15 000 zł, udział własny 10% rachunku. Zalety, ograniczenia OWU i porównania.",
+  "h1": "PZU Dla Psa i Kota",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczyciel/tu-europa-pies-i-kot/",
+  "title": "Ubezpieczenie psa i kota — opinia, warunki OWU i haczyki",
+  "description": "Ubezpieczenie psa i kota (TU Europa SA): ubezpieczenie kosztów leczenia, suma do 10 000 zł, udział własny 100 zł od szkody. Zalety, ograniczenia OWU i porównani",
+  "h1": "Ubezpieczenie psa i kota",
+  "jsonLd": [
+   "Answer",
+   "BreadcrumbList",
+   "Country",
+   "FAQPage",
+   "FinancialProduct",
+   "ListItem",
+   "Organization",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ]
+ },
+ {
+  "path": "/ubezpieczyciele/",
+  "title": "Ubezpieczyciele psów i kotów — analiza OWU ofert w Polsce",
+  "description": "Profile 5 ofert ubezpieczenia psa i kota w Polsce: mocne strony, haczyki w OWU, karencje, limity i dla kogo każda oferta ma sens.",
+  "h1": "Ubezpieczyciele psów i kotów w Polsce",
+  "jsonLd": [
+   "BreadcrumbList",
+   "ItemList",
+   "ListItem",
+   "Organization",
+   "WebSite"
+  ]
+ }
+]

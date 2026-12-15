@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+/* Etap 0: tylko czytelny szkielet. Tokeny i komponenty z brandbooka wchodzą w etapie 1. */
+@layer base {
+  body { @apply mx-auto max-w-3xl p-4 font-sans leading-relaxed; }
+  h1 { @apply my-4 text-3xl font-bold; }
+  h2 { @apply mt-6 mb-2 text-xl font-bold; }
+  p, ul, dl { @apply my-3; }
+  ul { @apply list-disc pl-6; }
+  a { @apply underline; }
+  dl > div { @apply flex gap-2; }
+  dt { @apply font-semibold after:content-[':']; }
+  nav ul { @apply flex list-none flex-wrap gap-4 p-0; }
+  :focus-visible { @apply outline-3 outline-offset-2; }
+}

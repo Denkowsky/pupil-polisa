@@ -1,32 +1,31 @@
-# Ubezpieczalnia Zwierzaków — platforma pSEO (Astro 7)
+# SpokojnyOgon
+
+Porównywarka polis dla psów i kotów: Next.js (App Router), TypeScript, Tailwind CSS. Panel i dane przejdą do PostgreSQL w etapach 4 i 5.
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # astro check + build do dist/
+npm run dev     # http://localhost:3000
+npm run check   # typy, testy i build
 ```
 
-Domena produkcyjna: zmienna `SITE_URL` (patrz `.env.example`).
+## Konfiguracja
 
-## Dodawanie rasy
-Nowy plik `src/content/breeds/<slug>.json` (nazwa pliku = pole `slug`). Build zatrzyma się, jeśli dane nie przejdą walidacji Zod.
+Zmienne opisuje `.env.example`. Serwis jest wyłączony z indeksowania, dopóki `SITE_INDEXING_ENABLED` nie ma wartości `true`.
 
-## Dodawanie polisy
-Nowy plik `src/content/insurers/<slug>.json`. Ustaw `verification.status` na `verified` i `checkedAt` dopiero po sprawdzeniu parametrów w aktualnym OWU.
+## Układ kodu
 
-## Testy
-```bash
-npm test         # logika kalkulatora i wyszukiwarki (node:test)
-```
+- `src/app` — trasy. Adresy są takie same jak przed przebudową, z ukośnikiem na końcu.
+- `src/content` — dane ras, chorób i polis (JSON) oraz ich schemat Zod (`schema.ts`).
+- `src/lib/content.ts` — odczyt i walidacja danych. Błędny plik zatrzymuje build.
+- `src/lib/pages.ts` — spis wszystkich stron: metadane, mapa strony i test zgodności adresów.
+- `src/components/page-skeleton.tsx` — surowy szablon etapu 0, zastępowany w etapach 2 i 3.
 
-## Obrazy OG
-Generowane w buildzie przez `src/pages/og/[image].png.ts` (satori + resvg): `/og/default.png` oraz
-`/og/ubezpieczenie-<psa|kota>-<slug>.png` dla każdej rasy, ok. 120 ms na obraz.
+## Dodawanie danych
 
-## Weryfikacja polis
-Każda polisa ma `verification.pendingFields` — listę pól niepotwierdzonych w OWU. Build odrzuci
-`status: "verified"` z niepustą listą lub bez `checkedAt`. Szybki podgląd listy kontrolnej:
+- Rasa: `src/content/breeds/<slug>.json`. Nazwa pliku musi być równa polu `slug`.
+- Polisa: `src/content/insurers/<slug>.json`. `verification.status` ustaw na `verified` i podaj `checkedAt` dopiero po sprawdzeniu parametrów w aktualnym OWU.
 
-```bash
-node -e "for (const f of require('fs').readdirSync('src/content/insurers')) { const d = require('./src/content/insurers/' + f); console.log(d.slug, '→', d.verification.pendingFields.join(', ') || 'OK'); }"
-```
+## Poprzednia wersja
+
+Strona w Astro jest na gałęzi `main`. Szablony do przeniesienia podejrzysz poleceniem `git show main:<ścieżka>`.
+`tests/fixtures/legacy-pages.json` zawiera jej adresy, tytuły, opisy i nagłówki.

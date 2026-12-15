@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { calculate } from '../src/lib/calculator.ts';
 
 const premium = { min: 70, max: 160 };

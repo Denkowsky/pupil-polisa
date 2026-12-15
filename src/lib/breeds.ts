@@ -1,6 +1,6 @@
-import type { CollectionEntry } from 'astro:content';
+import type { BreedEntry } from '@/lib/content';
 
-type Breed = CollectionEntry<'breeds'>;
+type Breed = BreedEntry;
 type Condition = Breed['data']['commonConditions'][number];
 
 /** Schorzenia posortowane malejąco wg górnej granicy kosztu leczenia. */

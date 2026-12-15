@@ -1,8 +1,8 @@
-import type { CollectionEntry } from 'astro:content';
+import type { BreedEntry, ConditionEntry } from '@/lib/content';
 import type { ConditionCategory } from '@/lib/conditionCategories';
 
-type Condition = CollectionEntry<'conditions'>;
-type Breed = CollectionEntry<'breeds'>;
+type Condition = ConditionEntry;
+type Breed = BreedEntry;
 export type { ConditionCategory };
 
 export const CATEGORY_LABELS: Record<ConditionCategory, string> = {

@@ -1,4 +1,4 @@
-import type { CollectionEntry } from 'astro:content';
+import type { InsurerEntry } from '@/lib/content';
 import { SITE } from '@/config/site';
 
 /** Typ węzła JSON-LD — celowo luźny, schema.org ma setki typów. */
@@ -58,7 +58,7 @@ export function faqNode(faq: { question: string; answer: string }[]): JsonLdNode
 }
 
 export function insurerProductsNode(
-  insurers: CollectionEntry<'insurers'>[],
+  insurers: InsurerEntry[],
   species: 'dog' | 'cat',
   pageUrl: string,
 ): JsonLdNode {
