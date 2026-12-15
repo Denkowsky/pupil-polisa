@@ -1,6 +1,6 @@
 # SpokojnyOgon
 
-Porównywarka polis dla psów i kotów: Next.js (App Router), TypeScript, Tailwind CSS. Panel i dane przejdą do PostgreSQL w etapach 4 i 5.
+Porównywarka polis dla psów i kotów: Next.js (App Router), TypeScript, Tailwind CSS. Panel działa na PostgreSQL, a oferty przejdą do bazy w etapie 5.
 
 ```bash
 npm install
