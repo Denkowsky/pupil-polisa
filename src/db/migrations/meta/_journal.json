@@ -15,6 +15,13 @@
       "when": 1797369904531,
       "tag": "0001_oferty",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797371154135,
+      "tag": "0002_aktualizacje",
+      "breakpoints": true
     }
   ]
 }

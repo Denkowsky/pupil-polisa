@@ -72,3 +72,11 @@ Test na prawdziwej bazie: `npm run test:admin`. Sam buduje aplikację, tworzy os
 - Pliki trafiają do bazy tylko raz, gdy katalog w bazie jest pusty. Późniejsze zmiany plików nie wpływają na stronę, która ma bazę.
 - Kolejność przy wdrożeniu: najpierw `npm run db:migrate`, potem budowanie strony.
 - Publikacja i wycofanie odświeżają strony od razu. Utratę ważności strona sprawdza co 10 minut.
+
+### Aktualizacje
+
+- Import JSON: najpierw podgląd (ważny 30 minut), potem zapis szkiców. Format paczki opisuje `src/lib/offer-feed.ts`, a gotowy przykład daje przycisk „Wczytaj przykład”. Limity: 100 ofert, 256 KB, dane nie starsze niż 72 godziny.
+- Każdy warunek trzeba podać wprost. `null` znaczy „nie podano”, a brak klucza to błąd rekordu. Aby zmienić istniejącą ofertę, wpisz w `externalId` jej adres (np. `barkibu`) albo identyfikator z poprzedniej paczki.
+- Sieć partnerska działa po ustawieniu `PARTNER_FEED_NAME`, `PARTNER_FEED_URL` i `PARTNER_FEED_TOKEN`. Adres zwraca paczkę w tym samym formacie, ale może podać tylko część warunków. Inny format sieci dopisuje się w `fetchRecords` (`src/server/partner-sync.ts`).
+- Codzienne sprawdzenie uruchamia Vercel o 5:00 UTC (`vercel.json`). Wymaga zmiennej `CRON_SECRET` i niczego nie zapisuje w ofertach.
+- Zmiana warunku przez sieć cofa jego potwierdzenie w OWU. Oferta, która zniknęła z sieci, nie jest wycofywana automatycznie.

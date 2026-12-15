@@ -10,7 +10,7 @@ import { TaskMessages, useTask } from '../panel-context';
 export interface Step { slug: string; revision: number; action: 'publish' | 'archive' }
 const stepOf = (offer: AdminOffer, action: Step['action']): Step => ({ slug: offer.slug, revision: offer.revision, action });
 
-function Rows({ rows }: { rows: { label: string; value: string }[] }) {
+export function Rows({ rows }: { rows: { label: string; value: string }[] }) {
   return (
     <dl className="text-[16px] leading-6">
       {rows.map((r) => <div key={r.label} className="grid gap-x-5 border-b border-linia py-2.5 sm:grid-cols-[220px_1fr]"><dt className="text-lupek">{r.label}</dt><dd className="min-w-0 break-words whitespace-pre-line">{r.value}</dd></div>)}
@@ -18,7 +18,7 @@ function Rows({ rows }: { rows: { label: string; value: string }[] }) {
   );
 }
 
-function Changes({ changes }: { changes: Change[] }) {
+export function Changes({ changes }: { changes: Change[] }) {
   if (changes.length === 0) return <p className="text-[16px] leading-6 text-lupek">Warunki są takie same jak na stronie.</p>;
   return (
     <ul className="text-[16px] leading-6">

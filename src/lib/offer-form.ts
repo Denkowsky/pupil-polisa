@@ -157,6 +157,14 @@ const FIELD_OF_PATH: [path: string, field: string, message: string][] = [
   ['verification.notes', 'editorNotes', 'Skróć notatki do 2000 znaków.'],
 ];
 
+/** Błąd w pliku z ofertami: ścieżka do pola i podpowiedź, co wpisać. */
+export function describeIssue(issue: z.core.$ZodIssue): string {
+  const path = issue.path.join('.');
+  if (issue.code === 'unrecognized_keys') return `Nieznane pola: ${issue.keys.join(', ')}.`;
+  const [field, message] = locate(issue);
+  return field === 'form' ? message : `${path}: ${message}`;
+}
+
 function locate(issue: z.core.$ZodIssue): [field: string, message: string] {
   const [head, index, part] = issue.path;
   if (head === 'faq' && typeof index === 'number')

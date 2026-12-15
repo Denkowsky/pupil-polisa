@@ -1,7 +1,7 @@
 import 'server-only';
 import { and, asc, desc, eq, like, or } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import { database, type Transaction } from '@/db/client';
+import { database, type Database, type Transaction } from '@/db/client';
 import { adminUsers, offerVersions, offers } from '@/db/schema';
 import { isExpired, publishBlockers, slugify, type AdminOffer, type OfferInput, type OfferVersion } from '@/lib/offer-input';
 import { audit } from '@/server/admin-auth';
@@ -11,9 +11,9 @@ import { refreshPublicOffers } from '@/server/public-offers';
 const CONFLICT = 'Ktoś zapisał w międzyczasie nowszą wersję tej oferty. Odśwież listę i sprawdź zmiany.';
 const iso = (date: Date | null): string | null => date?.toISOString() ?? null;
 
-export async function listOffers(): Promise<AdminOffer[]> {
+export async function listOffers(db: Database | Transaction = database()): Promise<AdminOffer[]> {
   const live = alias(offerVersions, 'live');
-  const rows = await database()
+  const rows = await db
     .select({ offer: offers, version: offerVersions, live })
     .from(offers)
     .innerJoin(offerVersions, and(eq(offerVersions.offerId, offers.id), eq(offerVersions.version, offers.currentRevision)))
@@ -53,15 +53,17 @@ async function freeSlug(tx: Transaction, name: string): Promise<string> {
   }
 }
 
-interface Draft {
+export interface Draft {
   input: OfferInput;
   validUntil: string | null;
   /** Brak oznacza nową ofertę. */
   existing?: { slug: string; revision: number } | undefined;
 }
 
-export async function saveOffer({ input, validUntil, existing }: Draft, actorId: string): Promise<{ slug: string; revision: number }> {
-  return database().transaction(async (tx) => {
+export const saveOffer = (draft: Draft, actorId: string) => database().transaction((tx) => saveOfferIn(tx, draft, actorId));
+
+/** Zapis w trwającej transakcji, np. jednej pozycji z importowanej paczki. */
+export async function saveOfferIn(tx: Transaction, { input, validUntil, existing }: Draft, actorId: string): Promise<{ id: string; slug: string; revision: number }> {
     let offer: typeof offers.$inferSelect | undefined;
     let revision = 1;
     if (existing) {
@@ -75,8 +77,7 @@ export async function saveOffer({ input, validUntil, existing }: Draft, actorId:
     }
     await tx.insert(offerVersions).values({ offerId: offer!.id, version: revision, input, validUntil: validUntil ? new Date(validUntil) : null, authorId: actorId });
     await audit(tx, actorId, existing ? 'offer.updated' : 'offer.created', { name: input.productName, slug: offer!.slug }, revision);
-    return { slug: offer!.slug, revision };
-  });
+    return { id: offer!.id, slug: offer!.slug, revision };
 }
 
 export interface PublicationStep {
@@ -87,7 +88,12 @@ export interface PublicationStep {
 
 /** Cały pakiet albo nic: jedna nieaktualna pozycja zatrzymuje wszystkie. */
 export async function changePublication(steps: PublicationStep[], actorId: string): Promise<void> {
-  await database().transaction(async (tx) => {
+  await database().transaction((tx) => changePublicationIn(tx, steps, actorId));
+  refreshPublicOffers();
+}
+
+/** Po zatwierdzeniu transakcji trzeba jeszcze wywołać `refreshPublicOffers`. */
+export async function changePublicationIn(tx: Transaction, steps: PublicationStep[], actorId: string): Promise<void> {
     // Stała kolejność blokad: dwa równoczesne pakiety nie zablokują się nawzajem.
     for (const step of [...steps].sort((a, b) => a.slug.localeCompare(b.slug))) {
       const [offer] = await tx.select().from(offers).where(eq(offers.slug, step.slug)).for('update');
@@ -109,6 +115,4 @@ export async function changePublication(steps: PublicationStep[], actorId: strin
       await tx.update(offerVersions).set({ publishedAt: new Date() }).where(eq(offerVersions.id, version!.id));
       await audit(tx, actorId, 'offer.published', { name, slug: offer.slug }, offer.currentRevision);
     }
-  });
-  refreshPublicOffers();
 }

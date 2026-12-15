@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import { boolean, check, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import type { ImportCounts, ImportPlan, PartnerRecord } from '../lib/offer-feed';
 import type { OfferInput } from '../lib/offer-input';
 
 const moment = () => timestamp({ withTimezone: true });
@@ -97,4 +98,46 @@ export const offerVersions = pgTable(
     publishedAt: moment(),
   },
   (t) => [uniqueIndex('offer_version_unique').on(t.offerId, t.version)],
+);
+
+/** Powiązanie rekordu ze źródła (plik JSON, sieć partnerska) z ofertą w katalogu. */
+export const offerSources = pgTable(
+  'offer_sources',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    source: text().notNull(),
+    externalId: text().notNull(),
+    offerId: uuid().notNull().references(() => offers.id),
+    lastSeenAt: moment().notNull(),
+  },
+  (t) => [uniqueIndex('offer_source_record_unique').on(t.source, t.externalId), uniqueIndex('offer_source_offer_unique').on(t.source, t.offerId)],
+);
+
+export const importRuns = pgTable(
+  'import_runs',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    actorId: uuid().notNull().references(() => adminUsers.id),
+    status: text().$type<'preview' | 'rejected' | 'applied'>().notNull(),
+    plan: jsonb().$type<ImportPlan>().notNull(),
+    result: jsonb().$type<ImportCounts>(),
+    startedAt: moment().defaultNow().notNull(),
+    expiresAt: moment().notNull(),
+    completedAt: moment(),
+  },
+  (t) => [index('import_runs_started_idx').on(t.startedAt)],
+);
+
+/** Kolejne stany katalogu sieci. Nowy wiersz powstaje tylko wtedy, gdy coś się zmieniło. */
+export const partnerSnapshots = pgTable(
+  'partner_snapshots',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    source: text().notNull(),
+    hash: text().notNull(),
+    records: jsonb().$type<PartnerRecord[]>().notNull(),
+    capturedAt: moment().defaultNow().notNull(),
+    checkedAt: moment().defaultNow().notNull(),
+  },
+  (t) => [index('partner_snapshots_captured_idx').on(t.source, t.capturedAt)],
 );

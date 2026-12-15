@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { offerInputSchema, type OfferInput } from '@/lib/offer-input';
+import { offerInputSchema, toOfferInput } from '@/lib/offer-input';
 import { requireAdmin } from '@/server/admin-auth';
 import { changePublication, listOffers, offerHistory, saveOffer } from '@/server/offer-repository';
 import { checkOrigin, json, readInput, route } from '@/server/http';
@@ -24,10 +24,7 @@ export const POST = route(async (request) => {
   const user = await requireAdmin();
   const data = await readInput(request, input, 65_536);
   if (data.action === 'save') {
-    // Przez JSON: daty wracają do tekstu, a puste klucze znikają.
-    const { status: _status, checkedAt, ...verification } = data.input.verification;
-    const stored = JSON.parse(JSON.stringify({ ...data.input, verification: { ...verification, checkedAt: checkedAt?.toISOString().slice(0, 10) } })) as OfferInput;
-    return json(await saveOffer({ input: stored, validUntil: data.validUntil, existing: data.existing }, user.id), data.existing ? 200 : 201);
+    return json(await saveOffer({ input: toOfferInput(data.input), validUntil: data.validUntil, existing: data.existing }, user.id), data.existing ? 200 : 201);
   }
   const admin = await requireAdmin('admin');
   await changePublication(data.steps, admin.id);

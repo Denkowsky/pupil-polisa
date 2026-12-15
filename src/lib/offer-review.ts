@@ -112,10 +112,15 @@ const moment = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'medium', timeStyle
 export const formatMoment = (iso: string): string => moment.format(new Date(iso));
 
 /** Różnice między wersją na stronie a szkicem. `null`: oferta nie była jeszcze publikowana. */
-export function offerChanges(offer: AdminOffer): Change[] | null {
-  if (!offer.published) return null;
-  const before = offerRows(offer.slug, offer.published.input, offer.published.validUntil);
-  return offerRows(offer.slug, offer.input, offer.validUntil)
-    .map((row, i) => ({ label: row.label, before: before[i]!.value, after: row.value }))
+export const offerChanges = (offer: AdminOffer): Change[] | null => offer.published && diffTerms(offer.published, offer);
+
+export interface Terms {
+  input: OfferInput;
+  validUntil: string | null;
+}
+export function diffTerms(before: Terms, after: Terms): Change[] {
+  const old = offerRows('oferta', before.input, before.validUntil);
+  return offerRows('oferta', after.input, after.validUntil)
+    .map((row, i) => ({ label: row.label, before: old[i]!.value, after: row.value }))
     .filter((c) => c.before !== c.after);
 }

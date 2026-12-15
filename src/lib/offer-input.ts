@@ -18,11 +18,46 @@ export type VerifiableField = (typeof INSURER_VERIFIABLE_FIELDS)[number];
 
 export const parseOffer = (slug: string, input: unknown): InsurerData => ({ slug, ...offerInputSchema.parse(input) });
 
-/** Odwrotność `parseOffer`: to, co zapisujemy w bazie. */
-export function toOfferInput({ slug: _slug, ...data }: InsurerData): OfferInput {
+/** Odwrotność `parseOffer`: to, co zapisujemy w bazie. JSON zamienia daty na tekst i usuwa puste klucze. */
+export function toOfferInput(offer: z.output<typeof offerInputSchema> & { slug?: string }): OfferInput {
+  const { slug: _slug, ...data } = offer;
   const { status: _status, checkedAt, ...verification } = data.verification;
-  return { ...data, verification: { ...verification, ...(checkedAt && { checkedAt: checkedAt.toISOString().slice(0, 10) }) } };
+  return JSON.parse(JSON.stringify({ ...data, verification: { ...verification, checkedAt: checkedAt?.toISOString().slice(0, 10) } })) as OfferInput;
 }
+
+const sorted = (value: unknown): unknown =>
+  Array.isArray(value)
+    ? value.map(sorted)
+    : value !== null && typeof value === 'object'
+      ? Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => [k, sorted(v)]))
+      : value;
+/** Zapis niezależny od kolejności kluczy, do porównań i sum kontrolnych. */
+export const canonical = (value: unknown): string => JSON.stringify(sorted(value));
+export const sameOffer = (a: OfferInput, b: OfferInput): boolean => canonical(toOfferInput(offerInputSchema.parse(a))) === canonical(toOfferInput(offerInputSchema.parse(b)));
+
+/** Oferta bez żadnych warunków: punkt wyjścia dla danych, które źródło podaje tylko częściowo. */
+export const EMPTY_OFFER: Omit<OfferInput, 'insurerName' | 'productName' | 'affiliateUrl'> = {
+  species: ['dog', 'cat'],
+  productType: 'insurance',
+  mark: '?',
+  monthlyPremiumFromPLN: {},
+  sumInsuredPLN: null,
+  deductible: null,
+  waitingPeriodDays: { accident: null, illness: null },
+  entryBeforeBirthday: {},
+  coversChronicConditions: null,
+  coversCongenitalConditions: null,
+  thirdPartyLiability: null,
+  pros: [],
+  cons: [],
+  bestFor: '',
+  claimProcessSummary: '',
+  faq: [],
+  example: '',
+  additionalCosts: '',
+  notes: {},
+  verification: { pendingFields: [...INSURER_VERIFIABLE_FIELDS], sources: [], notes: '' },
+};
 
 export type OfferStatus = 'draft' | 'published' | 'archived';
 export interface AdminOffer {

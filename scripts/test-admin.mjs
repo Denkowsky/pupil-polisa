@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
+import { createServer } from 'node:http';
 import { TOTP } from 'otpauth';
 import postgres from 'postgres';
 
@@ -16,12 +17,20 @@ if (!['127.0.0.1', 'localhost'].includes(base.hostname)) throw new Error('Test w
 const name = `spokojnyogon_test_${randomBytes(6).toString('hex')}`;
 const target = new URL(base);
 target.pathname = `/${name}`;
-const env = { ...process.env, DATABASE_URL: target.href, ADMIN_ENCRYPTION_KEY: randomBytes(32).toString('hex'), APP_ORIGIN: '' };
+const env = { ...process.env, DATABASE_URL: target.href, ADMIN_ENCRYPTION_KEY: randomBytes(32).toString('hex'), APP_ORIGIN: '', PARTNER_FEED_NAME: '', PARTNER_FEED_URL: '', PARTNER_FEED_TOKEN: '', CRON_SECRET: '' };
+// Atrapa sieci partnerskiej: zwraca to, co ustawi scenariusz.
+const network = { status: 200, records: [], token: null };
+const networkServer = createServer((request, response) => {
+  network.token = request.headers.authorization;
+  response.writeHead(network.status, { 'Content-Type': 'application/json' }).end(JSON.stringify({ schemaVersion: 1, records: network.records }));
+}).listen(0, '127.0.0.1');
+await once(networkServer, 'listening');
+const partner = { PARTNER_FEED_NAME: 'Testowa', PARTNER_FEED_URL: `http://127.0.0.1:${networkServer.address().port}/`, PARTNER_FEED_TOKEN: 'token-sieci', CRON_SECRET: 'sekret-cron' };
 const root = postgres(base.href, { max: 1, onnotice: () => {} });
 const servers = [];
 
-async function serve(mode, port) {
-  const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', mode, '-H', '127.0.0.1', '-p', String(port)], { env: { ...env, NODE_ENV: undefined }, stdio: ['ignore', 'pipe', 'pipe'] });
+async function serve(mode, port, extra = {}) {
+  const child = spawn(process.execPath, ['node_modules/next/dist/bin/next', mode, '-H', '127.0.0.1', '-p', String(port)], { env: { ...env, ...extra, NODE_ENV: undefined }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', (d) => (log += d));
   servers.push({ child, log: () => log });
@@ -256,6 +265,121 @@ try {
   for (const action of ['offer.seeded', 'offer.created', 'offer.updated', 'offer.published', 'offer.archived']) assert.ok(offerLogs.includes(action), action);
   step('historia pokazuje wszystkie wersje z autorem i warunkami');
 
+  // --- import z pliku ---
+  const stamp = () => new Date(Date.now() - 60_000).toISOString();
+  const record = (externalId, offer, more = {}) => ({ externalId, updatedAt: stamp(), validUntil: null, offer, ...more });
+  const feed = (...records) => ({ schemaVersion: 1, records });
+  const check = (c, data) => c.call('imports', { action: 'preview', feed: data });
+  const apply = (c, runId, skipErrors = false) => c.call('imports', { action: 'apply', id: runId, skipErrors });
+  const resetThrottle = () => db`DELETE FROM auth_attempts`;
+  const newOffer = { ...pzu.input, insurerName: 'Importowy', productName: 'Polisa z pliku', affiliateUrl: 'https://example.test/z-pliku' };
+  assert.equal((await client(prod).call('imports')).status, 401);
+  assert.equal((await check(a, { schemaVersion: 2, records: [] })).status, 400);
+  assert.equal((await check(a, feed(record('x', { ...newOffer, bestFor: 'x'.repeat(300_000) })))).status, 413);
+  const { deductible: _d, ...incomplete } = newOffer;
+  const mixed = await check(e, feed(record('zly', incomplete), record('nowa-z-pliku', newOffer), record('stara', { ...newOffer, productName: 'Stara' }, { updatedAt: '2020-01-01T00:00:00Z' })));
+  assert.equal(mixed.status, 201, JSON.stringify(mixed.data));
+  assert.deepEqual(mixed.data.preview.plan.errors.map((x) => x.index), [1, 3]);
+  assert.match(mixed.data.preview.plan.errors[0].messages.join(), /deductible/);
+  assert.equal(await bySlug('polisa-z-pliku'), undefined, 'podgląd niczego nie zapisuje');
+  assert.equal((await apply(e, mixed.data.preview.id)).status, 422);
+  const applied = await Promise.all([apply(e, mixed.data.preview.id, true), apply(a, mixed.data.preview.id, true)]);
+  assert.deepEqual(applied.map((x) => x.data.preview?.result), Array(2).fill({ created: 1, updated: 0, unchanged: 0, rejected: 2 }));
+  const imported = await bySlug('polisa-z-pliku');
+  assert.deepEqual([imported.status, imported.revision], ['draft', 1]);
+  assert.equal((await page('/ubezpieczyciel/polisa-z-pliku/')).status, 404);
+  step('import: podgląd niczego nie zapisuje, błędne rekordy trzeba pominąć świadomie, podwójny zapis tworzy jeden szkic');
+
+  r = await check(a, feed(record('nowa-z-pliku', newOffer)));
+  assert.equal(r.data.preview.plan.entries[0].action, 'unchanged');
+  assert.deepEqual((await apply(a, r.data.preview.id)).data.preview.result, { created: 0, updated: 0, unchanged: 1, rejected: 0 });
+  assert.equal((await bySlug('polisa-z-pliku')).revision, 1);
+  const onSite = await bySlug(pzu.slug);
+  r = await check(a, feed(record(pzu.slug, { ...onSite.input, deductible: { type: 'percent', value: 33 } }), record('inny-id', onSite.input)));
+  assert.equal(r.data.preview.status, 'rejected', 'ta sama oferta dwa razy w paczce');
+  r = await check(a, feed(record('inny-id', onSite.input)));
+  assert.match(r.data.preview.plan.errors[0].messages[0], /pzu-dla-psa-i-kota/);
+  r = await check(a, feed(record(pzu.slug, { ...onSite.input, deductible: { type: 'percent', value: 33 } })));
+  assert.equal(r.data.preview.plan.entries[0].action, 'update');
+  const conflicted = r.data.preview.id;
+  await save(a, { ...onSite.input, bestFor: 'Zmiana w trakcie' }, { slug: pzu.slug, revision: onSite.revision });
+  assert.equal((await apply(a, conflicted)).status, 409);
+  assert.equal((await bySlug(pzu.slug)).input.bestFor, 'Zmiana w trakcie');
+  await resetThrottle();
+  r = await check(a, feed(record(pzu.slug, { ...onSite.input, deductible: { type: 'percent', value: 33 } })));
+  assert.equal((await apply(a, r.data.preview.id)).data.preview.result.updated, 1);
+  assert.ok(!(await page(`/ubezpieczyciel/${pzu.slug}/`)).html.includes('33% rachunku'));
+  r = await check(a, feed(record('kolejna', { ...newOffer, productName: 'Kolejna', affiliateUrl: 'https://example.test/kolejna' })));
+  await db`UPDATE import_runs SET expires_at = now() - interval '1 second' WHERE id = ${r.data.preview.id}`;
+  assert.equal((await apply(a, r.data.preview.id)).status, 409);
+  const overview = (await e.call('imports')).data;
+  assert.equal(overview.runs[0].status, 'expired');
+  assert.equal((await e.call(`imports/?id=${conflicted}`)).data.preview.id, conflicted);
+  step('import: bez zmian nie powstaje wersja, konflikt i wygasły podgląd blokują zapis, strona czeka na publikację');
+
+  // --- sieć partnerska ---
+  r = await a.call('partner');
+  assert.deepEqual([r.data.source, r.data.missing.length, r.data.radar], [null, 3, null]);
+  assert.equal((await a.call('partner', { action: 'preview' })).status, 503);
+  const cron = (origin, secret) => fetch(`${origin}/api/cron/partner-sync/`, { headers: secret ? { authorization: `Bearer ${secret}` } : {} });
+  assert.equal((await cron(prod, 'sekret-cron')).status, 401);
+  step('sieć partnerska bez konfiguracji zgłasza brakujące zmienne i niczego nie udaje');
+
+  const net = await serve('start', 3123, partner);
+  const na = client(net);
+  na.use(a.cookie());
+  const ne = client(net);
+  ne.use(e.cookie());
+  assert.equal((await ne.call('partner')).data.missing.length, 0);
+  assert.equal((await ne.call('partner', { action: 'preview' })).status, 403);
+  assert.equal((await cron(net, 'zly')).status, 401);
+  const short = { insurerName: 'Sieciowy', productName: 'Krótka', affiliateUrl: 'https://example.test/krotka' };
+  const full = { ...pzu.input, insurerName: 'Sieciowy', productName: 'Pełna z sieci', affiliateUrl: 'https://example.test/pelna' };
+  network.records = [record('n1', full), record('n2', short), record('n3', { ...short, productName: 'Dubel', affiliateUrl: onSite.input.affiliateUrl })];
+  const sync = () => na.call('partner', { action: 'preview' });
+  const syncApply = (plan, ...selected) => na.call('partner', { action: 'apply', hash: plan.hash, selected });
+  r = await sync();
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(network.token, 'Bearer token-sieci');
+  assert.deepEqual(r.data.plan.counts, { create: 2, update: 0, unchanged: 0, duplicate: 1 });
+  assert.equal((await syncApply(r.data.plan, 'n3')).status, 400, 'duplikatu nie da się zapisać');
+  assert.equal((await syncApply({ hash: '0'.repeat(64) }, 'n1')).status, 409);
+  const twice = await Promise.all([syncApply(r.data.plan, 'n1', 'n2'), syncApply(r.data.plan, 'n1', 'n2')]);
+  assert.deepEqual(twice.map((x) => x.status).sort(), [200, 409]);
+  assert.deepEqual(twice.find((x) => x.status === 200).data, { published: 1, drafts: 1 });
+  assert.equal((await offersOf()).filter((o) => o.input.insurerName === 'Sieciowy').length, 2);
+  assert.equal((await bySlug('krotka')).status, 'draft');
+  assert.ok((await fetch(`${net}/ubezpieczyciel/pelna-z-sieci/`)).ok);
+  step('sieć: tylko Administrator zapisuje, duplikaty są pomijane, kompletne oferty trafiają na stronę, niepełne do szkiców');
+
+  await resetThrottle();
+  network.records = [record('n1', { insurerName: full.insurerName, productName: full.productName, affiliateUrl: full.affiliateUrl, deductible: { type: 'percent', value: 44 } })];
+  r = await sync();
+  assert.equal(r.data.plan.items[0].action, 'update');
+  assert.ok(r.data.plan.items[0].changes.includes('udział własny'));
+  assert.equal((await syncApply(r.data.plan, 'n1')).data.published, 1);
+  const changed = await bySlug('pelna-z-sieci');
+  assert.equal(changed.input.bestFor, full.bestFor, 'opis zostaje, gdy sieć go nie podaje');
+  assert.ok(changed.input.verification.pendingFields.includes('deductible'));
+  assert.ok((await (await fetch(`${net}/ubezpieczyciel/pelna-z-sieci/`)).text()).replaceAll('\u00a0', ' ').includes('44% rachunku'));
+  assert.equal((await cron(net, 'sekret-cron')).status, 200);
+  let { radar, runs } = (await na.call('partner')).data;
+  assert.equal(runs[0].action, 'scheduled');
+  assert.deepEqual([radar.summary.removed, radar.summary.changed, radar.summary.current], [2, 1, 1]);
+  network.records = [record('n9', short)];
+  r = await sync();
+  assert.deepEqual(r.data.plan.withdrawn.map((w) => w.slug), ['pelna-z-sieci']);
+  assert.equal((await bySlug('pelna-z-sieci')).status, 'published', 'zniknięcie z sieci nie wycofuje oferty');
+  network.status = 500;
+  assert.equal((await sync()).status, 502);
+  network.status = 200;
+  network.records = [record('n9', { insurerName: 'Bez linku' })];
+  assert.equal((await cron(net, 'sekret-cron')).status, 502);
+  ({ radar, runs } = (await na.call('partner')).data);
+  assert.deepEqual(runs.slice(0, 2).map((x) => x.action), ['failed', 'failed']);
+  assert.equal(radar.summary.current, 1, 'błędna odpowiedź nie psuje radaru');
+  step('sieć: zmiana warunku wraca do sprawdzenia w OWU, codzienne sprawdzenie i błędy są w historii, radar liczy różnice');
+
   const old = a.copy();
   await db`UPDATE admin_sessions SET expires_at = now() - interval '1 second' WHERE user_id = ${id(editor.email)}`;
   assert.equal((await e.call('audit')).status, 401);
@@ -270,6 +394,7 @@ try {
   throw error;
 } finally {
   for (const s of servers) s.child.kill();
+  networkServer.close();
   await root.unsafe(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
   await root.end();
 }

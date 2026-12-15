@@ -15,7 +15,7 @@ const config: NextConfig = {
   headers: async () => [
     { source: '/:path*', headers: securityHeaders },
     // Panel i jego API nie trafiają do wyszukiwarek ani do pamięci podręcznej.
-    ...['/admin/:path*', '/api/admin/:path*'].map((source) => ({
+    ...['/admin/:path*', '/api/:path*'].map((source) => ({
       source,
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }],
     })),
