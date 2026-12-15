@@ -5,6 +5,7 @@ import { database } from '@/db/client';
 import { offerVersions, offers } from '@/db/schema';
 import type { InsurerData } from '@/content/schema';
 import { isExpired, parseOffer } from '@/lib/offer-input';
+import { hashToken } from '@/server/password';
 
 const TAG = 'oferty';
 /** Co tyle sekund strona sprawdza, czy opublikowana oferta nie straciła ważności. */
@@ -20,7 +21,8 @@ const load = unstable_cache(
       .orderBy(asc(offers.slug));
     return rows.map((r) => ({ ...r, validUntil: r.validUntil?.toISOString() ?? null }));
   },
-  ['opublikowane-oferty'],
+  // Pamięć podręczna przetrwa ponowne budowanie. Adres bazy w kluczu pilnuje, żeby nie pomieszać danych z różnych baz.
+  ['opublikowane-oferty', hashToken(process.env.DATABASE_URL ?? '')],
   { tags: [TAG], revalidate: EXPIRY_CHECK_SECONDS },
 );
 
