@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { getTexts } from '@/server/site-values';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { OfferButton, PendingMark, PendingNotice } from '@/components/insurer/insurer-parts';
@@ -26,6 +27,7 @@ export const generateMetadata = async ({ params }: Props) => pageMetadata(pathOf
 
 export default async function ComparisonPage({ params }: Props) {
   const { pair } = await params;
+  const t = await getTexts();
   const all = await pairs();
   const match = all.find((p) => p.slug === pair);
   if (!match) notFound();
@@ -39,7 +41,7 @@ export default async function ComparisonPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader crumbs={crumbs} title={page.h1} lead="Przy każdym parametrze zaznaczamy korzystniejszą wartość. To, która oferta pasuje lepiej, zależy od wieku, rasy i zdrowia zwierzęcia.">
+      <PageHeader crumbs={crumbs} title={page.h1} lead={t('porownanie.lead')}>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2">
           {([[a, wins.a], [b, wins.b]] as const).map(([d, count]) => (
             <li key={d.slug}>
@@ -52,11 +54,11 @@ export default async function ComparisonPage({ params }: Props) {
         </ul>
       </PageHeader>
 
-      <Section id="roznice" tone="mgla" title="Czym się różnią?">
+      <Section id="roznice" tone="mgla" title={t('porownanie.roznice')}>
         <Card><ul className="grid max-w-[860px] gap-3">{differenceSummary(a, b).map((s) => <li key={s} className="flex gap-2.5"><Check size={18} className="mt-[5px] shrink-0 text-szary" aria-hidden />{s}</li>)}</ul></Card>
       </Section>
 
-      <Section id="parametry" title="Parametry obok siebie">
+      <Section id="parametry" title={t('porownanie.parametry')}>
         <PendingNotice insurers={[a, b]} />
         <div className="mt-5">
           <StackTable
@@ -77,7 +79,7 @@ export default async function ComparisonPage({ params }: Props) {
         <p className="drobny mt-3 flex items-center gap-1.5"><Check size={16} className="text-szary" aria-hidden />Korzystniejsza wartość</p>
       </Section>
 
-      <Section id="wybor" tone="mgla" title="Którą wybrać?" lead={COMMISSION_NOTE}>
+      <Section id="wybor" tone="mgla" title={t('porownanie.wybor')} lead={COMMISSION_NOTE}>
         <div className="grid gap-5 md:grid-cols-2">
           {[a, b].map((d) => (
             <Card key={d.slug} className="flex flex-col">
@@ -94,7 +96,7 @@ export default async function ComparisonPage({ params }: Props) {
 
       <Section id="pytania" title="Częste pytania"><Accordion label="Częste pytania" items={faq} /></Section>
 
-      <Section id="inne" tone="mgla" title="Inne porównania">
+      <Section id="inne" tone="mgla" title={t('porownanie.inne')}>
         <ul className="grid gap-3 sm:grid-cols-2">
           {others.map((p) => <li key={p.slug}><CardLink className="h-full px-5 py-4 text-[16px] leading-6 font-semibold" href={comparisonPath(p.a.slug, p.b.slug)}>{p.a.productName} i {p.b.productName}</CardLink></li>)}
         </ul>

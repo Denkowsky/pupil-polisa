@@ -1,5 +1,6 @@
 'use client';
 import { ArrowUpRight, Info, Plus, RefreshCw, TriangleAlert } from 'lucide-react';
+import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { Badge, StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -32,7 +33,7 @@ function OfferCard({ item: { offer, issues }, admin, busy, onEdit, onHistory, on
     <Card className="p-5 md:p-6">
       <article aria-label={d.productName}>
         <div className="flex flex-wrap items-start gap-x-3.5 gap-y-3">
-          <span className="grid size-11 shrink-0 place-content-center rounded-numer bg-srebro font-display text-[16px] font-bold text-szary" aria-hidden>{d.mark}</span>
+          {offer.logo ? <span className="relative h-11 w-[88px] shrink-0 rounded-numer border border-linia bg-white"><Image src={offer.logo} alt="" fill sizes="88px" className="object-contain p-1.5" /></span> : <span className="grid size-11 shrink-0 place-content-center rounded-numer bg-srebro font-display text-[16px] font-bold text-szary" aria-hidden>{d.mark}</span>}
           <div className="min-w-0 flex-1 basis-[200px]"><h2 className="text-[20px]! leading-[26px]!">{d.productName}</h2><p className="drobny">{d.insurerName}. {PRODUCT_TYPE_LABELS[d.productType]}. {speciesText(d.species)}</p></div>
           {offer.publishedExpired ? <Badge tone="jasna"><TriangleAlert size={16} className="text-czerwien" aria-hidden />Wygasła</Badge> : <StatusBadge status={STATUS[offer.status]} />}
         </div>

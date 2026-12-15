@@ -4,6 +4,7 @@ import { plural } from '@/lib/format';
 import { UNKNOWN, coverText, deductibleNote, deductibleText, liabilityText, rankInsurers, speciesText, sumRank, sumText } from '@/lib/insurers';
 import { scopeScore } from '@/lib/score';
 import type { Species } from '@/lib/species';
+import type { OfferLogo } from '@/server/site-images';
 
 export const FIELD_LABELS: Record<InsurerData['verification']['pendingFields'][number], string> = {
   insurerName: 'ubezpieczyciel',
@@ -24,6 +25,8 @@ export const FIELD_LABELS: Record<InsurerData['verification']['pendingFields'][n
 
 /** Dane oferty potrzebne w rankingu, gotowe do przekazania do przeglądarki. */
 export interface Offer {
+  /** Logo z panelu, jeśli ktoś je wgrał. */
+  logo?: OfferLogo | undefined;
   slug: string;
   name: string;
   insurer: string;

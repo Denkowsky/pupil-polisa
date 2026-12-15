@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUpRight, FileClock, FileInput, LogOut, Menu, ShieldCheck, Tags, Users, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, FileClock, FileInput, Image as ImageIcon, LogOut, Menu, Palette, ShieldCheck, Tags, Type, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
@@ -12,6 +12,9 @@ import { Login, PanelUnavailable, Setup } from './login';
 import { OffersView } from './offers/offers-view';
 import { PanelContext, TaskMessages, useTask } from './panel-context';
 import { SecurityView } from './security-view';
+import { MediaView } from './site/media-view';
+import { TextsView } from './site/texts-view';
+import { ThemeView } from './site/theme-view';
 import { UpdatesView } from './updates/updates-view';
 import { UsersView } from './users-view';
 
@@ -28,6 +31,9 @@ interface Tab {
 const TABS: [Tab, ...Tab[]] = [
   { id: 'offers', label: 'Oferty', lead: 'Przygotuj szkic, sprawdź warunki i link, a potem opublikuj wybraną wersję.', icon: Tags, view: OffersView },
   { id: 'updates', label: 'Aktualizacje', lead: 'Wczytaj oferty z pliku, sprawdź sieć partnerską i zobacz, co się zmieniło.', icon: FileInput, view: UpdatesView },
+  { id: 'texts', label: 'Treści', lead: 'Zmień teksty na stronie. Po zapisaniu widać je od razu.', icon: Type, view: TextsView },
+  { id: 'media', label: 'Media', lead: 'Podmień zdjęcia ras i logotypy ofert, uzupełnij ich opisy.', icon: ImageIcon, view: MediaView },
+  { id: 'theme', label: 'Wygląd', lead: 'Zmień kolory strony. Domyślna paleta pochodzi z brandbooka.', icon: Palette, view: ThemeView },
   { id: 'audit', label: 'Historia zmian', lead: 'Kto, kiedy i co zmienił w panelu.', icon: FileClock, view: AuditView },
   { id: 'security', label: 'Bezpieczeństwo', lead: 'Zabezpiecz swoje konto kodem z telefonu.', icon: ShieldCheck, view: SecurityView },
   { id: 'users', label: 'Użytkownicy', lead: 'Redaktor przygotowuje szkice, Administrator publikuje i zarządza zespołem.', icon: Users, view: UsersView, adminOnly: true },

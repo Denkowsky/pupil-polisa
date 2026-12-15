@@ -1,4 +1,7 @@
 import { Check, TriangleAlert } from 'lucide-react';
+import { getTexts } from '@/server/site-values';
+import { InsurerLogo } from '@/components/insurer/insurer-logo';
+import { offerLogo } from '@/server/site-images';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { OfferButton, PendingMark, PendingNotice } from '@/components/insurer/insurer-parts';
@@ -25,10 +28,12 @@ export const generateMetadata = async ({ params }: Props) => pageMetadata(insure
 
 export default async function InsurerPage({ params }: Props) {
   const { slug } = await params;
+  const t = await getTexts();
   const insurers = await getInsurers();
   const d = insurers.find((i) => i.id === slug)?.data;
   if (!d) notFound();
   const page = (await findPage(insurerPath(slug)))!;
+  const logo = await offerLogo(slug, d.insurerName);
   const subscription = d.productType === 'vet-subscription';
   const rivals = insurers.filter((i) => i.id !== slug).sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
   const breeds = recommendBreedsFor(d.productType, d.species, getBreeds());
@@ -40,11 +45,11 @@ export default async function InsurerPage({ params }: Props) {
       <PageHeader
         crumbs={crumbs}
         title={page.h1}
-        badges={<><Badge>{PRODUCT_TYPE_LABELS[d.productType]}</Badge><Badge tone="jasna">{speciesText(d.species)}</Badge></>}
+        badges={<>{logo && <InsurerLogo logo={logo} />}<Badge>{PRODUCT_TYPE_LABELS[d.productType]}</Badge><Badge tone="jasna">{speciesText(d.species)}</Badge></>}
         lead={<>{d.insurerName}{d.distributor && `, sprzedaż: ${d.distributor}`}</>}
         aside={
           <Card>
-            <h2 className="text-[20px]! leading-[26px]!">Komu pasuje</h2>
+            <h2 className="text-[20px]! leading-[26px]!">{t('oferta.komu')}</h2>
             <p className="mt-2">{d.bestFor}</p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <OfferButton data={d} />
@@ -55,11 +60,11 @@ export default async function InsurerPage({ params }: Props) {
         }
       >
         {subscription && (
-          <div className="mt-6"><Notice title="To abonament, nie sama polisa">Część świadczeń to usługi w placówkach partnerskich, opłacane co miesiąc. Porównując go z polisami, dodaj obie opłaty.</Notice></div>
+          <div className="mt-6"><Notice title={t('oferta.abonamentTytul')}>{t('oferta.abonament')}</Notice></div>
         )}
       </PageHeader>
 
-      <Section id="parametry" tone="mgla" title="Warunki i limity">
+      <Section id="parametry" tone="mgla" title={t('oferta.parametry')}>
         <div className="grid grid-cols-1 gap-5">
           <PendingNotice insurers={[d]} />
           <Card className="px-3 py-2 md:px-5">
@@ -86,7 +91,7 @@ export default async function InsurerPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section id="zakres" title="Mocne strony i ograniczenia">
+      <Section id="zakres" title={t('oferta.zakres')}>
         <div className="grid gap-5 md:grid-cols-2">
           <Card>
             <h3>Mocne strony</h3>
@@ -103,16 +108,16 @@ export default async function InsurerPage({ params }: Props) {
       <Section
         id="rasy"
         tone="mgla"
-        title="Dla jakich ras warto ją sprawdzić?"
+        title={t('oferta.rasy')}
         lead={subscription
-          ? 'Abonament najlepiej pasuje do ras o niskim ryzyku chorób, gdy liczy się głównie profilaktyka.'
-          : 'Rasy, których typowe choroby najczęściej mieszczą się w zakresie polis kosztów leczenia.'}
+          ? t('oferta.rasyAbonament')
+          : t('oferta.rasyPolisa')}
       >
         <ul className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">{breeds.map((b) => <li key={b.id}><BreedCard breed={b} /></li>)}</ul>
         <div className="mt-4"><PhotoCredits breeds={breeds} /></div>
       </Section>
 
-      <Section id="porownania" title="Porównaj z inną ofertą">
+      <Section id="porownania" title={t('oferta.porownania')}>
         <ul className="grid gap-3 sm:grid-cols-2">
           {rivals.map((r) => <li key={r.id}><CardLink className="h-full px-5 py-4 text-[16px] leading-6 font-semibold" href={comparisonPath(slug, r.id)}>{d.productName} i {r.data.productName}</CardLink></li>)}
         </ul>

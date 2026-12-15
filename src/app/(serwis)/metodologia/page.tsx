@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { getTexts } from '@/server/site-values';
+import { RichText } from '@/components/ui/rich-text';
 import { JsonLd } from '@/components/json-ld';
 import { ScoringMethod } from '@/components/ranking/scoring-method';
 import { Article } from '@/components/site/article';
@@ -19,6 +21,7 @@ export const generateMetadata = () => pageMetadata(PATH);
 const decimal = (n: number) => String(n).replace('.', ',');
 
 export default async function MethodologyPage() {
+  const t = await getTexts();
   const insurers = [...(await getInsurers())].sort((a, b) => a.data.productName.localeCompare(b.data.productName, 'pl'));
   const breeds = getBreeds();
   const updated = new Date(Math.max(...breeds.map((b) => b.data.updatedAt.getTime())));
@@ -28,7 +31,7 @@ export default async function MethodologyPage() {
 
   return (
     <>
-      <PageHeader crumbs={crumbs} title={(await findPage(PATH))!.h1} lead="Piszemy, skąd mamy liczby, jak powstaje ranking i gdzie kończy się dokładność naszych danych.">
+      <PageHeader crumbs={crumbs} title={(await findPage(PATH))!.h1} lead={t('metodologia.start.lead')}>
         <Stats
           items={[
             { label: 'Oferty sprawdzone w OWU', value: `${insurers.filter((i) => i.data.verification.status === 'verified').length} z ${insurers.length}` },
@@ -39,14 +42,13 @@ export default async function MethodologyPage() {
       </PageHeader>
       <Article
         sections={[
-          { id: 'ocena', title: 'Jak liczymy ranking', content: <div className="mt-4 [&_p]:mt-0"><ScoringMethod /><p className="mt-4! max-w-[800px]">Polisy i abonamenty weterynaryjne układamy w osobnych listach, bo to różne produkty.</p></div> },
+          { id: 'ocena', title: t('metodologia.start.ocenaTytul'), content: <div className="mt-4 [&_p]:mt-0"><ScoringMethod /><p className="mt-4! max-w-[800px]">{t('metodologia.start.ocenaUwaga')}</p></div> },
           {
             id: 'polisy',
-            title: 'Dane o polisach',
+            title: t('metodologia.dane.polisyTytul'),
             content: (
               <>
-                <p>Sumę ubezpieczenia, udział własny, karencje, limit wieku i zakres ochrony przepisujemy z ogólnych warunków ubezpieczenia (OWU), kart produktu i stron ubezpieczycieli.</p>
-                <p className="mb-6">Ofertę oznaczamy jako sprawdzoną dopiero wtedy, gdy każdy parametr potwierdzimy w aktualnym dokumencie. Do tego czasu przy ofercie piszemy, co jest jeszcze do potwierdzenia.</p>
+                <div className="mb-6"><RichText text={t('metodologia.dane.polisy')} /></div>
                 <StackTable
                   caption="Stan sprawdzenia ofert w OWU"
                   columns={['Oferta', 'Stan', 'Źródła']}
@@ -69,66 +71,48 @@ export default async function MethodologyPage() {
           },
           {
             id: 'koszty',
-            title: 'Koszty leczenia',
-            content: (
-              <>
-                <p>Podajemy przedział dla całego leczenia: diagnostyki, zabiegu lub terapii i opieki po zabiegu w polskich przychodniach i klinikach. Dolna granica to prostsze przypadki i mniejsze miejscowości, górna to kliniki specjalistyczne w dużych miastach i powikłania.</p>
-                <ul>
-                  <li><strong className="font-semibold">Jednorazowo:</strong> jeden zabieg albo zamknięte leczenie, np. operacja.</li>
-                  <li><strong className="font-semibold">Rocznie:</strong> rok leczenia choroby przewlekłej, czyli leki, kontrole i dieta lecznicza.</li>
-                </ul>
-                <p>Kwoty są orientacyjne. Rachunek w Twojej klinice może być inny. Datę ostatniej zmiany znajdziesz przy każdej rasie i chorobie.</p>
-              </>
-            ),
+            title: t('metodologia.dane.kosztyTytul'),
+            content: <RichText text={t('metodologia.dane.koszty')} />,
           },
           {
             id: 'ryzyko',
-            title: 'Skala ryzyka od 1 do 5',
+            title: t('metodologia.dane.ryzykoTytul'),
             content: (
               <>
-                <p>To nasza ocena redakcyjna. Łączy częstość chorób typowych dla rasy, koszt ich leczenia i to, jak często ubezpieczyciele wyłączają je z ochrony. Ubezpieczyciele nie używają jej do liczenia składek.</p>
+                <RichText text={t('metodologia.dane.ryzyko')} />
                 <ul>{[1, 2, 3, 4, 5].map((n) => <li key={n}>{n}: {RISK_LABELS[n]!.toLowerCase()}</li>)}</ul>
-                <p>Składka przy rasie to orientacyjny przedział dla polisy kosztów leczenia, a nie oferta. Dokładną kwotę poda ubezpieczyciel.</p>
+                <RichText text={t('metodologia.dane.ryzykoUwaga')} />
               </>
             ),
           },
           {
             id: 'kalkulator',
-            title: 'Kalkulator na stronie rasy',
+            title: t('metodologia.zasady.kalkulatorTytul'),
             content: (
-              <>
-                <p>Kalkulator zestawia roczną składkę z kosztem leczenia jednej choroby typowej dla rasy. Liczy od środka przedziału kosztów i przyjmuje stałe założenia:</p>
-                <ul>
-                  <li>Składka w wariancie podstawowym to dolna granica przedziału dla rasy, w rozszerzonym górna. Mnożnik wieku: {decimal(ASSUMPTIONS.ageMultiplier.young)} do 1 roku, {decimal(ASSUMPTIONS.ageMultiplier.adult)} od 1 do 7 lat, {decimal(ASSUMPTIONS.ageMultiplier.senior)} od 8 lat.</li>
-                  <li>Polisa zwraca {refund}% kosztów, a {100 - refund}% to udział własny.</li>
-                  <li>Roczny limit zwrotu to {formatPLN(ASSUMPTIONS.annualLimitPLN.basic)} w wariancie podstawowym i {formatPLN(ASSUMPTIONS.annualLimitPLN.extended)} w rozszerzonym.</li>
-                  <li>Wariant podstawowy nie obejmuje chorób, które OWU często wyłączają.</li>
-                </ul>
-                <p>Wynik dotyczy roku, w którym zwierzę zachoruje. Nie uwzględnia lat bez leczenia ani zmiany składki z wiekiem.</p>
-              </>
+              <RichText
+                text={t('metodologia.zasady.kalkulator', {
+                  mnoznik_mlody: decimal(ASSUMPTIONS.ageMultiplier.young),
+                  mnoznik_dorosly: decimal(ASSUMPTIONS.ageMultiplier.adult),
+                  mnoznik_senior: decimal(ASSUMPTIONS.ageMultiplier.senior),
+                  zwrot: refund,
+                  udzial: 100 - refund,
+                  limit_podstawowy: formatPLN(ASSUMPTIONS.annualLimitPLN.basic),
+                  limit_rozszerzony: formatPLN(ASSUMPTIONS.annualLimitPLN.extended),
+                })}
+              />
             ),
           },
           {
             id: 'niezaleznosc',
-            title: 'Na czym zarabiamy',
-            content: (
-              <>
-                <p>{COMMISSION_NOTE}</p>
-                <ul>
-                  <li>Nie przyjmujemy opłat za miejsce w zestawieniu ani za treść opisu oferty.</li>
-                  <li>{AFFILIATE_ACTIVE ? 'Pokazujemy też oferty, od których nie mamy prowizji.' : 'Prowizja nie zmieni ceny polisy.'}</li>
-                  <li>Wyłączenia i ograniczenia opisujemy tak samo u wszystkich ubezpieczycieli.</li>
-                  <li>Nie jesteśmy ubezpieczycielem ani agentem. Umowę zawierasz bezpośrednio z ubezpieczycielem albo pośrednikiem.</li>
-                </ul>
-              </>
-            ),
+            title: t('metodologia.zasady.zarobkiTytul'),
+            content: <RichText text={t('metodologia.zasady.zarobki', { prowizja: COMMISSION_NOTE, zasada_prowizji: AFFILIATE_ACTIVE ? 'Pokazujemy też oferty, od których nie mamy prowizji.' : 'Prowizja nie zmieni ceny polisy.' })} />,
           },
           {
             id: 'bledy',
-            title: 'Aktualizacje i błędy',
+            title: t('metodologia.zasady.bledyTytul'),
             content: (
               <>
-                <p>Ubezpieczyciele zmieniają OWU i składki. Gdy dowiadujemy się o zmianie dokumentu, sprawdzamy parametry oferty od nowa.</p>
+                <RichText text={t('metodologia.zasady.bledy')} />
                 <p>
                   {email
                     ? <>Widzisz nieaktualną liczbę? Napisz na <a className="link" href={`mailto:${email}`}>{email}</a>, najlepiej z linkiem do dokumentu.</>

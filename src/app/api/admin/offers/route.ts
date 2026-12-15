@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { offerLogo } from '@/server/site-images';
 import { offerInputSchema, toOfferInput } from '@/lib/offer-input';
 import { requireAdmin } from '@/server/admin-auth';
 import { changePublication, listOffers, offerHistory, saveOffer } from '@/server/offer-repository';
@@ -15,7 +16,7 @@ const input = z.discriminatedUnion('action', [
 export const GET = route(async (request) => {
   await requireAdmin();
   const wanted = new URL(request.url).searchParams.get('slug');
-  return json(wanted === null ? { offers: await listOffers() } : { history: await offerHistory(slug.parse(wanted)) });
+  return json(wanted === null ? { offers: await Promise.all((await listOffers()).map(async (o) => ({ ...o, logo: (await offerLogo(o.slug, o.input.insurerName))?.src }))) } : { history: await offerHistory(slug.parse(wanted)) });
 });
 
 export const POST = route(async (request) => {

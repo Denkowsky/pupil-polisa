@@ -1,5 +1,6 @@
-import Link from 'next/link';
 import { BreedBrowser } from '@/components/breed/breed-browser';
+import { getTexts } from '@/server/site-values';
+import { InlineText } from '@/components/ui/rich-text';
 import { JsonLd } from '@/components/json-ld';
 import { BreedCard, PhotoCredits } from '@/components/site/breed-card';
 import { PageHeader, Section, Stats } from '@/components/site/page-header';
@@ -15,6 +16,8 @@ import { SPECIES, breedPath, speciesHubPath, type Species } from '@/lib/species'
 export async function SpeciesHubView({ species }: { species: Species }) {
   const path = speciesHubPath(species);
   const sp = SPECIES[species];
+  const t = await getTexts();
+  const vars = { gatunek: sp.genitive, gatunki: sp.genitivePlural };
   const breeds = new Map(getBreeds().filter((b) => b.data.species === species).map((b) => [breedPath(species, b.id), b]));
   const list = [...breeds.values()];
   const costliest = list.reduce((a, b) => (maxTreatmentCost(b).value > maxTreatmentCost(a).value ? b : a));
@@ -33,7 +36,7 @@ export async function SpeciesHubView({ species }: { species: Species }) {
       <PageHeader
         crumbs={crumbs}
         title={(await findPage(path))!.h1}
-        lead={`Wybierz rasę, a zobaczysz koszty leczenia jej typowych chorób, zapisy OWU, na które warto uważać, i oferty dla ${sp.genitive}.`}
+        lead={t('gatunek.lead', vars)}
       >
         <Stats
           items={[
@@ -43,9 +46,9 @@ export async function SpeciesHubView({ species }: { species: Species }) {
           ]}
         />
       </PageHeader>
-      <Section id="rasy" tone="mgla" title={`Znajdź rasę ${sp.genitive}`}>
+      <Section id="rasy" tone="mgla" title={t('gatunek.lista', vars)}>
         <BreedBrowser items={items} species={species} />
-        <p className="mt-6 max-w-[800px] text-[16px] leading-6">Ryzyko łączy częstość chorób rasy, koszt ich leczenia i to, jak często OWU je wyłączają. <Link className="link" href="/metodologia/#ryzyko">Jak je oceniamy</Link></p>
+        <p className="mt-6 max-w-[800px] text-[16px] leading-6"><InlineText text={t('gatunek.ryzyko')} /></p>
         <div className="mt-2"><PhotoCredits breeds={list} /></div>
       </Section>
       <JsonLd nodes={[breadcrumbNode(crumbs, siteOrigin), itemListNode(sp.breedsLabel, items.map((i) => ({ name: i.name, path: i.path })), siteOrigin)]} />

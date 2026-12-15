@@ -1,8 +1,9 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, customType, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import type { ImportCounts, ImportPlan, PartnerRecord } from '../lib/offer-feed';
 import type { OfferInput } from '../lib/offer-input';
 
+const bytes = customType<{ data: Buffer }>({ dataType: () => 'bytea' });
 const moment = () => timestamp({ withTimezone: true });
 
 export const adminRole = pgEnum('admin_role', ['admin', 'editor']);
@@ -141,3 +142,33 @@ export const partnerSnapshots = pgTable(
   },
   (t) => [index('partner_snapshots_captured_idx').on(t.source, t.capturedAt)],
 );
+
+/**
+ * Ustawienia strony z panelu: teksty (`tekst:…`), obrazy w miejscach na stronie (`obraz:…`) i kolory (`kolory`).
+ * Każdy zapis dodaje wiersz. Obowiązuje najwyższa wersja, a `null` oznacza powrót do wartości domyślnej.
+ */
+export const siteValues = pgTable(
+  'site_values',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    key: text().notNull(),
+    version: integer().notNull(),
+    value: jsonb(),
+    authorId: uuid().notNull().references(() => adminUsers.id),
+    createdAt: moment().defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex('site_values_key_version_unique').on(t.key, t.version)],
+);
+
+/** Biblioteka obrazów. Plik po skalowaniu i kompresji trzymamy w bazie, więc kopia bazy obejmuje też grafiki. */
+export const mediaAssets = pgTable('media_assets', {
+  id: uuid().defaultRandom().primaryKey(),
+  hash: text().notNull().unique(),
+  originalName: text().notNull(),
+  width: integer().notNull(),
+  height: integer().notNull(),
+  size: integer().notNull(),
+  data: bytes().notNull(),
+  uploadedBy: uuid().notNull().references(() => adminUsers.id),
+  createdAt: moment().defaultNow().notNull(),
+});

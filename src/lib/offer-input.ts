@@ -61,6 +61,8 @@ export const EMPTY_OFFER: Omit<OfferInput, 'insurerName' | 'productName' | 'affi
 
 export type OfferStatus = 'draft' | 'published' | 'archived';
 export interface AdminOffer {
+  /** Adres logo z modułu Media. */
+  logo?: string | undefined;
   slug: string;
   status: OfferStatus;
   revision: number;

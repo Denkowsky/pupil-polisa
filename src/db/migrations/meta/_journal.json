@@ -22,6 +22,13 @@
       "when": 1797371154135,
       "tag": "0002_aktualizacje",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797372536004,
+      "tag": "0003_ustawienia_strony",
+      "breakpoints": true
     }
   ]
 }

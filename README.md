@@ -80,3 +80,11 @@ Test na prawdziwej bazie: `npm run test:admin`. Sam buduje aplikację, tworzy os
 - Sieć partnerska działa po ustawieniu `PARTNER_FEED_NAME`, `PARTNER_FEED_URL` i `PARTNER_FEED_TOKEN`. Adres zwraca paczkę w tym samym formacie, ale może podać tylko część warunków. Inny format sieci dopisuje się w `fetchRecords` (`src/server/partner-sync.ts`).
 - Codzienne sprawdzenie uruchamia Vercel o 5:00 UTC (`vercel.json`). Wymaga zmiennej `CRON_SECRET` i niczego nie zapisuje w ofertach.
 - Zmiana warunku przez sieć cofa jego potwierdzenie w OWU. Oferta, która zniknęła z sieci, nie jest wycofywana automatycznie.
+
+### Treści, Media i Wygląd
+
+- Teksty strony z wartościami domyślnymi są w `src/config/texts.ts`, a widoki czytają je przez `t('sekcja.pole')`. Nowe pole z tego pliku samo pojawia się w panelu. Klucza używanego pola nie zmieniaj, bo straci zapisaną treść.
+- Opisy ras i chorób zostają w `src/content`, a opisy ofert w zakładce Oferty.
+- Obrazy są w bazie (`media_assets`) po zmniejszeniu do 2000 px i zamianie na WebP. Strona podaje je spod `/media/…`, z pamięcią podręczną na stałe. Miejsca na obrazy (rasy, logotypy ofert) tworzy `src/server/media-repository.ts`.
+- Paleta z panelu zmienia tylko stronę publiczną. Panel, logo i obrazy do udostępniania zostają w kolorach brandbooka.
+- Wszystkie trzy moduły zapisują kolejne wersje w tabeli `site_values`. Po zapisie strona odświeża się od razu.

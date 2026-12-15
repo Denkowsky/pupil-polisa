@@ -6,14 +6,16 @@ import { useRef } from 'react';
 import { Logo } from '@/components/brand/logo';
 
 const LINKS = [
-  { href: '/ranking/', label: 'Ranking' },
-  { href: '/ubezpieczenie-psa/', label: 'Psy' },
-  { href: '/ubezpieczenie-kota/', label: 'Koty' },
-  { href: '/choroby/', label: 'Choroby' },
-  { href: '/metodologia/', label: 'Jak liczymy ranking' },
-];
+  { href: '/ranking/', key: 'ranking' },
+  { href: '/ubezpieczenie-psa/', key: 'psy' },
+  { href: '/ubezpieczenie-kota/', key: 'koty' },
+  { href: '/choroby/', key: 'choroby' },
+  { href: '/metodologia/', key: 'zasady' },
+] as const;
 
-export function SiteHeader() {
+export type MenuLabels = Record<(typeof LINKS)[number]['key'], string>;
+
+export function SiteHeader({ labels }: { labels: MenuLabels }) {
   const pathname = usePathname();
   const menu = useRef<HTMLUListElement>(null);
   return (
@@ -32,7 +34,7 @@ export function SiteHeader() {
                   aria-current={pathname === link.href ? 'page' : pathname.startsWith(link.href) ? 'true' : undefined}
                   onClick={() => menu.current?.matches(':popover-open') && menu.current.hidePopover()}
                 >
-                  {link.label}
+                  {labels[link.key]}
                 </Link>
               </li>
             ))}

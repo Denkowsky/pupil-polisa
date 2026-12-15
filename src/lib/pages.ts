@@ -21,6 +21,7 @@ import {
   insurerPath,
   sumText,
 } from '@/lib/insurers';
+import { getTexts } from '@/server/site-values';
 import { DEFAULT_OG_PATH, SPECIES, SPECIES_LIST, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
 
 /** Jeden publiczny adres serwisu z jego metadanymi. */
@@ -50,23 +51,24 @@ export const getPages = cache(async (): Promise<PageInfo[]> => {
   const breeds = getBreeds();
   const conditions = getConditions();
   const insurers = await getInsurers();
+  const t = await getTexts();
   const pairs = allPairs(insurers);
 
   return [
     {
       path: '/',
-      title: 'Ubezpieczenie psa i kota: porównanie polis według rasy',
-      description: SITE.defaultDescription,
-      h1: 'Znajdź polisę dla psa lub kota',
+      title: t('glowna.start.tytul'),
+      description: t('glowna.start.opis'),
+      h1: t('glowna.start.h1'),
     },
     ...SPECIES_LIST.map((species): PageInfo => {
       const sp = SPECIES[species];
       const count = breeds.filter((b) => b.data.species === species).length;
       return {
         path: speciesHubPath(species),
-        title: `Ubezpieczenie ${sp.genitive} według rasy — koszty i ryzyko`,
-        description: `Składki, ryzyko weterynaryjne i koszty leczenia dla ${count} ras ${sp.genitivePlural}. Wybierz rasę i porównaj polisy kosztów leczenia.`,
-        h1: `Ubezpieczenie ${sp.genitive} według rasy`,
+        title: t('gatunek.tytul', { gatunek: sp.genitive, gatunki: sp.genitivePlural }),
+        description: t('gatunek.opis', { rasy: count, gatunek: sp.genitive, gatunki: sp.genitivePlural }),
+        h1: t('gatunek.h1', { gatunek: sp.genitive, gatunki: sp.genitivePlural }),
       };
     }),
     ...breeds.map((breed): PageInfo => { const d = breed.data; return ({
@@ -81,9 +83,9 @@ export const getPages = cache(async (): Promise<PageInfo[]> => {
     }); }),
     {
       path: CONDITIONS_HUB_PATH,
-      title: 'Choroby psów i kotów — koszty leczenia i ubezpieczenie',
-      description: `Koszty leczenia ${conditions.length} najdroższych chorób psów i kotów w Polsce: diagnostyka, operacje, leki. Kiedy polisa pokrywa leczenie, a kiedy OWU je wyłączają.`,
-      h1: 'Choroby psów i kotów: koszty leczenia i ubezpieczenie',
+      title: t('choroby.tytul'),
+      description: t('choroby.opis', { choroby: conditions.length }),
+      h1: t('choroby.h1'),
     },
     ...conditions.map((condition): PageInfo => {
       const d = condition.data;
@@ -102,9 +104,9 @@ export const getPages = cache(async (): Promise<PageInfo[]> => {
     }),
     {
       path: INSURERS_HUB_PATH,
-      title: 'Ubezpieczyciele psów i kotów — analiza OWU ofert w Polsce',
-      description: `Profile ${insurers.length} ofert ubezpieczenia psa i kota w Polsce: mocne strony, haczyki w OWU, karencje, limity i dla kogo każda oferta ma sens.`,
-      h1: 'Ubezpieczyciele psów i kotów w Polsce',
+      title: t('ubezpieczyciele.tytul'),
+      description: t('ubezpieczyciele.opis', { oferty: insurers.length }),
+      h1: t('ubezpieczyciele.h1'),
     },
     ...insurers.map(({ data: d }): PageInfo => ({
       path: insurerPath(d.slug),
@@ -116,9 +118,9 @@ export const getPages = cache(async (): Promise<PageInfo[]> => {
     })),
     {
       path: COMPARISONS_HUB_PATH,
-      title: 'Porównania ubezpieczeń psa i kota 1:1',
-      description: `${pairs.length} porównań ofert ubezpieczenia psa i kota parami: składka, suma, udział własny, karencje, choroby przewlekłe i OC obok siebie.`,
-      h1: 'Porównania ubezpieczeń psa i kota',
+      title: t('porownania.tytul'),
+      description: t('porownania.opis', { porownania: pairs.length }),
+      h1: t('porownania.h1'),
     },
     ...pairs.map(([{ data: a }, { data: b }]): PageInfo => {
       const heading = `${a.productName} vs ${b.productName} — porównanie warunków i limitów`;
@@ -132,23 +134,22 @@ export const getPages = cache(async (): Promise<PageInfo[]> => {
     }),
     {
       path: RANKING_PATH,
-      title: `Ranking ubezpieczeń zdrowotnych dla psa i kota ${new Date().getFullYear()}`,
-      description: `${insurers.length} ofert ubezpieczenia psa i kota w jednym zestawieniu: suma ubezpieczenia, udział własny, karencje, choroby przewlekłe. Polisy i abonamenty weterynaryjne osobno.`,
-      h1: 'Ranking ubezpieczeń zdrowotnych dla psa i kota',
+      title: t('ranking.start.tytul', { rok: new Date().getFullYear() }),
+      description: t('ranking.start.opis', { oferty: insurers.length, rok: new Date().getFullYear() }),
+      h1: t('ranking.start.h1', { rok: new Date().getFullYear() }),
       image: { path: RANKING_OG_PATH, alt: 'Ranking ubezpieczeń dla psa i kota w SpokojnyOgon' },
     },
     {
       path: '/metodologia/',
-      title: 'Metodologia — skąd pochodzą dane o polisach i kosztach',
-      description:
-        'Jak zbieramy parametry polis z OWU, jak szacujemy koszty leczenia w PLN, co oznacza skala ryzyka 1–5 i na jakich założeniach działa kalkulator.',
-      h1: 'Metodologia',
+      title: t('metodologia.start.tytul'),
+      description: t('metodologia.start.opis'),
+      h1: t('metodologia.start.h1'),
     },
     {
       path: '/polityka-prywatnosci/',
-      title: 'Polityka prywatności',
-      description: `Jakie dane przetwarza serwis ${SITE.name}, w jakim celu, komu je powierzamy i jakie prawa przysługują Ci na podstawie RODO.`,
-      h1: 'Polityka prywatności',
+      title: t('prywatnosc.start.tytul'),
+      description: t('prywatnosc.start.opis', { serwis: SITE.name }),
+      h1: t('prywatnosc.start.h1'),
     },
   ];
 });

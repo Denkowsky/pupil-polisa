@@ -1,4 +1,6 @@
 import { Check, TriangleAlert } from 'lucide-react';
+import { getTexts } from '@/server/site-values';
+import { withLogos } from '@/server/site-images';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ConditionCard } from '@/components/condition/condition-card';
@@ -28,6 +30,7 @@ export const generateMetadata = async ({ params }: Props) => pageMetadata(condit
 
 export default async function ConditionPage({ params }: Props) {
   const { slug } = await params;
+  const t = await getTexts();
   const all = getConditions();
   const condition = all.find((c) => c.id === slug);
   if (!condition) notFound();
@@ -65,7 +68,7 @@ export default async function ConditionPage({ params }: Props) {
         <p className="mt-4 max-w-[800px]">{d.summary}</p>
       </PageHeader>
 
-      <Section id="koszty" tone="mgla" title="Ile kosztuje leczenie?" lead="Orientacyjne ceny w polskich klinikach.">
+      <Section id="koszty" tone="mgla" title={t('choroba.koszty')} lead={t('choroba.kosztyLead')}>
         <Card className="px-3 py-2 md:px-5">
           <table className="tabela [&_tbody_tr:last-child>*]:border-0 max-sm:[&_:is(th,td)]:px-1.5">
             <caption className="sr-only">Koszty leczenia: {d.name}</caption>
@@ -84,7 +87,7 @@ export default async function ConditionPage({ params }: Props) {
             </tbody>
           </table>
         </Card>
-        <p className="drobny mt-3 max-w-[800px]">Górna granica pierwszego roku zakłada pełne leczenie: z dwóch metod liczymy droższą, a profilaktyki nie wliczamy.</p>
+        <p className="drobny mt-3 max-w-[800px]">{t('choroba.kosztyUwaga')}</p>
       </Section>
 
       <Section id="czy-pokrywa" title={`Czy polisa pokrywa ${d.nameAccusative}?`}>
@@ -96,7 +99,7 @@ export default async function ConditionPage({ params }: Props) {
           </Card>
           <Card>
             <TriangleAlert size={24} className="text-czerwien" aria-hidden />
-            <h3 className="mt-3">Kiedy ubezpieczyciel może odmówić</h3>
+            <h3 className="mt-3">{t('choroba.odmowa')}</h3>
             <p className="mt-1.5 text-[16px] leading-[26px]">{cover.keyOwuRisk}</p>
           </Card>
         </div>
@@ -105,14 +108,14 @@ export default async function ConditionPage({ params }: Props) {
       <Section
         id="porownanie-polis"
         tone="mgla"
-        title={`Które oferty przyjmą ${species === 'dog' ? 'psa' : 'kota'}?`}
+        title={t('choroba.oferty', { gatunek: SPECIES[species].genitive })}
         lead={<>Przy tej chorobie sprawdź ochronę chorób przewlekłych{cover.usuallyCovered ? '' : ', wad wrodzonych'} i limit na leki. {COMMISSION_NOTE}</>}
       >
-        <OfferComparison offers={toOffers(await getInsurers())} species={species} />
+        <OfferComparison offers={await withLogos(toOffers(await getInsurers()))} species={species} />
       </Section>
 
       {affected.length > 0 && (
-        <Section id="rasy" title="Które rasy chorują częściej?" lead={`Rasy ${d.species === 'both' ? 'psów i kotów' : SPECIES[species].genitivePlural} z naszej bazy, u których to jedna z typowych chorób.`}>
+        <Section id="rasy" title={t('choroba.rasy')} lead={`Rasy ${d.species === 'both' ? 'psów i kotów' : SPECIES[species].genitivePlural} z naszej bazy, u których to jedna z typowych chorób.`}>
           <ul className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
             {affected.map((b) => {
               const own = b.data.commonConditions.find((c) => c.conditionSlug === slug)!;
@@ -125,7 +128,7 @@ export default async function ConditionPage({ params }: Props) {
 
       <Section id="pytania" tone="mgla" title="Częste pytania"><Accordion label="Częste pytania" items={d.faq} /></Section>
 
-      <Section id="inne-choroby" title="Sprawdź też inne choroby">
+      <Section id="inne-choroby" title={t('choroba.inne')}>
         <ul className="grid gap-5 md:grid-cols-3">{relatedConditions(condition, all).map((c) => <li key={c.id}><ConditionCard condition={c} /></li>)}</ul>
         <p className="mt-5"><Link className="link" href={CONDITIONS_HUB_PATH}>Wszystkie choroby</Link></p>
       </Section>

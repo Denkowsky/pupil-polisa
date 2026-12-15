@@ -20,7 +20,7 @@ export function PageHeader({ crumbs, title, lead, badges, aside, children }: Pro
       <Breadcrumbs items={crumbs} />
       <div className={aside ? 'mt-6 grid items-start gap-8 md:grid-cols-[1.25fr_1fr] md:gap-10 [&>*]:min-w-0' : 'mt-6'}>
         <div>
-          {badges && <div className="mb-3 flex flex-wrap gap-2">{badges}</div>}
+          {badges && <div className="mb-3 flex flex-wrap items-center gap-2">{badges}</div>}
           <h1 className={aside ? 'md:text-[40px]! md:leading-[44px]!' : undefined}>{title}</h1>
           {lead && <p className="lead mt-4">{lead}</p>}
           {children}

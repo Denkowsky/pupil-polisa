@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/json-ld';
 import { PolicySearch } from '@/components/home/policy-search';
 import { BreedCard, PhotoCredits } from '@/components/site/breed-card';
+import { InsurerLogo } from '@/components/insurer/insurer-logo';
 import { Accordion } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
@@ -16,6 +17,8 @@ import { insurerPath, rankInsurers, sumText } from '@/lib/insurers';
 import { findPage, pageMetadata } from '@/lib/pages';
 import { faqNode } from '@/lib/schema';
 import { getSearchIndex } from '@/lib/searchIndex';
+import { breedPicture, offerLogo } from '@/server/site-images';
+import { getTexts } from '@/server/site-values';
 import { SPECIES, SPECIES_LIST, speciesHubPath } from '@/lib/species';
 
 export const generateMetadata = () => pageMetadata('/');
@@ -28,41 +31,26 @@ const SHORTCUTS = [
   { href: '/choroby/', label: 'Ile kosztuje weterynarz' },
 ];
 
-const REASONS = [
-  { icon: Wallet, title: 'Koszty leczenia w złotówkach', text: 'Przy każdej rasie widzisz, ile kosztuje leczenie jej typowych chorób, a nie tylko ile wynosi składka.' },
-  { icon: FileSearch, title: 'Wyłączenia podane wprost', text: 'Wypisujemy zapisy OWU, które najczęściej blokują wypłatę: wady wrodzone, karencje i limity na leki.' },
-  { icon: Scale, title: 'Jawna kolejność', text: `Ranking układamy z parametrów OWU. ${COMMISSION_NOTE}` },
-];
-
-const FAQ = [
-  {
-    question: 'Czy SpokojnyOgon jest ubezpieczycielem albo agentem?',
-    answer: 'Nie. Porównujemy parametry polis i koszty leczenia. Nie zawieramy umów i nie doradzamy indywidualnie. Polisę kupujesz bezpośrednio na stronie ubezpieczyciela lub pośrednika.',
-  },
-  {
-    question: 'Skąd pochodzą koszty leczenia podane przy rasach?',
-    answer: 'To orientacyjne widełki dla polskich przychodni i klinik weterynaryjnych, obejmujące diagnostykę, zabieg i opiekę po zabiegu. Zasady opisujemy na stronie „Jak liczymy ranking”.',
-  },
-  {
-    question: 'Jak ustalacie kolejność ofert w rankingu?',
-    answer: `Z parametrów zapisanych w OWU: najpierw suma ubezpieczenia, potem ochrona chorób przewlekłych i wad wrodzonych oraz długość karencji. ${COMMISSION_NOTE}`,
-  },
-  {
-    question: 'Czy muszę podać swoje dane, żeby zobaczyć porównanie?',
-    answer: 'Nie. Wystarczy gatunek i wiek zwierzęcia. Dane osobowe podajesz dopiero ubezpieczycielowi, jeśli zdecydujesz się na zakup polisy.',
-  },
-];
-
 const count = (n: number, forms: readonly [string, string, string]) => `${n} ${plural(n, forms)}`;
 
 export default async function HomePage() {
+  const t = await getTexts();
+  const note = { prowizja: COMMISSION_NOTE };
+  const reasons = [
+    { icon: Wallet, title: t('glowna.zasady.tytul1'), text: t('glowna.zasady.tekst1') },
+    { icon: FileSearch, title: t('glowna.zasady.tytul2'), text: t('glowna.zasady.tekst2') },
+    { icon: Scale, title: t('glowna.zasady.tytul3'), text: t('glowna.zasady.tekst3', note) },
+  ];
+  const faq = ([1, 2, 3, 4] as const).map((n) => ({ question: t(`glowna.pytania.pytanie${n}`), answer: t(`glowna.pytania.odpowiedz${n}`, note) }));
   const breeds = getBreeds();
   const conditions = getConditions();
   const insurers = rankInsurers(await getInsurers());
+  const logos = new Map(await Promise.all(insurers.map(async ({ data: d }) => [d.slug, await offerLogo(d.slug, d.insurerName)] as const)));
+  const pictured = new Set((await Promise.all(breeds.map(async (b) => ((await breedPicture(b)) ? b.id : null)))).filter((id) => id !== null));
   const featured = SPECIES_LIST.map((species) => ({
     species,
     breeds: breeds
-      .filter((b) => b.data.species === species && b.data.photo)
+      .filter((b) => b.data.species === species && pictured.has(b.id))
       .sort((a, b) => b.data.riskScore - a.data.riskScore || maxTreatmentCost(b).value - maxTreatmentCost(a).value)
       .slice(0, 3),
   }));
@@ -74,11 +62,11 @@ export default async function HomePage() {
       <section aria-labelledby="hero-h" className="na-ciemnym bg-szary text-white">
         <div className="kontener pt-10 pb-12 md:pt-12 md:pb-14">
           <h1 id="hero-h">{(await findPage('/'))!.h1}</h1>
-          <p className="mt-4 text-jasny md:mt-5">Porównaj zakres, limity i cenę w jednym miejscu. Bezpłatnie.</p>
+          <p className="mt-4 text-jasny md:mt-5">{t('glowna.start.lead')}</p>
           <p className="mt-1 mb-5 font-semibold">
             {count(insurers.length, ['oferta', 'oferty', 'ofert'])}, {count(breeds.length, ['rasa', 'rasy', 'ras'])} i {count(conditions.length, ['choroba', 'choroby', 'chorób'])} z kosztami leczenia
           </p>
-          <PolicySearch breeds={options} />
+          <PolicySearch breeds={options} button={t('glowna.start.przycisk')} />
           <nav aria-label="Na skróty" className="mt-4 flex flex-wrap gap-2">
             {SHORTCUTS.map((s) => <Link key={s.href} className="skrot" href={s.href}>{s.label}</Link>)}
           </nav>
@@ -87,24 +75,25 @@ export default async function HomePage() {
 
       <section aria-labelledby="oferty-h" className="sekcja">
         <div className="kontener">
-          <h2 id="oferty-h">Jakie oferty porównujemy?</h2>
-          <p className="lead mt-2">Wszystkie w jednym zestawieniu, z sumą ubezpieczenia i wyłączeniami.</p>
+          <h2 id="oferty-h">{t('glowna.sekcje.oferty')}</h2>
+          <p className="lead mt-2">{t('glowna.sekcje.ofertyLead')}</p>
           <ul className="mt-6 grid gap-x-5 border-t border-linia md:grid-cols-2">
             {insurers.map(({ data: d }) => (
               <li key={d.slug} className="flex items-center justify-between gap-4 border-b border-linia py-3.5">
-                <div className="min-w-0"><Link className="link font-semibold" href={insurerPath(d.slug)}>{d.productName}</Link><p className="drobny">{d.insurerName}</p></div>
+                {logos.get(d.slug) && <InsurerLogo logo={logos.get(d.slug)!} />}
+                <div className="min-w-0 flex-1"><Link className="link font-semibold" href={insurerPath(d.slug)}>{d.productName}</Link><p className="drobny">{d.insurerName}</p></div>
                 <Badge>{d.sumInsuredPLN?.unlimitedOption ? 'także bez limitu' : sumText(d.sumInsuredPLN)}</Badge>
               </li>
             ))}
           </ul>
-          <ButtonLink variant="drugi" className="mt-6" href="/ranking/">Zobacz ranking</ButtonLink>
+          <ButtonLink variant="drugi" className="mt-6" href="/ranking/">{t('glowna.sekcje.ofertyPrzycisk')}</ButtonLink>
         </div>
       </section>
 
       <section aria-labelledby="rasy-h" className="sekcja sekcja-mgla">
         <div className="kontener">
-          <h2 id="rasy-h">Ile kosztuje polisa dla Twojej rasy?</h2>
-          <p className="lead mt-2">Zaczynamy od ras o najwyższym ryzyku kosztownego leczenia.</p>
+          <h2 id="rasy-h">{t('glowna.sekcje.rasy')}</h2>
+          <p className="lead mt-2">{t('glowna.sekcje.rasyLead')}</p>
           {featured.map(({ species, breeds: list }) => (
             <div key={species} className="mt-8">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -120,8 +109,8 @@ export default async function HomePage() {
 
       <section aria-labelledby="koszty-h" className="sekcja">
         <div className="kontener">
-          <h2 id="koszty-h">Ile może kosztować leczenie?</h2>
-          <p className="lead mt-2">Orientacyjny koszt pierwszego roku w polskich klinikach.</p>
+          <h2 id="koszty-h">{t('glowna.sekcje.koszty')}</h2>
+          <p className="lead mt-2">{t('glowna.sekcje.kosztyLead')}</p>
           <ul className="mt-6 grid gap-5 sm:grid-cols-2">
             {costly.map((c) => (
               <li key={c.id}>
@@ -132,16 +121,16 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-          <ButtonLink variant="drugi" className="mt-6" href="/choroby/">Wszystkie choroby</ButtonLink>
+          <ButtonLink variant="drugi" className="mt-6" href="/choroby/">{t('glowna.sekcje.kosztyPrzycisk')}</ButtonLink>
         </div>
       </section>
 
       <section aria-labelledby="zasady-h" className="sekcja sekcja-mgla">
         <div className="kontener">
-          <h2 id="zasady-h">Jak porównujemy?</h2>
+          <h2 id="zasady-h">{t('glowna.zasady.tytul')}</h2>
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
-            {REASONS.map(({ icon: Icon, title, text }) => (
-              <li key={title}><Card className="h-full"><Icon size={26} className="text-szary" aria-hidden /><h3 className="mt-3">{title}</h3><p className="mt-1.5 text-[16px] leading-[26px]">{text}</p></Card></li>
+            {reasons.map(({ icon: Icon, title, text }, i) => (
+              <li key={i}><Card className="h-full"><Icon size={26} className="text-szary" aria-hidden /><h3 className="mt-3">{title}</h3><p className="mt-1.5 text-[16px] leading-[26px]">{text}</p></Card></li>
             ))}
           </ul>
         </div>
@@ -149,12 +138,12 @@ export default async function HomePage() {
 
       <section aria-labelledby="pytania-h" className="sekcja">
         <div className="kontener">
-          <h2 id="pytania-h" className="mb-5">Częste pytania</h2>
-          <Accordion label="Częste pytania" items={FAQ} />
+          <h2 id="pytania-h" className="mb-5">{t('glowna.pytania.tytul')}</h2>
+          <Accordion label={t('glowna.pytania.tytul')} items={faq} />
           <p className="mt-5 text-[16px]"><Link className="link" href="/metodologia/">Jak liczymy ranking</Link></p>
         </div>
       </section>
-      <JsonLd nodes={[faqNode(FAQ)]} />
+      <JsonLd nodes={[faqNode(faq)]} />
     </>
   );
 }

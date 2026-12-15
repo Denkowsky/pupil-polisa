@@ -10,7 +10,7 @@ import { parseAge } from '@/lib/offers';
 export interface BreedOption { slug: string; name: string; species: 'dog' | 'cat' }
 
 /** Bez JavaScriptu formularz działa jak zwykłe zapytanie GET do rankingu. */
-export function PolicySearch({ breeds }: { breeds: BreedOption[] }) {
+export function PolicySearch({ breeds, button }: { breeds: BreedOption[]; button: string }) {
   const router = useRouter();
   const [species, setSpecies] = useState('pies');
   const dog = species === 'pies';
@@ -40,7 +40,7 @@ export function PolicySearch({ breeds }: { breeds: BreedOption[] }) {
         {breeds.filter((b) => b.species === (dog ? 'dog' : 'cat')).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
       </SelectField>
       <TextField label="Wiek w latach" name="wiek" inputMode="numeric" autoComplete="off" enterKeyHint="search" required hint={`Wpisz 0, jeśli ${dog ? 'pies' : 'kot'} nie ma jeszcze roku.`} error={errors.wiek} />
-      <Button type="submit" className="mt-1">Porównaj oferty</Button>
+      <Button type="submit" className="mt-1">{button}</Button>
       <p aria-live="polite" className="sr-only">{announcement}</p>
     </form>
   );

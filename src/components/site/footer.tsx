@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getTexts } from '@/server/site-values';
 import { Logo } from '@/components/brand/logo';
 import { COMMISSION_NOTE } from '@/config/affiliate';
 import { SITE } from '@/config/site';
@@ -16,13 +17,14 @@ const SERVICE = [
 
 const item = 'inline-block py-1 text-jasny no-underline hover:text-white hover:underline underline-offset-[3px]';
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const t = await getTexts();
   return (
     <footer className="na-ciemnym bg-szary text-[14px] leading-5 text-jasny">
       <div className="kontener grid gap-10 pt-12 pb-8 md:grid-cols-[1.1fr_1.6fr_0.9fr_1fr]">
         <div>
           <Logo form="napis" tone="negatyw" width={170} />
-          <p className="mt-4 max-w-[300px]">Porównujemy polisy dla psów i kotów. Koszty, limity i wyłączenia podajemy wprost.</p>
+          <p className="mt-4 max-w-[300px]">{t('wspolne.stopkaOpis')}</p>
         </div>
         {SPECIES_LIST.map((species) => (
           <nav key={species} aria-label={SPECIES[species].breedsLabel}>
@@ -40,7 +42,7 @@ export function SiteFooter() {
       <div className="kontener pb-8">
         <div className="border-t border-white/15 pt-6 text-[13px] leading-[19px]">
           <p className="max-w-[800px]">{COMMISSION_NOTE}</p>
-          <p className="mt-2 max-w-[800px]">Nie jesteśmy ubezpieczycielem ani agentem. Koszty leczenia są orientacyjne, a wiążące są aktualne OWU i karta produktu ubezpieczyciela.</p>
+          <p className="mt-2 max-w-[800px]">{t('wspolne.stopkaZastrzezenie')}</p>
           <p className="mt-4">© {new Date().getFullYear()} {SITE.name}</p>
         </div>
       </div>

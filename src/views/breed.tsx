@@ -1,4 +1,6 @@
 import { TriangleAlert } from 'lucide-react';
+import { getTexts } from '@/server/site-values';
+import { breedPicture, withLogos } from '@/server/site-images';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CostCalculator } from '@/components/breed/cost-calculator';
@@ -36,6 +38,8 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
   const breed = breeds.find((b) => b.id === slug && b.data.species === species);
   if (!breed) notFound();
   const d = breed.data;
+  const t = await getTexts();
+  const picture = await breedPicture(breed);
   const path = breedPath(species, slug);
   const page = (await findPage(path))!;
   const insurers = rankInsurers((await getInsurers()).filter((i) => i.data.species.includes(species)));
@@ -54,11 +58,11 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
         crumbs={crumbs}
         title={page.h1}
         badges={<><Badge>{species === 'dog' ? 'Pies' : 'Kot'}, wielkość {SIZE_LABELS[d.sizeCategory]}</Badge><Badge tone="jasna"><span>Dane z&nbsp;<time dateTime={d.updatedAt.toISOString().slice(0, 10)}>{formatDate(d.updatedAt)}</time></span></Badge></>}
-        lead={`Sprawdź, ile kosztuje polisa i leczenie typowych chorób rasy ${d.name}, i które zapisy OWU mogą zablokować wypłatę.`}
-        aside={d.photo && (
+        lead={t('rasa.lead', { rasa: d.name })}
+        aside={picture && (
           <figure>
             <BreedPhoto breed={breed} sizes="(min-width: 768px) 440px, 92vw" priority />
-            <figcaption className="drobny mt-2">Zdjęcie: <PhotoCredit photo={d.photo} /></figcaption>
+            {picture.credit && <figcaption className="drobny mt-2">Zdjęcie: <PhotoCredit credit={picture.credit} /></figcaption>}
           </figure>
         )}
       >
@@ -81,7 +85,7 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
         </div>
       </div>
 
-      <Section id="najdrozsze" tone="mgla" title="Które leczenie kosztuje najwięcej?" lead="Trzy najdroższe choroby typowe dla tej rasy, ceny w polskich klinikach.">
+      <Section id="najdrozsze" tone="mgla" title={t('rasa.najdrozsze')} lead={t('rasa.najdrozszeLead')}>
         <ol className="grid gap-5 md:grid-cols-3">
           {conditions.slice(0, 3).map((c) => (
             <li key={c.name}>
@@ -100,13 +104,13 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
 
       <Section
         id="porownanie-polis"
-        title={`Które oferty przyjmą ${species === 'dog' ? 'psa' : 'kota'}?`}
+        title={t('rasa.oferty', { gatunek: SPECIES[species].genitive })}
         lead={<>{COMMISSION_NOTE} <Link className="link" href="/metodologia/#ocena">Jak liczymy ranking</Link></>}
       >
-        <OfferComparison offers={toOffers(insurers)} species={species} />
+        <OfferComparison offers={await withLogos(toOffers(insurers))} species={species} />
       </Section>
 
-      <Section id="kalkulator" tone="mgla" title="Czy polisa się opłaca?" lead={`Porównaj składkę z kosztem jednej choroby typowej dla rasy ${d.name}.`}>
+      <Section id="kalkulator" tone="mgla" title={t('rasa.kalkulator')} lead={t('rasa.kalkulatorLead', { rasa: d.name })}>
         <CostCalculator
           breedName={d.name}
           species={species}
@@ -115,7 +119,7 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
         />
       </Section>
 
-      <Section id="choroby" title={`Najczęstsze choroby ${d.nameGenitive}`} lead="Koszty są orientacyjne. O wypłacie decydują zapisy OWU konkretnej polisy.">
+      <Section id="choroby" title={t('rasa.choroby', { rasy: d.nameGenitive })} lead={t('rasa.chorobyLead')}>
         <StackTable
           caption={`Koszty leczenia chorób ${d.nameGenitive} i zakres polis`}
           columns={['Choroba', 'Koszt leczenia', 'Ochrona', 'Karencja i warunki']}
@@ -131,7 +135,7 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
         />
       </Section>
 
-      <Section id="owu" tone="mgla" title="Na co uważać w OWU?" lead={`Zapisy, które przy tej rasie najczęściej decydują o odmowie wypłaty.`}>
+      <Section id="owu" tone="mgla" title={t('rasa.owu')} lead={t('rasa.owuLead')}>
         <ul className="grid gap-5 md:grid-cols-3">
           {d.owuTraps.map((t) => (
             <li key={t.title}><Card className="h-full"><TriangleAlert size={24} className="text-czerwien" aria-hidden /><h3 className="mt-3">{t.title}</h3><p className="mt-1.5 text-[16px] leading-[26px]">{t.detail}</p></Card></li>
@@ -141,7 +145,7 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
 
       <Section id="pytania" title="Częste pytania"><Accordion label="Częste pytania" items={d.faq} /></Section>
 
-      <Section id="podobne-rasy" tone="mgla" title="Sprawdź też inne rasy">
+      <Section id="podobne-rasy" tone="mgla" title={t('rasa.podobne')}>
         <ul className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">{related.map((b) => <li key={b.id}><BreedCard breed={b} /></li>)}</ul>
         <p className="mt-5"><Link className="link" href={speciesHubPath(species)}>Wszystkie {SPECIES[species].breedsLabel.toLowerCase()}</Link></p>
         <div className="mt-2"><PhotoCredits breeds={related} /></div>

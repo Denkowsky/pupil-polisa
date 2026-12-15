@@ -182,6 +182,18 @@
   }
 
   /* --- panel: boczne menu od 1024 px, niżej natywne okienko --- */
+  .wybor-sekcji { @apply grid w-full rounded-pole px-3 py-2 text-left text-[16px] leading-6 transition-colors; }
+  .wybor-sekcji:hover { @apply bg-mgla; }
+  .wybor-sekcji[aria-current] { @apply bg-mgla font-semibold; box-shadow: inset 3px 0 0 var(--color-rudy); }
+  .wybor-miejsca { @apply block w-full rounded-pole text-left; }
+  .wybor-miejsca:hover > :nth-child(2) { @apply underline underline-offset-[3px]; }
+  .wybor-obrazu { @apply relative block aspect-[4/3] w-full overflow-hidden rounded-pole border-2 border-linia bg-mgla; }
+  .wybor-obrazu:is(:hover, [aria-pressed='true']) { @apply border-szary; }
+  .probnik { @apply size-11 appearance-none rounded-numer border border-ramka bg-white p-1; }
+  .probnik::-webkit-color-swatch-wrapper { padding: 0; }
+  .probnik::-webkit-color-swatch { border: 0; border-radius: 6px; }
+  .probnik::-moz-color-swatch { border: 0; border-radius: 6px; }
+  .probnik:disabled { @apply cursor-not-allowed; }
   .menu-panelu { @apply bg-szary text-white; }
   .menu-panelu a, .menu-panelu button { @apply flex min-h-11 w-full items-center gap-3 rounded-pole px-3 text-left text-[16px] leading-6 text-white no-underline transition-colors; }
   .menu-panelu :is(a, button):hover { background: rgb(255 255 255 / 0.12); }

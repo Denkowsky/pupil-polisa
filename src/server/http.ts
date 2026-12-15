@@ -13,8 +13,7 @@ export function checkOrigin(request: Request): void {
   if (!allowed) throw new HttpError(403, 'Żądanie pochodzi z niedozwolonego adresu.');
 }
 
-/** Czyta JSON z limitem rozmiaru i od razu sprawdza go schematem. */
-export async function readInput<S extends z.ZodType>(request: Request, schema: S, limitBytes = 16_384): Promise<z.infer<S>> {
+async function readBytes(request: Request, limitBytes: number): Promise<Buffer<ArrayBuffer>> {
   const reader = request.body?.getReader();
   if (!reader) throw new HttpError(400, 'Brak danych.');
   const chunks: Uint8Array[] = [];
@@ -29,9 +28,25 @@ export async function readInput<S extends z.ZodType>(request: Request, schema: S
     }
     chunks.push(value);
   }
+  return Buffer.concat(chunks);
+}
+
+/** Formularz z plikiem, z limitem rozmiaru całego żądania. */
+export async function readForm(request: Request, limitBytes: number): Promise<FormData> {
+  const body = await readBytes(request, limitBytes);
+  try {
+    return await new Response(body, { headers: { 'Content-Type': request.headers.get('content-type') ?? '' } }).formData();
+  } catch {
+    throw new HttpError(400, 'Nieprawidłowe dane formularza.');
+  }
+}
+
+/** Czyta JSON z limitem rozmiaru i od razu sprawdza go schematem. */
+export async function readInput<S extends z.ZodType>(request: Request, schema: S, limitBytes = 16_384): Promise<z.infer<S>> {
+  const body = await readBytes(request, limitBytes);
   let data: unknown;
   try {
-    data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    data = JSON.parse(body.toString('utf8'));
   } catch {
     throw new HttpError(400, 'Nieprawidłowe dane JSON.');
   }

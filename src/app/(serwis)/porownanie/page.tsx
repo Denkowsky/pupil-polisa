@@ -1,16 +1,18 @@
-import Link from 'next/link';
 import { JsonLd } from '@/components/json-ld';
+import { getTexts } from '@/server/site-values';
+import { InlineText } from '@/components/ui/rich-text';
 import { PageHeader, Section } from '@/components/site/page-header';
 import { CardLink } from '@/components/ui/card';
 import { siteOrigin } from '@/config/site';
 import { getInsurers } from '@/lib/content';
-import { COMPARISONS_HUB_PATH, INSURERS_HUB_PATH, allPairs, compareInsurers, comparisonPath, countWins } from '@/lib/insurers';
+import { COMPARISONS_HUB_PATH, allPairs, compareInsurers, comparisonPath, countWins } from '@/lib/insurers';
 import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode, itemListNode } from '@/lib/schema';
 
 export const generateMetadata = () => pageMetadata(COMPARISONS_HUB_PATH);
 
 export default async function ComparisonsPage() {
+  const t = await getTexts();
   const pairs = allPairs(await getInsurers()).map(([{ data: a }, { data: b }]) => ({ a, b, wins: countWins(compareInsurers(a, b)), path: comparisonPath(a.slug, b.slug) }));
   const crumbs = [{ name: 'Strona główna', path: '/' }, { name: 'Porównania', path: COMPARISONS_HUB_PATH }];
   return (
@@ -18,9 +20,9 @@ export default async function ComparisonsPage() {
       <PageHeader
         crumbs={crumbs}
         title={(await findPage(COMPARISONS_HUB_PATH))!.h1}
-        lead={<>Wybierz dwie oferty i zobacz je obok siebie, parametr po parametrze. Opisy każdej z nich są w dziale <Link className="link" href={INSURERS_HUB_PATH}>Ubezpieczyciele</Link>.</>}
+        lead={<InlineText text={t('porownania.lead')} />}
       />
-      <Section id="lista" tone="mgla" title="Wszystkie porównania" lead="Przy każdej ofercie podajemy, ile parametrów ma korzystniejszych od drugiej.">
+      <Section id="lista" tone="mgla" title={t('porownania.lista')} lead={t('porownania.listaLead')}>
         <ul className="grid gap-5 md:grid-cols-2">
           {pairs.map((p) => (
             <li key={p.path}>

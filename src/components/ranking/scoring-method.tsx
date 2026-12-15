@@ -1,12 +1,12 @@
 import { RANKING_CRITERIA } from '@/lib/insurers';
+import { getTexts } from '@/server/site-values';
 import { SCORE_CRITERIA } from '@/lib/score';
 
-export function ScoringMethod() {
+export async function ScoringMethod() {
+  const t = await getTexts();
   return (
     <div className="grid gap-5">
-      <p className="max-w-[800px]">
-        Ocena zakresu ma od 0 do 100 punktów. Liczymy ją z parametrów zapisanych w OWU. Nie wpływa na nią ani cena, którą widzisz osobno, ani prowizja.
-      </p>
+      <p className="max-w-[800px]">{t('metodologia.start.ocena')}</p>
       <div className="-mx-1">
         <table className="tabela max-sm:text-[14px] max-sm:leading-5 max-sm:[&_td]:px-1.5 max-sm:[&_th]:px-1.5">
           <thead><tr><th scope="col">Parametr</th><th scope="col">Punkty</th><th scope="col">Zasada</th></tr></thead>

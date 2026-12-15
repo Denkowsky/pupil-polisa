@@ -3,6 +3,7 @@ import { CardLink } from '@/components/ui/card';
 import { maxTreatmentCost } from '@/lib/breeds';
 import type { BreedEntry } from '@/lib/content';
 import { RISK_LABELS, formatPLN, formatPLNRange } from '@/lib/format';
+import { breedPicture, type BreedPicture } from '@/server/site-images';
 import { breedPath } from '@/lib/species';
 
 export function RiskMeter({ score }: { score: number }) {
@@ -17,12 +18,12 @@ export function RiskMeter({ score }: { score: number }) {
 }
 
 /** Rasa bez zdjęcia dostaje spokojne tło bez zastępczej ilustracji: brandbook nie przewiduje innych rysunków. */
-export function BreedPhoto({ breed, sizes, priority = false }: { breed: BreedEntry; sizes: string; priority?: boolean }) {
-  const { photo, slug } = breed.data;
-  if (!photo) return null;
+export async function BreedPhoto({ breed, sizes, priority = false }: { breed: BreedEntry; sizes: string; priority?: boolean }) {
+  const picture = await breedPicture(breed);
+  if (!picture) return null;
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-pole bg-srebro">
-      <Image src={`/images/rasy/${slug}.jpg`} alt={photo.alt} fill sizes={sizes} preload={priority} className="object-cover" style={{ objectPosition: photo.objectPosition }} />
+      <Image src={picture.src} alt={picture.alt} fill sizes={sizes} preload={priority} className="object-cover" style={{ objectPosition: picture.objectPosition }} />
     </div>
   );
 }
@@ -48,7 +49,8 @@ export function BreedCard({ breed, focus, sizes = '(min-width: 768px) 310px, 92v
 
 export const SIZE_LABELS = { small: 'mała', medium: 'średnia', large: 'duża', giant: 'olbrzymia' } as const;
 
-export function PhotoCredit({ photo }: { photo: NonNullable<BreedEntry['data']['photo']> }) {
+export function PhotoCredit({ credit: photo }: { credit: NonNullable<BreedPicture['credit']> }) {
+  if (typeof photo === 'string') return photo;
   return (
     <>
       {photo.credit}, <a className="link" href={photo.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons<span className="sr-only"> (nowa karta)</span></a>,{' '}
@@ -58,12 +60,14 @@ export function PhotoCredit({ photo }: { photo: NonNullable<BreedEntry['data']['
 }
 
 /** Podpisy wymagane przez licencje CC BY i CC BY-SA. */
-export function PhotoCredits({ breeds }: { breeds: BreedEntry[] }) {
+export async function PhotoCredits({ breeds }: { breeds: BreedEntry[] }) {
+  const credits = (await Promise.all(breeds.map(async (b) => ({ name: b.data.name, slug: b.id, credit: (await breedPicture(b))?.credit })))).filter((c) => c.credit);
+  if (credits.length === 0) return null;
   return (
     <details className="drobny">
       <summary className="inline-flex min-h-11 items-center underline underline-offset-[3px]">Autorzy zdjęć</summary>
       <ul className="mt-1 grid gap-1">
-        {breeds.map(({ data: { photo, name, slug } }) => photo && <li key={slug}>{name}: <PhotoCredit photo={photo} /></li>)}
+        {credits.map(({ name, slug, credit }) => <li key={slug}>{name}: <PhotoCredit credit={credit!} /></li>)}
       </ul>
     </details>
   );

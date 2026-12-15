@@ -1,4 +1,5 @@
 'use client';
+import { InsurerLogo } from '@/components/insurer/insurer-logo';
 import { ArrowUpRight, Check, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
 import { useId } from 'react';
@@ -21,6 +22,7 @@ export function OfferCard({ offer, position, species, heading: Heading = 'h3' }:
         <article aria-labelledby={id}>
           <div className="flex flex-wrap items-start gap-x-3.5 gap-y-3">
             <RankNumber>{position}</RankNumber>
+            {offer.logo && <InsurerLogo logo={offer.logo} />}
             <div className="min-w-0 flex-1 basis-[180px]">
               <Heading id={id} className="font-display text-[20px] leading-[26px] font-bold"><Link className="no-underline hover:underline" href={`/ubezpieczyciel/${offer.slug}/`}>{offer.name}</Link></Heading>
               <p className="drobny">{offer.insurer} · {offer.speciesLabel}</p>

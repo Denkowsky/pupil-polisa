@@ -10,6 +10,7 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { TOTP } from 'otpauth';
 import postgres from 'postgres';
+import sharp from 'sharp';
 
 nextEnv.loadEnvConfig(process.cwd());
 const base = new URL(process.env.DATABASE_URL ?? '');
@@ -47,7 +48,7 @@ async function serve(mode, port, extra = {}) {
 function client(origin) {
   let cookie = '';
   const call = async (path, body, headers = {}) => {
-    const r = await fetch(`${origin}/api/admin/${path.includes('?') ? path : `${path}/`}`, { method: body === undefined ? 'GET' : 'POST', headers: { ...(cookie && { cookie }), ...(body !== undefined && { origin }), ...headers }, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body) });
+    const r = await fetch(`${origin}/api/admin/${path.includes('?') ? path : `${path}/`}`, { method: body === undefined ? 'GET' : 'POST', headers: { ...(cookie && { cookie }), ...(body !== undefined && { origin }), ...headers }, body: body === undefined ? undefined : typeof body === 'string' || body instanceof FormData ? body : JSON.stringify(body) });
     const set = r.headers.get('set-cookie');
     if (set) cookie = set.split(';')[0].endsWith('=') ? '' : set.split(';')[0];
     return { status: r.status, set, headers: r.headers, data: await r.json() };
@@ -379,6 +380,95 @@ try {
   assert.deepEqual(runs.slice(0, 2).map((x) => x.action), ['failed', 'failed']);
   assert.equal(radar.summary.current, 1, 'błędna odpowiedź nie psuje radaru');
   step('sieć: zmiana warunku wraca do sprawdzenia w OWU, codzienne sprawdzenie i błędy są w historii, radar liczy różnice');
+
+  // --- treści ---
+  await resetThrottle();
+  const textSave = (c, ...changes) => c.call('texts', { action: 'save', changes });
+  const LEAD = 'glowna.start.lead';
+  assert.equal((await client(prod).call('texts')).status, 401);
+  assert.deepEqual((await e.call('texts')).data.values, {});
+  for (const bad of [{ key: 'nie.ma', version: 0, value: 'x' }, { key: LEAD, version: 0, value: '  ' }, { key: LEAD, version: 0, value: 'x'.repeat(301) }, { key: LEAD, version: 0, value: 'Ma {nieznany} znacznik' }, { key: 'glowna.start.h1', version: 0, value: 'dwa\nwiersze' }]) assert.equal((await textSave(a, bad)).status, 400, JSON.stringify(bad));
+  r = await textSave(e, { key: LEAD, version: 0, value: 'Nowy wstęp <b>test</b>' }, { key: 'wspolne.menuRanking', version: 0, value: 'Zestawienie' }, { key: 'gatunek.h1', version: 0, value: 'Polisa dla {gatunek}' });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  let home = (await page('/')).html;
+  assert.ok(home.includes('Nowy wstęp &lt;b&gt;test&lt;/b&gt;') && home.includes('Zestawienie'));
+  assert.ok((await page('/ubezpieczenie-kota/')).html.includes('Polisa dla kota</h1>'));
+  assert.ok((await page('/choroby/boas/')).html.includes('Zestawienie'));
+  assert.equal((await textSave(a, { key: LEAD, version: 0, value: 'Spóźniona zmiana' }, { key: 'wspolne.menuPsy', version: 0, value: 'Pieski' })).status, 409);
+  assert.ok(!(await page('/')).html.includes('Pieski'), 'konflikt nie zapisuje części zmian');
+  assert.equal((await textSave(a, { key: LEAD, version: 1, value: null })).status, 200);
+  assert.ok((await page('/')).html.includes('Porównaj zakres, limity i cenę w jednym miejscu.'));
+  r = await a.call(`texts/?key=${LEAD}`);
+  assert.deepEqual(r.data.history.map((h) => [h.version, h.value]), [[2, null], [1, 'Nowy wstęp <b>test</b>']]);
+  assert.equal(r.data.history[1].author, 'Redaktor');
+  assert.equal((await textSave(a, { key: 'metodologia.dane.koszty', version: 0, value: '**Grubo** i [zły](javascript:alert(1)) oraz [dobry](/ranking/)' })).status, 200);
+  const method = (await page('/metodologia/')).html;
+  assert.ok(method.includes('Grubo</strong>') && !method.includes('href="javascript') && method.includes('>dobry</a>'));
+  step('treści: zmiana widoczna od razu na wszystkich stronach, walidacja, konflikt, historia i powrót do domyślnych');
+
+  // --- media ---
+  const slotOf = async (slot) => (await a.call('media')).data.slots.find((x) => x.id === slot);
+  const picture = (width, color, format = 'png') => sharp({ create: { width, height: Math.round(width / 2), channels: 3, background: color } }).toFormat(format).toBuffer();
+  const upload = (c, slot, version, data, fileName = 'zdjecie.png') => {
+    const form = new FormData();
+    form.set('file', new File([data], fileName));
+    form.set('slot', slot);
+    form.set('version', String(version));
+    return c.call('media', form);
+  };
+  const red = await picture(3000, '#aa2222');
+  assert.equal((await upload(client(prod), 'rasa.mops', 0, red)).status, 401);
+  assert.equal((await upload(a, 'nie.ma', 0, red)).status, 404);
+  for (const bad of [Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'), Buffer.from('to nie obraz'), await picture(50, '#fff', 'gif')]) assert.equal((await upload(a, 'rasa.mops', 0, bad)).status, 400);
+  assert.equal((await upload(a, 'rasa.mops', 0, Buffer.alloc(4 * 1024 * 1024 + 1))).status, 413);
+  r = await upload(e, 'rasa.mops', 0, red, 'mój mops.png');
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  let mops = await slotOf('rasa.mops');
+  assert.deepEqual([mops.asset.width, mops.asset.height, mops.version, mops.asset.originalName], [2000, 1000, 1, 'mój mops.png']);
+  const served = await fetch(prod + mops.asset.url);
+  assert.deepEqual([served.headers.get('content-type'), served.headers.get('cache-control')], ['image/webp', 'public, max-age=31536000, immutable']);
+  assert.ok((await page('/ubezpieczenie-psa/mops/')).html.includes(mops.asset.id));
+  assert.equal((await fetch(`${prod}/_next/image/?url=${encodeURIComponent(mops.asset.url)}&w=640&q=75`)).status, 200);
+  for (const path of ['/media/nie-ma.webp', `/media/${crypto.randomUUID()}.webp`]) assert.equal((await fetch(prod + path)).status, 404);
+  step('media: wgrany obraz jest zmniejszony, od razu widoczny na stronie, a złe i za duże pliki są odrzucane');
+
+  const describe = (version, alt, credit = null) => a.call('media', { action: 'describe', slot: 'rasa.mops', version, alt, credit });
+  assert.equal((await describe(0, 'x')).status, 409);
+  assert.equal((await describe(1, 'x'.repeat(251))).status, 400);
+  assert.equal((await describe(1, 'Mops na trawie', 'Jan Testowy, CC BY 4.0')).status, 200);
+  const mopsPage = (await page('/ubezpieczenie-psa/mops/')).html;
+  assert.ok(mopsPage.includes('alt="Mops na trawie"') && mopsPage.includes('Jan Testowy, CC BY 4.0') && !mopsPage.includes('Wikimedia Commons</a>, <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0"'));
+  assert.equal((await a.call('media', { action: 'delete', assetId: mops.asset.id })).status, 409);
+  const barkibuLogo = await upload(a, 'logo.pzu-dla-psa-i-kota', 0, red, 'logo.png');
+  assert.equal(barkibuLogo.data.assets.length, 1, 'ten sam plik jest w bibliotece raz');
+  assert.equal(barkibuLogo.data.assets[0].usedIn.length, 2);
+  assert.ok((await page('/ranking/')).html.includes('alt="Logo PZU SA"'));
+  assert.equal((await a.call('media', { action: 'assign', slot: 'rasa.mops', version: 2, assetId: null })).status, 200);
+  mops = await slotOf('rasa.mops');
+  assert.deepEqual([mops.asset, mops.alt, mops.version], [null, null, 3]);
+  assert.ok((await page('/ubezpieczenie-psa/mops/')).html.includes('Wikimedia Commons'));
+  assert.equal((await a.call('media', { action: 'assign', slot: 'logo.pzu-dla-psa-i-kota', version: 1, assetId: null })).status, 200);
+  assert.equal((await a.call('media', { action: 'delete', assetId: barkibuLogo.data.assets[0].id })).data.assets.length, 0);
+  step('media: opis i podpis autora, jeden plik w kilku miejscach, używanego nie da się usunąć, powrót do grafiki domyślnej');
+
+  // --- wygląd ---
+  const theme = (c, body) => c.call('theme', body);
+  assert.equal((await e.call('theme')).status, 200);
+  assert.equal((await theme(e, { action: 'save', version: 0, colors: { rudy: '#ffcc00' } })).status, 403);
+  for (const colors of [{ rudy: 'red' }, { rudy: '#fff;}body{display:none' }, { inny: '#ffffff' }]) assert.equal((await theme(a, { action: 'save', version: 0, colors })).status, 400);
+  assert.deepEqual((await theme(a, { action: 'save', version: 0, colors: { rudy: '#ffcc00', szary: '#2f4356' } })).data.theme, { rudy: '#ffcc00' });
+  home = (await page('/')).html;
+  assert.ok(home.includes('--color-rudy:#ffcc00') && home.includes('--color-rudy-hover:color-mix') && !home.includes('--color-szary:'));
+  // Dane strony 404 są w każdej odpowiedzi, dlatego szukamy działającego znacznika, a nie samego tekstu.
+  assert.match(home, /<style[^>]*>:root\{--color-rudy:#ffcc00/);
+  assert.doesNotMatch((await page('/admin/')).html, /<style[^>]*>:root\{--color/, 'panel zostaje w kolorach marki');
+  assert.equal((await theme(a, { action: 'reset', version: 0 })).status, 409);
+  r = await theme(a, { action: 'reset', version: 1 });
+  assert.deepEqual([r.data.theme, r.data.history.length], [{}, 2]);
+  assert.ok(!(await page('/')).html.includes('--color-rudy:'));
+  const siteLogs = (await a.call('audit')).data.logs.map((l) => l.action);
+  for (const action of ['content.updated', 'media.uploaded', 'media.assigned', 'media.deleted', 'theme.updated', 'theme.reset']) assert.ok(siteLogs.includes(action), action);
+  step('wygląd: kolory zmienia tylko Administrator, strona reaguje od razu, można wrócić do domyślnych');
 
   const old = a.copy();
   await db`UPDATE admin_sessions SET expires_at = now() - interval '1 second' WHERE user_id = ${id(editor.email)}`;
