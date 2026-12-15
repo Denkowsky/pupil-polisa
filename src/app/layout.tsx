@@ -31,13 +31,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={SITE.lang}>
       <body>
-        <a href="#tresc">Przejdź do treści</a>
-        <header>
+        <a href="#tresc" className="btn btn-akcja sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-10">
+          Przejdź do treści
+        </a>
+        <header className="kontener border-b border-linia py-3">
           <nav aria-label="Główna nawigacja">
-            <ul>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href}>{item.label}</Link>
+                  <Link className="link" href={item.href}>{item.label}</Link>
                 </li>
               ))}
             </ul>

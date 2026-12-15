@@ -1,15 +1,202 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
 
-/* Etap 0: tylko czytelny szkielet. Tokeny i komponenty z brandbooka wchodzą w etapie 1. */
+/*
+ * System wizualny SpokojnyOgon (brandbook v1, grudzień 2026).
+ * Stany komponentów reagują też na atrybut data-state, żeby biblioteka (/biblioteka/) mogła pokazać je na stałe.
+ */
+@theme {
+  /* Wyłączamy domyślne palety Tailwinda: dostępne są tylko kolory marki. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-szary: #2f4356; /* Szary niebieski: nawigacja, nagłówki sekcji, linki */
+  --color-rudy: #e08a3c; /* akcja i wyróżnienia; tekst na rudym zawsze w Atramencie */
+  --color-rudy-hover: #e79b57;
+  --color-rudy-active: #d17c2f;
+  --color-srebro: #c9d3db; /* odznaki, numery w rankingu */
+  --color-morela: #f6e7d6; /* blog, porady */
+  --color-mleko: #fbfaf8; /* tło stron */
+  --color-atrament: #1d2731; /* tekst */
+  --color-czerwien: #b3261e; /* tylko ostrzeżenia */
+  --color-mgla: #eef2f5; /* tło co drugiej sekcji, wybrany przełącznik */
+  --color-lupek: #4f5d69; /* tekst drugorzędny */
+  --color-linia: #dfe3e7; /* ramki i separatory */
+  --color-jasny: #dce3e9; /* tekst drugorzędny na szarym niebieskim */
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-etykieta: 8px;
+  --radius-numer: 10px;
+  --radius-pole: 14px;
+  --radius-karta: 20px;
+  --radius-panel: 22px;
+  --radius-hero: 28px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial; /* brandbook nie używa cieni */
+}
+
 @layer base {
-  body { @apply mx-auto max-w-3xl p-4 font-sans leading-relaxed; }
-  h1 { @apply my-4 text-3xl font-bold; }
-  h2 { @apply mt-6 mb-2 text-xl font-bold; }
-  p, ul, dl { @apply my-3; }
-  ul { @apply list-disc pl-6; }
-  a { @apply underline; }
-  dl > div { @apply flex gap-2; }
-  dt { @apply font-semibold after:content-[':']; }
-  nav ul { @apply flex list-none flex-wrap gap-4 p-0; }
-  :focus-visible { @apply outline-3 outline-offset-2; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-mleko font-sans text-[17px] leading-[27px] text-atrament antialiased;
+    font-feature-settings: 'tnum' 1;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+    letter-spacing: -0.01em;
+  }
+  h1 { @apply text-[34px] leading-[38px] font-extrabold md:text-[48px] md:leading-[52px]; }
+  h2 { @apply text-[26px] leading-[30px] font-extrabold md:text-[32px] md:leading-[36px]; }
+  h3 { @apply text-[20px] leading-[26px] font-bold; }
+  button, select, summary, [type='checkbox'], [type='radio'] { cursor: pointer; }
+
+  :focus-visible, [data-state='focus'] {
+    outline: 3px solid var(--color-szary);
+    outline-offset: 2px;
+  }
+  .na-ciemnym :focus-visible, .na-ciemnym [data-state='focus'] { outline-color: var(--color-white); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Ciche tło (disabled, szkic, informacja) musi być widoczne także na sekcji w kolorze mgły. */
+  :root, .karta, .okno { --tlo-ciche: var(--color-mgla); }
+  .sekcja-mgla { @apply bg-mgla; --tlo-ciche: var(--color-linia); }
+  .ciche { background-color: var(--tlo-ciche); }
+
+  .kontener { @apply mx-auto w-full max-w-[1042px] px-4; }
+  .sekcja { @apply py-10 md:py-14; }
+  .lead { @apply max-w-[800px] text-[19px] leading-[30px] text-lupek; }
+  .drobny { @apply text-[13px] leading-[19px] text-lupek; }
+  .cena { @apply font-display text-[22px] leading-[26px] font-extrabold whitespace-nowrap; font-feature-settings: 'tnum' 1; }
+
+  .link { @apply text-szary underline decoration-1 underline-offset-[3px]; }
+  .link:is(:hover, [data-state='hover']) { @apply decoration-2 text-atrament; }
+  .na-ciemnym .link, .na-ciemnym .link:is(:hover, [data-state='hover']) { @apply text-white; }
+
+  /* --- przyciski --- */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-6 py-2 text-center font-sans text-[16px] leading-6 font-semibold no-underline transition-colors;
+  }
+  .btn-maly { @apply min-h-9 px-4 py-1 text-[14px] leading-5; }
+  .btn-akcja { @apply bg-rudy text-atrament; }
+  .btn-akcja:is(:hover, [data-state='hover']) { @apply bg-rudy-hover; }
+  .btn-akcja:is(:active, [data-state='active']) { @apply bg-rudy-active; }
+  .btn-drugi { @apply border-linia bg-white text-szary; }
+  .btn-drugi:is(:hover, [data-state='hover']) { @apply border-szary bg-mgla; }
+  .btn-drugi:is(:active, [data-state='active']) { @apply border-szary bg-srebro; }
+  .btn-tekst { @apply px-3 text-szary underline decoration-1 underline-offset-[3px]; }
+  .btn-tekst:is(:hover, [data-state='hover']) { @apply decoration-2; background-color: var(--tlo-ciche); }
+  .btn-tekst:is(:active, [data-state='active']) { @apply bg-srebro; }
+  .btn:is(:disabled, [aria-disabled='true']) { @apply cursor-not-allowed border-transparent text-lupek no-underline; background-color: var(--tlo-ciche); }
+  .btn[aria-busy='true'] { @apply cursor-progress; }
+
+  /* --- pola --- */
+  .pole {
+    @apply block min-h-11 w-full rounded-full border border-linia bg-mleko px-4 py-2 font-sans text-[16px] leading-6 text-atrament transition-colors placeholder:text-lupek;
+  }
+  textarea.pole { @apply min-h-28 rounded-pole; }
+  select.pole {
+    @apply appearance-none pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%232f4356' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+  }
+  .pole:is(:hover, [data-state='hover']) { @apply border-szary; }
+  .pole[aria-invalid='true'] { @apply border-czerwien; box-shadow: inset 0 0 0 1px var(--color-czerwien); }
+  .pole:disabled { @apply cursor-not-allowed border-transparent text-lupek opacity-100; background-color: var(--tlo-ciche); }
+
+  /* --- wybór --- */
+  .pigulka {
+    @apply relative inline-flex min-h-11 items-center justify-center rounded-full border border-linia bg-white px-[18px] text-[16px] leading-6 font-semibold transition-colors;
+  }
+  .pigulka:is(:hover, [data-state='hover']) { @apply border-szary; }
+  .pigulka:is(:has(:checked), [aria-pressed='true'], [aria-current='page']) { @apply border-szary bg-mgla; }
+  .pigulka:has(:focus-visible) { outline: 3px solid var(--color-szary); outline-offset: 2px; }
+  .pigulka:is(:has(:disabled), :disabled) { @apply cursor-not-allowed border-transparent text-lupek; background-color: var(--tlo-ciche); }
+  .pigulka input { @apply absolute inset-0 m-0 size-full cursor-[inherit] appearance-none rounded-full outline-none; }
+
+  .znacznik {
+    @apply grid size-[22px] shrink-0 appearance-none place-content-center border-2 border-szary bg-white transition-colors;
+  }
+  .znacznik[type='checkbox'] { border-radius: 6px; }
+  .znacznik[type='radio'] { @apply rounded-full; }
+  .znacznik:is(:hover, [data-state='hover']) { @apply bg-mgla; }
+  .znacznik[type='checkbox']:checked { @apply bg-szary; }
+  .znacznik[type='checkbox']:checked::before {
+    content: '';
+    @apply mb-0.5 h-3 w-1.5 rotate-45 border-r-2 border-b-2 border-white;
+  }
+  .znacznik[type='radio']:checked::before { content: ''; @apply size-2.5 rounded-full bg-szary; }
+  .znacznik:disabled { @apply cursor-not-allowed border-srebro bg-mgla; }
+  .znacznik[type='checkbox']:checked:disabled { @apply bg-srebro; }
+
+  .przelacznik {
+    @apply relative h-7 w-12 shrink-0 appearance-none rounded-full border-2 border-szary bg-white transition-colors;
+  }
+  .przelacznik::before { content: ''; @apply absolute top-1 left-1 size-4 rounded-full bg-szary transition-transform; }
+  .przelacznik:is(:hover, [data-state='hover']):not(:checked) { @apply bg-mgla; }
+  .przelacznik:checked { @apply bg-szary; }
+  .przelacznik:checked::before { @apply translate-x-5 bg-white; }
+  .przelacznik:disabled { @apply cursor-not-allowed border-srebro bg-mgla; }
+  .przelacznik:disabled::before { @apply bg-srebro; }
+
+  /* --- skróty na ciemnym tle --- */
+  .skrot {
+    @apply inline-flex min-h-[34px] items-center rounded-full px-3.5 text-[14px] leading-5 text-white no-underline transition-colors;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .skrot:is(:hover, [data-state='hover']) { background: rgb(255 255 255 / 0.2); @apply underline underline-offset-[3px]; }
+  .skrot:is(:active, [data-state='active']) { background: rgb(255 255 255 / 0.28); }
+
+  /* --- karty --- */
+  .karta { @apply rounded-karta border border-linia bg-white p-6; }
+  .karta-wyrozniona { @apply border-2 border-rudy p-[23px]; }
+  .karta-srebro { @apply border-transparent bg-srebro; }
+  .karta-morela { @apply border-transparent bg-morela; }
+  .karta-link { @apply block text-inherit no-underline transition-colors; }
+  .karta-link:is(:hover, [data-state='hover']) { @apply border-szary; }
+  .karta-link:is(:active, [data-state='active']) { @apply border-szary bg-mgla; }
+
+  /* --- rozwijane pytania --- */
+  .pytanie { @apply border-b border-linia; }
+  .pytanie summary {
+    @apply flex list-none items-center justify-between gap-4 py-4 font-display text-[18px] leading-6 font-bold;
+  }
+  .pytanie summary::-webkit-details-marker { display: none; }
+  .pytanie summary:is(:hover, [data-state='hover']) { @apply text-szary underline decoration-1 underline-offset-4; }
+  .pytanie summary svg { @apply shrink-0 text-szary transition-transform; }
+  .pytanie[open] summary svg { @apply rotate-180; }
+
+  /* --- tabela --- */
+  .tabela { @apply w-full border-collapse text-left text-[16px] leading-6; }
+  .tabela th, .tabela td { @apply border-b border-linia px-3 py-3 align-top; }
+  .tabela thead th { @apply text-[14px] leading-5 font-semibold text-lupek; }
+  .tabela tbody th { @apply font-semibold; }
+
+  /* --- okno --- */
+  .okno {
+    @apply m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[560px] overflow-y-auto rounded-karta border border-linia bg-white p-6 text-atrament;
+    overscroll-behavior: contain;
+  }
+  .okno::backdrop { background: rgb(29 39 49 / 0.55); overflow: hidden; overscroll-behavior: contain; }
+
+  .szkielet { @apply animate-pulse rounded-pole bg-linia; }
 }

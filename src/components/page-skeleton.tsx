@@ -13,15 +13,15 @@ export function PageSkeleton({ path, links = [], children }: Props) {
   const page = findPage(path);
   if (!page) notFound();
   return (
-    <article>
+    <article className="kontener sekcja grid gap-4">
       <h1>{page.h1}</h1>
-      <p>{page.description}</p>
+      <p className="lead">{page.description}</p>
       {children}
       {links.length > 0 && (
-        <ul>
+        <ul className="grid gap-1">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href}>{link.label}</Link>
+              <Link className="link" href={link.href}>{link.label}</Link>
             </li>
           ))}
         </ul>
@@ -32,10 +32,10 @@ export function PageSkeleton({ path, links = [], children }: Props) {
 
 export function Facts({ rows }: { rows: [label: string, value: string][] }) {
   return (
-    <dl>
+    <dl className="grid gap-1">
       {rows.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
+        <div key={label} className="flex flex-wrap gap-x-2">
+          <dt className="text-lupek">{label}:</dt>
           <dd>{value}</dd>
         </div>
       ))}

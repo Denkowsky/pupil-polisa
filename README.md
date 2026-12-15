@@ -20,6 +20,13 @@ Zmienne opisuje `.env.example`. Serwis jest wyłączony z indeksowania, dopóki 
 - `src/lib/pages.ts` — spis wszystkich stron: metadane, mapa strony i test zgodności adresów.
 - `src/components/page-skeleton.tsx` — surowy szablon etapu 0, zastępowany w etapach 2 i 3.
 
+## System wizualny
+
+- `src/app/globals.css` — tokeny z brandbooka i klasy komponentów. Domyślna paleta Tailwinda jest wyłączona.
+- `src/config/colors.ts` — te same kolory w TypeScript oraz pary tekst/tło. Test pilnuje zgodności i kontrastu WCAG AA.
+- `src/components/ui` — komponenty. `/biblioteka/` pokazuje każdy w każdym stanie (strona poza indeksem i mapą strony).
+- `src/components/brand/logo.tsx` i `public/brand` — logo z krzywych brandbooka. Odtwarza je `scripts/brand/build-logos.py`.
+
 ## Dodawanie danych
 
 - Rasa: `src/content/breeds/<slug>.json`. Nazwa pliku musi być równa polu `slug`.

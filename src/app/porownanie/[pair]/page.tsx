@@ -20,7 +20,8 @@ export default async function Page({ params }: Props) {
   const { a, b } = match;
   return (
     <PageSkeleton path={pathOf(pair)}>
-      <table>
+      <div className="overflow-x-auto" role="region" aria-label="Porównanie parametrów" tabIndex={0}>
+      <table className="tabela">
         <thead>
           <tr>
             <th scope="col">Parametr</th>
@@ -38,6 +39,7 @@ export default async function Page({ params }: Props) {
           ))}
         </tbody>
       </table>
+      </div>
     </PageSkeleton>
   );
 }
