@@ -28,6 +28,10 @@ test('każda para tekst/tło spełnia WCAG AA', () => {
   }
 });
 
+test('ramka pola odcina się od tła co najmniej 3:1', () => {
+  for (const background of [COLORS.mleko.hex, COLORS.mgla.hex, '#ffffff']) assert.ok(contrastRatio(COLORS.ramka.hex, background) >= 3);
+});
+
 test('pliki logo używają wyłącznie kolorów z brandbooka i nie zależą od fontu', () => {
   const allowed = new Set(['#2F4356', '#E08A3C', '#FBFAF8', '#1D2731', '#FFFFFF']);
   for (const name of ['logo-poziome', 'logo-negatyw', 'logo-mono-czarne', 'logo-mono-biale', 'znak', 'znak-plakietka', 'napis', 'napis-negatyw']) {

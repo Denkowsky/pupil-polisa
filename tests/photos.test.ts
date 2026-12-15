@@ -1,4 +1,4 @@
-/** Zdjęcia ras: manifest źródeł i pliki w src/assets/breeds/. */
+/** Zdjęcia ras: manifest źródeł i pliki w public/images/rasy/. */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -6,7 +6,7 @@ import { test } from 'vitest';
 
 const root = join(import.meta.dirname, '..');
 const breedsDir = join(root, 'src', 'content', 'breeds');
-const assetsDir = join(root, 'src', 'assets', 'breeds');
+const assetsDir = join(root, 'public', 'images', 'rasy');
 const breeds = readdirSync(breedsDir)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(join(breedsDir, f), 'utf8')) as { slug: string; photo?: { license: string; credit: string } });
@@ -52,7 +52,7 @@ test('manifest zdjęć obejmuje wszystkie rasy, z licencją komercyjną i źród
 test('każda rasa z metadanymi zdjęcia ma poprawny plik JPEG (> 15 KB, szerokość >= 600 px)', () => {
   for (const b of breeds.filter((b) => b.photo)) {
     const file = join(assetsDir, `${b.slug}.jpg`);
-    assert.ok(existsSync(file), `Brak pliku src/assets/breeds/${b.slug}.jpg`);
+    assert.ok(existsSync(file), `Brak pliku public/images/rasy/${b.slug}.jpg`);
     const buf = readFileSync(file);
     assert.ok(statSync(file).size > 15 * 1024, `${b.slug}.jpg ma tylko ${statSync(file).size} B`);
     const size = jpegSize(buf);

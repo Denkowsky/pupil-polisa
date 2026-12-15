@@ -21,7 +21,8 @@
   --color-czerwien: #b3261e; /* tylko ostrzeżenia */
   --color-mgla: #eef2f5; /* tło co drugiej sekcji, wybrany przełącznik */
   --color-lupek: #4f5d69; /* tekst drugorzędny */
-  --color-linia: #dfe3e7; /* ramki i separatory */
+  --color-linia: #dfe3e7; /* ramki kart i separatory */
+  --color-ramka: #7d8b98; /* ramki pól: kontrast co najmniej 3:1 */
   --color-jasny: #dce3e9; /* tekst drugorzędny na szarym niebieskim */
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -110,7 +111,7 @@
 
   /* --- pola --- */
   .pole {
-    @apply block min-h-11 w-full rounded-full border border-linia bg-mleko px-4 py-2 font-sans text-[16px] leading-6 text-atrament transition-colors placeholder:text-lupek;
+    @apply block min-h-11 w-full rounded-full border border-ramka bg-mleko px-4 py-2 font-sans text-[16px] leading-6 text-atrament transition-colors placeholder:text-lupek;
   }
   textarea.pole { @apply min-h-28 rounded-pole; }
   select.pole {
@@ -165,6 +166,20 @@
   }
   .skrot:is(:hover, [data-state='hover']) { background: rgb(255 255 255 / 0.2); @apply underline underline-offset-[3px]; }
   .skrot:is(:active, [data-state='active']) { background: rgb(255 255 255 / 0.28); }
+
+  /* --- menu strony: lista w wierszu od 768 px, a na telefonie natywne okienko --- */
+  .menu-strony a { @apply flex min-h-11 items-center rounded-full px-3 text-[16px] leading-6 text-white no-underline; }
+  .menu-strony a:hover { @apply underline underline-offset-4; }
+  .menu-strony a:is([aria-current='page'], [aria-current='true']) { @apply font-semibold underline decoration-rudy decoration-2 underline-offset-[6px]; }
+  @media (width < 48rem) {
+    .menu-strony {
+      @apply fixed m-0 w-[min(20rem,calc(100vw-2rem))] rounded-karta border border-white/30 bg-szary p-3 text-white;
+      inset: 4rem 1rem auto auto;
+    }
+  }
+  @media (width >= 48rem) {
+    .menu-strony { @apply static m-0 flex items-center gap-1 border-0 bg-transparent p-0 text-white; inline-size: auto; block-size: auto; overflow: visible; }
+  }
 
   /* --- karty --- */
   .karta { @apply rounded-karta border border-linia bg-white p-6; }

@@ -74,7 +74,7 @@ export const breedSchema = z.object({
     searchAliases: z.array(z.string().min(2)).max(10).default([]),
     faq: z.array(faqItem).min(3).max(4),
     /**
-     * Zdjęcie rasy (plik src/assets/breeds/[slug].jpg, pobierany skryptem scripts/fetch-breed-photos.mjs).
+     * Zdjęcie rasy (plik public/images/rasy/[slug].jpg, pobierany skryptem scripts/fetch-breed-photos.mjs).
      * Metadane licencji pozwalają wyświetlić wymagany podpis autora (CC BY / CC BY-SA).
      */
     photo: z

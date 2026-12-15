@@ -10,6 +10,7 @@ export const COLORS = {
   mgla: { name: 'Tło sekcji', hex: '#eef2f5', use: 'Co druga sekcja, wybrany przełącznik' },
   lupek: { name: 'Tekst drugorzędny', hex: '#4f5d69', use: 'Leady, podpisy, etykiety pól' },
   linia: { name: 'Linie', hex: '#dfe3e7', use: 'Ramki kart i separatory' },
+  ramka: { name: 'Ramka pola', hex: '#7d8b98', use: 'Ramki pól formularza, kontrast 3,3:1' },
   jasny: { name: 'Tekst na ciemnym', hex: '#dce3e9', use: 'Leady na szarym niebieskim' },
   'rudy-hover': { name: 'Rudy, hover', hex: '#e79b57', use: 'Przycisk akcji po najechaniu' },
   'rudy-active': { name: 'Rudy, active', hex: '#d17c2f', use: 'Przycisk akcji w trakcie kliknięcia' },

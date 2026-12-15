@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pobiera zdjęcia ras z Wikimedia Commons do src/assets/breeds/[slug].jpg
+ * Pobiera zdjęcia ras z Wikimedia Commons do public/images/rasy/[slug].jpg
  * i zapisuje metadane licencji w polu `photo` plików src/content/breeds/[slug].json.
  *
  * Lista plików, licencji, podpisów i kadrowania: scripts/breed-photos.manifest.json
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT_DIR = join(ROOT, 'src', 'assets', 'breeds');
+const OUT_DIR = join(ROOT, 'public', 'images', 'rasy');
 const BREEDS_DIR = join(ROOT, 'src', 'content', 'breeds');
 const MANIFEST = JSON.parse(readFileSync(join(ROOT, 'scripts', 'breed-photos.manifest.json'), 'utf8'));
 

@@ -19,7 +19,7 @@ export function organizationNode(site: URL): JsonLdNode {
     '@id': absoluteUrl('/#organization', site),
     name: SITE.name,
     url: site.href,
-    logo: absoluteUrl('/favicon.svg', site),
+    logo: absoluteUrl('/brand/znak-plakietka.svg', site),
   };
 }
 

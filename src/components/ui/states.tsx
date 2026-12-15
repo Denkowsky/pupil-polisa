@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
-export function EmptyState({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
+export function EmptyState({ title, children, action, heading: Heading = 'h3' }: { title: string; children: ReactNode; action?: ReactNode; heading?: 'h2' | 'h3' }) {
   return (
     <div className="ciche rounded-karta px-6 py-10 text-center">
-      <h3>{title}</h3>
+      <Heading className="text-[20px]! leading-[26px]!">{title}</Heading>
       <p className="mx-auto mt-2 max-w-[480px] text-lupek">{children}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>

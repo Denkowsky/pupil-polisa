@@ -27,6 +27,13 @@ Zmienne opisuje `.env.example`. Serwis jest wyłączony z indeksowania, dopóki 
 - `src/components/ui` — komponenty. `/biblioteka/` pokazuje każdy w każdym stanie (strona poza indeksem i mapą strony).
 - `src/components/brand/logo.tsx` i `public/brand` — logo z krzywych brandbooka. Odtwarza je `scripts/brand/build-logos.py`.
 
+## Ranking i afiliacja
+
+- `src/lib/score.ts` — wagi „Oceny zakresu”. Ocena pojawia się dopiero, gdy punktowane pola znikną z `verification.pendingFields`.
+- `src/lib/offers.ts` — filtry (gatunek, wiek) i kolejność. Adres `/ranking/?gatunek=pies&rasa=…&wiek=4` otwiera gotowy wynik.
+- `src/config/affiliate.ts` — przełącznik po podpisaniu pierwszej umowy partnerskiej: teksty o prowizji i `rel="sponsored"`.
+- Zdjęcia ras: `public/images/rasy`, podpisy licencyjne w `photo` danej rasy.
+
 ## Dodawanie danych
 
 - Rasa: `src/content/breeds/<slug>.json`. Nazwa pliku musi być równa polu `slug`.

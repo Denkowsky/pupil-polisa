@@ -20,11 +20,11 @@ export function ScoreBar({ value, max = 100 }: { value: number; max?: number }) 
 const pln = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** Brak ceny mówimy wprost, zamiast pokazywać zero. */
-export function Price({ value, period = 'miesięcznie' }: { value?: number | undefined; period?: string }) {
-  if (value === undefined) return <p className="drobny text-right">Cena po wycenie<br />u ubezpieczyciela</p>;
+export function Price({ value, period = 'miesięcznie', from = false, className = 'text-right' }: { value?: number | undefined; period?: string; from?: boolean; className?: string }) {
+  if (value === undefined) return <p className={`drobny ${className}`}>Cena po wycenie<br />u ubezpieczyciela</p>;
   return (
-    <p className="text-right">
-      <span className="cena block">{pln.format(value)}&nbsp;zł</span>
+    <p className={className}>
+      <span className="cena block">{from && <span className="font-sans text-[14px] font-normal">od </span>}{pln.format(value)}&nbsp;zł</span>
       <span className="drobny">{period}</span>
     </p>
   );
