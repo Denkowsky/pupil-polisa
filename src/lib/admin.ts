@@ -1,0 +1,45 @@
+import { z } from 'zod';
+
+/** Typy i reguły wspólne dla przeglądarki i serwera. */
+export type AdminRole = 'admin' | 'editor';
+export interface AdminIdentity {
+  id: string;
+  email: string;
+  displayName: string;
+  role: AdminRole;
+  mfaEnabled: boolean;
+}
+export interface TeamMember extends AdminIdentity {
+  disabled: boolean;
+}
+export interface AuditEntry {
+  id: string;
+  action: string;
+  actor: string | null;
+  name: string | null;
+  revision: number | null;
+  createdAt: string;
+}
+export interface AuthState {
+  user: AdminIdentity | null;
+  needsSetup: boolean;
+  setupAllowed: boolean;
+}
+
+export const ROLE_LABELS: Record<AdminRole, string> = { admin: 'Administrator', editor: 'Redaktor' };
+export const PASSWORD_MIN = 12;
+export const PASSWORD_MAX = 128;
+
+export const emailSchema = z.string().trim().toLowerCase().max(120).pipe(z.email());
+export const nameSchema = z.string().trim().min(2).max(80);
+export const newPasswordSchema = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
+
+export const ACTION_LABELS: Record<string, string> = {
+  'auth.bootstrap': 'Utworzono pierwsze konto administratora',
+  'auth.login': 'Zalogowano do panelu',
+  'auth.mfa_enabled': 'Włączono MFA',
+  'auth.recovery_used': 'Użyto kodu zapasowego',
+  'user.created': 'Dodano użytkownika',
+  'user.disabled': 'Zablokowano użytkownika',
+  'user.enabled': 'Odblokowano użytkownika',
+};

@@ -1,0 +1,20 @@
+name: spokojnyogon
+services:
+  postgres:
+    image: postgres:17-alpine
+    ports:
+      - '127.0.0.1:5434:5432'
+    environment:
+      POSTGRES_USER: spokojnyogon
+      POSTGRES_PASSWORD: ${SPOKOJNYOGON_DB_PASSWORD:?Uruchom npm run db:configure}
+      POSTGRES_DB: spokojnyogon
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U spokojnyogon -d spokojnyogon']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  pgdata:

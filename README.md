@@ -45,3 +45,23 @@ Zmienne opisuje `.env.example`. Serwis jest wyłączony z indeksowania, dopóki 
 
 Strona w Astro jest na gałęzi `main`. Szablony do przeniesienia podejrzysz poleceniem `git show main:<ścieżka>`.
 `tests/fixtures/legacy-pages.json` zawiera jej adresy, tytuły, opisy i nagłówki.
+
+## Panel administracyjny
+
+Adres: `/admin/`. Kod: `src/components/admin` (interfejs), `src/app/api/admin` (API), `src/server` (logowanie, uprawnienia), `src/db` (schemat i migracje).
+
+Uruchomienie na własnym komputerze (wymaga Dockera):
+
+1. `npm run db:configure` tworzy `.env.local` z losowym hasłem bazy i kluczem MFA.
+2. `npm run db:up` uruchamia PostgreSQL, a `npm run db:migrate` tworzy tabele.
+3. `npm run dev` i strona http://localhost:3000/admin/, gdzie powstaje pierwsze konto.
+
+Produkcja (Vercel z bazą PostgreSQL, np. Neon):
+
+1. Ustaw w Vercelu `DATABASE_URL`, `ADMIN_ENCRYPTION_KEY` i `APP_ORIGIN`.
+2. Na swoim komputerze wpisz w `.env.local` te same `DATABASE_URL` i `ADMIN_ENCRYPTION_KEY`, uruchom `npm run db:migrate`, a potem `npm run dev` i utwórz pierwsze konto. Na produkcji ta opcja jest zablokowana.
+3. Zaloguj się na stronie produkcyjnej i włącz MFA. Bez niego nie da się zarządzać zespołem ani publikować.
+
+Zmiana schematu: edytuj `src/db/schema.ts`, uruchom `npm run db:generate`, a potem `npm run db:migrate`.
+
+Test na prawdziwej bazie: `npm run build && npm run test:admin`. Tworzy osobną bazę i usuwa ją po zakończeniu.

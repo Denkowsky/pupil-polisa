@@ -181,6 +181,23 @@
     .menu-strony { @apply static m-0 flex items-center gap-1 border-0 bg-transparent p-0 text-white; inline-size: auto; block-size: auto; overflow: visible; }
   }
 
+  /* --- panel: boczne menu od 1024 px, niżej natywne okienko --- */
+  .menu-panelu { @apply bg-szary text-white; }
+  .menu-panelu a, .menu-panelu button { @apply flex min-h-11 w-full items-center gap-3 rounded-pole px-3 text-left text-[16px] leading-6 text-white no-underline transition-colors; }
+  .menu-panelu :is(a, button):hover { background: rgb(255 255 255 / 0.12); }
+  .menu-panelu a[aria-current='page'] { @apply font-semibold; background: rgb(255 255 255 / 0.2); box-shadow: inset 3px 0 0 var(--color-rudy); }
+  @media (width < 64rem) {
+    .menu-panelu {
+      @apply fixed m-0 w-[min(20rem,calc(100vw-2rem))] rounded-karta border border-white/30 p-3;
+      inset: 4rem 1rem auto auto;
+      max-block-size: calc(100dvh - 5rem);
+      overflow-y: auto;
+    }
+  }
+  @media (width >= 64rem) {
+    .menu-panelu { @apply static m-0 flex min-h-0 grow flex-col border-0 p-0; inline-size: auto; block-size: auto; overflow: visible; }
+  }
+
   /* --- karty --- */
   .karta { @apply rounded-karta border border-linia bg-white p-6; }
   .karta-wyrozniona { @apply border-2 border-rudy p-[23px]; }

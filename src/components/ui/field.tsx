@@ -1,14 +1,14 @@
 import { CircleAlert } from 'lucide-react';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 
-interface Common {
+export interface Common {
   label: string;
   hint?: string;
   /** Mówi, co wpisać: „Podaj wiek psa w latach, np. 4.” */
   error?: string;
 }
 
-function Frame({ id, label, hint, error, required, children }: Common & { id: string; required?: boolean; children: ReactNode }) {
+export function Frame({ id, label, hint, error, required, children }: Common & { id: string; required?: boolean; children: ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-[14px] leading-5 text-lupek">
@@ -28,7 +28,7 @@ function Frame({ id, label, hint, error, required, children }: Common & { id: st
 }
 
 /** Opis błędu podpinamy tylko wtedy, gdy jest widoczny: czytniki odczytują też ukryty tekst z aria-describedby. */
-const aria = (id: string, { hint, error }: Common) => ({
+export const aria = (id: string, { hint, error }: Common) => ({
   'aria-invalid': error ? true : false,
   'aria-describedby': [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined,
 });
