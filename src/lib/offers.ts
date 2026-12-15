@@ -33,6 +33,11 @@ export interface Offer {
   premium: { dog?: number | undefined; cat?: number | undefined };
   maxAge: { dog?: number | undefined; cat?: number | undefined };
   score: { dog?: number | undefined; cat?: number | undefined; any?: number | undefined };
+  sumMax: number;
+  illnessWaiting: number;
+  noDeductible: boolean;
+  chronic: boolean;
+  congenital: boolean;
   facts: [label: string, value: string][];
   pro: string;
   con: string;
@@ -53,6 +58,11 @@ export function toOffer({ data: d }: InsurerEntry): Offer {
     premium: d.monthlyPremiumFromPLN,
     maxAge: d.maxEntryAgeYears,
     score: { dog: scopeScore(d, 'dog'), cat: scopeScore(d, 'cat'), any: scopeScore(d) },
+    sumMax: d.sumInsuredPLN.max,
+    illnessWaiting: d.waitingPeriodDays.illness,
+    noDeductible: d.deductible.type === 'none',
+    chronic: d.coversChronicConditions,
+    congenital: d.coversCongenitalConditions,
     facts: [
       ['Suma do', formatPLN(d.sumInsuredPLN.max)],
       ['Udział własny', deductibleText(d.deductible)],
@@ -103,3 +113,29 @@ export const parseAge = (value: string | null | undefined): number | undefined =
 export const parseSpecies = (value: string | null | undefined): Species | undefined => (value === 'pies' ? 'dog' : value === 'kot' ? 'cat' : undefined);
 export const speciesParam = (species: Species) => (species === 'dog' ? 'pies' : 'kot');
 export const ageText = (age: number) => (age === 0 ? 'poniżej roku' : `${age} ${plural(age, ['rok', 'lata', 'lat'])}`);
+
+/** Porównanie na stronie rasy i choroby: wszystkie oferty dla gatunku w jednej liście. */
+export const OFFER_SORTS = {
+  suma: { label: 'Najwyższa suma ubezpieczenia', compare: (a: Offer, b: Offer) => b.sumMax - a.sumMax },
+  skladka: { label: 'Najniższa składka', compare: (a: Offer, b: Offer, species: Species) => (a.premium[species] ?? Infinity) - (b.premium[species] ?? Infinity) || 0 },
+  karencja: { label: 'Najkrótsza karencja na choroby', compare: (a: Offer, b: Offer) => a.illnessWaiting - b.illnessWaiting },
+} as const;
+export type OfferSort = keyof typeof OFFER_SORTS;
+
+export const OFFER_FILTERS = {
+  chronic: 'Choroby przewlekłe',
+  noDeductible: 'Bez udziału własnego',
+  congenital: 'Wady wrodzone',
+} as const;
+export type OfferFilter = keyof typeof OFFER_FILTERS;
+
+export const selectOffers = (offers: Offer[], species: Species, filters: OfferFilter[], sort: OfferSort): Offer[] =>
+  offers
+    .filter((o) => o.species.includes(species) && filters.every((f) => o[f]))
+    .sort((a, b) => OFFER_SORTS[sort].compare(a, b, species));
+
+/** Abonament to inny produkt niż polisa, więc nie ustawiamy go w jednej kolejce z polisami. */
+export const OFFER_GROUPS = [
+  { type: 'insurance', id: 'ubezpieczenia', title: 'Polisy kosztów leczenia', lead: 'Zwracają koszty leczenia i operacji do wysokości sumy ubezpieczenia.' },
+  { type: 'vet-subscription', id: 'abonamenty', title: 'Abonamenty weterynaryjne', lead: 'Stała opłata za wizyty w placówkach partnerskich, z dodaną częścią ubezpieczeniową. To inny produkt niż polisa, więc pokazujemy go osobno.' },
+] as const;

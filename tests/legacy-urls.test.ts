@@ -36,7 +36,10 @@ test('tytuły, opisy i nagłówki H1 są takie same jak przed przebudową', () =
     const page = pages.get(old.path)!;
     const yearless = (s: string) => withoutBrand(s).replace(/ 20\d\d$/, '');
     assert.equal(yearless(page.title), yearless(old.title), old.path);
-    assert.equal(plainSpaces(page.description), plainSpaces(old.description), old.path);
+    // Dawne opisy były ucinane w połowie słowa na 160. znaku; nowe kończą się na całym zdaniu albo słowie.
+    const kept = plainSpaces(page.description).replace(/…$/, '');
+    if (old.description.length >= 159) assert.ok(plainSpaces(old.description).startsWith(kept) && kept.length > 80, old.path);
+    else assert.equal(kept, plainSpaces(old.description), old.path);
     assert.equal(page.h1, old.h1, old.path);
   }
 });

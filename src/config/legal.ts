@@ -12,7 +12,7 @@ export const LEGAL = {
     email: '',
   },
   /** Data, od której obowiązuje bieżąca wersja polityki prywatności (RRRR-MM-DD). */
-  privacyPolicyEffectiveFrom: '2026-11-20',
+  privacyPolicyEffectiveFrom: '2026-12-15',
   /** Dostawca hostingu przetwarzający logi serwera. */
   hosting: {
     name: 'Vercel Inc.',

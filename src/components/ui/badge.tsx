@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 /** Etykieta nad nagłówkiem (rudy) albo neutralna odznaka (srebro). */
 export function Badge({ tone = 'srebro', children }: { tone?: 'srebro' | 'rudy' | 'morela' | 'jasna'; children: ReactNode }) {
   const look = { srebro: 'bg-srebro text-szary', rudy: 'bg-rudy text-atrament', morela: 'bg-morela text-atrament', jasna: 'ciche text-szary' }[tone];
-  return <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 whitespace-nowrap py-1 text-[14px] leading-[22px] font-semibold ${look}`}>{children}</span>;
+  return <span className={`inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-[14px] leading-[22px] font-semibold ${look}`}>{children}</span>;
 }
 
 const STATUSES = {

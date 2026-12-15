@@ -34,6 +34,30 @@ export function websiteNode(site: URL): JsonLdNode {
   };
 }
 
+/** Strona z treścią redakcyjną: rasa, choroba, oferta, porównanie. */
+export function webPageNode(page: { path: string; title: string; description: string; updatedAt?: Date }, site: URL, about?: unknown): JsonLdNode {
+  const url = absoluteUrl(page.path, site);
+  return {
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: 'pl-PL',
+    isPartOf: { '@id': absoluteUrl('/#website', site) },
+    ...(page.updatedAt ? { dateModified: page.updatedAt.toISOString() } : {}),
+    ...(about ? { about } : {}),
+  };
+}
+
+export function itemListNode(name: string, items: { name: string; path: string }[], site: URL): JsonLdNode {
+  return {
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, url: absoluteUrl(item.path, site) })),
+  };
+}
+
 export function breadcrumbNode(crumbs: Crumb[], site: URL): JsonLdNode {
   return {
     '@type': 'BreadcrumbList',

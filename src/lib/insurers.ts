@@ -37,6 +37,9 @@ const pln = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
 const money = (n: number) => `${pln.format(n)} zł`;
 const days = (n: number) => (n === 0 ? 'brak (od 1. dnia)' : `${n} dni`);
 
+/** Wewnątrz zdania, gdzie dopisek w nawiasie by przeszkadzał. */
+const inSentence = (n: number) => (n === 0 ? 'bez karencji' : days(n));
+
 export function deductibleText(d: D['deductible']): string {
   if (d.type === 'none') return 'Brak';
   if (d.type === 'percent') return `${d.value}% rachunku`;
@@ -61,6 +64,42 @@ export function premiumFrom(d: D): number | undefined {
 export function maxEntryAge(d: D): number | undefined {
   const vals = [d.maxEntryAgeYears.dog, d.maxEntryAgeYears.cat].filter((v): v is number => v !== undefined);
   return vals.length ? Math.max(...vals) : undefined;
+}
+
+const noData = 'brak w danych';
+
+/** Pełna lista parametrów oferty na jej stronie. `field` mówi, czy wartość czeka na potwierdzenie w OWU. */
+export function insurerParams(d: D): { label: string; value: string; note?: string; pending: boolean }[] {
+  const premium = premiumFrom(d);
+  const age = (s: 'dog' | 'cat') => d.maxEntryAgeYears[s];
+  const ages = [age('dog'), age('cat')];
+  const wait = (n: number) => (n === 0 ? 'brak' : days(n));
+  const row = (label: string, value: string, field?: D['verification']['pendingFields'][number], note?: string) => ({
+    label,
+    value,
+    ...(note ? { note } : {}),
+    pending: field !== undefined && d.verification.pendingFields.includes(field),
+  });
+  return [
+    row('Rodzaj produktu', PRODUCT_TYPE_LABELS[d.productType]),
+    row('Ubezpieczyciel', d.insurerName, 'insurerName', d.distributor ? `sprzedaż: ${d.distributor}` : undefined),
+    row('Zwierzęta', speciesText(d.species), 'species'),
+    row('Składka', premium !== undefined ? `od ${money(premium)} miesięcznie` : 'po wycenie u ubezpieczyciela', 'monthlyPremiumFromPLN', premium !== undefined && d.productType === 'vet-subscription' ? 'plus opłata za abonament' : undefined),
+    row('Suma ubezpieczenia', d.sumInsuredPLN.min === d.sumInsuredPLN.max ? money(d.sumInsuredPLN.max) : `od ${money(d.sumInsuredPLN.min)} do ${money(d.sumInsuredPLN.max)}`, 'sumInsuredPLN'),
+    row('Udział własny', deductibleText(d.deductible), 'deductible'),
+    row('Karencja na wypadki', wait(d.waitingPeriodDays.accident), 'waitingPeriodDays'),
+    row('Karencja na choroby', wait(d.waitingPeriodDays.illness), 'waitingPeriodDays'),
+    row('Karencja ortopedyczna', d.waitingPeriodDays.orthopedic !== undefined ? wait(d.waitingPeriodDays.orthopedic) : noData, 'waitingPeriodDays'),
+    row('Choroby przewlekłe', d.coversChronicConditions ? 'Tak' : 'Nie', 'coversChronicConditions'),
+    row('Wady wrodzone', d.coversCongenitalConditions ? 'Tak' : 'Nie', 'coversCongenitalConditions'),
+    row(
+      'Wiek przy zawarciu umowy',
+      ages.every((a) => a === undefined) ? noData : ages[0] === ages[1] || ages.includes(undefined) ? `do ${ages[0] ?? ages[1]} lat` : `pies do ${ages[0]} lat, kot do ${ages[1]} lat`,
+      'maxEntryAgeYears',
+    ),
+    row('OC opiekuna', LIABILITY_TEXT[d.thirdPartyLiability], 'thirdPartyLiability'),
+    row('Limit na leki', d.medicationLimitPLN !== undefined ? money(d.medicationLimitPLN) : noData, 'medicationLimitPLN'),
+  ];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -146,6 +185,12 @@ export function compareInsurers(A: D, B: D): CompareRow[] {
   ];
 }
 
+/** W ilu parametrach każda ze stron wypada korzystniej. */
+export const countWins = (rows: CompareRow[]) => ({
+  a: rows.filter((r) => r.winner === 'a').length,
+  b: rows.filter((r) => r.winner === 'b').length,
+});
+
 /** Zdania podsumowania różnic, generowane wyłącznie z danych obu produktów. */
 export function differenceSummary(A: D, B: D): string[] {
   const out: string[] = [];
@@ -164,7 +209,7 @@ export function differenceSummary(A: D, B: D): string[] {
   }
   if (A.waitingPeriodDays.illness !== B.waitingPeriodDays.illness) {
     const [short, long] = A.waitingPeriodDays.illness < B.waitingPeriodDays.illness ? [A, B] : [B, A];
-    out.push(`Krótszą karencję na choroby ma ${short.productName} (${days(short.waitingPeriodDays.illness)} wobec ${days(long.waitingPeriodDays.illness)}).`);
+    out.push(`Krótszą karencję na choroby ma ${short.productName} (${inSentence(short.waitingPeriodDays.illness)} wobec ${days(long.waitingPeriodDays.illness)}).`);
   }
   const ortho = [A, B].filter((x) => x.waitingPeriodDays.orthopedic !== undefined);
   if (ortho.length === 1) {
@@ -209,7 +254,7 @@ export function comparisonFaq(A: D, B: D): { question: string; answer: string }[
       question: `W której ofercie, ${na} czy ${nb}, ochrona na choroby zaczyna się szybciej?`,
       answer: sameWait
         ? `Karencja na choroby jest taka sama: ${days(A.waitingPeriodDays.illness)}. Sprawdź jednak karencję ortopedyczną, która bywa wyraźnie dłuższa.`
-        : `W ${shortW.productName}: ${days(shortW.waitingPeriodDays.illness)}, w ${longW.productName}: ${days(longW.waitingPeriodDays.illness)}. Choroba, która ujawni się w karencji, zwykle nie jest objęta ochroną przez cały okres umowy.`,
+        : `W ${shortW.productName}: ${inSentence(shortW.waitingPeriodDays.illness)}, w ${longW.productName}: ${days(longW.waitingPeriodDays.illness)}. Choroba, która ujawni się w karencji, zwykle nie jest objęta ochroną przez cały okres umowy.`,
     },
     {
       question: `Która oferta lepiej sprawdzi się przy chorobie przewlekłej: ${na} czy ${nb}?`,

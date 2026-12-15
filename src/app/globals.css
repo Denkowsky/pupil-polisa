@@ -205,6 +205,16 @@
   .tabela th, .tabela td { @apply border-b border-linia px-3 py-3 align-top; }
   .tabela thead th { @apply text-[14px] leading-5 font-semibold text-lupek; }
   .tabela tbody th { @apply font-semibold; }
+  /* Na wąskim ekranie wiersz staje się blokiem, a nazwa kolumny przechodzi do komórki. */
+  .tabela-ramka { container-type: inline-size; }
+  @container (width < 600px) {
+    .tabela-skladana, .tabela-skladana :is(tbody, tr, th, td) { display: block; }
+    .tabela-skladana thead { display: none; }
+    .tabela-skladana tr { @apply border-b border-linia py-4; }
+    .tabela-skladana tr:first-child { @apply border-t; }
+    .tabela-skladana :is(th, td) { @apply border-0 px-0 py-1; }
+    .tabela-skladana td::before { content: attr(data-etykieta) ': '; @apply text-[14px] text-lupek; }
+  }
 
   /* --- okno --- */
   .okno {
@@ -212,6 +222,13 @@
     overscroll-behavior: contain;
   }
   .okno::backdrop { background: rgb(29 39 49 / 0.55); overflow: hidden; overscroll-behavior: contain; }
+
+  /* --- dłuższy tekst --- */
+  .tresc { @apply max-w-[800px]; }
+  .tresc section + section { @apply mt-12; }
+  .tresc :is(p, ul) { @apply mt-4; }
+  .tresc ul { @apply grid list-disc gap-2 pl-5; }
+  .tresc ul::marker, .tresc li::marker { @apply text-szary; }
 
   .szkielet { @apply animate-pulse rounded-pole bg-linia; }
 }

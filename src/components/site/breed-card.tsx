@@ -27,20 +27,33 @@ export function BreedPhoto({ breed, sizes, priority = false }: { breed: BreedEnt
   );
 }
 
-export function BreedCard({ breed }: { breed: BreedEntry }) {
+/** `focus`: koszt konkretnej choroby u tej rasy zamiast najwyższego kosztu leczenia. */
+export function BreedCard({ breed, focus, sizes = '(min-width: 768px) 310px, 92vw' }: { breed: BreedEntry; focus?: { label: string; value: string } | undefined; sizes?: string }) {
   const d = breed.data;
+  const cost = focus ?? { label: 'Leczenie do', value: formatPLN(maxTreatmentCost(breed).value) };
   return (
     <CardLink href={breedPath(d.species, d.slug)} className="h-full p-3">
-      <BreedPhoto breed={breed} sizes="(min-width: 768px) 310px, 92vw" />
+      <BreedPhoto breed={breed} sizes={sizes} />
       <div className="px-3 pt-4 pb-3">
         <h3>{d.name}</h3>
         <dl className="mt-3 grid gap-1.5 text-[14px] leading-5">
           <div className="flex justify-between gap-3"><dt className="text-lupek">Składka miesięcznie</dt><dd className="font-semibold">{formatPLNRange(d.estimatedMonthlyPremiumPLN)}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-lupek">Leczenie do</dt><dd className="font-semibold">{formatPLN(maxTreatmentCost(breed).value)}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-lupek">{cost.label}</dt><dd className="font-semibold">{cost.value}</dd></div>
           <div className="flex flex-wrap justify-between gap-x-3"><dt className="text-lupek">Ryzyko</dt><dd><RiskMeter score={d.riskScore} /></dd></div>
         </dl>
       </div>
     </CardLink>
+  );
+}
+
+export const SIZE_LABELS = { small: 'mała', medium: 'średnia', large: 'duża', giant: 'olbrzymia' } as const;
+
+export function PhotoCredit({ photo }: { photo: NonNullable<BreedEntry['data']['photo']> }) {
+  return (
+    <>
+      {photo.credit}, <a className="link" href={photo.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons<span className="sr-only"> (nowa karta)</span></a>,{' '}
+      {photo.licenseUrl ? <a className="link" href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}<span className="sr-only"> (nowa karta)</span></a> : photo.license}
+    </>
   );
 }
 
@@ -50,12 +63,7 @@ export function PhotoCredits({ breeds }: { breeds: BreedEntry[] }) {
     <details className="drobny">
       <summary className="inline-flex min-h-11 items-center underline underline-offset-[3px]">Autorzy zdjęć</summary>
       <ul className="mt-1 grid gap-1">
-        {breeds.map(({ data: { photo, name, slug } }) => photo && (
-          <li key={slug}>
-            {name}: {photo.credit}, <a className="link" href={photo.sourceUrl} target="_blank" rel="noopener">Wikimedia Commons<span className="sr-only"> (nowa karta)</span></a>,{' '}
-            {photo.licenseUrl ? <a className="link" href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}<span className="sr-only"> (nowa karta)</span></a> : photo.license}
-          </li>
-        ))}
+        {breeds.map(({ data: { photo, name, slug } }) => photo && <li key={slug}>{name}: <PhotoCredit photo={photo} /></li>)}
       </ul>
     </details>
   );

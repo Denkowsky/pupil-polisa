@@ -78,3 +78,17 @@ export function conditionOgPath(slug: string): string {
 }
 
 export const CONDITIONS_HUB_PATH = '/choroby/';
+
+/** „Dyskopatia (IVDD)” → „Dyskopatia” */
+export const shortName = (name: string) => name.replace(/\s*\(.*\)$/, '');
+
+/** Trzy choroby najbliższe tematycznie: najpierw ta sama specjalizacja, potem ten sam gatunek. */
+export function relatedConditions(condition: Condition, all: Condition[], limit = 3): Condition[] {
+  const a = condition.data;
+  const distance = ({ data: b }: Condition) =>
+    (b.category === a.category ? 0 : 10) + (b.species === a.species || b.species === 'both' || a.species === 'both' ? 0 : 5);
+  return all
+    .filter((c) => c.id !== condition.id)
+    .sort((x, y) => distance(x) - distance(y) || x.data.name.localeCompare(y.data.name, 'pl'))
+    .slice(0, limit);
+}

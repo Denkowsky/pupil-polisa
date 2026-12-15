@@ -2,21 +2,25 @@ import 'server-only';
 import type { Metadata } from 'next';
 import { cache } from 'react';
 import { SITE } from '@/config/site';
-import { CONDITIONS_HUB_PATH, conditionPath, summarizeCosts } from '@/lib/conditions';
+import { maxTreatmentCost } from '@/lib/breeds';
+import { CONDITIONS_HUB_PATH, conditionOgPath, conditionPath, summarizeCosts } from '@/lib/conditions';
 import { getBreeds, getConditions, getInsurers } from '@/lib/content';
 import { formatPLN, formatPLNRange } from '@/lib/format';
 import {
   COMPARISONS_HUB_PATH,
   INSURERS_HUB_PATH,
   PRODUCT_TYPE_LABELS,
+  RANKING_OG_PATH,
   RANKING_PATH,
   allPairs,
+  comparisonOgPath,
   comparisonPath,
   deductibleText,
   differenceSummary,
+  insurerOgPath,
   insurerPath,
 } from '@/lib/insurers';
-import { SPECIES, SPECIES_LIST, breedPath, speciesHubPath } from '@/lib/species';
+import { DEFAULT_OG_PATH, SPECIES, SPECIES_LIST, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
 
 /** Jeden publiczny adres serwisu z jego metadanymi. */
 export interface PageInfo {
@@ -25,6 +29,16 @@ export interface PageInfo {
   description: string;
   h1: string;
   updatedAt?: Date;
+  /** Obraz do udostępniania, 1200 × 630. Bez własnego strona dostaje obraz domyślny. */
+  image?: { path: string; alt: string };
+}
+
+/** Opis do wyników wyszukiwania: całe zdania, a gdy pierwsze jest za długie, całe słowa. */
+export function clip(text: string, max = 160): string {
+  if (text.length <= max) return text.trim();
+  const head = text.slice(0, max + 1);
+  const sentence = Math.max(head.lastIndexOf('. '), head.lastIndexOf('? '));
+  return sentence > max / 2 ? head.slice(0, sentence + 1) : `${head.slice(0, head.lastIndexOf(' ')).replace(/[\s,:;–—-]+$/, '')}…`;
 }
 
 /**
@@ -54,15 +68,16 @@ export const getPages = cache((): PageInfo[] => {
         h1: `Ubezpieczenie ${sp.genitive} według rasy`,
       };
     }),
-    ...breeds.map(({ data: d }): PageInfo => ({
+    ...breeds.map((breed): PageInfo => { const d = breed.data; return ({
       path: breedPath(d.species, d.slug),
       title: d.seo.title ?? `Ubezpieczenie ${d.nameGenitive} — koszt polisy i choroby rasy`,
       description:
         d.seo.description ??
         `Polisa dla rasy ${d.name}: ${formatPLNRange(d.estimatedMonthlyPremiumPLN)}/mies., ryzyko ${d.riskScore}/5. Koszty leczenia w PLN i wyłączenia w OWU.`,
       h1: `Ubezpieczenie ${d.nameGenitive}`,
+      image: { path: breedOgPath(d.species, d.slug), alt: `${d.name}: polisa ${formatPLNRange(d.estimatedMonthlyPremiumPLN)} miesięcznie, leczenie do ${formatPLN(maxTreatmentCost(breed).value)}` },
       updatedAt: d.updatedAt,
-    })),
+    }); }),
     {
       path: CONDITIONS_HUB_PATH,
       title: 'Choroby psów i kotów — koszty leczenia i ubezpieczenie',
@@ -80,6 +95,7 @@ export const getPages = cache((): PageInfo[] => {
           d.seo.description ??
           `${d.name}: koszty leczenia w Polsce od ${formatPLN(cost.oneOff.min)} do ${formatPLN(cost.firstYearMax)} w pierwszym roku. Rasy narażone i zapisy OWU.`,
         h1: `${d.name}: koszt leczenia i ubezpieczenie`,
+        image: { path: conditionOgPath(d.slug), alt: `${d.name}: pierwszy rok leczenia do ${formatPLN(cost.firstYearMax)}` },
         updatedAt: d.updatedAt,
       };
     }),
@@ -92,8 +108,9 @@ export const getPages = cache((): PageInfo[] => {
     ...insurers.map(({ data: d }): PageInfo => ({
       path: insurerPath(d.slug),
       title: `${d.productName} — opinia, warunki OWU i haczyki`,
-      description: `${d.productName} (${d.insurerName}): ${PRODUCT_TYPE_LABELS[d.productType].toLowerCase()}, suma do ${formatPLN(d.sumInsuredPLN.max)}, udział własny ${deductibleText(d.deductible).toLowerCase()}. Zalety, ograniczenia OWU i porównania.`.slice(0, 160),
+      description: clip(`${d.productName} (${d.insurerName}): ${PRODUCT_TYPE_LABELS[d.productType].toLowerCase()}, suma do ${formatPLN(d.sumInsuredPLN.max)}, udział własny ${deductibleText(d.deductible).toLowerCase()}. Zalety, ograniczenia OWU i porównania.`),
       h1: d.productName,
+      image: { path: insurerOgPath(d.slug), alt: `${d.productName}: suma do ${formatPLN(d.sumInsuredPLN.max)}, udział własny ${deductibleText(d.deductible).toLowerCase()}` },
       ...(d.verification.checkedAt ? { updatedAt: d.verification.checkedAt } : {}),
     })),
     {
@@ -107,8 +124,9 @@ export const getPages = cache((): PageInfo[] => {
       return {
         path: comparisonPath(a.slug, b.slug),
         title: heading,
-        description: `${a.productName} czy ${b.productName}? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. ${differenceSummary(a, b)[0] ?? ''}`.slice(0, 160),
+        description: clip(`${a.productName} czy ${b.productName}? Porównanie 1:1: składka, suma ubezpieczenia, udział własny, karencje, choroby przewlekłe i OC. ${differenceSummary(a, b)[0] ?? ''}`),
         h1: heading,
+        image: { path: comparisonOgPath(a.slug, b.slug), alt: `Porównanie: ${a.productName} i ${b.productName}` },
       };
     }),
     {
@@ -116,6 +134,7 @@ export const getPages = cache((): PageInfo[] => {
       title: `Ranking ubezpieczeń zdrowotnych dla psa i kota ${new Date().getFullYear()}`,
       description: `${insurers.length} ofert ubezpieczenia psa i kota w jednym zestawieniu: suma ubezpieczenia, udział własny, karencje, choroby przewlekłe. Polisy i abonamenty weterynaryjne osobno.`,
       h1: 'Ranking ubezpieczeń zdrowotnych dla psa i kota',
+      image: { path: RANKING_OG_PATH, alt: 'Ranking ubezpieczeń dla psa i kota w SpokojnyOgon' },
     },
     {
       path: '/metodologia/',
@@ -147,10 +166,13 @@ export function pageMetadata(path: string): Metadata {
   const page = findPage(path);
   if (!page) return {};
   const title = titleWithBrand(page.title);
+  const image = page.image ?? { path: DEFAULT_OG_PATH, alt: SITE.tagline };
+  const images = [{ url: image.path, width: 1200, height: 630, alt: image.alt }];
   return {
     title,
     description: page.description,
     alternates: { canonical: page.path },
-    openGraph: { title, description: page.description, url: page.path, siteName: SITE.name, locale: SITE.locale, type: 'website' },
+    openGraph: { title, description: page.description, url: page.path, siteName: SITE.name, locale: SITE.locale, type: 'website', images },
+    twitter: { card: 'summary_large_image', title, description: page.description, images },
   };
 }

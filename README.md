@@ -18,7 +18,9 @@ Zmienne opisuje `.env.example`. Serwis jest wyłączony z indeksowania, dopóki 
 - `src/content` — dane ras, chorób i polis (JSON) oraz ich schemat Zod (`schema.ts`).
 - `src/lib/content.ts` — odczyt i walidacja danych. Błędny plik zatrzymuje build.
 - `src/lib/pages.ts` — spis wszystkich stron: metadane, mapa strony i test zgodności adresów.
-- `src/components/page-skeleton.tsx` — surowy szablon etapu 0, zastępowany w etapach 2 i 3.
+- `src/components/site/page-header.tsx` i `article.tsx` — wspólny początek podstron, sekcje i dłuższe teksty.
+- `src/components/{breed,condition,insurer,ranking}` — wyszukiwarka ras, kalkulator, filtry chorób, porównanie ofert.
+- `src/lib/og.tsx` i `src/app/og/[image]` — obrazy do udostępniania, generowane przy budowaniu.
 
 ## System wizualny
 
