@@ -14,7 +14,7 @@ export function ScoringMethod() {
         </table>
       </div>
       <p className="max-w-[800px]">
-        Ocenę pokazujemy dopiero wtedy, gdy wszystkie punktowane parametry potwierdzimy w aktualnym OWU. Do tego czasu o kolejności decydują: {RANKING_CRITERIA.join(', potem ')}.
+        Ocenę pokazujemy dopiero wtedy, gdy całą ofertę sprawdzimy w aktualnym OWU. Do tego czasu o kolejności decydują: {RANKING_CRITERIA.join(', potem ')}.
       </p>
     </div>
   );

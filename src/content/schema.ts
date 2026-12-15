@@ -107,6 +107,10 @@ const deductible = z.discriminatedUnion('type', [
   z.object({ type: z.literal('none') }),
   z.object({ type: z.literal('percent'), value: z.number().min(1).max(50) }),
   z.object({ type: z.literal('fixed'), valuePLN: z.number().int().positive() }),
+  /** Procent od części rachunku ponad próg, np. 10% powyżej 2000 zł. */
+  z.object({ type: z.literal('percent-above'), value: z.number().min(1).max(50), thresholdPLN: z.number().int().positive() }),
+  /** Kupujący wybiera kwotę na okres ubezpieczenia i procent zwrotu. */
+  z.object({ type: z.literal('choice'), annualPLN: z.array(z.number().int().nonnegative()).min(1), reimbursementPercent: z.array(z.number().int().min(1).max(100)).min(1) }),
 ]);
 
 /** Pola polisy, które mogą czekać na weryfikację z OWU — lista kontrolna przed publikacją. */
@@ -118,7 +122,7 @@ export const INSURER_VERIFIABLE_FIELDS = [
   'sumInsuredPLN',
   'deductible',
   'waitingPeriodDays',
-  'maxEntryAgeYears',
+  'entryBeforeBirthday',
   'coversChronicConditions',
   'coversCongenitalConditions',
   'thirdPartyLiability',
@@ -139,20 +143,24 @@ export const insurerSchema = z.object({
     monthlyPremiumFromPLN: z
       .object({ dog: z.number().positive().optional(), cat: z.number().positive().optional() })
       .default({}),
-    sumInsuredPLN: plnRange,
+    /** `unlimitedOption`: ubezpieczyciel sprzedaje też wariant bez rocznego limitu. */
+    sumInsuredPLN: z.object({ min: z.number().int().nonnegative(), max: z.number().int().positive(), unlimitedOption: z.boolean().optional() }).refine((r) => r.max >= r.min, { message: 'max musi być >= min' }),
     deductible,
+    /** `null`: źródła nie podają wartości. */
     waitingPeriodDays: z.object({
-      accident: z.number().int().nonnegative(),
-      illness: z.number().int().nonnegative(),
+      accident: z.number().int().nonnegative().nullable(),
+      illness: z.number().int().nonnegative().nullable(),
       /** Odrębna karencja na schorzenia ortopedyczne (dysplazja, więzadła), jeśli OWU ją przewidują. */
       orthopedic: z.number().int().nonnegative().optional(),
     }),
-    maxEntryAgeYears: z.object({
+    /** Umowę trzeba zawrzeć przed tymi urodzinami zwierzęcia: 8 oznacza, że ośmiolatek już się nie kwalifikuje. */
+    entryBeforeBirthday: z.object({
       dog: z.number().int().positive().optional(),
       cat: z.number().int().positive().optional(),
     }),
-    coversChronicConditions: z.boolean(),
-    coversCongenitalConditions: z.boolean(),
+    /** `null`: dokument nie rozstrzyga, temat do wyjaśnienia z ubezpieczycielem. */
+    coversChronicConditions: z.boolean().nullable(),
+    coversCongenitalConditions: z.boolean().nullable(),
     /** OC opiekuna: w cenie, za dopłatą albo brak. */
     thirdPartyLiability: z.enum(['included', 'optional', 'none']),
     /** Polisa ubezpieczeniowa (zwrot kosztów leczenia) albo abonament weterynaryjny (pakiet usług w placówkach partnerskich). */
@@ -171,6 +179,8 @@ export const insurerSchema = z.object({
     /** Link afiliacyjny — renderowany z rel="sponsored nofollow noopener". */
     affiliateUrl: z.url({ protocol: /^https$/ }),
     owuUrl: z.url({ protocol: /^https$/ }).optional(),
+    /** Dopiski do parametrów, gdy wartość zależy od wariantu, np. „od wariantu Plus”. */
+    notes: z.partialRecord(z.enum(INSURER_VERIFIABLE_FIELDS), z.string().min(3).max(120)).default({}),
     verification: z
       .object({
         /** 'verified' wyłącznie po sprawdzeniu wszystkich parametrów w aktualnym OWU / karcie produktu. */

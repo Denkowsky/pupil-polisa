@@ -6,8 +6,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { CardLink } from '@/components/ui/card';
 import { siteOrigin } from '@/config/site';
 import { getInsurers } from '@/lib/content';
-import { formatPLN } from '@/lib/format';
-import { COMPARISONS_HUB_PATH, INSURERS_HUB_PATH, deductibleText, insurerPath, maxEntryAge, premiumFrom, speciesText } from '@/lib/insurers';
+import { COMPARISONS_HUB_PATH, INSURERS_HUB_PATH, deductibleText, insurerPath, entryLimit, premiumText, speciesText, sumText } from '@/lib/insurers';
 import { OFFER_GROUPS } from '@/lib/offers';
 import { findPage, pageMetadata } from '@/lib/pages';
 import { breadcrumbNode, itemListNode } from '@/lib/schema';
@@ -30,8 +29,7 @@ export default function InsurersPage() {
         <Section key={group.type} id={group.id} tone={i % 2 ? 'mleko' : 'mgla'} title={group.title} lead={group.lead}>
           <ul className="grid gap-5 md:grid-cols-2">
             {group.items.map(({ data: d }) => {
-              const premium = premiumFrom(d);
-              const age = maxEntryAge(d);
+              const age = entryLimit(d);
               return (
                 <li key={d.slug}>
                   <CardLink href={insurerPath(d.slug)} className="flex h-full flex-col">
@@ -41,11 +39,16 @@ export default function InsurersPage() {
                     <p className="mt-3 mb-4 text-[16px] leading-[26px]">{d.bestFor}</p>
                     <dl className="mt-auto grid grid-cols-2 gap-x-5 gap-y-3 border-t border-linia pt-4">
                       {[
-                        ['Suma do', formatPLN(d.sumInsuredPLN.max)],
-                        ['Składka', premium !== undefined ? `od ${formatPLN(premium)}${d.productType === 'vet-subscription' ? ' plus abonament' : ''}` : 'po wycenie'],
+                        ['Suma ubezpieczenia', sumText(d.sumInsuredPLN)],
+                        ['Składka miesięcznie', premiumText(d) ?? 'po wycenie'],
                         ['Udział własny', deductibleText(d.deductible)],
-                        ['Przyjmuje zwierzęta', age !== undefined ? `do ${age} lat` : 'brak w danych'],
-                      ].map(([label, value]) => <div key={label}><dt className="drobny">{label}</dt><dd className="text-[16px] leading-6 font-semibold">{value}</dd></div>)}
+                        ['Przyjmuje zwierzęta', age !== undefined ? `przed ${age}. urodzinami` : 'brak w danych'],
+                      ].map(([label, value]) => (
+                        <div key={label}>
+                          <dt className="drobny">{label}</dt>
+                          <dd className="text-[16px] leading-6 font-semibold">{value}{label === 'Składka miesięcznie' && d.notes.monthlyPremiumFromPLN && <span className="drobny block font-normal">{d.notes.monthlyPremiumFromPLN}</span>}</dd>
+                        </div>
+                      ))}
                     </dl>
                   </CardLink>
                 </li>

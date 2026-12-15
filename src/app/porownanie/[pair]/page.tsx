@@ -67,10 +67,10 @@ export default async function ComparisonPage({ params }: Props) {
             rows={rows.map((r) => ({
               key: r.key,
               header: <>{r.label}{r.pending && <PendingMark />}</>,
-              cells: (['a', 'b'] as const).map((side) =>
+              cells: ([['a', r.noteA], ['b', r.noteB]] as const).map(([side, note]) => <div key={side} className="inline-block">{
                 r.winner === side ? (
-                  <span key={side} className="inline-flex items-start gap-1.5 font-semibold"><Check size={18} className="mt-[3px] shrink-0 text-szary" aria-hidden /><span className="self-baseline">{r[side]}<span className="sr-only"> (korzystniej)</span></span></span>
-                ) : r[side],
+                  <span className="inline-flex items-start gap-1.5 font-semibold"><Check size={18} className="mt-[3px] shrink-0 text-szary" aria-hidden /><span className="self-baseline">{r[side]}<span className="sr-only"> (korzystniej)</span></span></span>
+                ) : r[side]}{note && <span className="drobny block">{note}</span>}</div>,
               ),
             }))}
           />

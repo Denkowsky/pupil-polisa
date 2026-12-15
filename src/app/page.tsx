@@ -93,7 +93,7 @@ export default function HomePage() {
             {insurers.map(({ data: d }) => (
               <li key={d.slug} className="flex items-center justify-between gap-4 border-b border-linia py-3.5">
                 <div className="min-w-0"><Link className="link font-semibold" href={insurerPath(d.slug)}>{d.productName}</Link><p className="drobny">{d.insurerName}</p></div>
-                <Badge>do {formatPLN(d.sumInsuredPLN.max)}</Badge>
+                <Badge>{d.sumInsuredPLN.unlimitedOption ? 'także bez limitu' : `do ${formatPLN(d.sumInsuredPLN.max)}`}</Badge>
               </li>
             ))}
           </ul>

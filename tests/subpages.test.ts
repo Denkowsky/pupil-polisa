@@ -31,9 +31,9 @@ test('porównanie pokazuje tylko oferty dla gatunku i spełniające wszystkie fi
 
 test('kolejność w porównaniu odpowiada wyborowi, a oferty bez ceny są na końcu', () => {
   const sums = selectOffers(offers, 'dog', [], 'suma').map((o) => o.sumMax);
-  assert.deepEqual(sums, [...sums].sort((a, b) => b - a));
-  const waits = selectOffers(offers, 'dog', [], 'karencja').map((o) => o.illnessWaiting);
-  assert.deepEqual(waits, [...waits].sort((a, b) => a - b));
+  assert.deepEqual(sums, [...sums].sort((a, b) => (a === b ? 0 : b - a)));
+  const waits = selectOffers(offers, 'dog', [], 'karencja').map((o) => o.illnessWaiting ?? Infinity);
+  assert.deepEqual(waits, [...waits].sort((a, b) => (a === b ? 0 : a - b)));
   const prices = selectOffers(offers, 'dog', [], 'skladka').map((o) => o.premium.dog ?? Infinity);
   assert.deepEqual(prices, [...prices].sort((a, b) => (a === b ? 0 : a - b)));
 });

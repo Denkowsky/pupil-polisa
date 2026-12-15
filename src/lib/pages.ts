@@ -19,6 +19,7 @@ import {
   differenceSummary,
   insurerOgPath,
   insurerPath,
+  sumText,
 } from '@/lib/insurers';
 import { DEFAULT_OG_PATH, SPECIES, SPECIES_LIST, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
 
@@ -108,9 +109,9 @@ export const getPages = cache((): PageInfo[] => {
     ...insurers.map(({ data: d }): PageInfo => ({
       path: insurerPath(d.slug),
       title: `${d.productName} — opinia, warunki OWU i haczyki`,
-      description: clip(`${d.productName} (${d.insurerName}): ${PRODUCT_TYPE_LABELS[d.productType].toLowerCase()}, suma do ${formatPLN(d.sumInsuredPLN.max)}, udział własny ${deductibleText(d.deductible).toLowerCase()}. Zalety, ograniczenia OWU i porównania.`),
+      description: clip(`${d.productName} (${d.insurerName}): ${PRODUCT_TYPE_LABELS[d.productType].toLowerCase()}, suma ${sumText(d.sumInsuredPLN)}, udział własny ${deductibleText(d.deductible).toLowerCase()}. Zalety, ograniczenia OWU i porównania.`),
       h1: d.productName,
-      image: { path: insurerOgPath(d.slug), alt: `${d.productName}: suma do ${formatPLN(d.sumInsuredPLN.max)}, udział własny ${deductibleText(d.deductible).toLowerCase()}` },
+      image: { path: insurerOgPath(d.slug), alt: `${d.productName}: suma ${sumText(d.sumInsuredPLN)}, udział własny ${deductibleText(d.deductible).toLowerCase()}` },
       ...(d.verification.checkedAt ? { updatedAt: d.verification.checkedAt } : {}),
     })),
     {

@@ -14,66 +14,69 @@
   },
   "sumInsuredPLN": {
     "min": 10000,
-    "max": 10000
+    "max": 10000,
+    "unlimitedOption": true
   },
   "deductible": {
     "type": "percent",
     "value": 20
   },
   "waitingPeriodDays": {
-    "accident": 0,
-    "illness": 30
-  },
-  "maxEntryAgeYears": {
-    "dog": 11,
-    "cat": 11
+    "accident": 5,
+    "illness": 28,
+    "orthopedic": 180
   },
   "coversChronicConditions": false,
   "coversCongenitalConditions": false,
   "thirdPartyLiability": "none",
   "affiliateUrl": "https://www.barkibu.com/",
   "pros": [
-    "Zwrot do 80% kosztów leczenia u dowolnego lekarza weterynarii w Polsce",
-    "Przyjęcie psów i kotów do 11. roku życia — najwyższy limit wieku w zestawieniu",
-    "Możliwość odnawiania polisy przez całe życie zwierzęcia",
-    "Ochrona dla psów i kotów niezależnie od rasy"
+    "Zwrot 80% kosztów leczenia u dowolnego lekarza weterynarii w Polsce",
+    "Przyjmuje psy i koty przed 11. urodzinami, najpóźniej w zestawieniu",
+    "Do wyboru wariant z limitem 10 000 zł rocznie albo bez limitu",
+    "Polisę można odnawiać przez całe życie zwierzęcia"
   ],
   "cons": [
-    "Udział własny 20% przy każdym rachunku, także przy drobnych wizytach",
-    "Roczny limit 10 000 zł może nie wystarczyć na operacje ortopedyczne i onkologię dużych psów",
-    "Ubezpieczycielem jest szwedzka spółka działająca w Polsce w ramach swobody świadczenia usług, a obsługę prowadzi pośrednik"
+    "6 miesięcy karencji na wybrane choroby, m.in. dysplazję, więzadło krzyżowe, dyskopatię i padaczkę",
+    "Nie obejmuje chorób przewlekłych, wrodzonych wad serca i naczyń ani OC opiekuna",
+    "Ubezpieczycielem jest szwedzka spółka, a obsługę prowadzi niemiecki oddział pośrednika"
   ],
-  "bestFor": "Dla opiekunów starszych psów i kotów (do 11 lat), którzy chcą leczyć zwierzę u własnego weterynarza i akceptują 20% udziału własnego w zamian za szeroki dostęp.",
-  "claimProcessSummary": "Model zwrotu kosztów: płacisz rachunek w lecznicy, a następnie przesyłasz fakturę i dokumentację leczenia przez kanały pośrednika. Zwrot obejmuje do 80% kosztów objętych ochroną, do rocznego limitu — szczegóły procedury sprawdź w OWU przed zakupem.",
+  "bestFor": "Dla opiekunów starszych psów i kotów (przed 11. urodzinami), którzy chcą leczyć zwierzę u własnego weterynarza i akceptują 20% udziału własnego.",
+  "claimProcessSummary": "Płacisz rachunek w lecznicy, a potem przesyłasz fakturę i dokumentację leczenia w aplikacji Barkibu. Zwrot wynosi 80% kosztów objętych ochroną, do limitu rocznego, jeśli wybierzesz wariant z limitem.",
   "faq": [
     {
       "question": "Czy Barkibu przyjmie psa lub kota po 10. roku życia?",
-      "answer": "Tak, według informacji z wejścia na polski rynek zwierzę może mieć przy zawarciu umowy do 11 lat, a polisę można odnawiać dożywotnio. To wyróżnia Barkibu na tle ofert, które przyjmują zwierzęta tylko do 7–10 lat."
+      "answer": "Tak, jeśli zwierzę nie skończyło jeszcze 11 lat. Pierwszą umowę trzeba zawrzeć przed 11. urodzinami, a potem polisę można odnawiać. Pozostałe oferty z zestawienia przyjmują zwierzęta przed 8. urodzinami."
     },
     {
       "question": "Ile realnie zwróci Barkibu przy operacji za 8000 zł?",
-      "answer": "Przy zwrocie 80% i limicie 10 000 zł rocznie byłoby to 6400 zł, a 1600 zł pokrywasz samodzielnie. Jeśli w tym samym roku były już inne wypłaty, zwrot ograniczy pozostała część limitu."
+      "answer": "Przy zwrocie 80% byłoby to 6400 zł, a 1600 zł pokrywasz samodzielnie. W wariancie z limitem 10 000 zł wcześniejsze wypłaty z tego samego roku zmniejszają kwotę, która zostaje do wykorzystania."
     },
     {
       "question": "Kto jest ubezpieczycielem w ofercie Barkibu?",
       "answer": "Ryzyko przejmuje Nordic Guarantee Försäkringsaktiebolag, szwedzki zakład ubezpieczeń działający w Polsce w ramach swobody świadczenia usług. Barkibu działa jako pośrednik. Przed zakupem warto sprawdzić, w jakim języku i trybie rozpatrywane są reklamacje."
     }
   ],
+  "entryBeforeBirthday": {
+    "dog": 11,
+    "cat": 11
+  },
+  "owuUrl": "https://polisana4lapy.pl/wp-content/uploads/2026/07/OWU_Barkibu.pdf",
+  "notes": {
+    "waitingPeriodDays": "6 miesięcy także na dyskopatię, padaczkę, zaćmę i AZS",
+    "medicationLimitPLN": "bez kwoty; przy długim leczeniu zwykle do 2 miesięcy"
+  },
   "verification": {
     "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
-      "sumInsuredPLN",
-      "waitingPeriodDays",
-      "coversChronicConditions",
-      "coversCongenitalConditions",
-      "thirdPartyLiability",
-      "affiliateUrl",
-      "owuUrl"
+      "affiliateUrl"
     ],
     "sources": [
+      "https://polisana4lapy.pl/wp-content/uploads/2026/07/OWU_Barkibu.pdf",
+      "https://lapopieke.pl/wp-content/uploads/2026/07/Karta-produktu-barkibu.pdf",
       "https://www.cashless.pl/19257-barkibu-poland"
     ],
-    "notes": "Potwierdzone (Cashless, 9.07.2026): ubezpieczyciel Nordic Guarantee, pośrednik Barkibu (oddział niemiecki), zwrot do 80% kosztów (stąd udział własny 20%), limit 10 000 zł rocznie, przyjęcie od 2 mies. do 11 lat, odnowienie dożywotnie, składka od ok. 85 zł/mies. bez rozbicia na gatunki. Dostępne warianty mogą mieć niższe limity."
+    "notes": "OWU wersja 06/2026: art. 2 pkt 21 i art. 7 pkt 8 (karencje, przewlekłe), art. 6 (wiek), art. 7 pkt 3 (leki), art. 9 pkt 20 a (wady wrodzone). OC nie występuje w OWU. Składka: Cashless 9.07.2026."
   }
 }

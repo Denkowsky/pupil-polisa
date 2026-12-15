@@ -8,43 +8,43 @@
     "cat"
   ],
   "productType": "insurance",
-  "monthlyPremiumFromPLN": {},
+  "monthlyPremiumFromPLN": {
+    "dog": 39,
+    "cat": 39
+  },
   "sumInsuredPLN": {
-    "min": 2000,
+    "min": 5000,
     "max": 10000
   },
   "deductible": {
-    "type": "fixed",
-    "valuePLN": 100
+    "type": "percent-above",
+    "value": 10,
+    "thresholdPLN": 2000
   },
   "waitingPeriodDays": {
-    "accident": 0,
-    "illness": 14
+    "accident": null,
+    "illness": null
   },
-  "maxEntryAgeYears": {
-    "dog": 10,
-    "cat": 10
-  },
-  "coversChronicConditions": false,
-  "coversCongenitalConditions": false,
+  "coversChronicConditions": null,
+  "coversCongenitalConditions": null,
   "thirdPartyLiability": "included",
   "medicationLimitPLN": 1000,
   "affiliateUrl": "https://cuk.pl/ubezpieczenia/pies-i-kot",
   "pros": [
-    "Sześć wariantów do wyboru, z sumą kosztów leczenia do 10 000 zł",
-    "OC za szkody wyrządzone przez psa lub kota w zakresie polisy",
+    "Za rachunki do 2000 zł nie ma udziału własnego, powyżej dopłacasz 10% nadwyżki",
+    "OC za szkody wyrządzone przez psa lub kota do 50 000 zł w każdym wariancie",
     "Całodobowa, nielimitowana infolinia weterynaryjna"
   ],
   "cons": [
-    "Limit 1000 zł na leki obowiązuje bez względu na wybraną sumę ubezpieczenia",
-    "Przy chorobach przewlekłych, np. atopii czy chorobach serca, limit na leki wyczerpuje się w kilka miesięcy"
+    "Najtańsze warianty (MINI) obejmują tylko wypadki, choroby są od 80 zł miesięcznie",
+    "Limit 1000 zł na leki obowiązuje bez względu na wybraną sumę ubezpieczenia"
   ],
   "bestFor": "Dla opiekunów, którzy chcą elastycznie dobrać sumę ubezpieczenia, mieć OC w pakiecie i całodobowy dostęp do porady weterynaryjnej przez telefon.",
   "claimProcessSummary": "Szkodę zgłaszasz do TU Europa, załączając rachunki i dokumentację z lecznicy; zakup i obsługa umowy odbywają się przez CUK Ubezpieczenia. Koszty leków rozliczane są z odrębnego limitu 1000 zł, niezależnie od sumy na leczenie.",
   "faq": [
     {
       "question": "Jak działa limit na leki w polisie TU Europa?",
-      "answer": "Niezależnie od wybranej sumy na leczenie leki są refundowane do 1000 zł. Przy jednorazowym leczeniu to zwykle wystarcza, przy chorobie przewlekłej z lekami za 200–400 zł miesięcznie limit kończy się po kilku miesiącach."
+      "answer": "Niezależnie od wybranej sumy na leczenie leki są refundowane do 1000 zł. Przy jednorazowym leczeniu to zwykle wystarcza, przy dłuższej terapii z lekami za 200–400 zł miesięcznie limit kończy się po kilku miesiącach."
     },
     {
       "question": "Do czego przydaje się infolinia weterynaryjna w TU Europa?",
@@ -55,20 +55,33 @@
       "answer": "Nie. CUK Ubezpieczenia jest pośrednikiem, przez którego kupujesz polisę, a ubezpieczycielem jest TU Europa SA. To ważne przy reklamacjach i zgłaszaniu szkód."
     }
   ],
+  "entryBeforeBirthday": {
+    "dog": 8,
+    "cat": 8
+  },
+  "notes": {
+    "monthlyPremiumFromPLN": "tylko wypadki; z chorobami od 80 zł",
+    "sumInsuredPLN": "5000 albo 10 000 zł",
+    "thirdPartyLiability": "do 50 000 zł"
+  },
   "verification": {
     "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
+      "sumInsuredPLN",
       "deductible",
       "waitingPeriodDays",
-      "maxEntryAgeYears",
+      "entryBeforeBirthday",
       "coversChronicConditions",
       "coversCongenitalConditions",
-      "affiliateUrl"
+      "thirdPartyLiability",
+      "medicationLimitPLN",
+      "affiliateUrl",
+      "owuUrl"
     ],
     "sources": [
       "https://cuk.pl/ubezpieczenia/pies-i-kot"
     ],
-    "notes": "Potwierdzone na cuk.pl: suma do 10 000 zł, limit leków 1000 zł niezależnie od sumy, 6 wariantów, OC w zakresie. Dolna granica sumy (2000 zł) niepotwierdzona."
+    "notes": "Nie znaleziono publicznego OWU. Wszystkie wartości ze strony cuk.pl (odczyt 15.12.2026); strona nie podaje karencji ani zapisów o chorobach przewlekłych i wadach wrodzonych."
   }
 }

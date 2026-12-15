@@ -1,7 +1,7 @@
 import type { InsurerData } from '@/content/schema';
 import type { InsurerEntry } from '@/lib/content';
-import { formatPLN, plural } from '@/lib/format';
-import { LIABILITY_TEXT, deductibleText, rankInsurers, speciesText } from '@/lib/insurers';
+import { plural } from '@/lib/format';
+import { LIABILITY_TEXT, UNKNOWN, coverText, deductibleNote, deductibleText, rankInsurers, speciesText, sumRank, sumText } from '@/lib/insurers';
 import { scopeScore } from '@/lib/score';
 import type { Species } from '@/lib/species';
 
@@ -13,7 +13,7 @@ export const FIELD_LABELS: Record<InsurerData['verification']['pendingFields'][n
   sumInsuredPLN: 'suma ubezpieczenia',
   deductible: 'udział własny',
   waitingPeriodDays: 'karencje',
-  maxEntryAgeYears: 'wiek przyjęcia',
+  entryBeforeBirthday: 'wiek przy zawarciu umowy',
   coversChronicConditions: 'choroby przewlekłe',
   coversCongenitalConditions: 'wady wrodzone',
   thirdPartyLiability: 'OC',
@@ -31,21 +31,24 @@ export interface Offer {
   species: Species[];
   speciesLabel: string;
   premium: { dog?: number | undefined; cat?: number | undefined };
-  maxAge: { dog?: number | undefined; cat?: number | undefined };
+  /** Dopisek pod ceną, np. „wariant Standard”. */
+  premiumNote?: string | undefined;
+  /** Umowa przed tymi urodzinami zwierzęcia. */
+  beforeBirthday: { dog?: number | undefined; cat?: number | undefined };
   score: { dog?: number | undefined; cat?: number | undefined; any?: number | undefined };
   sumMax: number;
-  illnessWaiting: number;
+  illnessWaiting: number | null;
   noDeductible: boolean;
   chronic: boolean;
   congenital: boolean;
-  facts: [label: string, value: string][];
+  facts: [label: string, value: string, note?: string | undefined][];
   pro: string;
   con: string;
   url: string;
   pending: string[];
 }
 
-const days = (n: number) => (n === 0 ? 'brak' : `${n} ${plural(n, ['dzień', 'dni', 'dni'])}`);
+const days = (n: number | null) => (n === null ? UNKNOWN : n === 0 ? 'brak' : `${n} ${plural(n, ['dzień', 'dni', 'dni'])}`);
 
 export function toOffer({ data: d }: InsurerEntry): Offer {
   return {
@@ -56,20 +59,21 @@ export function toOffer({ data: d }: InsurerEntry): Offer {
     species: d.species,
     speciesLabel: speciesText(d.species),
     premium: d.monthlyPremiumFromPLN,
-    maxAge: d.maxEntryAgeYears,
+    premiumNote: d.notes.monthlyPremiumFromPLN,
+    beforeBirthday: d.entryBeforeBirthday,
     score: { dog: scopeScore(d, 'dog'), cat: scopeScore(d, 'cat'), any: scopeScore(d) },
-    sumMax: d.sumInsuredPLN.max,
+    sumMax: sumRank(d),
     illnessWaiting: d.waitingPeriodDays.illness,
     noDeductible: d.deductible.type === 'none',
-    chronic: d.coversChronicConditions,
-    congenital: d.coversCongenitalConditions,
+    chronic: d.coversChronicConditions === true,
+    congenital: d.coversCongenitalConditions === true,
     facts: [
-      ['Suma do', formatPLN(d.sumInsuredPLN.max)],
-      ['Udział własny', deductibleText(d.deductible)],
+      ['Suma', sumText(d.sumInsuredPLN)],
+      ['Udział własny', deductibleText(d.deductible), deductibleNote(d.deductible)],
       ['Karencja na choroby', days(d.waitingPeriodDays.illness)],
-      ['Choroby przewlekłe', d.coversChronicConditions ? 'Tak' : 'Nie'],
-      ['Wady wrodzone', d.coversCongenitalConditions ? 'Tak' : 'Nie'],
-      ['OC opiekuna', LIABILITY_TEXT[d.thirdPartyLiability]],
+      ['Choroby przewlekłe', coverText(d.coversChronicConditions), d.notes.coversChronicConditions],
+      ['Wady wrodzone', coverText(d.coversCongenitalConditions)],
+      ['OC opiekuna', LIABILITY_TEXT[d.thirdPartyLiability], d.notes.thirdPartyLiability],
     ],
     pro: d.pros[0]!,
     con: d.cons[0]!,
@@ -90,9 +94,9 @@ export interface Filters {
 export function mismatch(offer: Offer, { species, age }: Filters): string | undefined {
   if (species && !offer.species.includes(species)) return species === 'cat' ? 'Nie obejmuje kotów' : 'Nie obejmuje psów';
   if (age === undefined) return undefined;
-  const limits = (species ? [offer.maxAge[species]] : [offer.maxAge.dog, offer.maxAge.cat]).filter((n) => n !== undefined);
+  const limits = (species ? [offer.beforeBirthday[species]] : [offer.beforeBirthday.dog, offer.beforeBirthday.cat]).filter((n) => n !== undefined);
   const limit = limits.length ? Math.max(...limits) : undefined;
-  return limit !== undefined && age > limit ? `Przyjmuje zwierzęta do ${limit} lat` : undefined;
+  return limit !== undefined && age >= limit ? `Przyjmuje zwierzęta przed ${limit}. urodzinami` : undefined;
 }
 
 export const offerPrice = (offer: Offer, species?: Species): number | undefined => {
@@ -100,6 +104,13 @@ export const offerPrice = (offer: Offer, species?: Species): number | undefined 
   const values = [offer.premium.dog, offer.premium.cat].filter((n) => n !== undefined);
   return values.length ? Math.min(...values) : undefined;
 };
+
+/** Bez wybranego gatunku pokazujemy niższą stawkę, więc piszemy, którego zwierzęcia dotyczy. */
+export function offerPriceNote(offer: Offer, species?: Species): string | undefined {
+  const { dog, cat } = offer.premium;
+  const who = !species && dog !== undefined && cat !== undefined && dog !== cat ? (dog < cat ? 'dla psa' : 'dla kota') : undefined;
+  return [who, offer.premiumNote].filter(Boolean).join(', ') || undefined;
+}
 
 /** Gdy cała grupa ma już oceny, układamy ją od najwyższej. Do tego czasu obowiązuje kolejność bazowa. */
 export function orderOffers(offers: Offer[], species?: Species): Offer[] {
@@ -116,9 +127,9 @@ export const ageText = (age: number) => (age === 0 ? 'poniżej roku' : `${age} $
 
 /** Porównanie na stronie rasy i choroby: wszystkie oferty dla gatunku w jednej liście. */
 export const OFFER_SORTS = {
-  suma: { label: 'Najwyższa suma ubezpieczenia', compare: (a: Offer, b: Offer) => b.sumMax - a.sumMax },
+  suma: { label: 'Najwyższa suma ubezpieczenia', compare: (a: Offer, b: Offer) => (a.sumMax === b.sumMax ? 0 : b.sumMax - a.sumMax) },
   skladka: { label: 'Najniższa składka', compare: (a: Offer, b: Offer, species: Species) => (a.premium[species] ?? Infinity) - (b.premium[species] ?? Infinity) || 0 },
-  karencja: { label: 'Najkrótsza karencja na choroby', compare: (a: Offer, b: Offer) => a.illnessWaiting - b.illnessWaiting },
+  karencja: { label: 'Najkrótsza karencja na choroby', compare: (a: Offer, b: Offer) => (a.illnessWaiting ?? Infinity) - (b.illnessWaiting ?? Infinity) || 0 },
 } as const;
 export type OfferSort = keyof typeof OFFER_SORTS;
 

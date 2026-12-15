@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/card';
 import { Price, RankNumber, ScoreBar } from '@/components/ui/ranking';
 import { OFFER_LINK_REL } from '@/config/affiliate';
 import { plural } from '@/lib/format';
-import { offerPrice, type Offer } from '@/lib/offers';
+import { offerPrice, offerPriceNote, type Offer } from '@/lib/offers';
 import type { Species } from '@/lib/species';
 
 /** Karta oferty wspólna dla rankingu, stron ras i chorób. */
@@ -25,19 +25,19 @@ export function OfferCard({ offer, position, species, heading: Heading = 'h3' }:
               <Heading id={id} className="font-display text-[20px] leading-[26px] font-bold"><Link className="no-underline hover:underline" href={`/ubezpieczyciel/${offer.slug}/`}>{offer.name}</Link></Heading>
               <p className="drobny">{offer.insurer} · {offer.speciesLabel}</p>
             </div>
-            <div className="basis-full pl-[50px] sm:basis-auto sm:pl-0"><Price className="sm:text-right" value={price} from period={offer.type === 'vet-subscription' ? 'miesięcznie, plus abonament' : 'miesięcznie'} /></div>
+            <div className="basis-full pl-[50px] sm:basis-auto sm:pl-0"><Price className="sm:text-right" value={price} from period="miesięcznie" note={offerPriceNote(offer, species)} /></div>
           </div>
           {offer.type === 'insurance' && (
             <div className="mt-3">
               {score === undefined ? (
-                <p className="drobny">Ocena zakresu: po potwierdzeniu parametrów w OWU</p>
+                <p className="drobny">Ocena zakresu: po sprawdzeniu całej oferty w OWU</p>
               ) : (
                 <><p className="drobny mb-1.5">Ocena zakresu {score}/100</p><ScoreBar value={score} /></>
               )}
             </div>
           )}
           <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-linia pt-4 md:grid-cols-6">
-            {offer.facts.map(([label, value]) => <div key={label}><dt className="drobny">{label}</dt><dd className="text-[16px] leading-6 font-semibold">{value}</dd></div>)}
+            {offer.facts.map(([label, value, note]) => <div key={label}><dt className="drobny">{label}</dt><dd className="text-[16px] leading-6 font-semibold">{value}{note && <span className="drobny block font-normal">{note}</span>}</dd></div>)}
           </dl>
           <div className="mt-4 grid gap-2 text-[16px] leading-6 md:grid-cols-2 md:gap-5">
             <p className="flex gap-2"><Check size={18} className="mt-[3px] shrink-0 text-szary" aria-hidden /><span><span className="sr-only">Zaleta: </span>{offer.pro}</span></p>

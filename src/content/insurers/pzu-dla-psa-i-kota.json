@@ -7,39 +7,39 @@
     "cat"
   ],
   "productType": "insurance",
-  "monthlyPremiumFromPLN": {},
+  "monthlyPremiumFromPLN": {
+    "dog": 50,
+    "cat": 16
+  },
   "sumInsuredPLN": {
-    "min": 3000,
-    "max": 15000
+    "min": 5000,
+    "max": 50000
   },
   "deductible": {
     "type": "percent",
-    "value": 10
+    "value": 20
   },
   "waitingPeriodDays": {
     "accident": 0,
-    "illness": 30
+    "illness": 60
   },
-  "maxEntryAgeYears": {
-    "dog": 8,
-    "cat": 10
-  },
-  "coversChronicConditions": false,
-  "coversCongenitalConditions": false,
+  "coversChronicConditions": true,
+  "coversCongenitalConditions": null,
   "thirdPartyLiability": "included",
   "affiliateUrl": "https://www.pzu.pl/",
-  "owuUrl": "https://www.pzu.pl/_fileserver/item/1574098",
+  "owuUrl": "https://www.pzu.pl/_fileserver/item/1574099",
   "pros": [
-    "Szeroki pakiet w jednej umowie: koszty leczenia, OC, koszty związane ze śmiercią zwierzęcia, pomoc i ochrona prawna",
-    "Wariant Premium obejmuje zabiegi stomatologiczne także wtedy, gdy nie wynikają z choroby",
-    "Ochrona dla psów i kotów"
+    "Suma ubezpieczenia do 50 000 zł w wariancie Premium",
+    "Od wariantu Plus obejmuje choroby przewlekłe rozpoznane w okresie ubezpieczenia",
+    "Leczenie po wypadku jest objęte ochroną od pierwszego dnia, bez karencji",
+    "Wariant Premium zwraca do 500 zł za profilaktykę i zabiegi stomatologiczne"
   ],
   "cons": [
-    "Każda wypłata zmniejsza sumę ubezpieczenia o wypłaconą kwotę",
-    "Koszty leczenia są pokrywane na terenie Polski",
-    "Zabiegi profilaktyczne, kosmetyczne i higieniczne są wyłączone w wariantach poniżej Premium"
+    "60 dni karencji na choroby to najdłuższy okres w zestawieniu",
+    "Przy chorobie pokrywasz 20% kosztów leczenia",
+    "Wariant Standard nie obejmuje chorób przewlekłych ani OC opiekuna"
   ],
-  "bestFor": "Dla opiekunów, którzy chcą jednej umowy łączącej koszty leczenia z OC i ochroną prawną, a zwierzę leczą w Polsce.",
+  "bestFor": "Dla opiekunów młodszych psów i kotów, którzy chcą wysokiej sumy ubezpieczenia i ochrony chorób przewlekłych, a mogą zaczekać 60 dni na pełną ochronę.",
   "claimProcessSummary": "Szkodę zgłaszasz w PZU, przesyłając rachunki i dokumentację leczenia z lecznicy. Każda wypłata pomniejsza pozostałą sumę ubezpieczenia w okresie umowy, więc przy kilku szkodach w roku limit maleje.",
   "faq": [
     {
@@ -47,29 +47,42 @@
       "answer": "Suma ubezpieczenia działa jak pula na okres umowy. Jeśli przy sumie 5000 zł PZU zwróci 3000 zł za leczenie, na kolejne zdarzenia w tym okresie zostaje 2000 zł. Przy zwierzętach z kilkoma szkodami w roku warto wybrać wyższy wariant."
     },
     {
-      "question": "Czy PZU Dla Psa i Kota pokrywa leczenie zębów?",
-      "answer": "Zabiegi stomatologiczne, które nie wynikają z choroby, są wyłączone poza wariantem Premium. Leczenie stomatologiczne będące następstwem choroby może być objęte we wszystkich wariantach — szczegóły zależą od OWU."
+      "question": "Czy PZU Dla Psa i Kota obejmuje choroby przewlekłe?",
+      "answer": "Tak, w wariantach Plus, Super i Premium. Warunkiem jest to, że o chorobie dowiadujesz się w okresie ubezpieczenia. Przy chorobie znanej wcześniej te warianty obejmują jej zaostrzenia. Wariant Standard wyłącza leczenie chorób przewlekłych."
     },
     {
-      "question": "Czy polisa PZU obejmuje leczenie zwierzęcia za granicą?",
-      "answer": "Według karty produktu ubezpieczenie kosztów leczenia obowiązuje na terenie Polski. Na wyjazd zagraniczny warto sprawdzić, czy inne elementy pakietu, np. OC, mają szerszy zakres terytorialny."
+      "question": "Od kiedy PZU zapłaci za leczenie choroby?",
+      "answer": "Po 60 dniach od początku ochrony. Karencja nie dotyczy nieszczęśliwych wypadków ani umowy zawartej bezpośrednio po poprzedniej dla tego samego zwierzęcia."
     }
   ],
+  "entryBeforeBirthday": {
+    "dog": 8,
+    "cat": 8
+  },
+  "medicationLimitPLN": 1000,
+  "notes": {
+    "monthlyPremiumFromPLN": "wariant Standard",
+    "sumInsuredPLN": "zależnie od wariantu",
+    "coversChronicConditions": "od wariantu Plus",
+    "thirdPartyLiability": "od wariantu Plus",
+    "medicationLimitPLN": "w wariancie Premium 2500 zł"
+  },
   "verification": {
     "status": "pending",
     "pendingFields": [
       "monthlyPremiumFromPLN",
       "sumInsuredPLN",
-      "deductible",
-      "waitingPeriodDays",
-      "maxEntryAgeYears",
-      "coversChronicConditions",
       "coversCongenitalConditions",
+      "thirdPartyLiability",
       "affiliateUrl"
     ],
     "sources": [
-      "https://www.pzu.pl/_fileserver/item/1574098"
+      "https://www.pzu.pl/_fileserver/item/1574099",
+      "https://www.pzu.pl/_fileserver/item/1574098",
+      "https://polisana4lapy.pl/pzu-dla-psa-i-kota/",
+      "https://kociapolisa.pl/",
+      "https://www.psy.pl/zycie-z-psem/ranking-ubezpieczen-pies-wrzesien-2026"
     ],
-    "notes": "Karta produktu potwierdza: koszty leczenia, OC, udział własny określony w umowie, stomatologia poza chorobą tylko w wariancie Premium."
+    "notes": "OWU UZ/183/2026 z 28.07.2026: klauzula 1 § 3 (przewlekłe), § 4 (karencja, wiek), § 5 (udział własny, leki). Sumy, OC i składki od pośredników. OWU nie zawiera wyłączenia wad wrodzonych wprost: do wyjaśnienia."
   }
 }

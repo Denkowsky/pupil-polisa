@@ -8,7 +8,7 @@ import { SPECIES_LABELS, conditionOgPath, summarizeCosts } from '@/lib/condition
 import { maxTreatmentCost } from '@/lib/breeds';
 import { getBreeds, getConditions, getInsurers } from '@/lib/content';
 import { formatPLN, formatPLNRange } from '@/lib/format';
-import { PRODUCT_TYPE_LABELS, RANKING_OG_PATH, allPairs, comparisonOgPath, deductibleText, insurerOgPath } from '@/lib/insurers';
+import { PRODUCT_TYPE_LABELS, RANKING_OG_PATH, allPairs, comparisonOgPath, deductibleText, insurerOgPath, sumText } from '@/lib/insurers';
 import { DEFAULT_OG_PATH, SPECIES, breedOgPath } from '@/lib/species';
 
 /** Obraz do udostępniania: jedna duża liczba albo hasło, zgodnie z przykładem social media w brandbooku. */
@@ -35,7 +35,7 @@ export const getOgCards = cache((): Map<string, OgCard> => {
     ]),
     ...insurers.map(({ data: d }): [string, OgCard] => [
       insurerOgPath(d.slug),
-      { eyebrow: PRODUCT_TYPE_LABELS[d.productType], title: d.productName, facts: [['Suma ubezpieczenia', `do ${formatPLN(d.sumInsuredPLN.max)}`], ['Udział własny', deductibleText(d.deductible)]] },
+      { eyebrow: PRODUCT_TYPE_LABELS[d.productType], title: d.productName, facts: [['Suma ubezpieczenia', sumText(d.sumInsuredPLN)], ['Udział własny', deductibleText(d.deductible)]] },
     ]),
     ...allPairs(insurers).map(([a, b]): [string, OgCard] => [
       comparisonOgPath(a.id, b.id),
