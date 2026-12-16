@@ -260,5 +260,14 @@
   .tresc ul { @apply grid list-disc gap-2 pl-5; }
   .tresc ul::marker, .tresc li::marker { @apply text-szary; }
 
+  .tresc :is(h3, h4) { @apply mt-8; }
+  .tresc h4 { @apply font-sans text-[17px] leading-[27px] font-semibold; }
+  .tresc ol { @apply mt-4 grid list-decimal gap-2 pl-5; }
+  .tresc :is(figure, .tabela-ramka, blockquote) { @apply mt-6; }
+  .tresc blockquote { @apply border-l-4 border-srebro pl-5 text-lupek; }
+  .tresc blockquote p { @apply mt-0; }
+  .tresc .karty-we-wpisie { @apply mt-6 grid list-none gap-4 pl-0; }
+  .tresc .karta :is(h3, p, ul, dl) { margin-top: revert-layer; }
+
   .szkielet { @apply animate-pulse rounded-pole bg-linia; }
 }

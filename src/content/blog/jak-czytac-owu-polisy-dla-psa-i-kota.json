@@ -1,0 +1,109 @@
+{
+  "publishedAt": "2026-12-15T23:30:00.000Z",
+  "updatedAt": "2026-12-15T23:30:00.000Z",
+  "content": {
+    "slug": "jak-czytac-owu-polisy-dla-psa-i-kota",
+    "title": "Jak czytać OWU polisy dla psa i kota?",
+    "description": "Karencja, udział własny, limity i wyłączenia: pokazujemy, gdzie w OWU szukać zapisów, które decydują o wypłacie.",
+    "lead": "Ogólne warunki ubezpieczenia (OWU) mają zwykle kilkadziesiąt stron. O tym, czy dostaniesz zwrot za leczenie, decyduje kilka z nich. Oto kolejność, w jakiej je czytamy.",
+    "kicker": "",
+    "topic": "wybor",
+    "tags": [
+      "OWU",
+      "karencja",
+      "udział własny",
+      "limity"
+    ],
+    "cover": {
+      "src": "/images/rasy/border-collie.jpg",
+      "alt": "Dwa czarno-białe border collie leżące na trawie",
+      "width": 1600,
+      "height": 1200,
+      "credit": "nomorepal, CC BY 2.0, Wikimedia Commons"
+    },
+    "takeaways": [
+      "Zacznij od definicji, a nie od tabeli świadczeń.",
+      "Porównaj sumę z limitami na jedno zdarzenie, leki i diagnostykę.",
+      "Sprawdź osobną karencję na choroby stawów i kręgosłupa.",
+      "Przeczytaj, jak OWU definiuje chorobę przewlekłą i dziedziczną."
+    ],
+    "sections": [
+      {
+        "id": "definicje",
+        "title": "Dlaczego zacząć od definicji?",
+        "body": "To samo słowo znaczy co innego w różnych umowach. „Choroba przewlekła” może oznaczać schorzenie nieuleczalne albo każde, które trwa dłużej niż kilka tygodni lub wraca w ciągu roku.\n\nZnajdź definicje wypadku, zachorowania, choroby przewlekłej oraz wady wrodzonej i dziedzicznej. Dopiero potem czytaj zakres ochrony.",
+        "bullets": [
+          "Jeśli dane słowo nie ma definicji, zapytaj o nie ubezpieczyciela mailem i zachowaj odpowiedź."
+        ],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "karencja",
+        "title": "Od kiedy działa ochrona?",
+        "body": "Karencja to czas od zawarcia umowy, w którym ubezpieczyciel jeszcze nie płaci. Na wypadki bywa zerowa lub kilkudniowa, a na choroby dłuższa. Część ofert ma też osobną karencję na stawy, więzadła i kręgosłup.\n\n| Na co czekasz | W ofertach z naszej bazy |\n| --- | --- |\n| Wypadek | od 0 do 5 dni |\n| Choroba | od 0 do 60 dni |\n| Stawy, więzadła, kręgosłup | od 60 dni do 6 miesięcy, jeśli OWU ją przewiduje |\n\nLiczy się pierwszy objaw, a nie data rozpoznania. Kulawizna, która zaczęła się w karencji, zwykle wyłącza leczenie także później.",
+        "bullets": [],
+        "sources": [],
+        "link": {
+          "path": "/ranking/",
+          "label": "Porównaj karencje w rankingu"
+        }
+      },
+      {
+        "id": "udzial-wlasny",
+        "title": "Ile zapłacisz z własnej kieszeni?",
+        "body": "Udział własny to część rachunku po Twojej stronie. Może być procentem, stałą kwotą za rok albo procentem dopiero od kwoty powyżej progu.\n\nPrzy drobnych rachunkach najbardziej boli stała kwota, przy dużych procent. Policz oba warianty na przykładzie, zanim porównasz składki.",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "limity",
+        "title": "Suma ubezpieczenia to nie wszystko",
+        "body": "Suma 20 000 zł robi wrażenie, ale OWU mogą dzielić ją na mniejsze limity:\n\n- na jedno zdarzenie lub jedną chorobę,\n- na leki podawane w domu,\n- na diagnostykę obrazową, np. rezonans,\n- na rehabilitację i leczenie onkologiczne.\n\nSprawdź też, czy suma odnawia się co roku i czy wypłata ją zmniejsza.",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "wylaczenia",
+        "title": "Czego polisa nie obejmie?",
+        "body": "Najczęściej powtarzają się cztery wyłączenia: choroby istniejące przed umową, wady wrodzone i dziedziczne, choroby przewlekłe oraz profilaktyka.\n\nPrzy rasach ze znanymi problemami przeczytaj to miejsce dwa razy. Przy każdej rasie w naszym serwisie wypisujemy zapisy, które najczęściej blokują wypłatę.",
+        "bullets": [],
+        "sources": [],
+        "link": {
+          "path": "/ubezpieczenie-psa/",
+          "label": "Znajdź swoją rasę"
+        }
+      }
+    ],
+    "example": {
+      "title": "Rachunek 4000 zł z dwoma rodzajami udziału własnego",
+      "formula": "Procent: 4000 zł × 80%. Stała kwota: 4000 zł − 500 zł",
+      "result": "Zwrot 3200 zł przy udziale 20% i 3500 zł przy stałej kwocie 500 zł",
+      "note": "Przykład zakłada, że cały rachunek mieści się w limitach i żadne wyłączenie nie działa."
+    },
+    "calculator": null,
+    "faq": [
+      {
+        "question": "Czy ubezpieczyciel musi dać mi OWU przed zakupem?",
+        "answer": "Tak, warunki umowy powinny być dostępne przed jej zawarciem. Pobierz plik i zachowaj wersję z dnia zakupu, bo treść na stronie może się później zmienić."
+      },
+      {
+        "question": "Co jest ważniejsze: niska składka czy wysoka suma?",
+        "answer": "Najpierw zakres. Tania polisa, która wyłącza typowe choroby Twojej rasy, nie zwróci nic przy najczęstszym scenariuszu. Dopiero przy podobnym zakresie porównuj składkę i sumę."
+      },
+      {
+        "question": "Czy mogę zadać ubezpieczycielowi pytanie o konkretną chorobę?",
+        "answer": "Tak i warto to zrobić na piśmie. Podaj rasę, wiek i nazwę choroby, a odpowiedź dołącz do dokumentów polisy."
+      }
+    ],
+    "sources": [],
+    "related": [
+      "ile-kosztuje-leczenie-psa-i-kota",
+      "ubezpieczyciel-odmowil-wyplaty"
+    ],
+    "seoTitle": "Jak czytać OWU ubezpieczenia psa i kota",
+    "seoDescription": ""
+  }
+}

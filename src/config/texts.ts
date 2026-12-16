@@ -35,6 +35,7 @@ export const TEXTS = {
     menuPsy: s('Menu: psy', 'Psy', { max: 24 }),
     menuKoty: s('Menu: koty', 'Koty', { max: 24 }),
     menuChoroby: s('Menu: choroby', 'Choroby', { max: 24 }),
+    menuPoradnik: s('Menu: poradnik', 'Poradnik', { max: 24 }),
     menuZasady: s('Menu: zasady', 'Jak liczymy ranking', { max: 24 }),
     stopkaOpis: l('Stopka: opis serwisu', 'Porównujemy polisy dla psów i kotów. Koszty, limity i wyłączenia podajemy wprost.', { max: 300 }),
     stopkaZastrzezenie: l('Stopka: zastrzeżenie', 'Nie jesteśmy ubezpieczycielem ani agentem. Koszty leczenia są orientacyjne, a wiążące są aktualne OWU i karta produktu ubezpieczyciela.', { max: 600 }),
@@ -161,6 +162,18 @@ export const TEXTS = {
     oferty: s('Oferty: nagłówek', 'Które oferty przyjmą {gatunek}?', { vars: ['gatunek'] }),
     rasy: s('Rasy: nagłówek', 'Które rasy chorują częściej?'),
     inne: s('Inne choroby: nagłówek', 'Sprawdź też inne choroby'),
+  }),
+
+  poradnik: section('Poradnik', 'Lista i strona wpisu', '/blog/', {
+    ...seo('Poradnik: ubezpieczenie i leczenie psa i kota', 'Jak czytać OWU, ile kosztuje leczenie i co zrobić po odmowie wypłaty. Praktyczne teksty dla opiekunów psów i kotów.', 'Poradnik dla opiekunów psów i kotów'),
+    lead: l('Wstęp', 'Piszemy o polisach, kosztach leczenia i sytuacjach, w których liczy się czas. Przy danych prawnych i medycznych podajemy źródła.', { max: 400 }),
+    pustyTytul: s('Brak wpisów: nagłówek', 'Nie ma jeszcze wpisów'),
+    pusty: l('Brak wpisów: opis', 'Pierwsze teksty pojawią się wkrótce.', { max: 300 }),
+    wSkrocie: s('Wpis: nagłówek podsumowania', 'W skrócie', { max: 60 }),
+    kalkulator: s('Wpis: nagłówek kalkulatora', 'Czy polisa się opłaca?'),
+    oferty: s('Wpis: nagłówek zachęty', 'Porównaj polisy'),
+    ofertyPrzycisk: s('Wpis: przycisk zachęty', 'Zobacz ranking', { max: 40 }),
+    inne: s('Wpis: nagłówek innych wpisów', 'Przeczytaj też'),
   }),
 
   'metodologia.start': section('Jak liczymy ranking', 'Początek strony i ocena', '/metodologia/', {

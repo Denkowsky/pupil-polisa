@@ -10,6 +10,7 @@ const LINKS = [
   { href: '/ubezpieczenie-psa/', key: 'psy' },
   { href: '/ubezpieczenie-kota/', key: 'koty' },
   { href: '/choroby/', key: 'choroby' },
+  { href: '/blog/', key: 'poradnik' },
   { href: '/metodologia/', key: 'zasady' },
 ] as const;
 

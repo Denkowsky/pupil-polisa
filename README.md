@@ -88,3 +88,15 @@ Test na prawdziwej bazie: `npm run test:admin`. Sam buduje aplikację, tworzy os
 - Obrazy są w bazie (`media_assets`) po zmniejszeniu do 2000 px i zamianie na WebP. Strona podaje je spod `/media/…`, z pamięcią podręczną na stałe. Miejsca na obrazy (rasy, logotypy ofert) tworzy `src/server/media-repository.ts`.
 - Paleta z panelu zmienia tylko stronę publiczną. Panel, logo i obrazy do udostępniania zostają w kolorach brandbooka.
 - Wszystkie trzy moduły zapisują kolejne wersje w tabeli `site_values`. Po zapisie strona odświeża się od razu.
+
+### Poradnik (`/blog/`)
+
+- Wpisy startowe są w `src/content/blog`. Widać je na stronie od razu, a po imporcie w panelu obowiązuje wersja z bazy.
+- Redaktor pisze szkice, Administrator publikuje, planuje, archiwizuje i usuwa. Zmiana opublikowanego wpisu trafia na stronę od razu, a wcześniejsze wersje zostają w historii.
+- Zaplanowany wpis pojawia się do kilku minut po wybranej godzinie (strona sprawdza czas co 5 minut).
+- Zmiana adresu opublikowanego wpisu zostawia stałe przekierowanie. Archiwum prowadzi na listę, a trwale usunięty wpis daje 404.
+- Karty w treści: `{{oferta slug="barkibu"}}` i `{{ranking gatunek="pies"}}`. Wycofana oferta znika także z wpisów.
+
+### Rasy
+
+Dane 80 ras są w `src/content/breeds`. Nową rasę dodaje się plikiem JSON i wpisem w `scripts/breed-photos.manifest.json` (tylko CC0, domena publiczna, CC BY i CC BY-SA), a potem poleceniem `node scripts/fetch-breed-photos.mjs`.

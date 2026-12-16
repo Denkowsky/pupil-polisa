@@ -1,0 +1,90 @@
+{
+  "publishedAt": "2026-12-15T23:30:00.000Z",
+  "updatedAt": "2026-12-15T23:30:00.000Z",
+  "content": {
+    "slug": "ile-kosztuje-leczenie-psa-i-kota",
+    "title": "Ile kosztuje leczenie psa i kota? Pięć najdroższych rachunków",
+    "description": "Skręt żołądka, dyskopatia, zerwane więzadło, endoproteza i FIP: orientacyjne koszty w polskich klinikach z rozbiciem na pozycje.",
+    "lead": "Szczepienie czy wizyta kontrolna mieszczą się w domowym budżecie. Poniższe pięć sytuacji zwykle już nie. Podajemy orientacyjne widełki z naszej bazy chorób i wyjaśniamy, z czego się składają.",
+    "kicker": "",
+    "topic": "koszty",
+    "tags": [
+      "koszty leczenia",
+      "operacje",
+      "diagnostyka"
+    ],
+    "cover": {
+      "src": "/images/rasy/bernenski-pies-pasterski.jpg",
+      "alt": "Berneński pies pasterski w trójkolorowym umaszczeniu na trawie",
+      "width": 1600,
+      "height": 1067,
+      "credit": "FriendlyToaster, CC BY 4.0, Wikimedia Commons"
+    },
+    "takeaways": [
+      "Najdroższe są operacje z tomografią lub rezonansem i pobytem w klinice.",
+      "Widełki są szerokie, bo cena zależy od wagi zwierzęcia, miasta i pory dnia.",
+      "Polisa najczęściej obejmuje nagłe zdarzenia, rzadziej choroby stawów u młodych psów."
+    ],
+    "sections": [
+      {
+        "id": "zestawienie",
+        "title": "Pięć kosztownych sytuacji",
+        "body": "Kwoty obejmują diagnostykę, zabieg i pobyt w klinice. Nie wliczamy rehabilitacji ani leków na stałe.\n\n| Sytuacja | Orientacyjny koszt | Kogo dotyczy najczęściej |\n| --- | --- | --- |\n| Endoproteza biodra (jeden staw) | 10 000–18 000 zł | duże psy z [dysplazją](/choroby/dysplazja-stawow-biodrowych/) |\n| [Zakaźne zapalenie otrzewnej](/choroby/fip-zakazne-zapalenie-otrzewnej/) | 6100–17 700 zł | młode koty |\n| [Dyskopatia](/choroby/ivdd-dyskopatia/) z operacją | 6500–14 500 zł | jamniki, buldogi francuskie, corgi |\n| [Skręt żołądka](/choroby/skret-zoladka-gdv/) | 5300–12 000 zł | duże psy z głęboką klatką piersiową |\n| [Zerwane więzadło](/choroby/zerwanie-wiezadla-krzyzowego-ccl/) | 5400–10 900 zł | średnie i duże, aktywne psy |",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "z-czego",
+        "title": "Z czego składa się rachunek?",
+        "body": "Sam zabieg to zwykle około dwóch trzecich kwoty. Resztę tworzą badania przed operacją, znieczulenie, obrazowanie i doba w szpitalu.\n\n- **Diagnostyka obrazowa:** tomografia lub rezonans kręgosłupa to 1500–3000 zł.\n- **Hospitalizacja:** intensywna opieka po skręcie żołądka to 1000–3000 zł.\n- **Waga pacjenta:** leki i znieczulenie dawkuje się na kilogram.",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "polisa",
+        "title": "Kiedy polisa pokryje takie leczenie?",
+        "body": "Skręt żołądka, zerwane więzadło i dyskopatia są zwykle objęte po karencji. Dysplazja i FIP częściej trafiają do wyłączeń: pierwsza jako choroba rozwojowa, drugi z powodu leków, które nie zawsze są zarejestrowane dla zwierząt.\n\nPorównaj te kwoty z limitem na jedno zdarzenie. Suma 5000 zł nie pokryje w całości żadnej pozycji z tabeli.",
+        "bullets": [],
+        "sources": [],
+        "link": {
+          "path": "/ranking/",
+          "label": "Zobacz sumy ubezpieczenia"
+        }
+      },
+      {
+        "id": "bez-polisy",
+        "title": "A jeśli nie masz polisy?",
+        "body": "Zapytaj klinikę o plan leczenia w etapach i o raty. Poproś o dwa warianty: pełny i minimalny bezpieczny. Przy planowanych zabiegach porównaj ceny w co najmniej dwóch placówkach.",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      }
+    ],
+    "example": {
+      "title": "",
+      "formula": "",
+      "result": "",
+      "note": ""
+    },
+    "calculator": "labrador-retriever",
+    "faq": [
+      {
+        "question": "Dlaczego ten sam zabieg kosztuje różnie w dwóch klinikach?",
+        "answer": "Cena zależy od sprzętu, doświadczenia zespołu, dostępności całodobowej opieki i miasta. Porównuj wyceny z tą samą listą pozycji, a nie tylko kwotę końcową."
+      },
+      {
+        "question": "Czy podane koszty są aktualne?",
+        "answer": "To orientacyjne widełki redakcji, a nie cennik. Datę ostatniej zmiany znajdziesz na stronie każdej choroby. Dokładną kwotę poda klinika po badaniu."
+      }
+    ],
+    "sources": [],
+    "related": [
+      "jak-czytac-owu-polisy-dla-psa-i-kota",
+      "skret-zoladka-u-psa"
+    ],
+    "seoTitle": "Ile kosztuje leczenie psa i kota? 5 najdroższych rachunków",
+    "seoDescription": ""
+  }
+}

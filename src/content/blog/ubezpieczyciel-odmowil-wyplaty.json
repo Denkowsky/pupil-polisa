@@ -1,0 +1,110 @@
+{
+  "publishedAt": "2026-12-15T23:30:00.000Z",
+  "updatedAt": "2026-12-15T23:30:00.000Z",
+  "content": {
+    "slug": "ubezpieczyciel-odmowil-wyplaty",
+    "title": "Ubezpieczyciel odmówił wypłaty za leczenie. Co dalej?",
+    "description": "Reklamacja, terminy, Rzecznik Finansowy i sąd: co możesz zrobić krok po kroku, gdy dostaniesz odmowę zwrotu za leczenie psa lub kota.",
+    "lead": "Odmowa nie zawsze kończy sprawę. Masz prawo znać jej podstawę, złożyć reklamację i skorzystać z pomocy Rzecznika Finansowego. Poniżej kolejność działań i terminy.",
+    "kicker": "",
+    "topic": "owu",
+    "tags": [
+      "odmowa",
+      "reklamacja",
+      "Rzecznik Finansowy"
+    ],
+    "cover": {
+      "src": "/images/rasy/golden-retriever.jpg",
+      "alt": "Golden retriever stojący w lesie",
+      "width": 1600,
+      "height": 1200,
+      "credit": "Barras, CC BY 3.0, Wikimedia Commons"
+    },
+    "takeaways": [
+      "Ubezpieczyciel ma co do zasady 30 dni na wypłatę od zgłoszenia szkody.",
+      "Odmowa powinna wskazywać okoliczności i podstawę prawną.",
+      "Na reklamację musi odpowiedzieć w 30 dni, a w szczególnie skomplikowanych sprawach w 60.",
+      "Do Rzecznika Finansowego idziesz po nieuwzględnionej reklamacji."
+    ],
+    "sections": [
+      {
+        "id": "uzasadnienie",
+        "title": "Krok 1: sprawdź podstawę odmowy",
+        "body": "Ubezpieczyciel powinien poinformować Cię na piśmie, dlaczego nie płaci albo płaci mniej, i wskazać okoliczności oraz podstawę prawną. Znajdź w OWU zapis, na który się powołuje, i przeczytaj go razem z definicjami.\n\nNajczęstsze powody to choroba sprzed umowy, karencja, wyłączenie wad wrodzonych i przekroczony limit.",
+        "bullets": [
+          "Jeśli pismo nie wskazuje konkretnego zapisu OWU, poproś o uzupełnienie."
+        ],
+        "sources": [
+          0
+        ],
+        "link": null
+      },
+      {
+        "id": "dokumenty",
+        "title": "Krok 2: zbierz dokumentację",
+        "body": "Poproś klinikę o pełną historię leczenia, wyniki badań i opis, kiedy pojawiły się pierwsze objawy. Gdy spór dotyczy daty, krótka opinia lekarza prowadzącego bywa najmocniejszym argumentem.\n\n- polisa i OWU z dnia zakupu,\n- zgłoszenie szkody i pismo z odmową,\n- rachunki i karta leczenia,\n- książeczka zdrowia z wcześniejszymi wizytami.",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "reklamacja",
+        "title": "Krok 3: złóż reklamację",
+        "body": "Reklamację możesz złożyć na piśmie, ustnie albo elektronicznie, jeśli ubezpieczyciel udostępnia taką drogę. Opisz, z czym się nie zgadzasz, i dołącz dowody.\n\nOdpowiedź powinna przyjść bez zbędnej zwłoki, najpóźniej w 30 dni. W szczególnie skomplikowanych sprawach ubezpieczyciel może wydłużyć ten czas do 60 dni, ale musi podać przyczynę. Jeśli nie dotrzyma terminu, ustawa uznaje reklamację za rozpatrzoną zgodnie z Twoją wolą.",
+        "bullets": [],
+        "sources": [
+          1
+        ],
+        "link": null
+      },
+      {
+        "id": "rzecznik",
+        "title": "Krok 4: zwróć się do Rzecznika Finansowego",
+        "body": "Gdy ubezpieczyciel odrzuci reklamację, możesz złożyć wniosek do Rzecznika Finansowego. Do wyboru jest interwencja oraz postępowanie polubowne, którego koszt to 50 zł. Dołącz odpowiedź na reklamację, bo bez niej Rzecznik może odmówić zajęcia się sprawą.\n\nOstatnim krokiem pozostaje sąd. Przy większych kwotach skonsultuj sprawę z prawnikiem.",
+        "bullets": [],
+        "sources": [
+          0,
+          1
+        ],
+        "link": null
+      }
+    ],
+    "example": {
+      "title": "",
+      "formula": "",
+      "result": "",
+      "note": ""
+    },
+    "calculator": null,
+    "faq": [
+      {
+        "question": "Ile czasu ma ubezpieczyciel na wypłatę?",
+        "answer": "Co do zasady 30 dni od zawiadomienia o zdarzeniu. Jeśli w tym czasie nie da się wyjaśnić wszystkich okoliczności, resztę wypłaca w ciągu 14 dni od chwili, gdy było to możliwe, a część bezsporną w pierwotnym terminie."
+      },
+      {
+        "question": "Czy reklamacja coś kosztuje?",
+        "answer": "Nie, złożenie reklamacji u ubezpieczyciela jest bezpłatne. Opłata 50 zł dotyczy postępowania polubownego przy Rzeczniku Finansowym i w uzasadnionych przypadkach można zostać z niej zwolnionym."
+      },
+      {
+        "question": "Czy ten tekst zastępuje poradę prawną?",
+        "answer": "Nie. Opisujemy ogólne zasady. W konkretnej sprawie skorzystaj z pomocy Rzecznika Finansowego, rzecznika konsumentów albo prawnika."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rzecznik Finansowy: terminy likwidacji szkód",
+        "url": "https://rf.gov.pl/wp-content/uploads/2024/04/Edu-info-VI-Terminy-likwidacji-szkod.pdf"
+      },
+      {
+        "label": "Ustawa o rozpatrywaniu reklamacji przez podmioty rynku finansowego, Dz.U. 2019 poz. 2279",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2019/2279/text/U/D20192279Lj.pdf"
+      }
+    ],
+    "related": [
+      "jak-czytac-owu-polisy-dla-psa-i-kota",
+      "ile-kosztuje-leczenie-psa-i-kota"
+    ],
+    "seoTitle": "Odmowa wypłaty z polisy psa lub kota. Co robić?",
+    "seoDescription": ""
+  }
+}

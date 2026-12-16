@@ -1,3 +1,4 @@
+import { blogOgPath, type PostSummary } from '@/lib/blog';
 import type { InsurerEntry } from '@/lib/content';
 import { SITE } from '@/config/site';
 
@@ -47,6 +48,25 @@ export function webPageNode(page: { path: string; title: string; description: st
     isPartOf: { '@id': absoluteUrl('/#website', site) },
     ...(page.updatedAt ? { dateModified: page.updatedAt.toISOString() } : {}),
     ...(about ? { about } : {}),
+  };
+}
+
+/** Wpis z Poradnika. Autorem jest redakcja serwisu, bo wpisy nie mają osobnych autorów. */
+export function blogPostNode(post: PostSummary, path: string, site: URL): JsonLdNode {
+  const url = absoluteUrl(path, site);
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#wpis`,
+    mainEntityOfPage: url,
+    headline: post.title,
+    description: post.description,
+    inLanguage: 'pl-PL',
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    image: absoluteUrl(post.cover?.src ?? blogOgPath(post.slug), site),
+    author: { '@id': absoluteUrl('/#organization', site) },
+    publisher: { '@id': absoluteUrl('/#organization', site) },
+    ...(post.tags.length > 0 ? { keywords: post.tags.join(', ') } : {}),
   };
 }
 

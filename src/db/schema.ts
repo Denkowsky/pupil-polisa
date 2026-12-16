@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { boolean, check, customType, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import type { ImportCounts, ImportPlan, PartnerRecord } from '../lib/offer-feed';
+import type { BlogContent } from '../lib/blog';
 import type { OfferInput } from '../lib/offer-input';
 
 const bytes = customType<{ data: Buffer }>({ dataType: () => 'bytea' });
@@ -171,4 +172,41 @@ export const mediaAssets = pgTable('media_assets', {
   data: bytes().notNull(),
   uploadedBy: uuid().notNull().references(() => adminUsers.id),
   createdAt: moment().defaultNow().notNull(),
+});
+
+/** Wpisy Poradnika. Zmiana opublikowanego wpisu od razu trafia na stronę, a poprzednie wersje zostają w historii. */
+export const blogPosts = pgTable(
+  'blog_posts',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    slug: text().notNull().unique(),
+    status: text().$type<'draft' | 'published' | 'archived'>().default('draft').notNull(),
+    revision: integer().default(1).notNull(),
+    content: jsonb().$type<BlogContent>().notNull(),
+    /** Data w przyszłości oznacza zaplanowaną publikację. */
+    publishedAt: moment(),
+    createdAt: moment().defaultNow().notNull(),
+    updatedAt: moment().defaultNow().notNull(),
+  },
+  (t) => [index('blog_posts_status_idx').on(t.status, t.publishedAt)],
+);
+
+export const blogRevisions = pgTable(
+  'blog_revisions',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    postId: uuid().notNull().references(() => blogPosts.id, { onDelete: 'cascade' }),
+    revision: integer().notNull(),
+    status: text().$type<'draft' | 'published' | 'archived'>().notNull(),
+    content: jsonb().$type<BlogContent>().notNull(),
+    authorId: uuid().notNull().references(() => adminUsers.id),
+    createdAt: moment().defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex('blog_revisions_post_revision_unique').on(t.postId, t.revision)],
+);
+
+/** Dawne adresy wpisów. Z `postId` przekierowują na obecny adres, a bez niego wpis został trwale usunięty. */
+export const blogAddresses = pgTable('blog_addresses', {
+  slug: text().primaryKey(),
+  postId: uuid().references(() => blogPosts.id, { onDelete: 'set null' }),
 });

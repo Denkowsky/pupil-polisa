@@ -470,6 +470,88 @@ try {
   for (const action of ['content.updated', 'media.uploaded', 'media.assigned', 'media.deleted', 'theme.updated', 'theme.reset']) assert.ok(siteLogs.includes(action), action);
   step('wygląd: kolory zmienia tylko Administrator, strona reaguje od razu, można wrócić do domyślnych');
 
+  // --- poradnik ---
+  await resetThrottle();
+  const blog = (c, body) => c.call('blog', body);
+  const postsOf = async () => (await blog(a)).data.posts;
+  const visit = (path) => fetch(prod + path, { redirect: 'manual' });
+  const section = (id, title, body) => ({ id, title, body, bullets: [], sources: [], link: null });
+  const entry = (slug, more = {}) => ({ slug, title: `Wpis ${slug}`, description: 'Zajawka', lead: 'Wstęp wpisu', kicker: '', topic: 'owu', tags: [], cover: null, takeaways: [], sections: [section('pierwsza', 'Pierwsza', 'Treść **ważna**.')], example: { title: '', formula: '', result: '', note: '' }, calculator: null, faq: [], sources: [], related: [], seoTitle: '', seoDescription: '', ...more });
+  const savePost = (c, content, { post = null, status = 'draft', publishAt = null } = {}) => blog(c, { action: 'save', id: post?.id ?? null, revision: post?.revision ?? 0, status, publishAt, content });
+  const CODE = 'skret-zoladka-u-psa';
+  assert.equal((await blog(client(prod))).status, 401);
+  assert.equal((await postsOf()).filter((p) => p.status === 'code').length, 4);
+  assert.equal((await visit(`/blog/${CODE}/`)).status, 200);
+  assert.equal((await blog(e, { action: 'import', slugs: null })).status, 403);
+  assert.deepEqual([(await blog(a, { action: 'import', slugs: [CODE] })).data.imported, (await blog(a, { action: 'import', slugs: null })).data.imported, (await blog(a, { action: 'import', slugs: null })).data.imported], [1, 3, 0]);
+  assert.equal((await visit(`/blog/${CODE}/`)).status, 200);
+  assert.ok((await page('/blog/')).html.includes('Skręt żołądka u psa'));
+  step('poradnik: wpisy z kodu widać od razu, import zachowuje adresy i nie dubluje wpisów');
+
+  r = await savePost(e, entry('moj-wpis', { description: '' }));
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  let mine = r.data.post;
+  assert.equal((await visit('/blog/moj-wpis/')).status, 404);
+  assert.equal((await savePost(e, mine.content, { post: mine, status: 'published' })).status, 403);
+  assert.equal((await savePost(a, mine.content, { post: mine, status: 'published' })).status, 422, 'bez zajawki nie ma publikacji');
+  assert.equal((await savePost(a, entry('moj-wpis'))).status, 409, 'zajęty adres');
+  for (const bad of [{ slug: 'Zły' }, { obce: 1 }, { calculator: 'nie-ma-rasy' }]) assert.equal((await savePost(a, entry('inny-wpis', bad))).status, 400, JSON.stringify(bad));
+  const body = 'Treść <img src=x onerror=alert(1)> i {{oferta}}\n\n{{oferta slug="barkibu"}}\n\n{{oferta slug="pzu-dla-psa-i-kota"}}\n\n| A | B |\n| --- | --- |\n| 1 | 2 |';
+  r = await savePost(a, entry('moj-wpis', { sections: [section('pierwsza', 'Pierwsza', body)], calculator: 'mops', faq: [{ question: 'Pytanie?', answer: 'Odpowiedź.' }] }), { post: mine, status: 'published' });
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal((await savePost(a, mine.content, { post: mine })).status, 409, 'nieaktualna wersja');
+  mine = r.data.post;
+  const article = (await page('/blog/moj-wpis/')).html;
+  for (const part of ['&lt;img src=x', 'href="/ubezpieczyciel/pzu-dla-psa-i-kota/"', 'role="rowheader"', 'BlogPosting', 'Czy polisa się opłaca?']) assert.ok(article.includes(part), part);
+  assert.ok(!article.includes('<img src=x'), 'HTML z treści nie trafia na stronę');
+  assert.ok(!article.includes('href="/ubezpieczyciel/barkibu/"'), 'wycofana oferta znika też z wpisu');
+  assert.ok((await (await fetch(`${prod}/sitemap.xml`)).text()).includes('/blog/moj-wpis/'));
+  assert.equal((await fetch(`${prod}/og/poradnik-moj-wpis.png`)).headers.get('content-type'), 'image/png');
+  assert.equal((await savePost(e, mine.content, { post: mine })).status, 403, 'redaktor nie cofnie publikacji');
+  step('poradnik: redaktor pisze szkice, publikuje Administrator, niepełny wpis i stara wersja nie przejdą, HTML się nie wykona');
+
+  mine = (await savePost(a, { ...mine.content, slug: 'moj-wpis-2' }, { post: mine, status: 'published' })).data.post;
+  let moved = await visit('/blog/moj-wpis/');
+  assert.deepEqual([moved.status, moved.headers.get('location')], [308, '/blog/moj-wpis-2/']);
+  assert.equal((await savePost(a, entry('moj-wpis'))).status, 409, 'adres z przekierowaniem jest zajęty');
+  const later = new Date(Date.now() + 3_600_000).toISOString();
+  const plan = (await savePost(a, entry('zaplanowany'), { status: 'published', publishAt: later })).data.post;
+  assert.equal(plan.publishedAt, later);
+  assert.equal((await visit('/blog/zaplanowany/')).status, 404);
+  assert.ok(!(await page('/blog/')).html.includes('Wpis zaplanowany'));
+  mine = (await savePost(a, mine.content, { post: mine, status: 'archived' })).data.post;
+  for (const path of ['/blog/moj-wpis-2/', '/blog/moj-wpis/']) {
+    moved = await visit(path);
+    assert.deepEqual([moved.status, moved.headers.get('location')], [307, '/blog/'], path);
+  }
+  step('poradnik: zmiana adresu przekierowuje na stałe, zaplanowany wpis czeka, a archiwum prowadzi na listę');
+
+  assert.equal((await blog(a, { action: 'delete', id: plan.id })).status, 409, 'usuwa się tylko z archiwum');
+  assert.equal((await blog(e, { action: 'delete', id: mine.id })).status, 403);
+  assert.deepEqual((await blog(a)).data.posts.find((p) => p.id === mine.id).status, 'archived');
+  const versions = (await a.call(`blog/?id=${mine.id}`)).data.post.revisions;
+  assert.deepEqual(versions.map((v) => [v.revision, v.status]), [[4, 'archived'], [3, 'published'], [2, 'published'], [1, 'draft']]);
+  assert.equal((await blog(a, { action: 'revision', id: mine.id, revision: 1 })).data.content.description, '');
+  const picture2 = await picture(900, '#2244aa');
+  const form = new FormData();
+  form.set('file', new File([picture2], 'okladka.png'));
+  const uploaded = (await a.call('media', form)).data;
+  const asset = uploaded.assets.find((x) => x.id === uploaded.added);
+  const withCover = (await savePost(a, { ...plan.content, cover: { src: asset.url, alt: 'Okładka', width: asset.width, height: asset.height, credit: '' } }, { post: plan, status: 'published' })).data.post;
+  assert.ok((await page('/blog/zaplanowany/')).html.includes(asset.id), 'publikacja od razu mimo wcześniejszego planu');
+  assert.equal((await a.call('media', { action: 'delete', assetId: asset.id })).status, 409);
+  assert.deepEqual((await a.call('media')).data.assets.find((x) => x.id === asset.id).usedIn, ['wpis „Wpis zaplanowany”']);
+  assert.equal((await savePost(a, { ...withCover.content, cover: { ...withCover.content.cover, src: `/media/${crypto.randomUUID()}.webp` } }, { post: withCover, status: 'published' })).status, 409);
+  assert.equal((await blog(a, { action: 'delete', id: mine.id })).status, 200);
+  for (const path of ['/blog/moj-wpis-2/', '/blog/moj-wpis/']) assert.equal((await visit(path)).status, 404, path);
+  const fromCode = (await postsOf()).find((p) => p.slug === CODE);
+  const opened = (await a.call(`blog/?id=${fromCode.id}`)).data.post;
+  await savePost(a, opened.content, { post: opened, status: 'archived' });
+  await blog(a, { action: 'delete', id: opened.id });
+  assert.equal((await visit(`/blog/${CODE}/`)).status, 404, 'usunięty wpis nie wraca z kodu');
+  assert.equal((await savePost(a, entry(CODE))).status, 200, 'adres usuniętego wpisu jest znowu wolny');
+  step('poradnik: historia wersji, okładka z biblioteki, trwałe usunięcie daje 404 i wpis nie wraca z kodu');
+
   const old = a.copy();
   await db`UPDATE admin_sessions SET expires_at = now() - interval '1 second' WHERE user_id = ${id(editor.email)}`;
   assert.equal((await e.call('audit')).status, 401);

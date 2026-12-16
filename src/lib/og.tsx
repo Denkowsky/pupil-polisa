@@ -6,6 +6,8 @@ import { COLORS } from '@/config/colors';
 import { SITE } from '@/config/site';
 import { SPECIES_LABELS, conditionOgPath, summarizeCosts } from '@/lib/conditions';
 import { maxTreatmentCost } from '@/lib/breeds';
+import { TOPICS, blogOgPath } from '@/lib/blog';
+import { livePosts } from '@/server/public-blog';
 import { getBreeds, getConditions, getInsurers } from '@/lib/content';
 import { formatPLN, formatPLNRange } from '@/lib/format';
 import { PRODUCT_TYPE_LABELS, RANKING_OG_PATH, allPairs, comparisonOgPath, deductibleText, insurerOgPath, sumText } from '@/lib/insurers';
@@ -37,6 +39,7 @@ export const getOgCards = cache(async (): Promise<Map<string, OgCard>> => {
       insurerOgPath(d.slug),
       { eyebrow: PRODUCT_TYPE_LABELS[d.productType], title: d.productName, facts: [['Suma ubezpieczenia', sumText(d.sumInsuredPLN)], ['Udział własny', deductibleText(d.deductible)]] },
     ]),
+    ...(await livePosts()).map((p): [string, OgCard] => [blogOgPath(p.slug), { eyebrow: `Poradnik. ${TOPICS[p.topic]}`, title: p.title, facts: [] }]),
     ...allPairs(insurers).map(([a, b]): [string, OgCard] => [
       comparisonOgPath(a.id, b.id),
       { eyebrow: 'Porównanie ofert', title: `${a.data.productName} i ${b.data.productName}`, facts: [] },

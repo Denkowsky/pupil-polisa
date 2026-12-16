@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUpRight, FileClock, FileInput, Image as ImageIcon, LogOut, Menu, Palette, ShieldCheck, Tags, Type, Users, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileClock, FileInput, Image as ImageIcon, LogOut, Menu, Palette, ShieldCheck, Tags, Type, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
@@ -8,6 +8,7 @@ import { LoadingRows } from '@/components/ui/states';
 import { ROLE_LABELS, type AdminIdentity, type AuthState } from '@/lib/admin';
 import { api } from './api';
 import { AuditView } from './audit-view';
+import { BlogView } from './blog/blog-view';
 import { Login, PanelUnavailable, Setup } from './login';
 import { OffersView } from './offers/offers-view';
 import { PanelContext, TaskMessages, useTask } from './panel-context';
@@ -31,6 +32,7 @@ interface Tab {
 const TABS: [Tab, ...Tab[]] = [
   { id: 'offers', label: 'Oferty', lead: 'Przygotuj szkic, sprawdź warunki i link, a potem opublikuj wybraną wersję.', icon: Tags, view: OffersView },
   { id: 'updates', label: 'Aktualizacje', lead: 'Wczytaj oferty z pliku, sprawdź sieć partnerską i zobacz, co się zmieniło.', icon: FileInput, view: UpdatesView },
+  { id: 'blog', label: 'Poradnik', lead: 'Pisz, planuj i publikuj wpisy działu Poradnik.', icon: BookOpen, view: BlogView },
   { id: 'texts', label: 'Treści', lead: 'Zmień teksty na stronie. Po zapisaniu widać je od razu.', icon: Type, view: TextsView },
   { id: 'media', label: 'Media', lead: 'Podmień zdjęcia ras i logotypy ofert, uzupełnij ich opisy.', icon: ImageIcon, view: MediaView },
   { id: 'theme', label: 'Wygląd', lead: 'Zmień kolory strony. Domyślna paleta pochodzi z brandbooka.', icon: Palette, view: ThemeView },

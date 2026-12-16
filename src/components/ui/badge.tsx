@@ -12,6 +12,7 @@ const STATUSES = {
   szkic: { icon: PenLine, label: 'Szkic', tone: 'jasna' },
   zaplanowane: { icon: Clock, label: 'Zaplanowane', tone: 'jasna' },
   wycofane: { icon: Archive, label: 'Wycofane', tone: 'jasna' },
+  archiwum: { icon: Archive, label: 'Archiwum', tone: 'jasna' },
 } as const;
 
 /** Status rozróżnia ikona i słowo, nie sam kolor. */

@@ -3,7 +3,7 @@ import { ALT_LIMIT, CREDIT_LIMIT, UPLOAD_LIMIT_BYTES } from '@/lib/media';
 import { requireAdmin } from '@/server/admin-auth';
 import { HttpError } from '@/server/errors';
 import { checkOrigin, json, readForm, readInput, route } from '@/server/http';
-import { assignImage, deleteImage, describeImage, mediaOverview, uploadImage } from '@/server/media-repository';
+import { addToLibrary, assignImage, deleteImage, describeImage, mediaOverview, uploadImage } from '@/server/media-repository';
 
 const slot = { slot: z.string().min(1).max(120), version: z.coerce.number().int().min(0) };
 const input = z.discriminatedUnion('action', [
@@ -25,6 +25,10 @@ export const POST = route(async (request) => {
     const file = form.get('file');
     if (!(file instanceof File) || file.size === 0) throw new HttpError(400, 'Wybierz plik.');
     if (file.size > UPLOAD_LIMIT_BYTES) throw new HttpError(413, 'Plik jest większy niż 4 MB.');
+    if (form.get('slot') === null) {
+      const added = await addToLibrary(Buffer.from(await file.arrayBuffer()), file.name, user.id);
+      return json({ ...(await mediaOverview()), added });
+    }
     const target = z.object(slot).parse({ slot: form.get('slot'), version: form.get('version') });
     await uploadImage(target, Buffer.from(await file.arrayBuffer()), file.name, user.id);
   } else {

@@ -1,0 +1,110 @@
+{
+  "publishedAt": "2026-12-15T23:30:00.000Z",
+  "updatedAt": "2026-12-15T23:30:00.000Z",
+  "content": {
+    "slug": "skret-zoladka-u-psa",
+    "title": "Skręt żołądka u psa: objawy i co zrobić od razu",
+    "description": "Twardy brzuch, nieudane próby wymiotów i niepokój to powód, żeby natychmiast jechać do kliniki. Sprawdź, które psy są najbardziej narażone.",
+    "lead": "Skręt żołądka (GDV) zagraża życiu i rozwija się w ciągu godzin. Jeśli widzisz u psa poniższe objawy, nie czekaj do rana i jedź do najbliższej kliniki dyżurnej. Zadzwoń z drogi, żeby zespół zdążył się przygotować.",
+    "kicker": "",
+    "topic": "zdrowie",
+    "tags": [
+      "skręt żołądka",
+      "nagłe przypadki",
+      "duże psy"
+    ],
+    "cover": {
+      "src": "/images/rasy/dog-niemiecki.jpg",
+      "alt": "Szary dog niemiecki, portret głowy z bliska",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Rexness, CC BY-SA 2.0, Wikimedia Commons"
+    },
+    "takeaways": [
+      "Nieudane próby wymiotów i powiększony brzuch to stan nagły.",
+      "Najbardziej narażone są duże psy z głęboką klatką piersiową.",
+      "Nie podawaj jedzenia, wody ani leków. Jedź do kliniki.",
+      "Z leczeniem przeżywa ponad 80% psów, bez niego skręt jest śmiertelny."
+    ],
+    "sections": [
+      {
+        "id": "objawy",
+        "title": "Jakie objawy powinny Cię zaalarmować?",
+        "body": "- próby wymiotów bez efektu,\n- ślinotok i dyszenie,\n- powiększony lub bolesny brzuch,\n- niepokój, chodzenie w kółko,\n- blade dziąsła, osłabienie lub zapaść,\n- pozycja „modlitewna”: przód ciała nisko, zad w górze.\n\nNie wszystkie objawy muszą wystąpić naraz. Przy dużym psie wystarczą nieudane próby wymiotów i niepokój.",
+        "bullets": [],
+        "sources": [
+          0
+        ],
+        "link": null
+      },
+      {
+        "id": "co-robic",
+        "title": "Co zrobić od razu?",
+        "body": "1. Zadzwoń do całodobowej kliniki i powiedz, że podejrzewasz skręt żołądka.\n2. Nie podawaj jedzenia, wody ani leków i nie uciskaj brzucha.\n3. Przenieś psa do auta, zamiast prowadzić go na smyczy.\n4. Weź książeczkę zdrowia i dane polisy, ale nie trać na to czasu.",
+        "bullets": [],
+        "sources": [],
+        "link": null
+      },
+      {
+        "id": "ryzyko",
+        "title": "Które psy są najbardziej narażone?",
+        "body": "Skręt może zdarzyć się u każdego psa. Najczęściej dotyczy dużych ras z głęboką klatką piersiową, np. [doga niemieckiego](/ubezpieczenie-psa/dog-niemiecki/), [bernardyna](/ubezpieczenie-psa/bernardyn/), [wyżła weimarskiego](/ubezpieczenie-psa/wyzel-weimarski/), [setera irlandzkiego](/ubezpieczenie-psa/seter-irlandzki/), [pudla dużego](/ubezpieczenie-psa/pudel-duzy/), [basseta](/ubezpieczenie-psa/basset/) i [dobermana](/ubezpieczenie-psa/doberman/).\n\nRyzyko rośnie z wiekiem, przy szybkim jedzeniu, jednym dużym posiłku dziennie, wysiłku po jedzeniu i gdy skręt miał bliski krewny psa.",
+        "bullets": [],
+        "sources": [
+          0
+        ],
+        "link": null
+      },
+      {
+        "id": "zapobieganie",
+        "title": "Czy można temu zapobiec?",
+        "body": "Podawaj co najmniej dwa mniejsze posiłki dziennie i odłóż intensywny ruch po jedzeniu. U ras narażonych zapytaj lekarza o gastropeksję, czyli przyszycie żołądka do ściany brzucha. Często wykonuje się ją przy sterylizacji lub kastracji. Zapobiega skręceniu, choć nie samemu rozdęciu.",
+        "bullets": [],
+        "sources": [
+          0
+        ],
+        "link": null
+      },
+      {
+        "id": "koszty",
+        "title": "Ile kosztuje leczenie i czy polisa je pokryje?",
+        "body": "Stabilizacja, operacja i pobyt na intensywnej opiece to orientacyjnie 5300–12 000 zł. Polisy kosztów leczenia zwykle obejmują skręt po karencji na choroby. Sprawdź limit na jedno zdarzenie. Planowa gastropeksja to profilaktyka, więc zapłacisz za nią samodzielnie.",
+        "bullets": [],
+        "sources": [],
+        "link": {
+          "path": "/choroby/skret-zoladka-gdv/",
+          "label": "Rozbicie kosztów skrętu żołądka"
+        }
+      }
+    ],
+    "example": {
+      "title": "",
+      "formula": "",
+      "result": "",
+      "note": ""
+    },
+    "calculator": null,
+    "faq": [
+      {
+        "question": "Ile mam czasu, gdy podejrzewam skręt żołądka?",
+        "answer": "Licz minuty, a nie godziny. Im szybciej klinika odbarczy żołądek i ustabilizuje krążenie, tym większa szansa na przeżycie. Nie czekaj, aż objawy się nasilą."
+      },
+      {
+        "question": "Czy mały pies może mieć skręt żołądka?",
+        "answer": "Tak, choć zdarza się to rzadko. Objawy i postępowanie są takie same: natychmiastowy kontakt z kliniką."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cornell University, Riney Canine Health Center: Gastric dilatation volvulus (GDV)",
+        "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat"
+      }
+    ],
+    "related": [
+      "ile-kosztuje-leczenie-psa-i-kota",
+      "jak-czytac-owu-polisy-dla-psa-i-kota"
+    ],
+    "seoTitle": "Skręt żołądka u psa: objawy, pierwsze kroki i koszt",
+    "seoDescription": ""
+  }
+}

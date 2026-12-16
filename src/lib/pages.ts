@@ -21,6 +21,8 @@ import {
   insurerPath,
   sumText,
 } from '@/lib/insurers';
+import { BLOG_PATH, blogOgPath, blogPath } from '@/lib/blog';
+import { livePosts } from '@/server/public-blog';
 import { getTexts } from '@/server/site-values';
 import { DEFAULT_OG_PATH, SPECIES, SPECIES_LIST, breedOgPath, breedPath, speciesHubPath } from '@/lib/species';
 
@@ -139,6 +141,15 @@ export const getPages = cache(async (): Promise<PageInfo[]> => {
       h1: t('ranking.start.h1', { rok: new Date().getFullYear() }),
       image: { path: RANKING_OG_PATH, alt: 'Ranking ubezpieczeń dla psa i kota w SpokojnyOgon' },
     },
+    { path: BLOG_PATH, title: t('poradnik.tytul'), description: t('poradnik.opis'), h1: t('poradnik.h1') },
+    ...(await livePosts()).map((p): PageInfo => ({
+      path: blogPath(p.slug),
+      title: p.seoTitle || p.title,
+      description: p.seoDescription || clip(p.description),
+      h1: p.title,
+      updatedAt: new Date(p.updatedAt),
+      image: { path: blogOgPath(p.slug), alt: `Poradnik: ${p.title}` },
+    })),
     {
       path: '/metodologia/',
       title: t('metodologia.start.tytul'),

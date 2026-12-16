@@ -12,6 +12,8 @@ const config: NextConfig = {
   // Adresy kończą się ukośnikiem, tak jak w dotychczasowej wersji serwisu (canonical i linki z Google).
   trailingSlash: true,
   poweredByHeader: false,
+  // Pliki czytane z dysku także po wdrożeniu, gdy serwer odświeża stronę po zmianie w panelu.
+  outputFileTracingIncludes: { '/*': ['./src/content/**/*.json', './public/brand/*.svg', './node_modules/@fontsource/{inter,plus-jakarta-sans}/files/*-latin*-{500,800}-normal.woff'] },
   headers: async () => [
     { source: '/:path*', headers: securityHeaders },
     // Panel i jego API nie trafiają do wyszukiwarek ani do pamięci podręcznej.

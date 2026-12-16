@@ -4,16 +4,24 @@ import { Logo } from '@/components/brand/logo';
 import { COMMISSION_NOTE } from '@/config/affiliate';
 import { SITE } from '@/config/site';
 import { getSearchIndex } from '@/lib/searchIndex';
-import { SPECIES, SPECIES_LIST, speciesHubPath } from '@/lib/species';
+import { SPECIES, SPECIES_LIST, speciesHubPath, type Species } from '@/lib/species';
 
 const SERVICE = [
   ['/ranking/', 'Ranking polis'],
   ['/ubezpieczyciele/', 'Ubezpieczyciele'],
   ['/porownanie/', 'Porównania 1:1'],
   ['/choroby/', 'Choroby i koszty leczenia'],
+  ['/blog/', 'Poradnik'],
   ['/metodologia/', 'Jak liczymy ranking'],
   ['/polityka-prywatnosci/', 'Polityka prywatności'],
 ] as const;
+
+/** Najczęściej wybierane rasy. Pełna lista jest na stronach gatunków, a 80 linków w stopce nikomu nie pomaga. */
+const POPULAR: Record<Species, string[]> = {
+  dog: ['kundelek-mieszaniec', 'owczarek-niemiecki', 'labrador-retriever', 'golden-retriever', 'yorkshire-terrier', 'buldog-francuski', 'jamnik', 'shih-tzu', 'border-collie', 'maltanczyk', 'mops', 'beagle', 'cavalier-king-charles-spaniel', 'bernenski-pies-pasterski', 'amstaff', 'sznaucer-miniaturowy'],
+  cat: ['kot-europejski-dachowiec', 'kot-brytyjski-krotkowlosy', 'maine-coon', 'ragdoll', 'kot-syberyjski', 'kot-perski', 'sfinks', 'kot-bengalski'],
+};
+const popular = (species: Species) => getSearchIndex(species).filter((b) => POPULAR[species].some((slug) => b.path.endsWith(`/${slug}/`)));
 
 const item = 'inline-block py-1 text-jasny no-underline hover:text-white hover:underline underline-offset-[3px]';
 
@@ -30,8 +38,9 @@ export async function SiteFooter() {
           <nav key={species} aria-label={SPECIES[species].breedsLabel}>
             <p className="mb-1 font-semibold text-white"><Link className="link" href={speciesHubPath(species)}>{SPECIES[species].breedsLabel}</Link></p>
             <ul className={species === 'dog' ? 'columns-2 gap-x-5 [&>li]:break-inside-avoid' : undefined}>
-              {getSearchIndex(species).map((b) => <li key={b.path}><Link className={item} href={b.path} prefetch={false}>{b.name}</Link></li>)}
+              {popular(species).map((b) => <li key={b.path}><Link className={item} href={b.path} prefetch={false}>{b.name}</Link></li>)}
             </ul>
+            <p className="mt-1"><Link className={item} href={speciesHubPath(species)}>{species === 'dog' ? 'Wszystkie rasy psów' : 'Wszystkie rasy kotów'}</Link></p>
           </nav>
         ))}
         <nav aria-label="Serwis">

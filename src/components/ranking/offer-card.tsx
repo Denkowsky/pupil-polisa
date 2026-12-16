@@ -12,7 +12,7 @@ import { offerPrice, offerPriceNote, type Offer } from '@/lib/offers';
 import type { Species } from '@/lib/species';
 
 /** Karta oferty wspólna dla rankingu, stron ras i chorób. */
-export function OfferCard({ offer, position, species, heading: Heading = 'h3' }: { offer: Offer; position: number; species?: Species | undefined; heading?: 'h3' | 'h4' }) {
+export function OfferCard({ offer, position, species, heading: Heading = 'h3' }: { offer: Offer; position?: number | undefined; species?: Species | undefined; heading?: 'h3' | 'h4' }) {
   const score = offer.score[species ?? 'any'];
   const price = offerPrice(offer, species);
   const id = useId();
@@ -21,13 +21,13 @@ export function OfferCard({ offer, position, species, heading: Heading = 'h3' }:
       <Card className="p-5 md:p-6">
         <article aria-labelledby={id}>
           <div className="flex flex-wrap items-start gap-x-3.5 gap-y-3">
-            <RankNumber>{position}</RankNumber>
+            {position !== undefined && <RankNumber>{position}</RankNumber>}
             {offer.logo && <InsurerLogo logo={offer.logo} />}
             <div className="min-w-0 flex-1 basis-[180px]">
               <Heading id={id} className="font-display text-[20px] leading-[26px] font-bold"><Link className="no-underline hover:underline" href={`/ubezpieczyciel/${offer.slug}/`}>{offer.name}</Link></Heading>
               <p className="drobny">{offer.insurer} · {offer.speciesLabel}</p>
             </div>
-            <div className="basis-full pl-[50px] sm:basis-auto sm:pl-0"><Price className="sm:text-right" value={price} from period="miesięcznie" note={offerPriceNote(offer, species)} /></div>
+            <div className={`basis-full sm:basis-auto ${position === undefined ? '' : 'pl-[50px] sm:pl-0'}`}><Price className="sm:text-right" value={price} from period="miesięcznie" note={offerPriceNote(offer, species)} /></div>
           </div>
           {offer.type === 'insurance' && (
             <div className="mt-3">
