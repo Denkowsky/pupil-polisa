@@ -1,0 +1,108 @@
+{
+  "slug": "airedale-terrier",
+  "name": "Airedale terrier",
+  "nameGenitive": "airedale terriera",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "11–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 55,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Największy z terierów, dlatego biodra obciąża bardziej niż jego krewni. Szukaj wariantu z chorobami rozwojowymi.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Sierść traci kolor i rzednie na bokach. Badanie hormonów po karencji jest zwykle objęte, stałe leki zależą od zakresu."
+    },
+    {
+      "name": "Ostra krwotoczna biegunka",
+      "medicalTerm": "Acute Haemorrhagic Diarrhoea Syndrome — płynoterapia, hospitalizacja, badania krwi",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe krwawe wymioty i biegunka wymagają kroplówki tego samego dnia. To nagłe zachorowanie, więc liczy się karencja dla chorób."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Świąd łap i brzucha wraca sezonowo. Pierwszy sezon przed umową oznacza, że kolejne nie będą objęte.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Sezonowy świąd",
+      "detail": "Ubezpieczyciel może poprosić o historię z poprzednich lat. Wizyta z drapaniem w maju i następna w kolejnym maju to dla niego jedna choroba."
+    },
+    {
+      "title": "Trymowanie i skóra",
+      "detail": "Podrażnienie po trymowaniu to skutek pielęgnacji, a nie choroba. Zakażenie rozpoznane przez lekarza zgłoś osobno, z wynikiem cytologii."
+    }
+  ],
+  "relatedBreeds": [
+    "west-highland-white-terrier",
+    "jack-russell-terrier",
+    "sznaucer-sredni"
+  ],
+  "searchAliases": [
+    "erdel",
+    "erdelterier",
+    "airedale"
+  ],
+  "faq": [
+    {
+      "question": "Ile kosztuje leczenie nagłej krwawej biegunki u airedale?",
+      "answer": "Orientacyjnie 1200–4000 zł, zależnie od długości pobytu. Jedź do kliniki od razu, a szkodę zgłoś po ustabilizowaniu psa."
+    },
+    {
+      "question": "Czy alergia airedale terriera jest objęta polisą?",
+      "answer": "Tylko wtedy, gdy polisa obejmuje choroby przewlekłe i świąd pojawił się po karencji. Nowoczesne leki kosztują 2000–5000 zł rocznie."
+    },
+    {
+      "question": "Jaką grupę wagową wybrać dla airedale terriera?",
+      "answer": "Dorosły pies waży około 20–30 kg, czyli tyle co pies średni. Zważ go przed zakupem, bo granica grup przebiega czasem przy 25 kg."
+    }
+  ],
+  "photo": {
+    "alt": "Airedale terrier stojący na trawie, widok z boku",
+    "credit": "Zuni1520",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Airedale-terrier-charles14m.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie airedale terriera — koszt i choroby",
+    "description": "Polisa dla airedale terriera: 55–120 zł/mies., ryzyko 3/5. Koszty leczenia bioder, tarczycy i alergii w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

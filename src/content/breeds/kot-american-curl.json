@@ -1,0 +1,96 @@
+{
+  "slug": "kot-american-curl",
+  "name": "Amerykański curl",
+  "nameGenitive": "amerykańskiego curla",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Zapalenie ucha zewnętrznego kotów",
+      "medicalTerm": "Otitis externa felina — cytologia, płukanie w sedacji, leczenie miejscowe",
+      "avgTreatmentCostPLN": {
+        "min": 700,
+        "max": 2200
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Wywinięta chrząstka odsłania kanał i bywa uszkadzana przy czyszczeniu. Zapalenie po karencji jest objęte, korekta kształtu nie."
+    },
+    {
+      "name": "Kamica moczowa (FLUTD)",
+      "medicalTerm": "Feline Lower Urinary Tract Disease — cewnikowanie, cystotomia, analiza kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Ryzyko podobne jak u innych kotów domowych. Nawroty w jednym roku sprawdź pod kątem wspólnego limitu.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
+    },
+    {
+      "name": "Ciało obce liniowe u kota",
+      "medicalTerm": "Corpus alienum lineare — USG, enterotomia, hospitalizacja",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zabawowy kot połyka gumki i nitki. Operacja jelita to nagłe zdarzenie, objęte także w wielu tańszych pakietach."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Cecha rasy a wada",
+      "detail": "Wywinięte uszy to efekt genu, nie choroba. Jeżeli lekarz wpisze „deformacja małżowin”, poproś o dopisanie, że to cecha rasy."
+    },
+    {
+      "title": "Nitka i igła",
+      "detail": "Opiekun odpowiada za przechowywanie drobnych przedmiotów. W zgłoszeniu opisz, jak kot dostał się do nitki, bo pytanie o nadzór pada prawie zawsze."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-szkocki-zwislouchy",
+    "kot-selkirk-rex",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "american curl",
+    "curl",
+    "kot z wywiniętymi uszami"
+  ],
+  "faq": [
+    {
+      "question": "Czy uszy amerykańskiego curla są wyłączone z polisy?",
+      "answer": "Sam kształt tak, bo to cecha rasy. Zakażenie lub uraz ucha zwykle podlega ochronie po karencji. Leczenie kosztuje 700–2200 zł."
+    },
+    {
+      "question": "Ile kosztuje operacja po połknięciu nitki?",
+      "answer": "Orientacyjnie 3000–7000 zł ze szpitalem. Nie wyciągaj nitki samodzielnie i jedź do kliniki, bo może przeciąć jelito."
+    },
+    {
+      "question": "Czy amerykański curl ma problemy ze stawami jak szkocki zwisłouchy?",
+      "answer": "Nie opisano takiego związku. Gen curla zmienia chrząstkę uszu, a nie stawów, więc tej rasy nie dotyczą wyłączenia dla osteochondrodysplazji."
+    }
+  ],
+  "photo": {
+    "alt": "Pręgowany amerykański curl z wywiniętymi uszami",
+    "credit": "tanakawho",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_curl_kitten2.jpg",
+    "objectPosition": "center 45%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie amerykańskiego curla — koszt i choroby",
+    "description": "Polisa dla amerykańskiego curla: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia uszu, dróg moczowych i jelit w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

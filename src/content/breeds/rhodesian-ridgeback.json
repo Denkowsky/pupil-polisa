@@ -1,0 +1,107 @@
+{
+  "slug": "rhodesian-ridgeback",
+  "name": "Rhodesian ridgeback",
+  "nameGenitive": "rhodesiana ridgebacka",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 75,
+    "max": 155
+  },
+  "commonConditions": [
+    {
+      "name": "Zatoka skórzasta",
+      "medicalTerm": "Dermoid sinus — tomografia lub rezonans, chirurgiczne usunięcie zatoki",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada skóry na grzbiecie związana z genem pręgi. Jest obecna od urodzenia, dlatego polisy z wyłączeniem wad wrodzonych nie zapłacą."
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U tej rasy opisuje się autoimmunologiczne zapalenie tarczycy. Roczny koszt jest umiarkowany, ale obowiązuje co roku."
+    },
+    {
+      "name": "Guz z komórek tucznych",
+      "medicalTerm": "Mastocytoma — wycięcie z szerokim marginesem, badanie histopatologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Każdy guzek na skórze wymaga biopsji cienkoigłowej. Data pierwszego wpisu o guzku liczy się bardziej niż data operacji."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Szybkie jedzenie i bieganie po posiłku zwiększają ryzyko. Zabieg ratujący życie objęty po upływie karencji dla chorób.",
+      "conditionSlug": "skret-zoladka-gdv"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Guzek „do obserwacji”",
+      "detail": "Taki wpis w karcie przed umową może oznaczać odmowę, nawet gdy zmiana okaże się groźna dopiero po roku. Zbadaj guzki przed zakupem polisy."
+    },
+    {
+      "title": "Badanie grzbietu szczenięcia",
+      "detail": "Hodowca powinien wykluczyć zatokę skórzastą przed sprzedażą. Poproś o to na piśmie, bo polisa jej nie pokryje, a operacja jest kosztowna."
+    }
+  ],
+  "relatedBreeds": [
+    "wyzel-wegierski",
+    "doberman",
+    "wyzel-weimarski"
+  ],
+  "searchAliases": [
+    "ridgeback",
+    "rodezjan",
+    "ridgeback rodezyjski"
+  ],
+  "faq": [
+    {
+      "question": "Czy usunięcie zatoki skórzastej u ridgebacka jest refundowane?",
+      "answer": "Przeważnie nie, bo to wada wrodzona. Zabieg kosztuje 2000–7000 zł. Wyjątkiem są oferty, które obejmują wady wrodzone nieznane w dniu zakupu."
+    },
+    {
+      "question": "Czy rhodesian ridgeback wymaga zezwolenia?",
+      "answer": "Nie ma go w wykazie ras agresywnych i nie należy do chartów. Wystarczy zwykła rejestracja i szczepienie przeciw wściekliźnie."
+    },
+    {
+      "question": "Ile kosztuje usunięcie guza skóry u ridgebacka?",
+      "answer": "Orientacyjnie 2000–6500 zł z badaniem histopatologicznym. Przy guzie złośliwym dochodzi leczenie onkologiczne, które może mieć osobny limit."
+    }
+  ],
+  "photo": {
+    "alt": "Rhodesian ridgeback na czerwonym dywanie wystawy",
+    "credit": "Pleple2000",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhodesian_Ridgeback_16.10.2011_1pl.jpg",
+    "objectPosition": "center 10%"
+  },
+  "seo": {
+    "title": "Rhodesian ridgeback — ubezpieczenie i koszty leczenia",
+    "description": "Polisa dla rhodesiana ridgebacka: 75–155 zł/mies., ryzyko 3/5. Koszty leczenia zatoki skórzastej, guzów i tarczycy w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

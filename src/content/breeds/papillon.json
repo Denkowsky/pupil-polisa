@@ -1,0 +1,109 @@
+{
+  "slug": "papillon",
+  "name": "Papillon",
+  "nameGenitive": "papillona",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Patellar Luxation — pogłębienie bloczka i przemieszczenie guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Podskakiwanie na trzech łapach to częsty pierwszy objaw. Stopień zwichnięcia wpisany na przeglądzie szczenięcia decyduje o późniejszej odmowie.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Złamania kończyn",
+      "medicalTerm": "Fractura — RTG, zespolenie płytką lub gwoździem, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Skok z kanapy może skończyć się złamaniem cienkiej kości promieniowej. Wypadek jest objęty od pierwszych dni umowy."
+    },
+    {
+      "name": "Choroba zwyrodnieniowa zastawki mitralnej (MVD)",
+      "medicalTerm": "Myxomatous Mitral Valve Disease — echo serca, pimobendan, leki moczopędne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba wieku dojrzałego. Przydaje się polisa, która nie zmniejsza zwrotu po ósmych urodzinach psa.",
+      "conditionSlug": "mvd-niedomykalnosc-zastawki-mitralnej"
+    },
+    {
+      "name": "Choroba przyzębia",
+      "medicalTerm": "Periodontitis — sanacja w znieczuleniu, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Małe szczęki i stłoczone zęby przyspieszają odkładanie kamienia. Czyszczenie jest zwykle poza zakresem, a ekstrakcje zależą od przyczyny."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Uraz w domu a wina opiekuna",
+      "detail": "Upadek z mebla bywa opisywany jako brak nadzoru. W zgłoszeniu podaj fakty: wysokość, czas i pierwszą pomoc, bez ocen typu „nie dopilnowaliśmy”."
+    },
+    {
+      "title": "Suma niższa niż operacja",
+      "detail": "Tanie pakiety dla małych psów mają limity około 2000 zł. Zespolenie złamanej łapy może kosztować kilka razy więcej."
+    }
+  ],
+  "relatedBreeds": [
+    "chihuahua",
+    "pomeranian-szpic-miniaturowy",
+    "maltanczyk",
+    "cavalier-king-charles-spaniel"
+  ],
+  "searchAliases": [
+    "spaniel kontynentalny miniaturowy",
+    "phalene",
+    "motylek"
+  ],
+  "faq": [
+    {
+      "question": "Czy złamana łapa papillona po skoku z kanapy jest objęta?",
+      "answer": "Tak, w polisach z ochroną wypadków. Zespolenie płytką i kontrole to orientacyjnie 3000–9000 zł. Zgłoś szkodę w terminie z OWU i dołącz zdjęcia RTG."
+    },
+    {
+      "question": "Czy papillon potrzebuje drogiej polisy?",
+      "answer": "Rasa choruje umiarkowanie, więc ważniejsza od najwyższego pakietu jest wysoka suma na wypadki. Na starość przydaje się ochrona chorób serca."
+    },
+    {
+      "question": "Czy phalene i papillon to ta sama rasa w polisie?",
+      "answer": "Tak. Phalene to odmiana o opadających uszach. Wybierz papillona albo spaniela kontynentalnego miniaturowego, zależnie od nazwy w formularzu."
+    }
+  ],
+  "photo": {
+    "alt": "Papillon o trójbarwnej sierści, portret",
+    "credit": "kazu end",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papillon_head.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie papillona — koszt polisy i choroby",
+    "description": "Polisa dla papillona: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia rzepki, złamań, serca i zębów w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

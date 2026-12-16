@@ -1,0 +1,110 @@
+{
+  "slug": "wyzel-niemiecki",
+  "name": "Wyżeł niemiecki krótkowłosy",
+  "nameGenitive": "wyżła niemieckiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Skaleczenia i rany kłute w terenie",
+      "medicalTerm": "Vulnera — oczyszczenie i szycie w sedacji, drenaż, kontrole opatrunku",
+      "avgTreatmentCostPLN": {
+        "min": 700,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Skaleczenia od drutu, trzciny i lodu to codzienność psów pracujących. Wypadek jest objęty od początku, o ile OWU nie wyłącza polowań."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Wysiłek po karmieniu zwiększa zagrożenie. Nagła operacja podlega karencji dla chorób, a nie dla wypadków.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Gwałtowne skręty w biegu obciążają kolana. Sprawdź długość karencji na więzadła, bo często wynosi kilka miesięcy.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    },
+    {
+      "name": "Choroba von Willebranda",
+      "medicalTerm": "Von Willebrand disease — badanie DNA, zabezpieczenie zabiegów, przetoczenie osocza przy krwotoku",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba krzepnięcia wykrywana testem DNA. Jeśli OWU wyłącza choroby genetyczne, odmowa może objąć także krwotok po zabiegu."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Sezon polowań i próby polowe",
+      "detail": "Egzaminy i próby pracy traktowane są czasem jak zawody. Zapytaj osobno o polowanie, szkolenie i konkursy."
+    },
+    {
+      "title": "Ciało obce z pola",
+      "detail": "Kłosy traw wędrują pod skórą i wracają po tygodniach. Zgłoś każdą wizytę z tym samym miejscem urazu jako jedną szkodę, żeby nie płacić udziału własnego kilka razy."
+    }
+  ],
+  "relatedBreeds": [
+    "wyzel-weimarski",
+    "wyzel-wegierski",
+    "gonczy-polski",
+    "springer-spaniel-angielski"
+  ],
+  "searchAliases": [
+    "wyżeł",
+    "kurzhaar",
+    "wyżeł krótkowłosy",
+    "gsp"
+  ],
+  "faq": [
+    {
+      "question": "Czy wyżeł niemiecki używany na polowaniach dostanie odszkodowanie?",
+      "answer": "Tylko gdy umowa obejmuje psy użytkowane łowiecko. Podaj to w ankiecie. Zatajenie jest częstszą przyczyną odmowy niż sam uraz."
+    },
+    {
+      "question": "Czy polisa różni się dla wyżła krótkowłosego i szorstkowłosego?",
+      "answer": "Składka zwykle jest podobna, bo decydują waga i wiek. Wpisz odmianę zgodną z rodowodem albo książeczką zdrowia."
+    },
+    {
+      "question": "Ile kosztuje operacja więzadła u wyżła niemieckiego?",
+      "answer": "Orientacyjnie 5500–10 000 zł za jedno kolano, bez rehabilitacji. Drugie kolano często wymaga zabiegu w następnych latach, więc sprawdź, czy suma się odnawia."
+    }
+  ],
+  "photo": {
+    "alt": "Brązowy wyżeł niemiecki krótkowłosy leżący na trawie",
+    "credit": "Rexness",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_11_19_Dogs_in_the_garden-0060_(31705164024).jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie wyżła niemieckiego — koszt i polowania",
+    "description": "Polisa dla wyżła niemieckiego: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia ran, więzadeł i skrętu żołądka w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

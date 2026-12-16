@@ -1,0 +1,97 @@
+{
+  "slug": "kot-turecki-van",
+  "name": "Turecki van",
+  "nameGenitive": "tureckiego vana",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 2,
+  "avgLifespan": "12–17 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Duży, aktywny kot może długo nie pokazywać choroby. Echo serca po pierwszych objawach jest zwykle objęte, kontrole w kolejnych latach niekoniecznie.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Kamica moczowa (FLUTD)",
+      "medicalTerm": "Feline Lower Urinary Tract Disease — cewnikowanie, cystotomia, analiza kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Niedrożność cewki u kocura to pilny przypadek. Zgłoś ją tego samego dnia, bo część ofert ma krótki termin zawiadomienia.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
+    },
+    {
+      "name": "Głuchota białych kotów",
+      "medicalTerm": "Congenital deafness — badanie słuchu BAER",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 1000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dotyczy głównie kotów całkowicie białych o niebieskich oczach. Van o typowym umaszczeniu choruje rzadziej, a test BAER jest prywatny."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Kot, który lubi wodę",
+      "detail": "Zachłyśnięcie lub wychłodzenie po kąpieli w wannie to nieszczęśliwy wypadek. Opisz zdarzenie dokładnie, żeby nie wyglądało na celowe działanie opiekuna."
+    },
+    {
+      "title": "Mylony z angorą",
+      "detail": "Turecki van i angora turecka to dwie rasy o różnej budowie. W formularzu wybierz właściwą, a przy braku pozycji poproś o pisemne potwierdzenie zamiennika."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-angora-turecka",
+    "kot-norweski-lesny",
+    "kot-syberyjski"
+  ],
+  "searchAliases": [
+    "van",
+    "turkish van",
+    "van kedisi"
+  ],
+  "faq": [
+    {
+      "question": "Na co najczęściej choruje turecki van?",
+      "answer": "To odporna rasa naturalna. W polisie zwróć uwagę na serce i drogi moczowe, bo operacja przy niedrożności kosztuje 2000–4500 zł."
+    },
+    {
+      "question": "Czy polisa dla tureckiego vana jest droga?",
+      "answer": "Orientacyjnie 35–85 zł miesięcznie. Rasa rzadko podnosi cenę, większe znaczenie mają wiek i suma ubezpieczenia."
+    },
+    {
+      "question": "Czy turecki van wychodzący z domu jest objęty?",
+      "answer": "Zależy od umowy. Niektóre oferty ograniczają ochronę kotów wychodzących albo wymagają szczepień przeciw białaczce. Zaznacz to w ankiecie."
+    }
+  ],
+  "photo": {
+    "alt": "Biało-rudy turecki van leżący na skórzanej kanapie",
+    "credit": "Louiethe27th",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thor,_turkish_van.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie tureckiego vana — koszt polisy i choroby",
+    "description": "Polisa dla tureckiego vana: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia serca, dróg moczowych i słuchu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

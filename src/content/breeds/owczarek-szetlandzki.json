@@ -1,0 +1,106 @@
+{
+  "slug": "owczarek-szetlandzki",
+  "name": "Owczarek szetlandzki",
+  "nameGenitive": "owczarka szetlandzkiego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 105
+  },
+  "commonConditions": [
+    {
+      "name": "Wrażliwość na leki (mutacja MDR1)",
+      "medicalTerm": "Mutacja genu ABCB1 — hospitalizacja przy zatruciu iwermektyną lub loperamidem",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zatrucie po leku przeciw pasożytom polisy traktują jak nagłe zachorowanie albo wypadek. Znany wynik testu i mimo to podany lek mogą oznaczać rażące niedbalstwo."
+    },
+    {
+      "name": "Zapalenie skórno-mięśniowe",
+      "medicalTerm": "Dermatomyositis — biopsja skóry, leki immunomodulujące",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba skóry i mięśni ujawnia się u szczeniąt, więc często trafia na okres karencji. Dalsze leczenie podlega zasadom chorób przewlekłych."
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Codzienna tabletka do końca życia. Bez ochrony chorób przewlekłych polisa zwróci najwyżej koszt rozpoznania."
+    },
+    {
+      "name": "Anomalia oka collie (CEA)",
+      "medicalTerm": "Collie Eye Anomaly — badanie dna oka, laser przy odwarstwieniu siatkówki",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada oczu obecna od urodzenia. Badanie dna oka u szczenięcia rozstrzyga, że powstała przed umową."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wynik testu MDR1 w dokumentacji",
+      "detail": "Nosicielstwo mutacji to informacja dla lekarza, a nie choroba. Poproś o wpis „zdrowy, nosiciel mutacji”, żeby ubezpieczyciel nie uznał go za stan wcześniejszy."
+    },
+    {
+      "title": "Szetland to nie miniaturowy collie",
+      "detail": "Formularze czasem łączą obie rasy. Wybierz właściwą, bo wpisanie collie oznacza inną wagę i wyższą składkę."
+    }
+  ],
+  "relatedBreeds": [
+    "owczarek-szkocki-collie",
+    "border-collie",
+    "owczarek-australijski"
+  ],
+  "searchAliases": [
+    "sheltie",
+    "szeltie",
+    "shetland sheepdog"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa zwróci za leczenie zatrucia iwermektyną u szetlanda?",
+      "answer": "Zwykle tak, jeśli pies zjadł lek przypadkiem, na przykład odchody odrobaczonego konia. Hospitalizacja kosztuje 1500–6000 zł. Przy podaniu leku wbrew zaleceniom lekarza odmowa jest prawdopodobna."
+    },
+    {
+      "question": "Kiedy ubezpieczyć szczenię sheltie?",
+      "answer": "Zaraz po odbiorze z hodowli i po pierwszym badaniu. Zmiany skórne i oczne tej rasy pojawiają się w pierwszych miesiącach, więc każdy tydzień zwłoki zwiększa ryzyko odmowy."
+    },
+    {
+      "question": "Ile kosztuje leczenie tarczycy u owczarka szetlandzkiego?",
+      "answer": "Orientacyjnie 600–1500 zł rocznie za tabletki i badania kontrolne. Sam koszt jest niski, ale powtarza się co roku, dlatego liczy się ochrona chorób przewlekłych."
+    }
+  ],
+  "photo": {
+    "alt": "Owczarek szetlandzki trikolor stojący na trawie",
+    "credit": "ApiStart",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berger_des_shetland.jpg",
+    "objectPosition": "center 30%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie owczarka szetlandzkiego — koszt i choroby",
+    "description": "Polisa dla owczarka szetlandzkiego: 45–105 zł/mies., ryzyko 3/5. Koszty leczenia mutacji MDR1, skóry, tarczycy i oczu w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

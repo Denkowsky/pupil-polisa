@@ -17,7 +17,7 @@ const SERVICE = [
   ['/polityka-prywatnosci/', 'Polityka prywatności'],
 ] as const;
 
-/** Najczęściej wybierane rasy. Pełna lista jest na stronach gatunków, a 80 linków w stopce nikomu nie pomaga. */
+/** Najczęściej wybierane rasy. Pełna lista jest na stronach gatunków, a ponad 100 linków w stopce nikomu nie pomaga. */
 const POPULAR: Record<Species, string[]> = {
   dog: ['kundelek-mieszaniec', 'owczarek-niemiecki', 'labrador-retriever', 'golden-retriever', 'yorkshire-terrier', 'buldog-francuski', 'jamnik', 'shih-tzu', 'border-collie', 'maltanczyk', 'mops', 'beagle', 'cavalier-king-charles-spaniel', 'bernenski-pies-pasterski', 'amstaff', 'sznaucer-miniaturowy'],
   cat: ['kot-europejski-dachowiec', 'kot-brytyjski-krotkowlosy', 'maine-coon', 'ragdoll', 'kot-syberyjski', 'kot-perski', 'sfinks', 'kot-bengalski'],

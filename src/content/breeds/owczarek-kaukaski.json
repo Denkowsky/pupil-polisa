@@ -1,0 +1,108 @@
+{
+  "slug": "owczarek-kaukaski",
+  "name": "Owczarek kaukaski",
+  "nameGenitive": "owczarka kaukaskiego",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 4,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 95,
+    "max": 210
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Masa do 80 kg przyspiesza zwyrodnienie. Endoproteza u olbrzyma jest najdroższym wariantem, a większość ofert wyklucza ją wprost.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Pies stróżujący nocą bywa sam, więc objawy zauważa się późno. Opóźnienie nie powinno być podstawą odmowy, ale opisz, kiedy widziano go zdrowego.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Leczenie u psa tej wielkości wymaga większych implantów. Zapytaj, czy limit na operację uwzględnia wagę.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    },
+    {
+      "name": "Podwinięcie powieki",
+      "medicalTerm": "Entropium — korekta plastyczna powiek",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Podwinięta powieka drażni rogówkę od szczenięcia. Polisy zaliczają ją do wad budowy."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Zezwolenie gminy",
+      "detail": "Owczarek kaukaski jest w wykazie ras uznawanych za agresywne. Bez zezwolenia ubezpieczyciel może odmówić wypłaty z OC, a gmina nałożyć karę."
+    },
+    {
+      "title": "OC z wyłączeniem wykazu ras",
+      "detail": "Nawet polisa z wysoką sumą OC bywa bezużyteczna, jeśli wyłącza rasy z wykazu. Szukaj tego zapisu w rozdziale o odpowiedzialności, nie o leczeniu."
+    }
+  ],
+  "relatedBreeds": [
+    "polski-owczarek-podhalanski",
+    "bernardyn",
+    "rottweiler"
+  ],
+  "searchAliases": [
+    "kaukaz",
+    "caucasian shepherd"
+  ],
+  "faq": [
+    {
+      "question": "Czy owczarek kaukaski wymaga zezwolenia w Polsce?",
+      "answer": "Tak. Figuruje w wykazie ras uznawanych za agresywne, więc potrzebujesz zezwolenia wójta, burmistrza albo prezydenta miasta. Trzymaj je razem z polisą."
+    },
+    {
+      "question": "Czy dostanę OC dla owczarka kaukaskiego?",
+      "answer": "Tak, ale nie u każdego ubezpieczyciela. Poproś o pisemne potwierdzenie, że ochrona obejmuje rasę z wykazu i szkody na terenie posesji."
+    },
+    {
+      "question": "Ile kosztuje leczenie olbrzymiego psa, np. kaukaza?",
+      "answer": "Więcej niż średniego, bo leki i narkozę dawkuje się według wagi. Operacja skrętu żołądka może sięgnąć górnej granicy przedziału 6000–13 000 zł."
+    }
+  ],
+  "photo": {
+    "alt": "Owczarek kaukaski w postawie wystawowej",
+    "credit": "Томасина",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caucasian_Narva_CACIB_2014.JPG",
+    "objectPosition": "center 45%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie owczarka kaukaskiego — koszt i OC",
+    "description": "Polisa dla owczarka kaukaskiego: 95–210 zł/mies., ryzyko 4/5. Koszty leczenia bioder, żołądka, kolan i powiek w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

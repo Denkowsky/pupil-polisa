@@ -1,5 +1,17 @@
 [
  {
+  "slug": "airedale-terrier",
+  "commonsFile": "Airedale-terrier-charles14m.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Airedale-terrier-charles14m.jpg",
+  "width": 2673,
+  "height": 2245,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Zuni1520",
+  "alt": "Airedale terrier stojący na trawie, widok z boku",
+  "objectPosition": "center 35%"
+ },
+ {
   "slug": "akita",
   "commonsFile": "Akita Inu dog.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akita_Inu_dog.jpg",
@@ -9,6 +21,18 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "credit": "Biser Yanev",
   "alt": "Ruda akita siedząca na piasku na tle nieba",
+  "objectPosition": "center 40%"
+ },
+ {
+  "slug": "alaskan-malamute",
+  "commonsFile": "Alaskan malamute 2021 04.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alaskan_malamute_2021_04.jpg",
+  "width": 3537,
+  "height": 3052,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Wojciech Pędzich",
+  "alt": "Szaro-biały alaskan malamut w ruchu na ringu",
   "objectPosition": "center 40%"
  },
  {
@@ -72,6 +96,17 @@
   "objectPosition": "center 40%"
  },
  {
+  "slug": "bialy-owczarek-szwajcarski",
+  "commonsFile": "White Swiss Shepherd Dog Djinn (cropped).JPG",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Swiss_Shepherd_Dog_Djinn_(cropped).JPG",
+  "width": 2373,
+  "height": 1780,
+  "license": "Public domain",
+  "credit": "Durdur31",
+  "alt": "Biały owczarek szwajcarski stojący na śniegu",
+  "objectPosition": "center 40%"
+ },
+ {
   "slug": "bichon-frise",
   "commonsFile": "Milton my Bichon Frise.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milton_my_Bichon_Frise.jpg",
@@ -118,6 +153,17 @@
   "credit": "Wikipedro",
   "alt": "Czarno-biały boston terrier leżący na podłodze",
   "objectPosition": "center"
+ },
+ {
+  "slug": "buldog-amerykanski",
+  "commonsFile": "Bozosidelie.JPG",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bozosidelie.JPG",
+  "width": 3648,
+  "height": 2736,
+  "license": "Public domain",
+  "credit": "brett staniforth",
+  "alt": "Biały buldog amerykański leżący na trawie",
+  "objectPosition": "center 45%"
  },
  {
   "slug": "buldog-angielski",
@@ -178,6 +224,18 @@
   "credit": "Krysta",
   "alt": "Cavalier king charles spaniel w umaszczeniu blenheim stojący na trawie",
   "objectPosition": "center"
+ },
+ {
+  "slug": "charcik-wloski",
+  "commonsFile": "Indy Beauty Shoot.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indy_Beauty_Shoot.jpg",
+  "width": 3550,
+  "height": 2172,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "ellevalentine",
+  "alt": "Szary charcik włoski, portret na białym tle",
+  "objectPosition": "center 40%"
  },
  {
   "slug": "chihuahua",
@@ -275,6 +333,18 @@
   "objectPosition": "center"
  },
  {
+  "slug": "grzywacz-chinski",
+  "commonsFile": "IndyStands.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:IndyStands.jpg",
+  "width": 3008,
+  "height": 2000,
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "credit": "Tommy Gildseth",
+  "alt": "Nagi grzywacz chiński w postawie wystawowej na trawie",
+  "objectPosition": "center 35%"
+ },
+ {
   "slug": "hawanczyk",
   "commonsFile": "Havanese-12-GCH- Ji Jo's and Shatara's High Voltage 05 (15962682524).jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Havanese-12-GCH-_Ji_Jo%27s_and_Shatara%27s_High_Voltage_05_(15962682524).jpg",
@@ -285,6 +355,18 @@
   "credit": "Pets Adviser from Brooklyn, USA",
   "alt": "Hawańczyk o długiej, szarobrązowej sierści",
   "objectPosition": "center 30%"
+ },
+ {
+  "slug": "hovawart",
+  "commonsFile": "Alphi 2002 46 (3242378440).jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphi_2002_46_(3242378440).jpg",
+  "width": 2048,
+  "height": 1536,
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "credit": "Udo Schmidt from Deutschland",
+  "alt": "Czarny podpalany hovawart stojący na drodze",
+  "objectPosition": "center"
  },
  {
   "slug": "jack-russell-terrier",
@@ -321,6 +403,18 @@
   "credit": "Karin Langner-Bahmann",
   "alt": "Kot abisyński siedzący bokiem",
   "objectPosition": "center 25%"
+ },
+ {
+  "slug": "kot-american-curl",
+  "commonsFile": "American curl kitten2.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_curl_kitten2.jpg",
+  "width": 1280,
+  "height": 941,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "tanakawho",
+  "alt": "Pręgowany amerykański curl z wywiniętymi uszami",
+  "objectPosition": "center 45%"
  },
  {
   "slug": "kot-angora-turecka",
@@ -383,6 +477,18 @@
   "objectPosition": "center"
  },
  {
+  "slug": "kot-burmilla",
+  "commonsFile": "Kissamummon Ihan oma (Manta) BML fs 11 31 cropped.JPG",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kissamummon_Ihan_oma_(Manta)_BML_fs_11_31_cropped.JPG",
+  "width": 1156,
+  "height": 867,
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "credit": "catza.net",
+  "alt": "Srebrzysta burmilla na stole podczas wystawy",
+  "objectPosition": "center 30%"
+ },
+ {
   "slug": "kot-burmski",
   "commonsFile": "Male Chocolate Burmese Cat.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_Chocolate_Burmese_Cat.jpg",
@@ -419,6 +525,18 @@
   "objectPosition": "center 30%"
  },
  {
+  "slug": "kot-egipski-mau",
+  "commonsFile": "Egyptian mau - Horus 2 (2009; cropped 2024).jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_mau_-_Horus_2_(2009;_cropped_2024).jpg",
+  "width": 2428,
+  "height": 2428,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "Lil Shepherd from United Kingdom",
+  "alt": "Srebrny egipski mau siedzący w ogrodzie",
+  "objectPosition": "center 30%"
+ },
+ {
   "slug": "kot-egzotyczny",
   "commonsFile": "Bissel 3.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bissel_3.jpg",
@@ -443,6 +561,30 @@
   "objectPosition": "center 30%"
  },
  {
+  "slug": "kot-kartuski",
+  "commonsFile": "Kartäuser mit schlechter Laune (2010; cropped 2023).JPG",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kart%C3%A4user_mit_schlechter_Laune_(2010;_cropped_2023).JPG",
+  "width": 2464,
+  "height": 2464,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "4028mdk09",
+  "alt": "Niebieskoszary kot kartuski siedzący w ogrodzie",
+  "objectPosition": "center 25%"
+ },
+ {
+  "slug": "kot-manx",
+  "commonsFile": "A Rumpy Manx Cat.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Rumpy_Manx_Cat.jpg",
+  "width": 4288,
+  "height": 2848,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Michelle Weigold",
+  "alt": "Pręgowany kot manx bez ogona stojący na kanapie",
+  "objectPosition": "center 35%"
+ },
+ {
   "slug": "kot-munchkin",
   "commonsFile": "Munchkin cat grooming.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munchkin_cat_grooming.jpg",
@@ -465,6 +607,18 @@
   "credit": "Durator",
   "alt": "Rudo-biały kot norweski leśny na śniegu",
   "objectPosition": "center 30%"
+ },
+ {
+  "slug": "kot-ocicat",
+  "commonsFile": "Ocicat 13.06.07 015.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocicat_13.06.07_015.jpg",
+  "width": 2272,
+  "height": 1712,
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "credit": "T. Bjornstad",
+  "alt": "Cętkowany ocicat stojący na trawie",
+  "objectPosition": "center 40%"
  },
  {
   "slug": "kot-orientalny",
@@ -575,6 +729,30 @@
   "objectPosition": "center 25%"
  },
  {
+  "slug": "kot-tonkijski",
+  "commonsFile": "Tonkinese Cat - Leo.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tonkinese_Cat_-_Leo.jpg",
+  "width": 2645,
+  "height": 2645,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Luigi Leahy",
+  "alt": "Kot tonkijski siedzący na ceglanym murku",
+  "objectPosition": "center 35%"
+ },
+ {
+  "slug": "kot-turecki-van",
+  "commonsFile": "Thor, turkish van.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thor,_turkish_van.jpg",
+  "width": 1080,
+  "height": 810,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Louiethe27th",
+  "alt": "Biało-rudy turecki van leżący na skórzanej kanapie",
+  "objectPosition": "center 40%"
+ },
+ {
   "slug": "kundelek-mieszaniec",
   "commonsFile": "Mongrel 1.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mongrel_1.jpg",
@@ -597,6 +775,30 @@
   "credit": "IDS.photos",
   "alt": "Biszkoptowy labrador retriever na wrzosowisku",
   "objectPosition": "center"
+ },
+ {
+  "slug": "lagotto-romagnolo",
+  "commonsFile": "Bellalagotto4.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellalagotto4.jpg",
+  "width": 2544,
+  "height": 1956,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Entheta",
+  "alt": "Lagotto romagnolo o kręconej sierści na skałach",
+  "objectPosition": "center 40%"
+ },
+ {
+  "slug": "leonberger",
+  "commonsFile": "Leonberger głowa40tt.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonberger_g%C5%82owa40tt.jpg",
+  "width": 2628,
+  "height": 2040,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Pleple2000",
+  "alt": "Leonberger, profil głowy z ciemną maską",
+  "objectPosition": "center 40%"
  },
  {
   "slug": "maine-coon",
@@ -647,6 +849,18 @@
   "objectPosition": "center 35%"
  },
  {
+  "slug": "ogar-polski",
+  "commonsFile": "Польский огар Flash.JPG",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D0%B3%D0%B0%D1%80_Flash.JPG",
+  "width": 2442,
+  "height": 1570,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Янковский Евгений",
+  "alt": "Ogar polski stojący na trawniku przy płocie",
+  "objectPosition": "center 40%"
+ },
+ {
   "slug": "owczarek-australijski",
   "commonsFile": "A seven month old male Australian Shepherd.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_seven_month_old_male_Australian_Shepherd.jpg",
@@ -671,6 +885,18 @@
   "objectPosition": "center"
  },
  {
+  "slug": "owczarek-kaukaski",
+  "commonsFile": "Caucasian Narva CACIB 2014.JPG",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caucasian_Narva_CACIB_2014.JPG",
+  "width": 1397,
+  "height": 1118,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Томасина",
+  "alt": "Owczarek kaukaski w postawie wystawowej",
+  "objectPosition": "center 45%"
+ },
+ {
   "slug": "owczarek-niemiecki",
   "commonsFile": "20110425 German Shepherd Dog 8473.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20110425_German_Shepherd_Dog_8473.jpg",
@@ -683,6 +909,18 @@
   "objectPosition": "center"
  },
  {
+  "slug": "owczarek-szetlandzki",
+  "commonsFile": "Berger des shetland.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berger_des_shetland.jpg",
+  "width": 4000,
+  "height": 3000,
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "credit": "ApiStart",
+  "alt": "Owczarek szetlandzki trikolor stojący na trawie",
+  "objectPosition": "center 30%"
+ },
+ {
   "slug": "owczarek-szkocki-collie",
   "commonsFile": "Krolewo Rough Collie.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krolewo_Rough_Collie.jpg",
@@ -693,6 +931,42 @@
   "credit": "Schlaier",
   "alt": "Owczarek szkocki collie leżący w ogrodzie",
   "objectPosition": "center"
+ },
+ {
+  "slug": "papillon",
+  "commonsFile": "Papillon head.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Papillon_head.jpg",
+  "width": 3213,
+  "height": 2848,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "kazu end",
+  "alt": "Papillon o trójbarwnej sierści, portret",
+  "objectPosition": "center 40%"
+ },
+ {
+  "slug": "pekinczyk",
+  "commonsFile": "1AKC Pekingese Dog Show 2011.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1AKC_Pekingese_Dog_Show_2011.jpg",
+  "width": 2048,
+  "height": 1400,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "SheltieBoy",
+  "alt": "Pekińczyk o długiej sierści leżący na stole",
+  "objectPosition": "center 40%"
+ },
+ {
+  "slug": "pinczer-miniaturowy",
+  "commonsFile": "Zwergpinscher.Denzo-vom-Reichsgraf-zu-Herrenheim 1500X1500.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zwergpinscher.Denzo-vom-Reichsgraf-zu-Herrenheim_1500X1500.jpg",
+  "width": 1500,
+  "height": 1500,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Kpt vernunft",
+  "alt": "Czarny podpalany pinczer miniaturowy na łące",
+  "objectPosition": "center 15%"
  },
  {
   "slug": "polski-owczarek-nizinny",
@@ -765,6 +1039,18 @@
   "credit": "Simone Johnsson",
   "alt": "Ragdoll o niebieskich oczach w umaszczeniu kolorowym",
   "objectPosition": "center 35%"
+ },
+ {
+  "slug": "rhodesian-ridgeback",
+  "commonsFile": "Rhodesian Ridgeback 16.10.2011 1pl.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhodesian_Ridgeback_16.10.2011_1pl.jpg",
+  "width": 1568,
+  "height": 1452,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "credit": "Pleple2000",
+  "alt": "Rhodesian ridgeback na czerwonym dywanie wystawy",
+  "objectPosition": "center 10%"
  },
  {
   "slug": "rottweiler",
@@ -863,6 +1149,18 @@
   "objectPosition": "center 15%"
  },
  {
+  "slug": "springer-spaniel-angielski",
+  "commonsFile": "Springer Spaniel on the lawn.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Springer_Spaniel_on_the_lawn.jpg",
+  "width": 1632,
+  "height": 1232,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Joseywales1961",
+  "alt": "Brązowo-biały springer spaniel angielski na łące",
+  "objectPosition": "center 40%"
+ },
+ {
   "slug": "staffordshire-bull-terrier",
   "commonsFile": "Staffordshire-bull-terrier-black-2836990.jpg",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Staffordshire-bull-terrier-black-2836990.jpg",
@@ -885,6 +1183,30 @@
   "credit": "Psiberfunk",
   "alt": "Sznaucer miniaturowy po letnim strzyżeniu, na łące",
   "objectPosition": "center"
+ },
+ {
+  "slug": "sznaucer-olbrzymi",
+  "commonsFile": "GiantSchnauzer Grass.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:GiantSchnauzer_Grass.jpg",
+  "width": 1280,
+  "height": 853,
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Paul Kounine (mischivo)",
+  "alt": "Czarny sznaucer olbrzymi leżący na trawie",
+  "objectPosition": "center 40%"
+ },
+ {
+  "slug": "sznaucer-sredni",
+  "commonsFile": "Schnauzer Moletai May 2014.jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schnauzer_Moletai_May_2014.jpg",
+  "width": 1279,
+  "height": 1028,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "credit": "Томасина",
+  "alt": "Sznaucer średni w kolorze pieprz i sól na trawie",
+  "objectPosition": "center 35%"
  },
  {
   "slug": "welsh-corgi-pembroke",
@@ -921,6 +1243,18 @@
   "credit": "Томасина",
   "alt": "Biało-pręgowany whippet w postawie wystawowej",
   "objectPosition": "center 15%"
+ },
+ {
+  "slug": "wyzel-niemiecki",
+  "commonsFile": "2016 11 19 Dogs in the garden-0060 (31705164024).jpg",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_11_19_Dogs_in_the_garden-0060_(31705164024).jpg",
+  "width": 5184,
+  "height": 3456,
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "credit": "Rexness",
+  "alt": "Brązowy wyżeł niemiecki krótkowłosy leżący na trawie",
+  "objectPosition": "center 35%"
  },
  {
   "slug": "wyzel-wegierski",

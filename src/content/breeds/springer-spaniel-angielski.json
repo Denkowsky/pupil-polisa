@@ -1,0 +1,106 @@
+{
+  "slug": "springer-spaniel-angielski",
+  "name": "Springer spaniel angielski",
+  "nameGenitive": "springer spaniela angielskiego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 115
+  },
+  "commonConditions": [
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew, płukanie w sedacji, leczenie przyczyny",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Gęsto owłosione uszy i kąpiele w stawach sprzyjają zakażeniom. Po trzecim nawrocie ubezpieczyciel może uznać chorobę za przewlekłą."
+    },
+    {
+      "name": "Fukozydoza",
+      "medicalTerm": "Fucosidosis — test DNA, badanie neurologiczne, opieka objawowa",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczny brak enzymu w układzie nerwowym. Objawy pojawiają się w młodości, a leczenia przyczynowego nie ma, więc zwrot dotyczy najwyżej diagnostyki."
+    },
+    {
+      "name": "Niedokrwistość autoimmunohemolityczna",
+      "medicalTerm": "Immune-mediated haemolytic anaemia — transfuzje, leki immunosupresyjne, hospitalizacja",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagły rozpad krwinek wymaga transfuzji i leków. Ostry etap bywa objęty po karencji, a późniejsze sterydy zależą od ochrony przewlekłej."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Utrata wzroku postępuje bez bólu i bez leczenia. Polisy nie płacą za testy ani za przystosowanie domu."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Płukanie uszu jako pielęgnacja",
+      "detail": "Preparaty do czyszczenia kupione bez recepty nie podlegają zwrotowi. Zachowaj receptę i wynik cytologii, bo tylko one wiążą wydatek z chorobą."
+    },
+    {
+      "title": "Dwie rasy spanieli",
+      "detail": "Springer jest o połowę cięższy od cockera. Jeśli konsultant wpisze po prostu „spaniel”, poproś o korektę jeszcze przed opłaceniem składki."
+    }
+  ],
+  "relatedBreeds": [
+    "cocker-spaniel-angielski",
+    "wyzel-niemiecki",
+    "labrador-retriever"
+  ],
+  "searchAliases": [
+    "springer",
+    "english springer spaniel",
+    "spaniel"
+  ],
+  "faq": [
+    {
+      "question": "Ile kosztuje leczenie niedokrwistości autoimmunologicznej u springera?",
+      "answer": "Orientacyjnie 4000–12 000 zł w pierwszych tygodniach, bo potrzebne są transfuzje i szpital. Sprawdź, czy polisa ma osobny limit na pobyt."
+    },
+    {
+      "question": "Czy zapalenie ucha po kąpieli w jeziorze jest objęte?",
+      "answer": "Pierwszy epizod zwykle tak, po karencji dla chorób. Przy nawrotach przygotuj dokumentację, która pokazuje, że wcześniejsze zapalenie zostało wyleczone."
+    },
+    {
+      "question": "Czy springer spaniel pracujący na polowaniach potrzebuje dodatku?",
+      "answer": "Tak, jeżeli OWU wyłącza użytkowanie łowieckie. Część ubezpieczycieli nie ma takiego wariantu, więc zapytaj przed porównaniem cen."
+    }
+  ],
+  "photo": {
+    "alt": "Brązowo-biały springer spaniel angielski na łące",
+    "credit": "Joseywales1961",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Springer_Spaniel_on_the_lawn.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Springer spaniel angielski — ubezpieczenie i koszty",
+    "description": "Polisa dla springer spaniela angielskiego: 50–115 zł/mies., ryzyko 3/5. Koszty leczenia uszu, niedokrwistości i oczu w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

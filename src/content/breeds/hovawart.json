@@ -1,0 +1,108 @@
+{
+  "slug": "hovawart",
+  "name": "Hovawart",
+  "nameGenitive": "hovawarta",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 2,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 125
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dzięki selekcji hodowlanej dysplazja zdarza się rzadziej niż u innych dużych psów, ale wyłączenie w OWU pozostaje takie samo.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Niedoczynność tarczycy rozwija się powoli i przypomina lenistwo lub tycie. Zgłoś ją dopiero z wynikiem badania, nie z podejrzeniem."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Głęboka klatka piersiowa wymaga czujności po posiłku. Wypłata zależy od karencji dla chorób i górnego limitu za operację.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Mielopatia zwyrodnieniowa",
+      "medicalTerm": "Degenerative Myelopathy — rezonans wykluczający inne przyczyny, rehabilitacja, wózek",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Postępujący niedowład tylnych łap u starszych psów. Rezonans w celu wykluczenia dyskopatii bywa objęty, rehabilitacja już rzadziej."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Pies stróżujący a OC",
+      "detail": "Hovawart pilnuje posesji. Sprawdź, czy OC obejmuje pogryzienie osoby, która weszła na podwórko, i czy wymaga tabliczki ostrzegawczej."
+    },
+    {
+      "title": "Umaszczenie i pomyłki z retrieverem",
+      "detail": "Jasny hovawart bywa wpisywany jako golden. Rasa w polisie musi zgadzać się z dokumentami, inaczej wypłata może zostać obniżona."
+    }
+  ],
+  "relatedBreeds": [
+    "golden-retriever",
+    "bernenski-pies-pasterski",
+    "owczarek-niemiecki",
+    "leonberger"
+  ],
+  "searchAliases": [
+    "hofwart",
+    "hawart"
+  ],
+  "faq": [
+    {
+      "question": "Czy hovawart jest na liście ras agresywnych?",
+      "answer": "Nie. Nie potrzebujesz zezwolenia gminy. Mimo to jest psem stróżującym, więc OC z wysoką sumą ma sens."
+    },
+    {
+      "question": "Na co najczęściej choruje hovawart?",
+      "answer": "To dość zdrowa rasa. W polisie największe znaczenie mają stawy biodrowe, tarczyca i skręt żołądka, którego operacja kosztuje 6000–13 000 zł."
+    },
+    {
+      "question": "Czy wystarczy hovawartowi polisa tylko od wypadków?",
+      "answer": "Pokryje urazy, ale nie skręt żołądka ani choroby tarczycy. Jeśli masz oszczędności na nagłą operację, może to być świadomy wybór."
+    }
+  ],
+  "photo": {
+    "alt": "Czarny podpalany hovawart stojący na drodze",
+    "credit": "Udo Schmidt from Deutschland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alphi_2002_46_(3242378440).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie hovawarta — koszt polisy i choroby",
+    "description": "Polisa dla hovawarta: 60–125 zł/mies., ryzyko 2/5. Koszty leczenia bioder, tarczycy i skrętu żołądka w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

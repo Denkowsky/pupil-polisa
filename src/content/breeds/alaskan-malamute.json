@@ -1,0 +1,107 @@
+{
+  "slug": "alaskan-malamute",
+  "name": "Alaskan malamute",
+  "nameGenitive": "malamuta",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "10–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 65,
+    "max": 140
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ciężki pies pociągowy mocno obciąża biodra. Operacja jest objęta tylko tam, gdzie OWU nie wyłącza chorób rozwojowych.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Polineuropatia malamutów",
+      "medicalTerm": "Alaskan Malamute Polyneuropathy — test DNA, elektromiografia, rehabilitacja",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Uszkodzenie nerwów u młodych psów ma podłoże genetyczne. Polisy wyłączające choroby dziedziczne nie zapłacą ani za diagnostykę, ani za rehabilitację."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Jednorazowa porcja karmy po treningu zwiększa ryzyko. Operacja objęta po karencji dla chorób, do limitu na jedno zdarzenie.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zaćma dziedziczna",
+      "medicalTerm": "Hereditary cataract — badanie okulistyczne, fakoemulsyfikacja soczewki",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna postać rozwija się przed drugim rokiem życia. Sprawdź, czy lista zabiegów okulistycznych obejmuje wymianę soczewki."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Zaprzęg, rower i canicross",
+      "detail": "Sport w uprzęży bywa wyłączony jako udział w zawodach lub treningu. Zapytaj o amatorskie bieganie z psem, zanim zgłosisz uraz z trasy."
+    },
+    {
+      "title": "Ucieczki i szkody poza domem",
+      "detail": "Malamuty kopią i przeskakują ogrodzenia. OC nie zadziała, jeżeli opiekun nie zabezpieczył posesji, więc sprawdź definicję właściwego nadzoru."
+    }
+  ],
+  "relatedBreeds": [
+    "siberian-husky",
+    "samoyed",
+    "akita"
+  ],
+  "searchAliases": [
+    "malamut",
+    "alaskan malamut"
+  ],
+  "faq": [
+    {
+      "question": "Czym różni się polisa dla malamuta i husky?",
+      "answer": "Malamut jest cięższy, dlatego częściej trafia do wyższej grupy wagowej. Przy nim ważniejsza jest ochrona stawów, a przy husky oczu. Wpisz rasę zgodnie z rodowodem albo opinią lekarza."
+    },
+    {
+      "question": "Czy operacja bioder u alaskan malamuta jest refundowana?",
+      "answer": "Tylko w polisach, które obejmują dysplazję, i po długiej karencji ortopedycznej. Koszt to 3000–16 000 zł. RTG zrobione przed umową może przesądzić o odmowie."
+    },
+    {
+      "question": "Czy polisa działa podczas biegu zaprzęgowego?",
+      "answer": "W zawodach zwykle nie. W rekreacji zależy od definicji sportu w OWU. Poproś ubezpieczyciela o odpowiedź na piśmie i zachowaj ją."
+    }
+  ],
+  "photo": {
+    "alt": "Szaro-biały alaskan malamut w ruchu na ringu",
+    "credit": "Wojciech Pędzich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alaskan_malamute_2021_04.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie alaskan malamuta — koszt polisy i biodra",
+    "description": "Polisa dla malamuta: 65–140 zł/mies., ryzyko 3/5. Koszty leczenia bioder, skrętu żołądka i polineuropatii w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

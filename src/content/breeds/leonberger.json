@@ -1,0 +1,107 @@
+{
+  "slug": "leonberger",
+  "name": "Leonberger",
+  "nameGenitive": "leonbergera",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 4,
+  "avgLifespan": "8–10 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 95,
+    "max": 205
+  },
+  "commonConditions": [
+    {
+      "name": "Kostniakomięsak",
+      "medicalTerm": "Osteosarcoma — diagnostyka obrazowa, amputacja kończyny, chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 8000,
+        "max": 18000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Ból przedniej łapy u dużego, starszego psa zawsze wymaga zdjęcia RTG. Koszt chemioterapii porównaj z limitem onkologicznym, a nie z całą sumą."
+    },
+    {
+      "name": "Polineuropatia leonbergerów (LPN)",
+      "medicalTerm": "Leonberger Polyneuropathy — test DNA, badanie elektrofizjologiczne, leczenie objawowe, zabieg na krtani",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba nerwów z osłabieniem tylnych łap i zmianą głosu. Testy DNA rodziców pozwalają uniknąć sporu o to, kiedy się zaczęła."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Olbrzymi pies trafia na stół w ciągu godzin. Zapisz numer kliniki całodobowej i sprawdź, czy polisa płaci za dopłatę nocną.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Choroba Addisona",
+      "medicalTerm": "Hypoadrenocorticismus — test stymulacji ACTH, dezoksykortykosteron, glikokortykosteroidy",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Niedobór hormonów nadnerczy opisywany jest u tej rasy częściej niż przeciętnie. Comiesięczne zastrzyki obejmują tylko polisy z leczeniem przewlekłym."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Krótsze życie, wcześniejszy wiek seniora",
+      "detail": "Ubezpieczyciele liczą wiek kalendarzowo. Leonberger w wieku siedmiu lat jest już seniorem, więc polisa kupiona w ostatniej chwili może nie wystartować."
+    },
+    {
+      "title": "Paraliż krtani jako następstwo",
+      "detail": "Duszność po latach polineuropatii bywa uznana za skutek choroby dziedzicznej. Wtedy operacja krtani także przepada."
+    }
+  ],
+  "relatedBreeds": [
+    "nowofundland",
+    "bernardyn",
+    "bernenski-pies-pasterski",
+    "hovawart"
+  ],
+  "searchAliases": [
+    "leon",
+    "leonbergery"
+  ],
+  "faq": [
+    {
+      "question": "Dlaczego polisa dla leonbergera jest droższa?",
+      "answer": "Składkę podnosi waga powyżej 50 kg. Dawki leków, narkoza i płyty ortopedyczne kosztują więcej, a nowotwory kości i skręt żołądka są u olbrzymów częstsze."
+    },
+    {
+      "question": "Czy polineuropatia leonbergera jest objęta ubezpieczeniem?",
+      "answer": "W większości polis nie, bo jest chorobą genetyczną. Diagnostyka i leczenie to 2000–9000 zł. Poproś hodowcę o wyniki testów rodziców."
+    },
+    {
+      "question": "Jaką sumę wybrać dla leonbergera?",
+      "answer": "Najlepiej co najmniej 20 000 zł rocznie. Leczenie guza kości sięga 18 000 zł, a w tym samym roku może zdarzyć się inny wypadek."
+    }
+  ],
+  "photo": {
+    "alt": "Leonberger, profil głowy z ciemną maską",
+    "credit": "Pleple2000",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonberger_g%C5%82owa40tt.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie leonbergera — koszt polisy i choroby",
+    "description": "Polisa dla leonbergera: 95–205 zł/mies., ryzyko 4/5. Koszty leczenia nowotworu kości, nerwów i żołądka w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

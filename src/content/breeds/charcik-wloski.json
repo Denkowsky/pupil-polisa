@@ -1,0 +1,108 @@
+{
+  "slug": "charcik-wloski",
+  "name": "Charcik włoski",
+  "nameGenitive": "charcika włoskiego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "14–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 105
+  },
+  "commonConditions": [
+    {
+      "name": "Złamanie kości promieniowej i łokciowej",
+      "medicalTerm": "Fractura radii et ulnae — RTG, zespolenie płytką, kontrole zrostu",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Najczęstszy poważny uraz rasy, często po zwykłym skoku. Objęty jako wypadek, ale sprawdź limit na implanty i kontrolne zdjęcia."
+    },
+    {
+      "name": "Choroba przyzębia",
+      "medicalTerm": "Periodontitis — sanacja w znieczuleniu, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba zębów zaczyna się u tej rasy wyjątkowo wcześnie. Zabiegi w narkozie pod nazwą „sanacja” są zwykle wyłączone."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna utrata wzroku. Wypłata dotyczy najwyżej pierwszej konsultacji po karencji."
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Idiopathic Epilepsy — rezonans, leki przeciwpadaczkowe i kontrole ich stężenia",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Napady wymagają stałych leków. Zanotuj ich daty i nagraj film, bo to najlepszy dowód początku choroby.",
+      "conditionSlug": "padaczka-idiopatyczna"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Drugie złamanie tej samej łapy",
+      "detail": "Ponowne pęknięcie w pobliżu płytki może zostać uznane za powikłanie i kontynuację pierwszej szkody. Sprawdź, czy limit liczy się wtedy razem."
+    },
+    {
+      "title": "Przepisy o chartach",
+      "detail": "Na utrzymywanie chartów potrzeba w Polsce zezwolenia starosty. Zapytaj w starostwie, jak traktuje charcika włoskiego, i dołącz odpowiedź do dokumentów psa."
+    }
+  ],
+  "relatedBreeds": [
+    "whippet",
+    "pinczer-miniaturowy",
+    "chihuahua"
+  ],
+  "searchAliases": [
+    "charcik",
+    "piccolo levriero",
+    "italian greyhound",
+    "levrier"
+  ],
+  "faq": [
+    {
+      "question": "Ile kosztuje złamana łapa charcika włoskiego?",
+      "answer": "Zespolenie cienkiej kości z kontrolami to orientacyjnie 4000–10 000 zł. Zrost u małych psów trwa długo, więc zapytaj o zwrot za kolejne zdjęcia RTG."
+    },
+    {
+      "question": "Czy czyszczenie zębów charcika jest w polisie?",
+      "answer": "Zwykle nie. Ekstrakcja po złamaniu zęba bywa objęta, a usuwanie kamienia i leczenie dziąseł traktowane jest jak profilaktyka."
+    },
+    {
+      "question": "Czy kurtka lub sweter chroni przed odmową przy przeziębieniu?",
+      "answer": "Nie ma takiego wymogu w OWU. Ubezpieczyciel może jednak zapytać o warunki utrzymania, jeśli pies marzł. Opisz sytuację zgodnie z prawdą."
+    }
+  ],
+  "photo": {
+    "alt": "Szary charcik włoski, portret na białym tle",
+    "credit": "ellevalentine",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indy_Beauty_Shoot.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie charcika włoskiego — koszt i złamania",
+    "description": "Polisa dla charcika włoskiego: 45–105 zł/mies., ryzyko 3/5. Koszty leczenia złamań łap, zębów, oczu i padaczki w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

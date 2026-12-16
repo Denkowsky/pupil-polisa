@@ -1,0 +1,107 @@
+{
+  "slug": "sznaucer-sredni",
+  "name": "Sznaucer średni",
+  "nameGenitive": "sznaucera średniego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rzadsza niż u olbrzyma, ale nadal wyłączana jako choroba rozwojowa. Sprawdź to, nawet jeśli pies jest w typie sportowym.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Kardiomiopatia rozstrzeniowa (DCM)",
+      "medicalTerm": "Dilated Cardiomyopathy — echo serca, Holter, pimobendan i leki antyarytmiczne",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U rasy opisano dziedziczną postać choroby mięśnia sercowego u młodych psów. Nosicieli wykrywa test DNA, za który polisy nie płacą."
+    },
+    {
+      "name": "Kamica pęcherza moczowego",
+      "medicalTerm": "Urolithiasis — USG i RTG, cystotomia, analiza składu kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Kamienie dają nawroty. Pierwsza cystotomia bywa objęta, a kolejne podlegają ograniczeniom dla chorób przewlekłych."
+    },
+    {
+      "name": "Ostre zapalenie trzustki",
+      "medicalTerm": "Pancreatitis acuta — hospitalizacja, płynoterapia, leczenie przeciwbólowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Tłuste resztki ze stołu to częsty powód. Niektóre OWU wyłączają skutki podawania nieodpowiedniej karmy."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Przekąska spoza miski",
+      "detail": "Zapalenie trzustki po świątecznym obiedzie ubezpieczyciel może przypisać opiekunowi. W wywiadzie podaj, co pies zjadł sam, a co dostał."
+    },
+    {
+      "title": "Najrzadszy rozmiar w kalkulatorach",
+      "detail": "Gdy formularz ma tylko sznaucera miniaturowego i olbrzymiego, nie zgaduj. Zadzwoń i poproś o potwierdzenie mailem, którą pozycję wybrać."
+    }
+  ],
+  "relatedBreeds": [
+    "sznaucer-miniaturowy",
+    "sznaucer-olbrzymi",
+    "airedale-terrier"
+  ],
+  "searchAliases": [
+    "mittelschnauzer",
+    "standard schnauzer",
+    "sznaucer standardowy"
+  ],
+  "faq": [
+    {
+      "question": "Czy sznaucer średni choruje tak samo jak miniaturowy?",
+      "answer": "Częściowo. Oba mają skłonność do kamieni moczowych, ale u miniaturowego częstsze są zaburzenia tłuszczów we krwi i cukrzyca. Dlatego porównuj oferty osobno."
+    },
+    {
+      "question": "Ile kosztuje operacja kamieni u sznaucera średniego?",
+      "answer": "Orientacyjnie 2000–5000 zł z badaniem składu kamienia. Zapytaj, czy polisa zwraca za dietę zapobiegającą nawrotom. Zwykle nie."
+    },
+    {
+      "question": "Czy opłaca się ubezpieczyć zdrowego sznaucera średniego?",
+      "answer": "Rasa żyje długo, więc składki płacisz wiele lat. Polisa ma sens, jeśli jednorazowy wydatek kilku tysięcy złotych byłby dla Ciebie trudny."
+    }
+  ],
+  "photo": {
+    "alt": "Sznaucer średni w kolorze pieprz i sól na trawie",
+    "credit": "Томасина",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schnauzer_Moletai_May_2014.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie sznaucera średniego — koszt i choroby",
+    "description": "Polisa dla sznaucera średniego: 45–100 zł/mies., ryzyko 2/5. Koszty leczenia kamicy, trzustki i serca w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

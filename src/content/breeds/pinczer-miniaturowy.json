@@ -1,0 +1,109 @@
+{
+  "slug": "pinczer-miniaturowy",
+  "name": "Pinczer miniaturowy",
+  "nameGenitive": "pinczera miniaturowego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Choroba Legga-Calvégo-Perthesa",
+      "medicalTerm": "Aseptic necrosis of the femoral head — RTG, resekcja głowy kości udowej, rehabilitacja",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Martwica głowy kości udowej zaczyna się przed pierwszymi urodzinami. Umowa zawarta po pierwszej kulawiźnie nie pomoże."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Patellar Luxation — pogłębienie bloczka i przemieszczenie guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U najmniejszych psów częsta jest postać przyśrodkowa. Korekta objęta tylko w polisach bez wyłączenia wad rozwojowych.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Złamania kończyn",
+      "medicalTerm": "Fractura — RTG, zespolenie płytką lub gwoździem, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Ruchliwy pies o cienkich kościach. Złamanie jest wypadkiem, więc działa najkrótsza karencja."
+    },
+    {
+      "name": "Cukrzyca",
+      "medicalTerm": "Diabetes mellitus — insulina, kontrole glikemii i fruktozaminy",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba starszych psów. Insulina i paski do pomiaru to wydatek na każdy miesiąc, a paski często nie są refundowane."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Kulawizna u szczenięcia",
+      "detail": "Ból biodra w wieku 5–10 miesięcy lekarz może wpisać jako „stłuczenie”. Jeśli później padnie rozpoznanie martwicy, ten wpis wyznaczy początek choroby."
+    },
+    {
+      "title": "Pinczer to nie mały doberman",
+      "detail": "Wybór dobermana w formularzu zawyży składkę i wprowadzi błąd w wadze. Szukaj nazwy „pinczer miniaturowy” albo „zwergpinscher”."
+    }
+  ],
+  "relatedBreeds": [
+    "chihuahua",
+    "charcik-wloski",
+    "jack-russell-terrier",
+    "doberman"
+  ],
+  "searchAliases": [
+    "ratlerek",
+    "miniaturka",
+    "zwergpinscher",
+    "min pin"
+  ],
+  "faq": [
+    {
+      "question": "Czy ratlerek i pinczer miniaturowy to ta sama rasa w ubezpieczeniu?",
+      "answer": "Potocznie tak się mówi, ale ratlerek praski to osobna rasa. Bez rodowodu wpisz mieszańca albo typ, który potwierdzi lekarz weterynarii."
+    },
+    {
+      "question": "Ile kosztuje operacja biodra u pinczera miniaturowego?",
+      "answer": "Resekcja głowy kości udowej z rehabilitacją to orientacyjnie 3000–6500 zł. Małe psy dobrze znoszą ten zabieg, ale polisy często wyłączają jego przyczynę."
+    },
+    {
+      "question": "Czy mały pies potrzebuje OC?",
+      "answer": "Tak, jeśli może wbiec pod rower albo samochód. Szkoda nie zależy od wagi psa, a sama wypłata dla poszkodowanego bywa wysoka."
+    }
+  ],
+  "photo": {
+    "alt": "Czarny podpalany pinczer miniaturowy na łące",
+    "credit": "Kpt vernunft",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zwergpinscher.Denzo-vom-Reichsgraf-zu-Herrenheim_1500X1500.jpg",
+    "objectPosition": "center 15%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie pinczera miniaturowego — koszt i choroby",
+    "description": "Polisa dla pinczera miniaturowego: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia biodra, rzepki i złamań w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

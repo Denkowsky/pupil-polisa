@@ -1,0 +1,95 @@
+{
+  "slug": "kot-egipski-mau",
+  "name": "Egipski mau",
+  "nameGenitive": "egipskiego mau",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Niedobór kinazy pirogronianowej (PK-def)",
+      "medicalTerm": "Pyruvate kinase deficiency — test DNA, leczenie niedokrwistości, transfuzje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U rasy opisano mutację powodującą niedokrwistość. Blade dziąsła i apatia to sygnał do badania krwi, a nie powód do odkładania wizyty."
+    },
+    {
+      "name": "Leukodystrofia",
+      "medicalTerm": "Spongy degeneration — rezonans, badanie neurologiczne, opieka objawowa",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba istoty białej mózgu u kociąt. Ma podłoże dziedziczne, a zwrot ogranicza się do badań, jeśli umowa na to pozwala."
+    },
+    {
+      "name": "Złamania kończyn",
+      "medicalTerm": "Fractura — RTG, zespolenie płytką lub gwoździem, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Najszybszy z domowych kotów skacze wysoko i daleko. Upadek z balkonu to wypadek, ale siatka bywa warunkiem wypłaty."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Balkon i okno uchylne",
+      "detail": "OWU mogą wymagać zabezpieczenia okien. Zrób zdjęcie siatki przed szkodą, bo po upadku trudno udowodnić, że była."
+    },
+    {
+      "title": "Wrażliwość na leki i narkozę",
+      "detail": "Hodowcy zgłaszają ostrożność przy znieczuleniu tej rasy. Dodatkowe badania przed zabiegiem bywają poza limitem, więc zapytaj o nie wcześniej."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-ocicat",
+    "kot-abisynski",
+    "kot-bengalski"
+  ],
+  "searchAliases": [
+    "mau",
+    "egyptian mau",
+    "egipski kot cętkowany"
+  ],
+  "faq": [
+    {
+      "question": "Czy upadek egipskiego mau z balkonu jest objęty?",
+      "answer": "Zwykle tak, jako wypadek. Zespolenie złamania kosztuje 3000–9000 zł. Sprawdź, czy umowa nie wymaga siatki w oknach i na balkonie."
+    },
+    {
+      "question": "Czy egipski mau to rzadka rasa dla ubezpieczycieli?",
+      "answer": "Tak, dlatego bywa nieobecny w kalkulatorach. Wybierz „inna rasa” i dopisz nazwę, a potwierdzenie zachowaj razem z polisą."
+    },
+    {
+      "question": "Czy warto badać krew egipskiego mau przed umową?",
+      "answer": "Dla zdrowia tak. Pamiętaj jednak, że nieprawidłowy wynik sprzed umowy zostanie uznany za stan wcześniejszy i trzeba go podać w ankiecie."
+    }
+  ],
+  "photo": {
+    "alt": "Srebrny egipski mau siedzący w ogrodzie",
+    "credit": "Lil Shepherd from United Kingdom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_mau_-_Horus_2_(2009;_cropped_2024).jpg",
+    "objectPosition": "center 30%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie egipskiego mau — koszt i choroby",
+    "description": "Polisa dla egipskiego mau: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia niedokrwistości, złamań i układu nerwowego w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

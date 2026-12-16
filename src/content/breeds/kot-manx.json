@@ -1,0 +1,96 @@
+{
+  "slug": "kot-manx",
+  "name": "Kot manx",
+  "nameGenitive": "kota manx",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół manx",
+      "medicalTerm": "Manx syndrome — rezonans, leczenie zaparć i zakażeń układu moczowego, opieka neurologiczna",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Gen braku ogona może uszkadzać końcowy odcinek rdzenia. To wada wrodzona, dlatego większość ofert wyłącza ją razem z nietrzymaniem moczu i kału."
+    },
+    {
+      "name": "Zaparcia i rozszerzenie okrężnicy",
+      "medicalTerm": "Megacolon — lewatywy w sedacji, leki, kolektomia w ciężkich przypadkach",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 8000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Uszkodzone nerwy spowalniają jelito. Lewatywy i leki powtarzają się latami, a zabieg na okrężnicy jest ostatecznością."
+    },
+    {
+      "name": "Choroba zwyrodnieniowa stawów",
+      "medicalTerm": "Osteoarthritis — leki przeciwbólowe, przeciwciała monoklonalne, rehabilitacja",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Skrócony kręgosłup zmienia sposób poruszania się. Leczenie bólu jest długotrwałe i zależy od limitu na leki."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Ogon a ocena ryzyka",
+      "detail": "Kot bez ogona ma większe ryzyko wad kręgów niż kot z krótkim ogonem. Ubezpieczyciel może zapytać o typ ogona albo o zdjęcie RTG."
+    },
+    {
+      "title": "Nietrzymanie moczu u kociaka",
+      "detail": "Brudzenie poza kuwetą w pierwszych miesiącach bywa objawem wady rdzenia. Zbadaj kota przed zakupem polisy, żeby uniknąć zarzutu zatajenia."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-brytyjski-krotkowlosy",
+    "kot-szkocki-zwislouchy",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "manks",
+    "kot bez ogona",
+    "kot z wyspy man",
+    "cymric"
+  ],
+  "faq": [
+    {
+      "question": "Czy zespół manx jest objęty ubezpieczeniem?",
+      "answer": "W praktyce prawie nigdy, bo to wada wrodzona związana z genem rasy. Diagnostyka i leczenie kosztują 2500–9000 zł. Kupuj kota po czwartym miesiącu życia, gdy objawy zwykle są już widoczne."
+    },
+    {
+      "question": "Czy kot manx z ogonem też ma podwyższone ryzyko?",
+      "answer": "Mniejsze, ale nadal może nosić gen. W ankiecie opisz faktyczny wygląd ogona, a lekarza poproś o wpis z badania neurologicznego."
+    },
+    {
+      "question": "Co realnie obejmie polisa dla kota manx?",
+      "answer": "Wypadki, zatrucia, infekcje i nowotwory, tak jak u innych kotów. Nie licz na zwrot za problemy z kręgosłupem, pęcherzem i jelitami."
+    }
+  ],
+  "photo": {
+    "alt": "Pręgowany kot manx bez ogona stojący na kanapie",
+    "credit": "Michelle Weigold",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Rumpy_Manx_Cat.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota manx — koszt polisy i wyłączenia",
+    "description": "Polisa dla kota manx: 40–95 zł/mies., ryzyko 4/5. Koszty leczenia zespołu manx, zaparć i stawów w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "grzywacz-chinski",
+  "name": "Grzywacz chiński",
+  "nameGenitive": "grzywacza chińskiego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "13–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Wrodzone braki i choroby zębów",
+      "medicalTerm": "Hypodontia, periodontitis — RTG zębów, ekstrakcje w znieczuleniu",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Brak części zębów u odmiany nagiej wynika z genu bezwłosości. Ubezpieczyciele traktują go jak cechę wrodzoną."
+    },
+    {
+      "name": "Zapalenia i oparzenia nagiej skóry",
+      "medicalTerm": "Dermatitis, dermatitis solaris — cytologia, antybiotyk lub lek przeciwgrzybiczy, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 2000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zaskórniki, oparzenia słoneczne i zakażenia nagiej skóry. Zwrot dotyczy leków na receptę, a nie kremów z filtrem."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Patellar Luxation — pogłębienie bloczka i przemieszczenie guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Sprawdź stawy kolanowe przed zakupem szczenięcia. Wynik ortopedyczny po karencji jest mocniejszym dowodem niż opis hodowcy.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Jaskra pierwotna",
+      "medicalTerm": "Glaucoma — leki obniżające ciśnienie, zabieg laserowy lub usunięcie gałki ocznej",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Nagły ból oka i utrata wzroku to stan pilny. Leczenie zachowawcze bywa objęte, natomiast postać dziedziczna już nie."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Skóra jako pielęgnacja",
+      "detail": "Olejki, peelingi i filtry UV nie są leczeniem. Jeśli rozwija się zakażenie, poproś o rozpoznanie i receptę, bo sam paragon z apteki nie wystarczy."
+    },
+    {
+      "title": "Odmiana powder puff",
+      "detail": "Owłosiony grzywacz to ta sama rasa. Opisz odmianę w uwagach, żeby zdjęcie psa przy szkodzie nie budziło wątpliwości."
+    }
+  ],
+  "relatedBreeds": [
+    "chihuahua",
+    "hawanczyk",
+    "papillon"
+  ],
+  "searchAliases": [
+    "chinese crested",
+    "grzywacz",
+    "powder puff",
+    "nagi pies"
+  ],
+  "faq": [
+    {
+      "question": "Czy oparzenie słoneczne grzywacza jest objęte ubezpieczeniem?",
+      "answer": "Rzadko. Ubezpieczyciel może uznać, że opiekun nie ochronił nagiej skóry. Częściej płaci za leczenie zakażenia, które rozwinęło się później."
+    },
+    {
+      "question": "Czy polisa zapłaci za usunięcie zębów grzywacza?",
+      "answer": "Przy złamaniu zęba zwykle tak, przy brakach i chorobach wynikających z budowy nie. Zabieg kosztuje 1000–3500 zł, zależnie od liczby zębów."
+    },
+    {
+      "question": "Czy nagi grzywacz ma droższą składkę niż powder puff?",
+      "answer": "Zazwyczaj nie, bo ubezpieczyciele nie rozdzielają odmian. Różnica pojawia się dopiero w tym, jakie szkody zgłaszasz."
+    }
+  ],
+  "photo": {
+    "alt": "Nagi grzywacz chiński w postawie wystawowej na trawie",
+    "credit": "Tommy Gildseth",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IndyStands.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie grzywacza chińskiego — koszt i skóra",
+    "description": "Polisa dla grzywacza chińskiego: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia zębów, skóry, rzepki i oczu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

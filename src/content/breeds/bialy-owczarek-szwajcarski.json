@@ -1,0 +1,106 @@
+{
+  "slug": "bialy-owczarek-szwajcarski",
+  "name": "Biały owczarek szwajcarski",
+  "nameGenitive": "białego owczarka szwajcarskiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "11–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 65,
+    "max": 140
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów łokciowych",
+      "medicalTerm": "Elbow dysplasia — tomografia i artroskopia stawu łokciowego",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Kulawizna przednich łap w wieku 5–8 miesięcy to typowy początek. Jeśli pojawi się w karencji ortopedycznej, ochrona nie zadziała."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Hodowcy prześwietlają rodziców, ale wynik rodziców nie chroni szczenięcia ani nie zmienia treści wyłączeń.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Wrażliwość na leki (mutacja MDR1)",
+      "medicalTerm": "Mutacja genu ABCB1 — hospitalizacja przy zatruciu iwermektyną lub loperamidem",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "U części psów tej rasy występuje ta sama mutacja co u ras pasterskich. Reakcja na lek jest zdarzeniem nagłym, więc podlega krótszej karencji."
+    },
+    {
+      "name": "Rozszerzenie przełyku",
+      "medicalTerm": "Megaoesophagus — RTG z kontrastem, żywienie w pozycji pionowej, leczenie zachłystowego zapalenia płuc",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rozszerzenie przełyku u szczeniąt jest wadą wrodzoną, a u dorosłych bywa objawem innej choroby. Od tego rozróżnienia zależy wypłata."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Formularz bez tej rasy",
+      "detail": "W wielu kalkulatorach nie ma białego owczarka szwajcarskiego. Zapytaj konsultanta, którą pozycję wybrać, i zachowaj odpowiedź. Wpis „owczarek niemiecki” bez uzgodnienia może wywołać spór."
+    },
+    {
+      "title": "Zachłystowe zapalenie płuc",
+      "detail": "Powikłanie po rozszerzeniu przełyku bywa uznane za następstwo wady wrodzonej. Wtedy ubezpieczyciel odmawia także za samo zapalenie."
+    }
+  ],
+  "relatedBreeds": [
+    "owczarek-niemiecki",
+    "samoyed",
+    "owczarek-belgijski-malinois"
+  ],
+  "searchAliases": [
+    "bos",
+    "biały owczarek",
+    "berger blanc suisse"
+  ],
+  "faq": [
+    {
+      "question": "Czy biały owczarek szwajcarski płaci taką samą składkę jak niemiecki?",
+      "answer": "Nie zawsze. Część ubezpieczycieli liczy tylko wagę i wiek, inni mają osobną pozycję dla rasy. Porównaj obie wyceny i nie zmieniaj rasy na tańszą."
+    },
+    {
+      "question": "Ile kosztuje artroskopia łokcia u białego owczarka?",
+      "answer": "Razem z tomografią orientacyjnie 4000–8000 zł za jeden staw. Przy obu łokciach sprawdź, czy limit dotyczy zdarzenia, czy całego roku."
+    },
+    {
+      "question": "Czy warto zrobić test MDR1 u białego owczarka szwajcarskiego?",
+      "answer": "Tak, bo wynik zmienia dobór leków i narkozy. Test kosztuje zwykle kilkaset złotych i nie jest refundowany, bo to badanie profilaktyczne."
+    }
+  ],
+  "photo": {
+    "alt": "Biały owczarek szwajcarski stojący na śniegu",
+    "credit": "Durdur31",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_Swiss_Shepherd_Dog_Djinn_(cropped).JPG",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Biały owczarek szwajcarski — ubezpieczenie i koszty",
+    "description": "Polisa dla białego owczarka szwajcarskiego: 65–140 zł/mies., ryzyko 3/5. Koszty leczenia łokci, bioder i rozszerzenia przełyku w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

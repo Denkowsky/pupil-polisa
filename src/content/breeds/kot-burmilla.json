@@ -1,0 +1,95 @@
+{
+  "slug": "kot-burmilla",
+  "name": "Burmilla",
+  "nameGenitive": "burmilli",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease — USG, badanie DNA, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ryzyko pochodzi od przodków perskich. Test DNA rodziców „bez mutacji” to najlepszy dokument przy sporze o chore nerki.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Polimiopatia hipokaliemiczna",
+      "medicalTerm": "Hypokalemic polymyopathy — test DNA, suplementacja potasu",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1800
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Nagłe osłabienie i opuszczona głowa wynikają ze zbyt niskiego potasu. Choroba pochodzi z linii burmskiej i jest dziedziczna."
+    },
+    {
+      "name": "Alergiczne zapalenie skóry kotów",
+      "medicalTerm": "Feline atopic skin syndrome — dieta eliminacyjna, cyklosporyna lub steroidy, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Świąd głowy i szyi wraca po zmianie karmy lub sezonu. Leczenie ciągnie się miesiącami, więc sprawdź limit na leki."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Dieta eliminacyjna",
+      "detail": "Karma lecznicza stanowi dużą część kosztów alergii, a polisy prawie nigdy jej nie zwracają. Licz na pokrycie wizyt i leków, nie worków z karmą."
+    },
+    {
+      "title": "Choroby po obu liniach",
+      "detail": "Burmilla łączy ryzyko persów i burmów. Jeśli wyłączenie mówi o chorobach typowych dla rasy, poproś o listę, bo samo określenie jest nieprecyzyjne."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-burmski",
+    "kot-perski",
+    "kot-brytyjski-krotkowlosy"
+  ],
+  "searchAliases": [
+    "burmila",
+    "australijska burmilla"
+  ],
+  "faq": [
+    {
+      "question": "Czy burmilla ma skłonność do chorób nerek?",
+      "answer": "Może ją odziedziczyć po persach. Poproś hodowcę o wynik testu PKD1. Leczenie niewydolności nerek to 1500–4500 zł rocznie."
+    },
+    {
+      "question": "Czy polisa obejmie alergię burmilli?",
+      "answer": "Tylko w zakresie z chorobami przewlekłymi i po karencji. Testy, leki i kontrole kosztują 1200–3500 zł rocznie, a karmę opłacasz samodzielnie."
+    },
+    {
+      "question": "Jak opisać burmillę w formularzu bez tej rasy?",
+      "answer": "Wybierz „inna rasa” i dopisz nazwę w uwagach. Persa ani burma nie wpisuj, choć to jej przodkowie."
+    }
+  ],
+  "photo": {
+    "alt": "Srebrzysta burmilla na stole podczas wystawy",
+    "credit": "catza.net",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kissamummon_Ihan_oma_(Manta)_BML_fs_11_31_cropped.JPG",
+    "objectPosition": "center 30%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie burmilli — koszt polisy i choroby",
+    "description": "Polisa dla burmilli: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia nerek, potasu i alergii w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

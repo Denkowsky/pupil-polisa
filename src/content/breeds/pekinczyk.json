@@ -1,0 +1,109 @@
+{
+  "slug": "pekinczyk",
+  "name": "Pekińczyk",
+  "nameGenitive": "pekińczyka",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 5,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 140
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół ras brachycefalicznych (BOAS)",
+      "medicalTerm": "Brachycephalic Obstructive Airway Syndrome — poszerzenie nozdrzy i skrócenie podniebienia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Skrócona kufa utrudnia oddychanie i chłodzenie. Polisy nazywają to wadą budowy i rzadko płacą za korektę.",
+      "conditionSlug": "boas"
+    },
+    {
+      "name": "Wrzód rogówki",
+      "medicalTerm": "Ulcus corneae — leczenie zachowawcze, przeszczep spojówki przy głębokim ubytku",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Duże, odsłonięte oczy łatwo się ranią. Wrzód po urazie to wypadek, ale wrzód od drażniących włosów bywa uznany za skutek budowy."
+    },
+    {
+      "name": "Dyskopatia",
+      "medicalTerm": "Intervertebral Disc Disease (IVDD) — rezonans lub tomografia, hemilaminektomia",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 14000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Długi grzbiet i krótkie łapy to ryzyko wypadnięcia dysku. Liczy się karencja ortopedyczna i limit na operacje kręgosłupa.",
+      "conditionSlug": "ivdd-dyskopatia"
+    },
+    {
+      "name": "Choroba zwyrodnieniowa zastawki mitralnej (MVD)",
+      "medicalTerm": "Myxomatous Mitral Valve Disease — echo serca, pimobendan, leki moczopędne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Szmer u starszego psa często wychodzi przy szczepieniu. Data tego wpisu jest dla ubezpieczyciela początkiem choroby.",
+      "conditionSlug": "mvd-niedomykalnosc-zastawki-mitralnej"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Udar cieplny latem",
+      "detail": "Część OWU wymaga dowodu, że opiekun zapewnił wodę i cień. Przy rasie o krótkiej kufie opisz dokładnie temperaturę i czas spaceru."
+    },
+    {
+      "title": "Wyłączenie ras brachycefalicznych",
+      "detail": "Niektóre oferty wymieniają pekińczyka wprost w wyłączeniach zabiegów na drogach oddechowych. Szukaj tego w definicjach, nie tylko w tabeli świadczeń."
+    }
+  ],
+  "relatedBreeds": [
+    "shih-tzu",
+    "mops",
+    "maltanczyk",
+    "buldog-francuski"
+  ],
+  "searchAliases": [
+    "pekińczyk pałacowy",
+    "pekingese"
+  ],
+  "faq": [
+    {
+      "question": "Czy operacja nosa pekińczyka jest refundowana?",
+      "answer": "Zwykle nie, bo ubezpieczyciele uznają zwężone nozdrza za wadę wrodzoną. Zabieg kosztuje 2500–6500 zł. Zapytaj o niego wprost, zanim kupisz polisę."
+    },
+    {
+      "question": "Czy polisa zapłaci za wrzód rogówki u pekińczyka?",
+      "answer": "Gdy powstał po zadrapaniu lub uderzeniu, najczęściej tak. Poproś lekarza, żeby w karcie opisał przyczynę, bo od niej zależy decyzja."
+    },
+    {
+      "question": "Do jakiego wieku można ubezpieczyć pekińczyka?",
+      "answer": "Większość ofert przyjmuje psy przed ósmymi urodzinami, a niektóre także starsze. Sprawdź wiek w rankingu i to, czy polisę można odnawiać do końca życia."
+    }
+  ],
+  "photo": {
+    "alt": "Pekińczyk o długiej sierści leżący na stole",
+    "credit": "SheltieBoy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1AKC_Pekingese_Dog_Show_2011.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie pekińczyka — koszt, oddech i oczy",
+    "description": "Polisa dla pekińczyka: 60–140 zł/mies., ryzyko 5/5. Koszty leczenia BOAS, oczu, kręgosłupa i serca w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

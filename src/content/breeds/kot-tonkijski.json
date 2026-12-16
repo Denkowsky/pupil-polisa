@@ -1,0 +1,107 @@
+{
+  "slug": "kot-tonkijski",
+  "name": "Kot tonkijski",
+  "nameGenitive": "kota tonkijskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Przewlekłe zapalenie dziąseł i przyzębia",
+      "medicalTerm": "Gingivostomatitis — sanacja, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa pochodzi od syjamów i burmów, u których dziąsła chorują często. Ekstrakcje wielu zębów naraz sprawdź pod kątem limitu na stomatologię."
+    },
+    {
+      "name": "Astma kotów",
+      "medicalTerm": "Feline asthma — RTG, płukanie oskrzelowo-pęcherzykowe, steroidy wziewne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Świszczący oddech łatwo pomylić z próbą odkrztuszenia kłaczka. Nagranie napadu pomaga ustalić, kiedy choroba się zaczęła."
+    },
+    {
+      "name": "Gangliozydoza GM1 lub GM2",
+      "medicalTerm": "Gangliosidosis — test DNA, badanie neurologiczne, opieka paliatywna",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 2000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna choroba spichrzeniowa z drżeniem głowy u kociąt. Jest poza ochroną, dlatego ważny jest test DNA rodziców."
+    },
+    {
+      "name": "Amyloidoza wątroby",
+      "medicalTerm": "Amyloidosis — USG, biopsja, leczenie krwotoku i objawów niewydolności",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ryzyko odziedziczone po linii syjamskiej. Krwotok do brzucha to stan nagły, ale jego przyczyna może być wyłączona."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Dwie rasy w rodowodzie",
+      "detail": "Ubezpieczyciel może pytać o choroby typowe dla syjamów i burmów. Odpowiadaj o swoim kocie, nie o rasie: „nie rozpoznano” to pełna odpowiedź."
+    },
+    {
+      "title": "Ekstrakcje w kilku etapach",
+      "detail": "Usunięcie zębów rozłożone na dwa zabiegi bywa liczone jak dwie szkody. Poproś o jedno rozpoznanie i wspólny plan leczenia."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-burmski",
+    "kot-syjamski",
+    "kot-orientalny",
+    "kot-birmanski"
+  ],
+  "searchAliases": [
+    "tonkinese",
+    "tonkijczyk",
+    "tonkinez"
+  ],
+  "faq": [
+    {
+      "question": "Czy usunięcie zębów u kota tonkijskiego jest refundowane?",
+      "answer": "Część ofert płaci po karencji, jeśli powodem jest zapalenie, a nie kamień. Zabieg kosztuje 1500–5000 zł. Zapytaj o definicję leczenia stomatologicznego."
+    },
+    {
+      "question": "Czy kot tonkijski dziedziczy choroby burmów?",
+      "answer": "Może. Najczęściej mówi się o chorobach neurologicznych i wątroby. Wyniki testów DNA rodziców są tu cenniejsze niż sama polisa."
+    },
+    {
+      "question": "Jak wpisać kota tonkijskiego, gdy nie ma go na liście?",
+      "answer": "Poproś o pozycję „inna rasa” i dopisz nazwę w uwagach. Nie wybieraj syjama, bo przy szkodzie rodowód pokaże różnicę."
+    }
+  ],
+  "photo": {
+    "alt": "Kot tonkijski siedzący na ceglanym murku",
+    "credit": "Luigi Leahy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tonkinese_Cat_-_Leo.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota tonkijskiego — koszt i choroby",
+    "description": "Polisa dla kota tonkijskiego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia dziąseł, astmy i wątroby w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

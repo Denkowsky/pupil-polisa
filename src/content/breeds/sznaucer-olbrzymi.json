@@ -1,0 +1,108 @@
+{
+  "slug": "sznaucer-olbrzymi",
+  "name": "Sznaucer olbrzymi",
+  "nameGenitive": "sznaucera olbrzymiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 75,
+    "max": 155
+  },
+  "commonConditions": [
+    {
+      "name": "Rak płaskonabłonkowy palca",
+      "medicalTerm": "Digital squamous cell carcinoma — RTG, amputacja palca, badanie histopatologiczne, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Guz przy pazurze wygląda z początku jak uraz lub zakażenie. Amputacja palca jest objęta po karencji, jeśli rozpoznanie potwierdzi histopatologia."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wymagaj jasnego zapisu o dysplazji. Samo hasło „operacje ortopedyczne” w tabeli nie oznacza, że choroba rozwojowa jest objęta.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Objawem bywają wyłysienia i przybieranie na wadze. Ubezpieczyciel zapyta, kiedy zauważono pierwszą zmianę."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Duży pies o głębokiej klatce. Zapytaj o limit za dobę intensywnej opieki, bo to on wyczerpuje się najszybciej.",
+      "conditionSlug": "skret-zoladka-gdv"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Uszkodzony pazur w karcie",
+      "detail": "Nawracające zapalenie pazura wpisane przed umową może zostać uznane za początek nowotworu palca. Poproś o zdjęcie RTG i wynik, który to wyklucza."
+    },
+    {
+      "title": "Trzy rozmiary, trzy składki",
+      "detail": "Sznaucer miniaturowy, średni i olbrzymi to osobne rasy. Wybierz rozmiar z rodowodu, bo różnica w wadze sięga 35 kg."
+    }
+  ],
+  "relatedBreeds": [
+    "sznaucer-sredni",
+    "sznaucer-miniaturowy",
+    "rottweiler",
+    "doberman"
+  ],
+  "searchAliases": [
+    "riesenschnauzer",
+    "olbrzym"
+  ],
+  "faq": [
+    {
+      "question": "Czy rak palca u sznaucera olbrzymiego jest objęty polisą?",
+      "answer": "Tak, jeżeli pierwsze objawy pojawiły się po karencji dla chorób. Amputacja z badaniami kosztuje 2500–7000 zł. Nie odkładaj diagnostyki ropiejącego pazura."
+    },
+    {
+      "question": "Czy polisa obejmie sznaucera szkolonego do obrony?",
+      "answer": "Sprawdź wyłączenia dotyczące psów użytkowych i sportów obronnych. Urazy z treningu pozoracji często są poza ochroną."
+    },
+    {
+      "question": "Ile kosztuje miesięcznie ubezpieczenie sznaucera olbrzymiego?",
+      "answer": "Orientacyjnie 75–155 zł, zależnie od sumy, wieku i dodatków. Ostateczną cenę podaje ubezpieczyciel po wpisaniu danych psa."
+    }
+  ],
+  "photo": {
+    "alt": "Czarny sznaucer olbrzymi leżący na trawie",
+    "credit": "Paul Kounine (mischivo)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GiantSchnauzer_Grass.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie sznaucera olbrzymiego — koszt i choroby",
+    "description": "Polisa dla sznaucera olbrzymiego: 75–155 zł/mies., ryzyko 3/5. Koszty leczenia raka palca, bioder i żołądka w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

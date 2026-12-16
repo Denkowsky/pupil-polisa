@@ -1,0 +1,108 @@
+{
+  "slug": "buldog-amerykanski",
+  "name": "Buldog amerykański",
+  "nameGenitive": "buldoga amerykańskiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 4,
+  "avgLifespan": "10–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 80,
+    "max": 170
+  },
+  "commonConditions": [
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Muskularna sylwetka i gwałtowne starty to przepis na problemy z kolanem. Operacja objęta po karencji ortopedycznej.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ból bioder maskuje u tej rasy silna muskulatura. Pierwszy zapis o niechęci do skakania może wyznaczyć datę choroby.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Ceroidolipofuscynoza neuronalna (NCL)",
+      "medicalTerm": "Neuronal ceroid lipofuscinosis — test DNA, badanie neurologiczne, opieka paliatywna",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna choroba neuronów objawia się chwiejnym chodem u młodych dorosłych. Leczenia przyczynowego nie ma, a test DNA opłaca opiekun."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Białe umaszczenie i krótka sierść sprzyjają podrażnieniom. Przewlekłe leczenie świądu wymaga polisy z wysokim limitem na leki.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wykaz ras i zezwolenie",
+      "detail": "Buldog amerykański figuruje w wykazie ras uznawanych za agresywne. Przy zakupie OC przygotuj zezwolenie gminy i zapytaj o wyłączenia dla ras z wykazu."
+    },
+    {
+      "title": "Buldog bez przymiotnika",
+      "detail": "Na rynku są buldog angielski, francuski i amerykański. Pomyłka zmienia wagę, choroby i obowiązki prawne, więc sprawdź pełną nazwę na polisie."
+    }
+  ],
+  "relatedBreeds": [
+    "cane-corso",
+    "amstaff",
+    "buldog-angielski",
+    "bokser"
+  ],
+  "searchAliases": [
+    "american bulldog",
+    "ambull"
+  ],
+  "faq": [
+    {
+      "question": "Czy buldog amerykański wymaga zezwolenia?",
+      "answer": "Tak. W Polsce jest w wykazie ras uznawanych za agresywne. Zezwolenie wydaje wójt, burmistrz lub prezydent miasta na wniosek opiekuna."
+    },
+    {
+      "question": "Czy OC obejmie szkodę wyrządzoną przez buldoga amerykańskiego?",
+      "answer": "Zależy od OWU, bo część ofert wyłącza rasy z wykazu. Poproś o odpowiedź na piśmie i prowadź psa zgodnie z warunkami zezwolenia."
+    },
+    {
+      "question": "Ile kosztuje operacja kolana u buldoga amerykańskiego?",
+      "answer": "Orientacyjnie 5500–10 000 zł. U ciężkich, silnych psów dolicz kontrolne RTG i rehabilitację, która zwykle ma osobny, niski limit."
+    }
+  ],
+  "photo": {
+    "alt": "Biały buldog amerykański leżący na trawie",
+    "credit": "brett staniforth",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bozosidelie.JPG",
+    "objectPosition": "center 45%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie buldoga amerykańskiego — koszt i OC",
+    "description": "Polisa dla buldoga amerykańskiego: 80–170 zł/mies., ryzyko 4/5. Koszty leczenia kolan, bioder i skóry w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

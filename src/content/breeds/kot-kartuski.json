@@ -1,0 +1,109 @@
+{
+  "slug": "kot-kartuski",
+  "name": "Kot kartuski",
+  "nameGenitive": "kota kartuskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Zwichnięcie rzepki kotów",
+      "medicalTerm": "Patellar luxation — korekta chirurgiczna przy utrwalonej kulawiźnie",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Masywne ciało na smukłych nogach obciąża kolana. Rzepka jest najczęściej omawianą wadą rasy, więc szukaj ochrony schorzeń ortopedycznych."
+    },
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease — USG, badanie DNA, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Torbiele rosną przez lata i wykrywa je USG. Wynik przed umową oznacza odmowę za całe późniejsze leczenie nerek.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Kamica moczowa (FLUTD)",
+      "medicalTerm": "Feline Lower Urinary Tract Disease — cewnikowanie, cystotomia, analiza kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Spokojny kot domowy łatwo tyje, a nadwaga sprzyja kamieniom. Cewnikowanie po karencji jest zwykle objęte.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Diagnostyka kardiologiczna przydaje się przed każdą narkozą. Zapytaj, czy polisa zwraca za echo zlecone przez anestezjologa.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Niebieskie koty w dokumentach",
+      "detail": "Kartuzy, brytyjczyki i rosyjskie niebieskie są mylone nawet w gabinetach. Dopilnuj, żeby w książeczce i polisie była ta sama rasa."
+    },
+    {
+      "title": "Otyłość jako przyczyna",
+      "detail": "Przy cukrzycy i kamieniach ubezpieczyciel może powołać się na zaniedbanie wagi. Notuj wagę z wizyt i zalecenia żywieniowe, które wykonujesz."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-brytyjski-krotkowlosy",
+    "kot-rosyjski-niebieski",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "kartuz",
+    "chartreux",
+    "niebieski kot francuski"
+  ],
+  "faq": [
+    {
+      "question": "Czym różni się kot kartuski od brytyjskiego w polisie?",
+      "answer": "Składka bywa taka sama, ale ryzyko jest inne: u kartuza częściej chodzi o rzepkę, u brytyjczyka o serce i nerki. Podaj właściwą rasę."
+    },
+    {
+      "question": "Ile kosztuje operacja rzepki u kota kartuskiego?",
+      "answer": "Orientacyjnie 2500–5000 zł za jedno kolano. Wiele ofert uznaje ją za wadę wrodzoną, więc sprawdź wyłączenia, zanim zapłacisz składkę."
+    },
+    {
+      "question": "Kiedy badać nerki kota kartuskiego?",
+      "answer": "USG w drugim roku życia zwykle pokazuje torbiele, jeśli kot je ma. Polisę kup wcześniej, bo wynik stanie się częścią historii choroby."
+    }
+  ],
+  "photo": {
+    "alt": "Niebieskoszary kot kartuski siedzący w ogrodzie",
+    "credit": "4028mdk09",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kart%C3%A4user_mit_schlechter_Laune_(2010;_cropped_2023).JPG",
+    "objectPosition": "center 25%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota kartuskiego — koszt i choroby",
+    "description": "Polisa dla kota kartuskiego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia rzepki, nerek i dróg moczowych w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "kot-ocicat",
+  "name": "Ocicat",
+  "nameGenitive": "ocicata",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Niedobór kinazy pirogronianowej (PK-def)",
+      "medicalTerm": "Pyruvate kinase deficiency — test DNA, leczenie niedokrwistości, transfuzje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Brak enzymu niszczy czerwone krwinki. Nosiciel jest zdrowy, a chory kot wymaga badań i czasem transfuzji, zwykle poza zakresem polis."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Mutację siatkówki ocicat odziedziczył po abisyńczykach. Pogorszenie widzenia postępuje powoli i nie ma leczenia do rozliczenia."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Muskularny kot może tracić kondycję niezauważenie. Poproś o osłuchanie serca przy każdym szczepieniu i zachowaj wpisy.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Amyloidoza nerek",
+      "medicalTerm": "Renal amyloidosis — badania moczu i krwi, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Białko odkłada się w nerkach i prowadzi do ich niewydolności. Po karencji objęta bywa diagnostyka, leczenie już rzadziej."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Dziki wygląd, domowy kot",
+      "detail": "Cętki nie oznaczają domieszki dzikich kotów. Gdy ankieta pyta o hybrydy, zaznacz „nie” i w razie wątpliwości dołącz rodowód."
+    },
+    {
+      "title": "Nosiciel czy chory",
+      "detail": "Wynik testu z jedną kopią genu nie jest chorobą. Poproś laboratorium o opis, bo skrót w karcie łatwo źle odczytać przy likwidacji szkody."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-abisynski",
+    "kot-bengalski",
+    "kot-egipski-mau"
+  ],
+  "searchAliases": [
+    "oci",
+    "ocikot"
+  ],
+  "faq": [
+    {
+      "question": "Czy ocicat jest traktowany jak hybryda z dzikim kotem?",
+      "answer": "Nie. Powstał z kotów domowych: abisyńskich, syjamskich i amerykańskich krótkowłosych. Wyłączenia dla hybryd, jak savannah, go nie dotyczą."
+    },
+    {
+      "question": "Które testy DNA warto zrobić u ocicata?",
+      "answer": "Na niedobór kinazy pirogronianowej i zanik siatkówki. Najlepiej, gdy zrobi je hodowca. Polisy nie zwracają za badania przesiewowe."
+    },
+    {
+      "question": "Ile kosztuje leczenie niedokrwistości u ocicata?",
+      "answer": "Przy niedoborze kinazy orientacyjnie 1500–5000 zł, zależnie od liczby transfuzji. Sprawdź, czy OWU wyłącza choroby genetyczne także wtedy, gdy ujawnią się po latach."
+    }
+  ],
+  "photo": {
+    "alt": "Cętkowany ocicat stojący na trawie",
+    "credit": "T. Bjornstad",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocicat_13.06.07_015.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie ocicata — koszt polisy i choroby",
+    "description": "Polisa dla ocicata: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia niedokrwistości, oczu i nerek w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "lagotto-romagnolo",
+  "name": "Lagotto romagnolo",
+  "nameGenitive": "lagotto romagnolo",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "14–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Młodzieńcza padaczka lagotto",
+      "medicalTerm": "Benign familial juvenile epilepsy — badanie neurologiczne, test DNA, leki w razie potrzeby",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Łagodne napady u szczeniąt zwykle ustępują same. Wpis o drgawkach zostaje jednak w karcie i może ograniczyć późniejszą ochronę neurologiczną."
+    },
+    {
+      "name": "Choroba spichrzeniowa lagotto",
+      "medicalTerm": "Lagotto storage disease — test DNA, rezonans, opieka objawowa",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba spichrzeniowa układu nerwowego u młodych psów. Jest dziedziczna, a polisy płacą co najwyżej za wykluczenie innych przyczyn."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa aktywna i stosunkowo lekka, więc objawy przychodzą późno. Liczy się brak wcześniejszych wpisów o sztywnym chodzie.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew, płukanie w sedacji, leczenie przyczyny",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Włosy rosnące w kanale słuchowym zatrzymują wilgoć. Ich usuwanie to pielęgnacja, a zakażenie to choroba."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Test DNA zamiast domysłów",
+      "detail": "Hodowle badają rodziców pod kątem obu chorób neurologicznych. Wynik „wolny” ułatwia spór o to, czy drgawki miały inną przyczynę, na przykład zatrucie."
+    },
+    {
+      "title": "Trufle i prace węchowe",
+      "detail": "Szukanie trufli to zwykle rekreacja, ale zarobkowe użycie psa bywa wyłączone. Jeśli sprzedajesz trufle, wpisz to w ankiecie."
+    }
+  ],
+  "relatedBreeds": [
+    "pudel-miniaturowy",
+    "springer-spaniel-angielski",
+    "hawanczyk"
+  ],
+  "searchAliases": [
+    "lagotto",
+    "pies truflowy",
+    "wodny pies z romanii"
+  ],
+  "faq": [
+    {
+      "question": "Czy drgawki szczenięcia lagotto trzeba zgłosić przy zakupie polisy?",
+      "answer": "Tak, jeśli ankieta pyta o wcześniejsze objawy. Dołącz opinię neurologa o łagodnej postaci. Przemilczenie grozi odmową także w innych sprawach."
+    },
+    {
+      "question": "Czy lagotto romagnolo często choruje?",
+      "answer": "Należy do ras długowiecznych i dość zdrowych. Najwięcej pytań budzą choroby neurologiczne młodych psów, wykrywane testem DNA u rodziców."
+    },
+    {
+      "question": "Czy ubezpieczenie obejmuje lagotto pracującego przy truflach?",
+      "answer": "W rekreacji zazwyczaj tak. Przy pracy zarobkowej potrzebna jest zgoda ubezpieczyciela albo wariant dla psów użytkowych."
+    }
+  ],
+  "photo": {
+    "alt": "Lagotto romagnolo o kręconej sierści na skałach",
+    "credit": "Entheta",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellalagotto4.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie lagotto romagnolo — koszt i choroby",
+    "description": "Polisa dla lagotto romagnolo: 45–100 zł/mies., ryzyko 2/5. Koszty leczenia padaczki młodzieńczej, bioder i uszu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

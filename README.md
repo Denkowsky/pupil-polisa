@@ -97,6 +97,15 @@ Test na prawdziwej bazie: `npm run test:admin`. Sam buduje aplikację, tworzy os
 - Zmiana adresu opublikowanego wpisu zostawia stałe przekierowanie. Archiwum prowadzi na listę, a trwale usunięty wpis daje 404.
 - Karty w treści: `{{oferta slug="barkibu"}}` i `{{ranking gatunek="pies"}}`. Wycofana oferta znika także z wpisów.
 
+### AI Doradca, Analityka, SEO i Heatmapa
+
+- **AI Doradca** (`src/server/advisor.ts`) wymaga `DATABASE_URL` i `ANTHROPIC_API_KEY`. Bez nich przycisk nie pojawia się na stronie. Model dostaje wyłącznie opublikowane oferty oraz dane ras i chorób, których dotyczy pytanie. Odpowiedź z liczbą spoza tych danych nie trafia na stronę. Limity: 12 pytań na 15 minut od jednej osoby i `ADVISOR_DAILY_LIMIT` (300) dziennie.
+- **Przejścia do ofert**: przyciski prowadzą przez `/go/<oferta>/`, które dolicza przejście i przekierowuje. Zapis obejmuje ofertę, miejsce, stronę i czas.
+- **Heatmapa** zbiera dane dopiero po zgodzie (`src/components/privacy`). Wybór jest w pamięci przeglądarki przez 180 dni. Elementy z atrybutem `data-bez-pomiaru` są pomijane.
+- **SEO**: utwórz konto usługi w Google Cloud, włącz Search Console API, dodaj adres konta jako użytkownika witryny w Search Console i wpisz `GSC_*`. Dla Binga wystarczy klucz API z Bing Webmaster Tools.
+- Zadanie `/api/cron/codzienne/` (4:30 UTC, wymaga `CRON_SECRET`) kasuje kliknięcia po 60 dniach, pytania po 180 dniach i pobiera nowe dane z wyszukiwarek.
+- Te funkcje działają tylko z bazą. Zmiana zakresu zbieranych danych wymaga zmiany polityki prywatności w `src/config/texts.ts`.
+
 ### Rasy
 
-Dane 80 ras są w `src/content/breeds`. Nową rasę dodaje się plikiem JSON i wpisem w `scripts/breed-photos.manifest.json` (tylko CC0, domena publiczna, CC BY i CC BY-SA), a potem poleceniem `node scripts/fetch-breed-photos.mjs`.
+Dane 108 ras są w `src/content/breeds`. Nową rasę dodaje się plikiem JSON i wpisem w `scripts/breed-photos.manifest.json` (tylko CC0, domena publiczna, CC BY i CC BY-SA), a potem poleceniem `node scripts/fetch-breed-photos.mjs`.
