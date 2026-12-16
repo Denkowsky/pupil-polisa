@@ -7,10 +7,11 @@ import { SITE } from '@/config/site';
 import { database } from '@/db/client';
 import { adminSessions, adminUsers } from '@/db/schema';
 import { PASSWORD_MAX } from '@/lib/admin';
-import { audit, createSession, requireAdmin, throttle, totpStep } from '@/server/admin-auth';
+import { audit, createSession, requireAdmin, totpStep } from '@/server/admin-auth';
 import { HttpError } from '@/server/errors';
 import { checkOrigin, json, readInput, route } from '@/server/http';
 import { decryptSecret, encryptSecret, hashToken, verifyPassword } from '@/server/password';
+import { throttle } from '@/server/throttle';
 
 const ENROLL_MINUTES = 10;
 const RECOVERY_CODES = 8;

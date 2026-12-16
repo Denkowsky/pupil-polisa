@@ -7,12 +7,13 @@ import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Price, RankNumber, ScoreBar } from '@/components/ui/ranking';
 import { OFFER_LINK_REL } from '@/config/affiliate';
+import { outboundPath, type Placement } from '@/lib/click-tracking';
 import { plural } from '@/lib/format';
 import { offerPrice, offerPriceNote, type Offer } from '@/lib/offers';
 import type { Species } from '@/lib/species';
 
 /** Karta oferty wspólna dla rankingu, stron ras i chorób. */
-export function OfferCard({ offer, position, species, heading: Heading = 'h3' }: { offer: Offer; position?: number | undefined; species?: Species | undefined; heading?: 'h3' | 'h4' }) {
+export function OfferCard({ offer, position, species, heading: Heading = 'h3', placement }: { offer: Offer; position?: number | undefined; species?: Species | undefined; heading?: 'h3' | 'h4'; placement?: Placement }) {
   const score = offer.score[species ?? 'any'];
   const price = offerPrice(offer, species);
   const id = useId();
@@ -46,7 +47,7 @@ export function OfferCard({ offer, position, species, heading: Heading = 'h3' }:
             {offer.con && <p className="flex gap-2"><TriangleAlert size={18} className="mt-[3px] shrink-0 text-czerwien" aria-hidden /><span><span className="sr-only">Ograniczenie: </span>{offer.con}</span></p>}
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <a className="btn btn-akcja" href={offer.url} target="_blank" rel={OFFER_LINK_REL}>Zobacz ofertę<ArrowUpRight size={18} aria-hidden /><span className="sr-only">: {offer.name} (nowa karta)</span></a>
+            <a className="btn btn-akcja" href={outboundPath(offer.slug, placement)} target="_blank" rel={OFFER_LINK_REL}>Zobacz ofertę<ArrowUpRight size={18} aria-hidden /><span className="sr-only">: {offer.name} (nowa karta)</span></a>
             <ButtonLink variant="drugi" href={`/ubezpieczyciel/${offer.slug}/`}>Warunki i wyłączenia<span className="sr-only">: {offer.name}</span></ButtonLink>
           </div>
           {offer.pending.length > 0 && (

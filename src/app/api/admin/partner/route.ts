@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import { requireAdmin, throttle } from '@/server/admin-auth';
+import { requireAdmin } from '@/server/admin-auth';
 import { checkOrigin, json, readInput, route } from '@/server/http';
 import { applySync, previewSync, syncOverview } from '@/server/partner-sync';
+import { throttle } from '@/server/throttle';
 
 export const maxDuration = 60;
 

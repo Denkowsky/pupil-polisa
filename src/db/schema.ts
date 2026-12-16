@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, customType, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, customType, date, doublePrecision, index, integer, jsonb, pgEnum, pgTable, primaryKey, real, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import type { ImportCounts, ImportPlan, PartnerRecord } from '../lib/offer-feed';
 import type { BlogContent } from '../lib/blog';
 import type { OfferInput } from '../lib/offer-input';
@@ -210,3 +210,94 @@ export const blogAddresses = pgTable('blog_addresses', {
   slug: text().primaryKey(),
   postId: uuid().references(() => blogPosts.id, { onDelete: 'set null' }),
 });
+
+/** Przejście do ubezpieczyciela: oferta, miejsce przycisku, strona i czas. Bez adresu IP i bez identyfikatora osoby. */
+export const offerClicks = pgTable(
+  'offer_clicks',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    offerId: uuid().notNull().references(() => offers.id),
+    placement: text().notNull(),
+    /** Ścieżka strony, z której ktoś przeszedł. `null`, gdy przeglądarka jej nie podała. */
+    sourcePath: text(),
+    occurredAt: moment().defaultNow().notNull(),
+  },
+  (t) => [index('offer_clicks_occurred_idx').on(t.occurredAt)],
+);
+
+/** Pytania do AI Doradcy po usunięciu adresów e-mail, telefonów i długich numerów. Kasowane po 180 dniach. */
+export const advisorQuestions = pgTable(
+  'advisor_questions',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    question: text().notNull(),
+    topic: text().notNull(),
+    /** Liczba ofert pokazanych pod odpowiedzią. */
+    offers: integer().notNull(),
+    createdAt: moment().defaultNow().notNull(),
+  },
+  (t) => [index('advisor_questions_created_idx').on(t.createdAt)],
+);
+
+/** Kliknięcia zebrane za zgodą. Położenie w procentach szerokości i wysokości strony. Kasowane po 60 dniach. */
+export const heatmapClicks = pgTable(
+  'heatmap_clicks',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    path: text().notNull(),
+    viewport: text().$type<'desktop' | 'mobile'>().notNull(),
+    x: real().notNull(),
+    y: real().notNull(),
+    element: text().notNull(),
+    interactive: boolean().notNull(),
+    rage: boolean().notNull(),
+    occurredAt: moment().defaultNow().notNull(),
+  },
+  (t) => [index('heatmap_clicks_page_idx').on(t.path, t.viewport, t.occurredAt), index('heatmap_clicks_occurred_idx').on(t.occurredAt)],
+);
+
+/** Dzienne sumy odsłon i tego, do jakiej części strony ktoś przewinął. */
+export const heatmapViews = pgTable(
+  'heatmap_views',
+  {
+    path: text().notNull(),
+    viewport: text().$type<'desktop' | 'mobile'>().notNull(),
+    day: date().notNull(),
+    views: integer().default(0).notNull(),
+    reached25: integer().default(0).notNull(),
+    reached50: integer().default(0).notNull(),
+    reached75: integer().default(0).notNull(),
+    reached100: integer().default(0).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.path, t.viewport, t.day] })],
+);
+
+/** Dane z wyszukiwarek. `dimension`: cała witryna, zapytanie albo podstrona. */
+export const searchStats = pgTable(
+  'search_stats',
+  {
+    source: text().$type<'google' | 'bing'>().notNull(),
+    day: date().notNull(),
+    dimension: text().$type<'site' | 'query' | 'page'>().notNull(),
+    key: text().notNull(),
+    clicks: integer().notNull(),
+    impressions: integer().notNull(),
+    /** Średnia pozycja tego dnia. `null`, gdy wyszukiwarka jej nie podaje. */
+    position: doublePrecision(),
+  },
+  (t) => [primaryKey({ columns: [t.source, t.day, t.dimension, t.key] }), index('search_stats_report_idx').on(t.dimension, t.day)],
+);
+
+export const searchRuns = pgTable(
+  'search_runs',
+  {
+    id: uuid().defaultRandom().primaryKey(),
+    source: text().$type<'google' | 'bing'>().notNull(),
+    status: text().$type<'running' | 'ok' | 'error'>().notNull(),
+    rows: integer().default(0).notNull(),
+    error: text(),
+    startedAt: moment().defaultNow().notNull(),
+    finishedAt: moment(),
+  },
+  (t) => [index('search_runs_started_idx').on(t.source, t.startedAt)],
+);

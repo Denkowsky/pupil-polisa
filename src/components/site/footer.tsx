@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTexts } from '@/server/site-values';
 import { Logo } from '@/components/brand/logo';
+import { ConsentSettingsButton } from '@/components/privacy/consent-banner';
 import { COMMISSION_NOTE } from '@/config/affiliate';
 import { SITE } from '@/config/site';
 import { getSearchIndex } from '@/lib/searchIndex';
@@ -45,7 +46,10 @@ export async function SiteFooter() {
         ))}
         <nav aria-label="Serwis">
           <p className="mb-1 font-semibold text-white">Serwis</p>
-          <ul>{SERVICE.map(([href, label]) => <li key={href}><Link className={item} href={href}>{label}</Link></li>)}</ul>
+          <ul>
+            {SERVICE.map(([href, label]) => <li key={href}><Link className={item} href={href}>{label}</Link></li>)}
+            {process.env.DATABASE_URL && <li><ConsentSettingsButton className={`${item} text-left`}>{t('zgoda.stopka')}</ConsentSettingsButton></li>}
+          </ul>
         </nav>
       </div>
       <div className="kontener pb-8">

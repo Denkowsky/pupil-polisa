@@ -40,6 +40,24 @@ export const TEXTS = {
     stopkaOpis: l('Stopka: opis serwisu', 'Porównujemy polisy dla psów i kotów. Koszty, limity i wyłączenia podajemy wprost.', { max: 300 }),
     stopkaZastrzezenie: l('Stopka: zastrzeżenie', 'Nie jesteśmy ubezpieczycielem ani agentem. Koszty leczenia są orientacyjne, a wiążące są aktualne OWU i karta produktu ubezpieczyciela.', { max: 600 }),
   }),
+  doradca: section('Cała strona', 'AI Doradca', '/', {
+    przycisk: s('Przycisk na stronie', 'Zapytaj AI Doradcę', { max: 30 }),
+    tytul: s('Nagłówek okna', 'AI Doradca', { max: 60 }),
+    wstep: l('Wstęp', 'Opisz zwierzę i to, co jest dla Ciebie ważne. Sprawdzę warunki polis z naszego porównania i pokażę najwyżej 3 oferty.', { max: 400 }),
+    przyklad: s('Podpowiedź w polu', 'Np. polisa dla 5-letniego mopsa', { max: 80 }),
+    pytania: l('Przykładowe pytania', 'Która polisa przyjmie 9-letniego psa?\nKtóre oferty obejmują choroby przewlekłe?\nCzym różni się polisa od abonamentu weterynaryjnego?\nGdzie karencja na choroby jest najkrótsza?', { max: 400, hint: 'Każde pytanie w nowym wierszu, najwyżej 4.' }),
+    pytaniaRasa: l('Przykładowe pytania na stronach ras', 'Która polisa obejmie choroby typowe dla tej rasy?\nNa jakie wyłączenia uważać przy tej rasie?\nKtóre oferty obejmują wady wrodzone?', { max: 400, hint: 'Każde pytanie w nowym wierszu, najwyżej 4.' }),
+    pytaniaChoroba: l('Przykładowe pytania na stronach chorób', 'Która polisa zwróci koszty leczenia tej choroby?\nJaka jest karencja na tę chorobę?\nCo, jeśli choroba zaczęła się przed zakupem polisy?', { max: 400, hint: 'Każde pytanie w nowym wierszu, najwyżej 4.' }),
+    zastrzezenie: l('Zastrzeżenie', 'Odpowiada model AI na podstawie warunków z naszego porównania. To informacja, a nie porada ubezpieczeniowa ani weterynaryjna. Warunki potwierdź w OWU.', { max: 400 }),
+    dane: l('Informacja o danych', 'Pytania przetwarza firma Anthropic. Nie podawaj danych osobowych.', { max: 300 }),
+  }),
+  zgoda: section('Cała strona', 'Pytanie o zgodę na pomiar', '/', {
+    tytul: s('Nagłówek', 'Czy możemy mierzyć, jak korzystasz ze strony?', { max: 80 }),
+    opis: l('Opis', 'Za Twoją zgodą zapisujemy miejsca kliknięć i to, jak daleko przewijasz stronę. Bez adresu IP, bez treści pól i bez udostępniania innym firmom. Wybór zmienisz w stopce.', { max: 500 }),
+    tak: s('Przycisk zgody', 'Zgadzam się', { max: 30 }),
+    nie: s('Przycisk odmowy', 'Nie zgadzam się', { max: 30 }),
+    stopka: s('Link w stopce', 'Ustawienia prywatności', { max: 40 }),
+  }),
   brakStrony: section('Cała strona', 'Strona błędu 404', null, {
     tytul: s('Nagłówek', 'Nie ma takiej strony', { max: 80 }),
     opis: l('Opis', 'Adres mógł się zmienić albo zawiera literówkę. Wróć do wyszukiwarki albo wybierz jeden z działów.', { max: 300 }),
@@ -211,23 +229,25 @@ export const TEXTS = {
 
   'prywatnosc.start': section('Polityka prywatności', 'Początek i dane', '/polityka-prywatnosci/', {
     ...seo('Polityka prywatności', 'Jakie dane przetwarza serwis {serwis}, w jakim celu, komu je powierzamy i jakie prawa przysługują Ci na podstawie RODO.', 'Polityka prywatności', { description: ['serwis'] }),
-    lead: l('Wstęp', 'Nie zakładasz u nas konta i nie podajesz danych osobowych. Przetwarzamy tylko to, co jest potrzebne, żeby pokazać Ci stronę.', { max: 400 }),
+    lead: l('Wstęp', 'Nie zakładasz u nas konta i nie prosimy o dane osobowe. Przetwarzamy tylko to, co jest potrzebne, żeby pokazać Ci stronę.', { max: 400 }),
     dane: r(
       'Jakie dane przetwarzamy',
-      '- **Dane techniczne połączenia:** adres IP, typ przeglądarki, czas i adres odwiedzonej strony. Zapisuje je dostawca hostingu, aby wyświetlić stronę i chronić ją przed atakami. Podstawa: prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO).\n- **Wyszukiwarka polis:** gatunek, rasa i wiek zwierzęcia trafiają do adresu strony z wynikami. Nie łączymy ich z Twoją osobą i nie prosimy o imię, telefon ani e-mail.\n- **Korespondencja:** jeśli do nas napiszesz, przetwarzamy Twój adres e-mail i treść wiadomości, aby odpowiedzieć. Podstawa: art. 6 ust. 1 lit. f RODO.\n\nNie profilujemy i nie podejmujemy wobec Ciebie zautomatyzowanych decyzji.',
+      '- **Dane techniczne połączenia:** adres IP, typ przeglądarki, czas i adres odwiedzonej strony. Zapisuje je dostawca hostingu, aby wyświetlić stronę i chronić ją przed atakami. Podstawa: prawnie uzasadniony interes administratora (art. 6 ust. 1 lit. f RODO).\n- **Wyszukiwarka polis:** gatunek, rasa i wiek zwierzęcia trafiają do adresu strony z wynikami. Nie łączymy ich z Twoją osobą i nie prosimy o imię, telefon ani e-mail.\n- **Korespondencja:** jeśli do nas napiszesz, przetwarzamy Twój adres e-mail i treść wiadomości, aby odpowiedzieć. Podstawa: art. 6 ust. 1 lit. f RODO.\n- **Przejścia do ofert:** gdy otwierasz ofertę, zapisujemy jej nazwę, miejsce przycisku, adres naszej strony i czas. Bez adresu IP i bez identyfikatora, więc nie wiemy, kto to był.\n- **Ochrona przed nadużyciami:** adres IP zamieniamy na skrót z tajnym kluczem, który zmienia się codziennie. Służy tylko do ograniczania liczby żądań i znika najpóźniej po dwóch dniach. Podstawa: art. 6 ust. 1 lit. f RODO.\n\nNie profilujemy i nie podejmujemy wobec Ciebie zautomatyzowanych decyzji.',
       { hint: 'To tekst prawny. Zmieniaj go tylko wtedy, gdy zmienia się sposób przetwarzania danych.' },
     ),
-    cookies: r('Pliki cookie', 'Nie używamy plików cookie do analityki ani reklam, dlatego nie pytamy o zgodę. Dostawca hostingu może zapisać techniczny plik cookie, który chroni stronę przed botami. Jest niezbędny do jej działania.'),
+    doradca: r('AI Doradca', 'Pytanie do AI Doradcy, wcześniejsze wiadomości z tej rozmowy i adres strony, na której ją prowadzisz, trafiają do modelu AI firmy Anthropic, PBC (USA), który przygotowuje odpowiedź. Przed wysłaniem automatycznie usuwamy adresy e-mail i długie numery, ale nie rozpoznamy każdej danej osobowej, dlatego nie podawaj ich w rozmowie.\n\nTreść pytania, jego temat i liczbę pokazanych ofert przechowujemy przez 180 dni, aby poprawiać porównanie. Nie zapisujemy przy nich adresu IP ani odpowiedzi. Rozmowa znika, gdy zamkniesz kartę. Podstawa: art. 6 ust. 1 lit. f RODO.\n\nOdpowiedzi tworzy automat i mogą zawierać błędy. Nie są poradą ubezpieczeniową ani decyzją wobec Ciebie. [Polityka prywatności Anthropic](https://www.anthropic.com/legal/privacy)'),
+    pomiar: r('Pomiar kliknięć i przewijania', 'Działa tylko wtedy, gdy się zgodzisz. Zapisujemy miejsce kliknięcia na stronie, nazwę klikniętego elementu, rodzaj urządzenia (komputer albo telefon) i to, jak daleko ktoś przewinął stronę. Z pól formularza nie zapisujemy żadnej treści. Nie zapisujemy adresu IP i nie nadajemy Ci identyfikatora. Dane zostają w naszej bazie i kasujemy je po 60 dniach.\n\nZgodę możesz wycofać w każdej chwili przyciskiem „Ustawienia prywatności” w stopce. Podstawa: art. 6 ust. 1 lit. a RODO. Jeśli Twoja przeglądarka wysyła sygnał „Global Privacy Control”, nie pytamy o zgodę i nie mierzymy, dopóki nie włączysz pomiaru w ustawieniach.'),
+    cookies: r('Pliki cookie i pamięć przeglądarki', 'Nie używamy plików cookie do analityki ani reklam. Twoją odpowiedź na pytanie o zgodę zapisujemy w pamięci przeglądarki na 180 dni, żeby nie pytać ponownie. Dostawca hostingu może zapisać techniczny plik cookie, który chroni stronę przed botami. Jest niezbędny do jej działania.'),
   }),
   'prywatnosc.prawa': section('Polityka prywatności', 'Linki, odbiorcy i prawa', '/polityka-prywatnosci/', {
     oferty: r('Linki do ofert', 'Przycisk „Zobacz ofertę” prowadzi na stronę ubezpieczyciela albo pośrednika. Od tego momentu Twoje dane przetwarza ta firma, według własnej polityki prywatności. Nie przekazujemy jej żadnych danych o Tobie.'),
     odbiorcy: r(
       'Komu powierzamy dane',
-      'Stronę utrzymuje {hosting} ([polityka prywatności dostawcy]({hosting_adres})). Dostawca może przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w USA, na podstawie mechanizmów przewidzianych w RODO: decyzji Komisji Europejskiej o odpowiednim stopniu ochrony albo standardowych klauzul umownych.\n\nLogi serwera przechowuje przez okres, który sam określa. Korespondencję usuwamy po zakończeniu sprawy.',
+      'Stronę utrzymuje {hosting} ([polityka prywatności dostawcy]({hosting_adres})). Dostawca może przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w USA, na podstawie mechanizmów przewidzianych w RODO: decyzji Komisji Europejskiej o odpowiednim stopniu ochrony albo standardowych klauzul umownych.\n\nPytania do AI Doradcy przetwarza Anthropic, PBC z siedzibą w USA, na tych samych zasadach.\n\nLogi serwera przechowuje przez okres, który sam określa. Korespondencję usuwamy po zakończeniu sprawy.',
       { vars: ['hosting', 'hosting_adres'] },
     ),
     prawa: r('Twoje prawa', 'Możesz:\n\n- uzyskać dostęp do swoich danych i ich kopię,\n- poprawić je albo usunąć,\n- ograniczyć ich przetwarzanie,\n- wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie,\n- złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.'),
-    zmiany: r('Zmiany tej strony', 'Gdy zmienimy sposób przetwarzania danych, np. dodamy statystyki odwiedzin albo formularz, zaktualizujemy ten tekst i datę na górze.'),
+    zmiany: r('Zmiany tej strony', 'Gdy zmienimy sposób przetwarzania danych, np. dodamy formularz albo nowego dostawcę, zaktualizujemy ten tekst i datę na górze.'),
   }),
 };
 

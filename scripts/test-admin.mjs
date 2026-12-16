@@ -5,7 +5,7 @@
 import nextEnv from '@next/env';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
+import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { TOTP } from 'otpauth';
@@ -18,7 +18,7 @@ if (!['127.0.0.1', 'localhost'].includes(base.hostname)) throw new Error('Test w
 const name = `spokojnyogon_test_${randomBytes(6).toString('hex')}`;
 const target = new URL(base);
 target.pathname = `/${name}`;
-const env = { ...process.env, DATABASE_URL: target.href, ADMIN_ENCRYPTION_KEY: randomBytes(32).toString('hex'), APP_ORIGIN: '', PARTNER_FEED_NAME: '', PARTNER_FEED_URL: '', PARTNER_FEED_TOKEN: '', CRON_SECRET: '' };
+const env = { ...process.env, DATABASE_URL: target.href, ADMIN_ENCRYPTION_KEY: randomBytes(32).toString('hex'), APP_ORIGIN: '', PARTNER_FEED_NAME: '', PARTNER_FEED_URL: '', PARTNER_FEED_TOKEN: '', CRON_SECRET: '', ANTHROPIC_API_KEY: '', GSC_CLIENT_EMAIL: '', GSC_PRIVATE_KEY: '', GSC_SITE_URL: '', BING_WEBMASTER_API_KEY: '', BING_SITE_URL: '' };
 // Atrapa sieci partnerskiej: zwraca to, co ustawi scenariusz.
 const network = { status: 200, records: [], token: null };
 const networkServer = createServer((request, response) => {
@@ -26,6 +26,34 @@ const networkServer = createServer((request, response) => {
   response.writeHead(network.status, { 'Content-Type': 'application/json' }).end(JSON.stringify({ schemaVersion: 1, records: network.records }));
 }).listen(0, '127.0.0.1');
 await once(networkServer, 'listening');
+// Atrapa modelu AI i wyszukiwarek.
+const outside = { status: 200, replies: [], asked: [], google: [], bing: 200 };
+const ago = (days) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+const outsideServer = createServer(async (request, response) => {
+  let body = '';
+  for await (const chunk of request) body += chunk;
+  const send = (data, status = 200) => response.writeHead(status, { 'Content-Type': 'application/json' }).end(JSON.stringify(data));
+  if (request.url === '/v1/messages') {
+    outside.asked.push({ key: request.headers['x-api-key'], ...JSON.parse(body) });
+    const reply = outside.replies.shift();
+    return send({ stop_reason: reply === 'refusal' ? 'refusal' : 'end_turn', content: reply === 'refusal' ? [] : [{ type: 'text', text: JSON.stringify(reply) }] }, outside.status);
+  }
+  if (request.url === '/token') return send({ access_token: 'token-google' });
+  if (request.url.includes('/searchAnalytics/')) {
+    const { dimensions, startDate, startRow } = JSON.parse(body);
+    const rows = outside.google.filter((r) => r.day >= startDate && r.dimension === (dimensions[1] ?? 'site'));
+    return send({ rows: startRow > 0 ? [] : rows.map((r) => ({ keys: dimensions[1] ? [r.day, r.key] : [r.day], clicks: r.clicks, impressions: r.impressions, position: r.position })) }, request.headers.authorization === 'Bearer token-google' ? 200 : 401);
+  }
+  const bingRow = (name) => ({ Date: `/Date(${Date.parse(ago(4))}-0700)/`, Clicks: 2, Impressions: 50, AvgImpressionPosition: 6, Query: name });
+  return send({ d: request.url.includes('GetRankAndTrafficStats') ? [bingRow()] : [bingRow('polisa dla psa')] }, outside.bing);
+}).listen(0, '127.0.0.1');
+await once(outsideServer, 'listening');
+const outsideUrl = `http://127.0.0.1:${outsideServer.address().port}`;
+const services = {
+  ANTHROPIC_API_KEY: 'klucz-testowy', ANTHROPIC_BASE_URL: outsideUrl, ADVISOR_DAILY_LIMIT: '8', CRON_SECRET: 'sekret-cron',
+  GSC_CLIENT_EMAIL: 'konto@example.test', GSC_PRIVATE_KEY: generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).replaceAll('\n', '\\n'), GSC_SITE_URL: 'sc-domain:spokojnyogon.pl', GSC_TOKEN_URL: `${outsideUrl}/token`, GSC_API_URL: `${outsideUrl}/google`,
+  BING_WEBMASTER_API_KEY: 'klucz-bing', BING_SITE_URL: 'https://spokojnyogon.pl/', BING_API_URL: `${outsideUrl}/bing`,
+};
 const partner = { PARTNER_FEED_NAME: 'Testowa', PARTNER_FEED_URL: `http://127.0.0.1:${networkServer.address().port}/`, PARTNER_FEED_TOKEN: 'token-sieci', CRON_SECRET: 'sekret-cron' };
 const root = postgres(base.href, { max: 1, onnotice: () => {} });
 const servers = [];
@@ -552,6 +580,133 @@ try {
   assert.equal((await savePost(a, entry(CODE))).status, 200, 'adres usuniętego wpisu jest znowu wolny');
   step('poradnik: historia wersji, okładka z biblioteki, trwałe usunięcie daje 404 i wpis nie wraca z kodu');
 
+  await (async () => {
+    const browser = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_0) AppleWebKit/605.1.15 Version/19.0 Safari/605.1.15' };
+    const go = (path, headers = {}, method = 'GET') => fetch(`${prod}${path}`, { method, redirect: 'manual', headers: { ...browser, ...headers } });
+    const until = async (read, expected) => {
+      let value;
+      for (let i = 0; i < 40; i++) {
+        value = await read();
+        if (JSON.stringify(value) === JSON.stringify(expected)) return;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      assert.deepEqual(value, expected);
+    };
+    const clicksOf = async () => (await db`SELECT placement, source_path FROM offer_clicks ORDER BY occurred_at`).map((c) => [c.placement, c.source_path]);
+    const [live] = await db`SELECT o.slug, v.input FROM offers o JOIN offer_versions v ON v.offer_id = o.id AND v.version = o.published_revision WHERE o.status = 'published' ORDER BY o.slug LIMIT 1`;
+    let out = await go(`/go/${live.slug}/`, { referer: `${prod}/ubezpieczenie-psa/mops/?wiek=4` });
+    assert.deepEqual([out.status, out.headers.get('location'), out.headers.get('cache-control')], [302, live.input.affiliateUrl, 'no-store']);
+    await until(clicksOf, [['breed', '/ubezpieczenie-psa/mops/']]);
+    await go(`/go/${live.slug}/?z=advisor`, { referer: 'https://inny.example/strona/' });
+    await until(clicksOf, [['breed', '/ubezpieczenie-psa/mops/'], ['advisor', null]]);
+    await go(`/go/${live.slug}/`, { 'user-agent': 'Googlebot/2.1' });
+    await go(`/go/${live.slug}/`, { 'sec-purpose': 'prefetch' });
+    await go(`/go/${live.slug}/`, {}, 'HEAD');
+    out = await go('/go/nie-ma-takiej/');
+    assert.deepEqual([out.status, out.headers.get('location')], [302, '/ranking/']);
+    assert.equal((await clicksOf()).length, 2, 'robot, pobranie z wyprzedzeniem i HEAD nie są przejściami');
+    assert.ok((await page('/ranking/')).html.includes(`/go/${live.slug}/`));
+    step('przejścia do ofert liczy serwer: miejsce, strona i czas, bez robotów i bez blokowania przekierowania');
+
+    await db`INSERT INTO offer_clicks (offer_id, placement, source_path, occurred_at) SELECT id, 'ranking', '/ranking/', now() - interval '9 days' FROM offers WHERE slug = ${live.slug}`;
+    r = await a.call('analytics/?zakres=7');
+    assert.deepEqual([r.data.clicks.total.current, r.data.clicks.total.previous, r.data.clicks.sourceShare, r.data.clicks.daily.length], [2, 1, 50, 7]);
+    assert.deepEqual(r.data.clicks.byOffer.map((o) => [o.key, o.current, o.previous]), [[live.slug, 2, 1]]);
+    assert.equal(r.data.clicks.daily.at(-1).value, 2);
+    assert.equal(r.data.advisor.configured, false);
+    assert.equal((await a.call('analytics/?zakres=30')).data.clicks.total.current, 3);
+    assert.equal((await a.call('analytics/?zakres=8')).status, 400);
+    for (const path of ['analytics', 'seo', 'heatmap']) {
+      assert.equal((await client(prod).call(path)).status, 401, path);
+      assert.equal((await e.call(path)).status, 200, path);
+    }
+    step('analityka: zakres z porównaniem, udział znanych stron, dostęp tylko po zalogowaniu');
+
+    const send = (origin, path, body, headers = {}) => fetch(`${origin}${path}`, { method: 'POST', headers: { ...browser, origin, 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+    const press = { x: 12.5, y: 40, element: 'link: "Zobacz ofertę"', interactive: true, rage: false };
+    const visitOf = (change = {}) => ({ path: '/ranking/', viewport: 'desktop', clicks: [press, { ...press, element: 'tekst', interactive: false, rage: true }], view: true, reached: [25, 50, 50], ...change });
+    assert.equal((await send(prod, '/api/pomiar/', visitOf())).status, 204);
+    assert.equal((await send(prod, '/api/pomiar/', visitOf({ clicks: [], view: false, reached: [75] }))).status, 204);
+    assert.equal((await send(prod, '/api/pomiar/', visitOf({ path: '/nie-ma/' }))).status, 204);
+    assert.equal((await send(prod, '/api/pomiar/', visitOf(), { origin: 'https://obcy.example' })).status, 403);
+    for (const bad of [{ path: '/admin/' }, { clicks: [{ ...press, x: 101 }] }, { clicks: [{ ...press, element: '<script>' }] }, { viewport: 'tv' }]) assert.equal((await send(prod, '/api/pomiar/', visitOf(bad))).status, 400);
+    r = await a.call('heatmap/?zakres=7&urzadzenie=desktop&strona=/ranking/');
+    assert.deepEqual([r.data.clicks, r.data.views, r.data.top.length, r.data.problems.map((x) => [x.element, x.rage]), r.data.reached.map((x) => x.percent)], [2, 1, 2, [['tekst', 1]], [100, 100, 100, 0]]);
+    const listed = (await a.call('heatmap/?zakres=7&urzadzenie=desktop')).data.pages;
+    assert.deepEqual([listed[0].path, listed[0].clicks, listed.some((x) => x.path === '/nie-ma/')], ['/ranking/', 2, false]);
+    assert.equal((await a.call('heatmap/?zakres=7&urzadzenie=mobile&strona=/ranking/')).data.clicks, 0);
+    assert.equal((await fetch(`${prod}/ranking/`)).headers.get('x-frame-options'), 'SAMEORIGIN');
+    assert.equal((await fetch(`${prod}/admin/`)).headers.get('x-frame-options'), 'DENY');
+    step('heatmapa: przyjmuje tylko istniejące strony i poprawne dane, liczy martwe kliknięcia i przewinięcie');
+
+    assert.equal((await send(prod, '/api/doradca/', { question: 'Która polisa?' })).status, 503);
+    assert.deepEqual((await a.call('seo')).data.config.map((c) => [c.configured, c.missing.length]), [[false, 3], [false, 2]]);
+    assert.deepEqual((await a.call('seo', { mode: 'recent' })).data.results.map((x) => x.status), ['skipped', 'skipped']);
+    const outer = await serve('start', 3124, services);
+    const ask = (body) => send(outer, '/api/doradca/', body).then(async (x) => ({ status: x.status, data: await x.json() }));
+    const slug = live.slug;
+    outside.replies = [{ answer: 'Ta oferta pasuje. Zobacz https://zly.example', offers: [slug, slug], topic: 'wiek' }];
+    r = await ask({ question: 'Mops 5 lat, jan@wp.pl, tel. 600 700 800', path: '/ubezpieczenie-psa/mops/', history: [{ role: 'assistant', text: 'Początek' }, { role: 'user', text: 'Pierwsze' }, { role: 'assistant', text: 'Odpowiedź' }] });
+    assert.equal(r.status, 200);
+    assert.deepEqual([r.data.answer, r.data.offers.map((o) => o.slug)], ['Ta oferta pasuje. Zobacz', [slug]]);
+    const sent = outside.asked[0];
+    assert.equal(sent.key, 'klucz-testowy');
+    assert.deepEqual(sent.messages.map((m) => m.role), ['user', 'assistant', 'user']);
+    assert.ok(sent.system[0].text.includes(`identyfikator: ${slug}`) && sent.messages[2].content.includes('Rasa: Mops'));
+    assert.ok(!JSON.stringify(sent).includes('jan@wp.pl') && !JSON.stringify(sent).includes('600 700 800'));
+    assert.equal((await db`SELECT question FROM advisor_questions`)[0].question, 'Mops 5 lat, [e-mail] tel. [numer]');
+    step('AI Doradca: dostaje katalog i dane rasy, nie dostaje e-maila ani telefonu, a odpowiedź nie ma linków');
+
+    outside.replies = [{ answer: 'Składka to 987654 zł.', offers: [], topic: 'skladka' }, { answer: 'Składka to 987654 zł.', offers: [slug], topic: 'skladka' }];
+    r = await ask({ question: 'Ile kosztuje?' });
+    assert.ok(r.data.answer.startsWith('Nie mam pewnej odpowiedzi') && outside.asked.length === 3);
+    outside.replies = ['refusal'];
+    r = await ask({ question: 'Coś spoza tematu' });
+    assert.deepEqual([r.status, r.data.offers], [200, []]);
+    outside.status = 529;
+    assert.equal((await ask({ question: 'Czy działa?' })).status, 502);
+    outside.status = 200;
+    assert.equal((await ask({ question: 'a' })).status, 400);
+    assert.equal((await ask({ question: 'x'.repeat(501) })).status, 400);
+    r = (await a.call('analytics/?zakres=7')).data.advisor;
+    assert.deepEqual([r.questions.current, r.withoutOffers.current, r.missing.map((q) => q.topic)], [3, 1, ['Poza tematem']]);
+    await db`INSERT INTO advisor_questions (question, topic, offers) SELECT 'Pytanie', 'inne', 1 FROM generate_series(1, 5)`;
+    assert.equal((await ask({ question: 'Dziewiąte pytanie' })).status, 429, 'dzienny limit');
+    step('AI Doradca: zmyślona kwota nie trafia na stronę, awaria i odmowa mają czytelny komunikat, działa dzienny limit');
+
+    outside.google = [['site', ''], ['query', 'polisa dla psa'], ['page', 'https://spokojnyogon.pl/ranking/']].flatMap(([dimension, key]) => [3, 4, 40].map((days) => ({ day: ago(days), dimension, key, clicks: 3, impressions: 100, position: 8 })));
+    const f = client(outer);
+    f.use(a.cookie());
+    const editorFull = client(outer);
+    editorFull.use(e.cookie());
+    assert.equal((await editorFull.call('seo', { mode: 'recent' })).status, 403);
+    r = await f.call('seo', { mode: 'history' });
+    assert.deepEqual(r.data.results.map((x) => [x.source, x.status, x.rows]), [['google', 'ok', 9], ['bing', 'ok', 3]]);
+    r = (await f.call('seo/?zrodlo=google&zakres=28')).data;
+    assert.deepEqual([r.to, r.totals.clicks.current, r.totals.clicks.previous, r.totals.position, r.topQueries[0].impressions, r.quickQueries[0].potential, r.gains[0].delta], [ago(3), 6, 3, 8, 200, 14, 3]);
+    r = (await f.call('seo/?zrodlo=all&zakres=28')).data;
+    assert.deepEqual([r.totals.clicks.current, r.totals.impressions.current], [8, 250]);
+    assert.equal((await f.call('seo/?zrodlo=bing&zakres=7')).data.totals.position, 6);
+    outside.google = [];
+    outside.bing = 400;
+    r = await f.call('seo', { mode: 'recent' });
+    assert.deepEqual(r.data.results.map((x) => x.status), ['ok', 'error']);
+    r = (await f.call('seo')).data;
+    assert.ok(r.config[1].lastRun.error.includes('odrzuca dostęp') && !JSON.stringify(r).includes('klucz-bing'));
+    assert.equal((await db`SELECT count(*)::int AS n FROM search_stats WHERE source = 'bing'`)[0].n, 3, 'błąd nie kasuje danych');
+    step('SEO: historia z Google i Bing, porównanie okresów, potencjał, błąd jednego źródła nie psuje drugiego');
+
+    await db`UPDATE heatmap_clicks SET occurred_at = now() - interval '62 days' WHERE interactive`;
+    await db`UPDATE advisor_questions SET created_at = now() - interval '182 days' WHERE topic = 'inne'`;
+    const daily = (secret) => fetch(`${outer}/api/cron/codzienne/`, { headers: secret ? { authorization: `Bearer ${secret}` } : {} });
+    assert.equal((await daily()).status, 401);
+    assert.equal((await daily('zly')).status, 401);
+    outside.bing = 200;
+    r = await daily('sekret-cron');
+    assert.deepEqual([r.status, (await r.json()).removed], [200, { clicks: 1, questions: 5 }]);
+    step('codzienne porządki kasują kliknięcia po 60 dniach i pytania po 180 dniach');
+  })();
+
   const old = a.copy();
   await db`UPDATE admin_sessions SET expires_at = now() - interval '1 second' WHERE user_id = ${id(editor.email)}`;
   assert.equal((await e.call('audit')).status, 401);
@@ -567,6 +722,7 @@ try {
 } finally {
   for (const s of servers) s.child.kill();
   networkServer.close();
+  outsideServer.close();
   await root.unsafe(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
   await root.end();
 }

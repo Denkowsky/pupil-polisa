@@ -46,7 +46,9 @@ export default async function PrivacyPage() {
             title: 'Jakie dane przetwarzamy',
             content: <RichText text={t('prywatnosc.start.dane')} />,
           },
-          { id: 'cookies', title: 'Pliki cookie', content: <RichText text={t('prywatnosc.start.cookies')} /> },
+          { id: 'doradca', title: 'AI Doradca', content: <RichText text={t('prywatnosc.start.doradca')} /> },
+          { id: 'pomiar', title: 'Pomiar kliknięć i przewijania', content: <RichText text={t('prywatnosc.start.pomiar')} /> },
+          { id: 'cookies', title: 'Pliki cookie i pamięć przeglądarki', content: <RichText text={t('prywatnosc.start.cookies')} /> },
           {
             id: 'oferty',
             title: 'Linki do ofert',

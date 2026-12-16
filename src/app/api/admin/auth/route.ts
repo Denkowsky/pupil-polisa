@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import { PASSWORD_MAX, emailSchema, nameSchema, newPasswordSchema, type AuthState } from '@/lib/admin';
-import { authenticate, bootstrap, currentAdmin, hasAnyUser, logout, throttle } from '@/server/admin-auth';
+import { authenticate, bootstrap, currentAdmin, hasAnyUser, logout } from '@/server/admin-auth';
 import { HttpError } from '@/server/errors';
 import { checkOrigin, json, readInput, route } from '@/server/http';
+import { throttle } from '@/server/throttle';
 
 const input = z.discriminatedUnion('action', [
   z.object({ action: z.literal('login'), email: emailSchema, password: z.string().min(1).max(PASSWORD_MAX), code: z.string().trim().max(32).default('') }),

@@ -47,7 +47,6 @@ export interface Offer {
   facts: [label: string, value: string, note?: string | undefined][];
   pro?: string | undefined;
   con?: string | undefined;
-  url: string;
   pending: string[];
 }
 
@@ -80,7 +79,6 @@ export function toOffer({ data: d }: InsurerEntry): Offer {
     ],
     pro: d.pros[0],
     con: d.cons[0],
-    url: d.affiliateUrl,
     pending: d.verification.pendingFields.map((f) => FIELD_LABELS[f]),
   };
 }

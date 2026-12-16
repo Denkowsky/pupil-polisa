@@ -45,6 +45,10 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
   }
+  /* Element z fokusem nie chowa się pod przyciskiem Doradcy ani pod pytaniem o zgodę. */
+  html:has(.doradca-przycisk) { scroll-padding-bottom: 6rem; }
+  body:has(.doradca-przycisk) footer { padding-bottom: 4.5rem; }
+  html:has(.baner-zgody) { scroll-padding-bottom: 20rem; }
   body {
     @apply bg-mleko font-sans text-[17px] leading-[27px] text-atrament antialiased;
     font-feature-settings: 'tnum' 1;
@@ -166,6 +170,14 @@
   }
   .skrot:is(:hover, [data-state='hover']) { background: rgb(255 255 255 / 0.2); @apply underline underline-offset-[3px]; }
   .skrot:is(:active, [data-state='active']) { background: rgb(255 255 255 / 0.28); }
+
+  /* --- przy dolnej krawędzi: AI Doradca i pytanie o zgodę --- */
+  .przy-dole { @apply pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col items-end gap-3 p-4 print:hidden; }
+  .przy-dole > * { @apply pointer-events-auto; }
+  .doradca-przycisk { @apply inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 bg-szary px-5 text-[16px] leading-6 font-semibold text-white transition-colors; }
+  .doradca-przycisk:hover { @apply bg-atrament; }
+  .doradca-przycisk:active { @apply bg-atrament; }
+  .baner-zgody { @apply w-full max-w-[560px] self-center rounded-karta border border-ramka bg-white p-4 text-atrament sm:p-5; }
 
   /* --- menu strony: lista w wierszu od 768 px, a na telefonie natywne okienko --- */
   .menu-strony a { @apply flex min-h-11 items-center rounded-full px-3 text-[16px] leading-6 text-white no-underline; }

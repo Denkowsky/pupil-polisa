@@ -7,12 +7,11 @@ import { database, type Database, type Transaction } from '@/db/client';
 import { adminSessions, adminUsers, auditLogs, authAttempts, type AuditDetails } from '@/db/schema';
 import type { AdminIdentity } from '@/lib/admin';
 import { HttpError } from '@/server/errors';
+import { throttle } from '@/server/throttle';
 import { DUMMY_HASH, decryptSecret, hashPassword, hashToken, verifyPassword } from '@/server/password';
 
 const SESSION_COOKIE = 'spokojnyogon_panel';
 const SESSION_HOURS = 8;
-const ATTEMPT_LIMIT = 10;
-const ATTEMPT_WINDOW_MINUTES = 15;
 const WRONG_LOGIN = 'Adres e-mail, hasło albo kod są nieprawidłowe.';
 
 type User = typeof adminUsers.$inferSelect;
@@ -57,23 +56,6 @@ export async function logout(): Promise<void> {
   const token = store.get(SESSION_COOKIE)?.value;
   if (token) await database().delete(adminSessions).where(eq(adminSessions.tokenHash, hashToken(token)));
   store.delete(SESSION_COOKIE);
-}
-
-/** Licznik prób w bazie, bo funkcje serwerowe nie mają wspólnej pamięci. */
-export async function throttle(key: string): Promise<void> {
-  const expired = sql`${authAttempts.windowStart} < now() - make_interval(mins => ${ATTEMPT_WINDOW_MINUTES})`;
-  const [row] = await database()
-    .insert(authAttempts)
-    .values({ key: hashToken(key), count: 1 })
-    .onConflictDoUpdate({
-      target: authAttempts.key,
-      set: {
-        count: sql`CASE WHEN ${expired} THEN 1 ELSE ${authAttempts.count} + 1 END`,
-        windowStart: sql`CASE WHEN ${expired} THEN now() ELSE ${authAttempts.windowStart} END`,
-      },
-    })
-    .returning({ count: authAttempts.count });
-  if (row!.count > ATTEMPT_LIMIT) throw new HttpError(429, `Za dużo prób. Spróbuj ponownie za ${ATTEMPT_WINDOW_MINUTES} minut.`);
 }
 
 /** Krok czasowy pasującego kodu albo `null`. Dopuszcza zegar przesunięty o jeden krok (30 sekund). */

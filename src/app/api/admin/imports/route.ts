@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import { FEED_LIMIT_BYTES } from '@/lib/offer-feed';
-import { requireAdmin, throttle } from '@/server/admin-auth';
+import { requireAdmin } from '@/server/admin-auth';
 import { checkOrigin, json, readInput, route } from '@/server/http';
 import { applyImport, getPreview, importOverview, previewImport } from '@/server/import-repository';
+import { throttle } from '@/server/throttle';
 
 const input = z.discriminatedUnion('action', [
   z.object({ action: z.literal('preview'), feed: z.unknown() }),

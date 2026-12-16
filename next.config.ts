@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'X-Frame-Options', value: 'DENY' },
+  // Panel pokazuje naszą stronę w ramce (Heatmapa). Inne serwisy nie mogą jej osadzać.
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
 ];
@@ -19,7 +20,7 @@ const config: NextConfig = {
     // Panel i jego API nie trafiają do wyszukiwarek ani do pamięci podręcznej.
     ...['/admin/:path*', '/api/:path*'].map((source) => ({
       source,
-      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }],
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }, { key: 'X-Frame-Options', value: 'DENY' }],
     })),
   ],
   // Dotychczasowa mapa strony zgłoszona w wyszukiwarkach.

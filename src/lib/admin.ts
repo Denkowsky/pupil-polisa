@@ -65,6 +65,8 @@ export const ACTION_LABELS: Record<string, string> = {
   'blog.restored': 'Przywrócono wpis z archiwum',
   'blog.deleted': 'Usunięto wpis z Poradnika',
   'blog.imported': 'Zaimportowano wpis z kodu',
+  'seo.synced': 'Pobrano dane z wyszukiwarek',
+  'seo.failed': 'Nie udało się pobrać danych z wyszukiwarek',
   'user.created': 'Dodano użytkownika',
   'user.disabled': 'Zablokowano użytkownika',
   'user.enabled': 'Odblokowano użytkownika',

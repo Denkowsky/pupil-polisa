@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUpRight, BookOpen, FileClock, FileInput, Image as ImageIcon, LogOut, Menu, Palette, ShieldCheck, Tags, Type, Users, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChartLine, FileClock, FileInput, Image as ImageIcon, LogOut, Menu, MousePointerClick, Palette, Search, ShieldCheck, Tags, Type, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
@@ -12,6 +12,9 @@ import { BlogView } from './blog/blog-view';
 import { Login, PanelUnavailable, Setup } from './login';
 import { OffersView } from './offers/offers-view';
 import { PanelContext, TaskMessages, useTask } from './panel-context';
+import { AnalyticsView } from './reports/analytics-view';
+import { HeatmapView } from './reports/heatmap-view';
+import { SeoView } from './reports/seo-view';
 import { SecurityView } from './security-view';
 import { MediaView } from './site/media-view';
 import { TextsView } from './site/texts-view';
@@ -36,6 +39,9 @@ const TABS: [Tab, ...Tab[]] = [
   { id: 'texts', label: 'Treści', lead: 'Zmień teksty na stronie. Po zapisaniu widać je od razu.', icon: Type, view: TextsView },
   { id: 'media', label: 'Media', lead: 'Podmień zdjęcia ras i logotypy ofert, uzupełnij ich opisy.', icon: ImageIcon, view: MediaView },
   { id: 'theme', label: 'Wygląd', lead: 'Zmień kolory strony. Domyślna paleta pochodzi z brandbooka.', icon: Palette, view: ThemeView },
+  { id: 'analytics', label: 'Analityka', lead: 'Zobacz, skąd i do których ofert przechodzą odwiedzający oraz o co pytają AI Doradcę.', icon: ChartLine, view: AnalyticsView },
+  { id: 'seo', label: 'SEO', lead: 'Sprawdź, jak strona wypada w Google i Bing, i co poprawić w pierwszej kolejności.', icon: Search, view: SeoView },
+  { id: 'heatmap', label: 'Heatmapa', lead: 'Zobacz, w co klikają odwiedzający i jak daleko przewijają stronę.', icon: MousePointerClick, view: HeatmapView },
   { id: 'audit', label: 'Historia zmian', lead: 'Kto, kiedy i co zmienił w panelu.', icon: FileClock, view: AuditView },
   { id: 'security', label: 'Bezpieczeństwo', lead: 'Zabezpiecz swoje konto kodem z telefonu.', icon: ShieldCheck, view: SecurityView },
   { id: 'users', label: 'Użytkownicy', lead: 'Redaktor przygotowuje szkice, Administrator publikuje i zarządza zespołem.', icon: Users, view: UsersView, adminOnly: true },

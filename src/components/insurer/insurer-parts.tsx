@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { Notice } from '@/components/ui/notice';
 import { OFFER_LINK_REL } from '@/config/affiliate';
 import type { InsurerData } from '@/content/schema';
+import { outboundPath } from '@/lib/click-tracking';
 import { FIELD_LABELS } from '@/lib/offers';
 
 export function OfferButton({ data, variant = 'akcja' }: { data: InsurerData; variant?: 'akcja' | 'drugi' }) {
   return (
-    <a className={`btn btn-${variant}`} href={data.affiliateUrl} target="_blank" rel={OFFER_LINK_REL}>
+    <a className={`btn btn-${variant}`} href={outboundPath(data.slug)} target="_blank" rel={OFFER_LINK_REL}>
       Zobacz ofertę<ArrowUpRight size={18} aria-hidden /><span className="sr-only">: {data.productName} (nowa karta)</span>
     </a>
   );
