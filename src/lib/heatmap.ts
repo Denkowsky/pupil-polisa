@@ -1,6 +1,3 @@
-import { z } from 'zod';
-import { publicPath } from '@/lib/click-tracking';
-
 export const HEATMAP_RANGES = [7, 30, 60] as const;
 export type HeatmapRange = (typeof HEATMAP_RANGES)[number];
 export type Viewport = 'desktop' | 'mobile';
@@ -13,15 +10,15 @@ export const THRESHOLDS = [25, 50, 75, 100] as const;
 export type Threshold = (typeof THRESHOLDS)[number];
 export const CLICKS_MAX = 60;
 
-export const heatmapInput = z.object({
-  path: z.string().max(170).transform((value, context) => publicPath(value) ?? (context.addIssue({ code: 'custom', message: 'path' }), z.NEVER)),
-  viewport: z.enum(['desktop', 'mobile']),
-  clicks: z.array(z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), element: z.string().min(1).max(80).regex(/^[\p{L}\d ".:…-]+$/u), interactive: z.boolean(), rage: z.boolean() })).max(CLICKS_MAX),
+/** Paczka wysyłana z przeglądarki. Serwer sprawdza ją schematem z `heatmap-input.ts`. */
+export interface HeatmapBatch {
+  path: string;
+  viewport: Viewport;
+  clicks: { x: number; y: number; element: string; interactive: boolean; rage: boolean }[];
   /** Nowa odsłona, a nie dalszy ciąg poprzedniej wysyłki. */
-  view: z.boolean(),
-  reached: z.array(z.union([z.literal(25), z.literal(50), z.literal(75), z.literal(100)])).max(4).transform((values) => [...new Set(values)]),
-});
-export type HeatmapInput = z.input<typeof heatmapInput>;
+  view: boolean;
+  reached: Threshold[];
+}
 
 export interface HeatmapPage {
   path: string;

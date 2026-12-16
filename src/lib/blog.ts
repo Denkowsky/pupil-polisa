@@ -1,13 +1,10 @@
 import { z } from 'zod';
+import { TOPICS, type Topic } from '@/lib/blog-topics';
 import { LOCAL_IMAGE, parseMarkdown, plainText } from '@/lib/markdown';
 import { slugify } from '@/lib/offer-input';
 
-export const BLOG_PATH = '/blog/';
-export const blogPath = (slug: string): string => `${BLOG_PATH}${slug}/`;
-export const blogOgPath = (slug: string): string => `/og/poradnik-${slug}.png`;
+export { BLOG_PATH, TOPICS, blogOgPath, blogPath, type Topic } from '@/lib/blog-topics';
 
-export const TOPICS = { wybor: 'Wybór polisy', owu: 'OWU i szkody', koszty: 'Koszty leczenia', zdrowie: 'Zdrowie' } as const;
-export type Topic = keyof typeof TOPICS;
 /** `code`: wpis z repozytorium, jeszcze bez kopii w bazie. */
 export type BlogStatus = 'draft' | 'published' | 'archived' | 'code';
 export const BLOG_STATUS: Record<BlogStatus, string> = { draft: 'Szkic', published: 'Opublikowany', archived: 'Archiwum', code: 'W kodzie' };

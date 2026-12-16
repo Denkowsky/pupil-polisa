@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import { ChoicePills } from '@/components/ui/choice';
-import { TOPICS, type Topic } from '@/lib/blog';
+import { TOPICS, type Topic } from '@/lib/blog-topics';
 import { plural } from '@/lib/format';
 
 /** Lista wpisów zawężana do tematu. Bez JavaScriptu widać wszystkie. */

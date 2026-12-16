@@ -48,7 +48,7 @@ export function Logo({ form = 'poziome', tone = 'podstawowe', width, label = 'Sp
       viewBox={`0 0 ${size.width} ${size.height}`}
       width={width}
       height={Math.round((width * size.height) / size.width)}
-      className={className}
+      className={className ? `logo ${className}` : 'logo'}
       {...a11y}
     >
       {shape === 'znak' && <Mark {...colors} />}

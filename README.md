@@ -12,6 +12,21 @@ npm run check   # typy, testy i build
 
 Zmienne opisuje `.env.example`. Serwis jest wyłączony z indeksowania, dopóki `SITE_INDEXING_ENABLED` nie ma wartości `true`.
 
+## Start na spokojnyogon.pl
+
+1. Uzupełnij dane administratora w `src/config/legal.ts`.
+2. W Vercelu dodaj projekt z tego repozytorium i bazę PostgreSQL w regionie UE (np. Neon, Frankfurt). Gałąź produkcyjna: `spokojnyogon` albo `main` po scaleniu.
+3. Ustaw zmienne dla środowiska Production: `DATABASE_URL`, `ADMIN_ENCRYPTION_KEY` (64 znaki szesnastkowe, np. `openssl rand -hex 32`), `APP_ORIGIN=https://spokojnyogon.pl`, `SITE_URL=https://spokojnyogon.pl`, `CRON_SECRET` (długi losowy ciąg). Opcjonalnie `ANTHROPIC_API_KEY`, `GSC_*`, `BING_*`. `SITE_INDEXING_ENABLED` zostaw na `false`. Podglądom daj osobną bazę.
+4. Wdróż stronę. Bez wymaganych zmiennych budowanie zatrzyma się z listą braków.
+5. Podłącz domenę w Settings > Domains i ustaw u rejestratora rekordy DNS, które pokaże Vercel. `spokojnyogon.pl` jako główna, `www` jako przekierowanie.
+6. Na swoim komputerze wpisz w `.env.local` te same `DATABASE_URL` i `ADMIN_ENCRYPTION_KEY`, uruchom `npm run dev` i utwórz pierwsze konto. Na produkcji ta opcja jest zablokowana. Potem zaloguj się na stronie i włącz MFA.
+7. `npm run check:live -- https://spokojnyogon.pl` sprawdza wszystkie strony, dawne adresy, metadane, nagłówki i blokadę panelu. Popraw to, co zgłosi.
+8. Ustaw `SITE_INDEXING_ENABLED=true`, wdróż ponownie i powtórz kontrolę. Od tej chwili www i adres `*.vercel.app` przekierowują na domenę główną.
+9. Przekieruj poprzednią stronę `pupil-polisa.pages.dev`: w pliku `public/_redirects` na gałęzi, którą buduje Cloudflare, dopisz `/* https://spokojnyogon.pl/:splat 301`. Ścieżki są te same, więc każda podstrona trafi na swój odpowiednik. Zrób to przed scaleniem nowej wersji do tej gałęzi.
+10. W Google Search Console i Bing Webmaster Tools dodaj domenę i zgłoś `https://spokojnyogon.pl/sitemap.xml`.
+
+Awaria bazy nie wyłącza strony publicznej: Vercel podaje ostatnio zbudowane strony. Nie działają wtedy panel, AI Doradca i liczenie przejść.
+
 ## Układ kodu
 
 - `src/app` — trasy. Adresy są takie same jak przed przebudową, z ukośnikiem na końcu.
@@ -56,11 +71,7 @@ Uruchomienie na własnym komputerze (wymaga Dockera):
 2. `npm run db:up` uruchamia PostgreSQL, a `npm run db:migrate` tworzy tabele i przenosi oferty startowe.
 3. `npm run dev` i strona http://localhost:3000/admin/, gdzie powstaje pierwsze konto.
 
-Produkcja (Vercel z bazą PostgreSQL, np. Neon):
-
-1. Ustaw w Vercelu `DATABASE_URL`, `ADMIN_ENCRYPTION_KEY` i `APP_ORIGIN`.
-2. Na swoim komputerze wpisz w `.env.local` te same `DATABASE_URL` i `ADMIN_ENCRYPTION_KEY`, uruchom `npm run db:migrate`, a potem `npm run dev` i utwórz pierwsze konto. Na produkcji ta opcja jest zablokowana.
-3. Zaloguj się na stronie produkcyjnej i włącz MFA. Bez niego nie da się zarządzać zespołem ani publikować.
+Produkcja: patrz „Start na spokojnyogon.pl”.
 
 Zmiana schematu: edytuj `src/db/schema.ts`, uruchom `npm run db:generate`, a potem `npm run db:migrate`.
 
@@ -70,7 +81,7 @@ Test na prawdziwej bazie: `npm run test:admin`. Sam buduje aplikację, tworzy os
 
 - Z ustawionym `DATABASE_URL` strona pokazuje oferty opublikowane w panelu. Bez niego czyta pliki `src/content/insurers`, więc projekt da się zbudować bez bazy.
 - Pliki trafiają do bazy tylko raz, gdy katalog w bazie jest pusty. Późniejsze zmiany plików nie wpływają na stronę, która ma bazę.
-- Kolejność przy wdrożeniu: najpierw `npm run db:migrate`, potem budowanie strony.
+- Na produkcji Vercel sam uruchamia `db:migrate` przed budowaniem (`scripts/vercel-build.mjs`). Podglądy bazy nie zmieniają.
 - Publikacja i wycofanie odświeżają strony od razu. Utratę ważności strona sprawdza co 10 minut.
 
 ### Aktualizacje

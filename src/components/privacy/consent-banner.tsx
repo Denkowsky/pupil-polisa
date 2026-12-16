@@ -36,10 +36,14 @@ export function ConsentBanner({ texts }: { texts: ConsentTexts }) {
     opener.current = null;
   };
   if (!shown) return null;
+  const end = texts.text.indexOf('. ') + 1;
+  const [lead, rest] = end > 0 ? [texts.text.slice(0, end), texts.text.slice(end + 1)] : [texts.text, ''];
   return (
     <section aria-labelledby="zgoda-tytul" data-bez-pomiaru className="baner-zgody">
       <h2 id="zgoda-tytul" ref={heading} tabIndex={-1} className="text-[18px]! leading-6! outline-none">{texts.title}</h2>
-      <p className="mt-1.5 text-[14px] leading-5">{texts.text} <Link className="link" href="/polityka-prywatnosci/#pomiar">Polityka prywatności</Link></p>
+      {/* Dwa akapity: jeden długi przeglądarka uznawała za główną treść strony i mierzyła szybkość po nim. */}
+      <p className="mt-1.5 text-[14px] leading-5">{lead}</p>
+      <p className="mt-1.5 text-[14px] leading-5">{rest} <Link className="link" href="/polityka-prywatnosci/#pomiar">Polityka prywatności</Link></p>
       {current !== null && <p className="mt-1.5 text-[14px] leading-5 font-semibold">Teraz: {current ? 'pomiar włączony' : 'pomiar wyłączony'}.</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         <Button variant="drugi" onClick={() => choose(true)}>{texts.yes}</Button>

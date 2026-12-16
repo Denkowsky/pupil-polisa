@@ -1,6 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import './fonts.css';
 
 /*
  * System wizualny SpokojnyOgon (brandbook v1, grudzień 2026).
@@ -50,6 +49,8 @@
   body:has(.doradca-przycisk) footer { padding-bottom: 4.5rem; }
   html:has(.baner-zgody) { scroll-padding-bottom: 20rem; }
   body {
+    /* Długie słowo przechodzi do nowego wiersza, zamiast wychodzić poza ekran. */
+    overflow-wrap: break-word;
     @apply bg-mleko font-sans text-[17px] leading-[27px] text-atrament antialiased;
     font-feature-settings: 'tnum' 1;
   }
@@ -172,12 +173,12 @@
   .skrot:is(:active, [data-state='active']) { background: rgb(255 255 255 / 0.28); }
 
   /* --- przy dolnej krawędzi: AI Doradca i pytanie o zgodę --- */
-  .przy-dole { @apply pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col items-end gap-3 p-4 print:hidden; }
-  .przy-dole > * { @apply pointer-events-auto; }
-  .doradca-przycisk { @apply inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 bg-szary px-5 text-[16px] leading-6 font-semibold text-white transition-colors; }
+  .doradca-przycisk { @apply fixed right-4 bottom-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 bg-szary px-5 text-[16px] leading-6 font-semibold text-white transition-colors print:hidden; }
   .doradca-przycisk:hover { @apply bg-atrament; }
   .doradca-przycisk:active { @apply bg-atrament; }
-  .baner-zgody { @apply w-full max-w-[560px] self-center rounded-karta border border-ramka bg-white p-4 text-atrament sm:p-5; }
+  .baner-zgody { @apply fixed inset-x-4 bottom-4 z-40 mx-auto max-w-[560px] rounded-karta border border-ramka bg-white p-4 text-atrament sm:p-5 print:hidden; }
+  /* Pytanie staje nad przyciskiem Doradcy, więc jego pojawienie się niczego nie przesuwa. */
+  body:has(.doradca-przycisk) .baner-zgody { @apply bottom-20; }
 
   /* --- menu strony: lista w wierszu od 768 px, a na telefonie natywne okienko --- */
   .menu-strony a { @apply flex min-h-11 items-center rounded-full px-3 text-[16px] leading-6 text-white no-underline; }
@@ -282,4 +283,13 @@
   .tresc .karta :is(h3, p, ul, dl) { margin-top: revert-layer; }
 
   .szkielet { @apply animate-pulse rounded-pole bg-linia; }
+
+  /* --- tryb wysokiego kontrastu: system zabiera tła, więc wybór i logo pokazujemy kolorami systemu --- */
+  @media (forced-colors: active) {
+    .logo:not(:has(rect)) :is(path, g):not([fill='#E08A3C']) { fill: CanvasText; stroke: CanvasText; }
+    .pigulka:is(:has(:checked), [aria-pressed='true'], [aria-current='page']) { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+    .znacznik[type='checkbox']:checked::before { border-color: CanvasText; }
+    .znacznik[type='radio']:checked::before, .przelacznik::before { background: CanvasText; }
+    .przelacznik:checked { background: Highlight; }
+  }
 }

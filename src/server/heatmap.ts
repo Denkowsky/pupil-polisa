@@ -4,7 +4,8 @@ import type { z } from 'zod';
 import { database } from '@/db/client';
 import { heatmapClicks, heatmapViews } from '@/db/schema';
 import { addDays, warsawDay } from '@/lib/analytics';
-import { THRESHOLDS, type HeatmapPage, type HeatmapRange, type HeatmapReport, type Viewport, type heatmapInput } from '@/lib/heatmap';
+import { THRESHOLDS, type HeatmapPage, type HeatmapRange, type HeatmapReport, type Viewport } from '@/lib/heatmap';
+import type { heatmapInput } from '@/lib/heatmap-input';
 import { getPages } from '@/lib/pages';
 import { dayStart } from '@/server/days';
 

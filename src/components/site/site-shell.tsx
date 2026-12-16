@@ -22,7 +22,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="tresc" tabIndex={-1} className="outline-none">{children}</main>
       <SiteFooter />
       {process.env.DATABASE_URL && (
-        <div className="przy-dole">
+        <>
           {advisorConfigured() && (
             <AdvisorLauncher
               button={t('doradca.przycisk')}
@@ -31,7 +31,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
           )}
           <ConsentBanner texts={{ title: t('zgoda.tytul'), text: t('zgoda.opis'), yes: t('zgoda.tak'), no: t('zgoda.nie') }} />
           <Measurement />
-        </div>
+        </>
       )}
       <JsonLd nodes={[organizationNode(siteOrigin), websiteNode(siteOrigin)]} />
     </>

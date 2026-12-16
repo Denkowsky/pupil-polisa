@@ -1,6 +1,7 @@
 import { CardLink } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { TOPICS, blogPath, type PostSummary } from '@/lib/blog';
+import type { PostSummary } from '@/lib/blog';
+import { TOPICS, blogPath } from '@/lib/blog-topics';
 import { formatDate } from '@/lib/format';
 import { PostCover } from './cover';
 

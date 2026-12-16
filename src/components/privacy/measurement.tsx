@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { publicPath } from '@/lib/click-tracking';
 import { CONSENT_EVENT, readConsent } from '@/lib/consent';
-import { CLICKS_MAX, elementLabel, isRage, newThresholds, viewportOf, type HeatmapInput } from '@/lib/heatmap';
+import { CLICKS_MAX, elementLabel, isRage, newThresholds, viewportOf, type HeatmapBatch } from '@/lib/heatmap';
 
 const INTERACTIVE = "a,button,input,select,textarea,label,summary,[role='button'],[role='link'],[role='tab']";
 const HEADINGS = 'h1,h2,h3,h4';
@@ -38,7 +38,7 @@ function collect(path: string): () => void {
   const viewport = viewportOf(window.innerWidth);
   const reached = new Set<number>();
   let presses: { time: number; x: number; y: number }[] = [];
-  let data: HeatmapInput = { path, viewport, clicks: [], view: true, reached: [] };
+  let data: HeatmapBatch = { path, viewport, clicks: [], view: true, reached: [] };
   let scheduled: Deferred | null = null;
   let controller: AbortController | null = null;
 

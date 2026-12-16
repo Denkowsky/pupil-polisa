@@ -1,4 +1,4 @@
-import { advisorRequest } from '@/lib/advisor';
+import { advisorRequest } from '@/lib/advisor-input';
 import { advise, advisorConfigured } from '@/server/advisor';
 import { HttpError } from '@/server/errors';
 import { checkOrigin, json, readInput, route } from '@/server/http';

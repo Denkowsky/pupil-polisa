@@ -1,5 +1,3 @@
-import { z } from 'zod';
-
 /** Reguły AI Doradcy wspólne dla przeglądarki i serwera. */
 export const QUESTION_MAX = 500;
 /** Tyle ostatnich wiadomości model dostaje jako kontekst rozmowy. */
@@ -18,13 +16,6 @@ export const ADVISOR_TOPICS = {
   'poza-tematem': 'Poza tematem',
 } as const;
 export type AdvisorTopic = keyof typeof ADVISOR_TOPICS;
-
-export const advisorRequest = z.object({
-  question: z.string().trim().min(3).max(QUESTION_MAX),
-  path: z.string().max(200).default('/'),
-  history: z.array(z.object({ role: z.enum(['user', 'assistant']), text: z.string().trim().min(1).max(4000) })).max(HISTORY_MAX).default([]),
-});
-export type AdvisorRequest = z.infer<typeof advisorRequest>;
 
 export interface AdvisorOffer {
   slug: string;

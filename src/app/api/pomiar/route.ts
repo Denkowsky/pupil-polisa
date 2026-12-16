@@ -1,5 +1,5 @@
 import { isBot } from '@/lib/click-tracking';
-import { heatmapInput } from '@/lib/heatmap';
+import { heatmapInput } from '@/lib/heatmap-input';
 import { recordMeasurement } from '@/server/heatmap';
 import { checkOrigin, readInput, route } from '@/server/http';
 import { allow, visitorKey } from '@/server/throttle';

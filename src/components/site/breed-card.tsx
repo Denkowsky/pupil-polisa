@@ -23,7 +23,7 @@ export async function BreedPhoto({ breed, sizes, priority = false }: { breed: Br
   if (!picture) return null;
   return (
     <div className="relative aspect-[16/10] overflow-hidden rounded-pole bg-srebro">
-      <Image src={picture.src} alt={picture.alt} fill sizes={sizes} preload={priority} className="object-cover" style={{ objectPosition: picture.objectPosition }} />
+      <Image src={picture.src} alt={picture.alt} fill sizes={sizes} preload={priority} {...(priority && { fetchPriority: 'high' as const })} className="object-cover" style={{ objectPosition: picture.objectPosition }} />
     </div>
   );
 }

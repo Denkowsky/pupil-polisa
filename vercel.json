@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "node scripts/vercel-build.mjs",
+  "regions": [
+    "fra1"
+  ],
   "crons": [
     {
       "path": "/api/cron/partner-sync/",

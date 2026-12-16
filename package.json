@@ -15,6 +15,7 @@
     "db:down": "docker compose --env-file .env.local stop",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --conditions=react-server --import tsx scripts/migrate.ts",
+    "check:live": "node scripts/check-live.mjs",
     "test:admin": "node scripts/test-admin.mjs"
   },
   "engines": {
