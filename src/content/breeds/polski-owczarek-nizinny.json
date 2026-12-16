@@ -1,0 +1,108 @@
+{
+  "slug": "polski-owczarek-nizinny",
+  "name": "Polski owczarek nizinny",
+  "nameGenitive": "polskiego owczarka nizinnego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 105
+  },
+  "commonConditions": [
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leki przyjmuje się do końca życia, więc polisa bez ochrony chorób przewlekłych zapłaci najwyżej za diagnostykę."
+    },
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew, płukanie w sedacji, leczenie przyczyny",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Gęste owłosienie kanału słuchowego sprzyja nawrotom. Drugi i kolejny epizod ubezpieczyciel może uznać za chorobę przewlekłą."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna bez leczenia przyczynowego. Polisy zwykle jej nie obejmują, a koszt dotyczy diagnostyki."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ochrona wymaga rozszerzenia o choroby rozwojowe. Najlepiej zawrzeć umowę przed prześwietleniem stawów.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Pielęgnacja zamiast leczenia",
+      "detail": "Strzyżenie, rozczesywanie kołtunów i usuwanie włosów z uszu to koszty pielęgnacji. Stan zapalny skóry pod filcem może zostać uznany za skutek zaniedbania."
+    },
+    {
+      "title": "Epizod ostry czy przewlekły",
+      "detail": "Przy uszach poproś lekarza o dokładny opis: nowe zakażenie czy nawrót. Od tego słowa zależy, czy zadziała wyłączenie chorób przewlekłych."
+    }
+  ],
+  "relatedBreeds": [
+    "polski-owczarek-podhalanski",
+    "border-collie",
+    "gonczy-polski",
+    "owczarek-szkocki-collie"
+  ],
+  "searchAliases": [
+    "pon",
+    "nizinny",
+    "polski nizinny"
+  ],
+  "faq": [
+    {
+      "question": "Ile kosztuje ubezpieczenie PON-a?",
+      "answer": "Orientacyjnie 50–105 zł miesięcznie, zależnie od wieku, sumy i udziału własnego. Rasa jest dość zdrowa, dlatego większą różnicę robi zakres chorób przewlekłych niż sama składka."
+    },
+    {
+      "question": "Czy zapalenie ucha u polskiego owczarka nizinnego jest objęte?",
+      "answer": "Pierwszy epizod po karencji zwykle tak. Nawroty bywają traktowane jako choroba przewlekła, a czyszczenie uszu jako profilaktyka, za którą polisa nie płaci."
+    },
+    {
+      "question": "Czy rodowód PON-a wpływa na polisę?",
+      "answer": "Większość ubezpieczycieli pyta o rasę, nie o rodowód. Wyniki badań rodziców pomagają Tobie, a w ankiecie liczy się tylko stan zdrowia Twojego psa."
+    }
+  ],
+  "photo": {
+    "alt": "Polski owczarek nizinny stojący na jesiennych liściach",
+    "credit": "Pleple2000",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polski_owczarek_nizinny_rybnik-kamien_pl.jpg",
+    "objectPosition": "center 15%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie polskiego owczarka nizinnego — koszt i choroby",
+    "description": "Polisa dla polskiego owczarka nizinnego: 50–105 zł/mies., ryzyko 2/5. Koszty leczenia tarczycy, uszu i oczu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

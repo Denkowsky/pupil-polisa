@@ -1,0 +1,99 @@
+{
+  "slug": "kot-birmanski",
+  "name": "Kot birmański",
+  "nameGenitive": "kota birmańskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Bezobjawowa przez lata. Szmer lub pogrubienie ściany serca opisane przed umową zamyka ochronę, a po karencji liczy się zakres chorób przewlekłych.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Zakaźne zapalenie otrzewnej (FIP)",
+      "medicalTerm": "Feline Infectious Peritonitis — diagnostyka płynu, terapia przeciwwirusowa",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 15000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dotyka głównie młodych kotów z hodowli. Przeczytaj, czy OWU zwraca za leki sprowadzane lub wykonywane na receptę.",
+      "conditionSlug": "fip-zakazne-zapalenie-otrzewnej"
+    },
+    {
+      "name": "Przewlekła choroba nerek",
+      "medicalTerm": "Chronic Kidney Disease — badania krwi i moczu, dieta nerkowa, leki, płynoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Lekko podwyższona kreatynina bywa u tej rasy opisywana bez choroby nerek. Poproś lekarza, żeby odnotował to wprost.",
+      "conditionSlug": "pnn-przewlekla-choroba-nerek"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Podwyższona kreatynina w wynikach",
+      "detail": "Jeden wynik powyżej normy może zostać uznany za początek choroby nerek. Zachowaj komplet badań: mocz, SDMA i USG pokazują, że nerki są zdrowe."
+    },
+    {
+      "title": "Krótka karencja przy kociętach",
+      "detail": "Kocię z hodowli bywa w trakcie infekcji. Choroba, która zaczęła się w karencji, zostaje wyłączona, nawet jeśli rozpoznanie padło później."
+    }
+  ],
+  "relatedBreeds": [
+    "ragdoll",
+    "kot-brytyjski-dlugowlosy",
+    "kot-syjamski",
+    "kot-perski"
+  ],
+  "searchAliases": [
+    "birmańczyk",
+    "święty kot birmański",
+    "birma"
+  ],
+  "faq": [
+    {
+      "question": "Czym różni się kot birmański od burmskiego w polisie?",
+      "answer": "To dwie różne rasy. Birmański ma półdługą sierść i białe łapki, burmski jest krótkowłosy. Wybierz właściwą w formularzu, bo różnią się ryzykiem chorób."
+    },
+    {
+      "question": "Czy badanie serca kota birmańskiego jest refundowane?",
+      "answer": "Badanie przesiewowe nie. Echo wykonane z powodu objawów po karencji zwykle tak. Kontrolne badania co rok to wydatek opiekuna."
+    },
+    {
+      "question": "Ile kosztuje leczenie FIP u kota birmańskiego?",
+      "answer": "Orientacyjnie 6000–15 000 zł z diagnostyką i kontrolami. Wiele polis wyłącza leki, które nie są zarejestrowane dla kotów, więc zapytaj o to przed zakupem."
+    }
+  ],
+  "photo": {
+    "alt": "Kot birmański z białymi łapkami na pomarańczowej narzucie",
+    "credit": "Camerawn",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birman_cat_on_orange_bedspread.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota birmańskiego — koszt i choroby",
+    "description": "Polisa dla kota birmańskiego: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia HCM, FIP i chorób nerek w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

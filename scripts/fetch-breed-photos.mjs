@@ -32,7 +32,7 @@ const STORE_WIDTH = 1600;
 const COMMONS_BUCKET = 1920;
 const MIN_WIDTH = 600;
 const MIN_BYTES = 15 * 1024;
-const USER_AGENT = 'UbezpieczalniaZwierzakowBot/1.0 (https://pupil-polisa.pages.dev; zdjecia ras z licencja CC)';
+const USER_AGENT = 'SpokojnyOgonBot/1.0 (https://spokojnyogon.pl; zdjecia ras z licencja CC)';
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');

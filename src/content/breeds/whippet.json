@@ -1,0 +1,96 @@
+{
+  "slug": "whippet",
+  "name": "Whippet",
+  "nameGenitive": "whippeta",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Rany cięte i szarpane skóry",
+      "medicalTerm": "Vulnus lacerum — szycie w znieczuleniu, drenaż, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 3500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Cienka skóra łatwo się rozrywa. To wypadek z krótką karencją, ale drobne rany mogą nie przekroczyć udziału własnego."
+    },
+    {
+      "name": "Złamania kończyn",
+      "medicalTerm": "Fractura — RTG, zespolenie płytką lub gwoździem, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Biegi z dużą prędkością kończą się urazami łap. Objęte jako wypadek, o ile OWU nie wyłącza wyścigów i coursingu."
+    },
+    {
+      "name": "Choroba przyzębia",
+      "medicalTerm": "Periodontitis — sanacja w znieczuleniu, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Sanacja zębów uchodzi za profilaktykę. Polisy płacą najwyżej za stomatologię po urazie."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Udział własny kwotowy",
+      "detail": "Przy wielu małych rachunkach udział własny 300 zł od każdej szkody zje większość zwrotu. Dla whippeta lepszy bywa udział procentowy."
+    },
+    {
+      "title": "Coursing i wyścigi",
+      "detail": "Sport chartów to w OWU często osobna kategoria. Zapytaj, czy ochrona obejmuje trening, zawody i bieg luzem w parku."
+    }
+  ],
+  "relatedBreeds": [
+    "border-collie",
+    "wyzel-wegierski",
+    "jack-russell-terrier",
+    "gonczy-polski"
+  ],
+  "searchAliases": [
+    "charcik angielski",
+    "wipet",
+    "chart whippet"
+  ],
+  "faq": [
+    {
+      "question": "Czy rozdarcie skóry u whippeta opłaca się zgłaszać?",
+      "answer": "Porównaj rachunek z udziałem własnym. Przy szyciu za 900 zł i udziale 20% dostaniesz 720 zł, a przy stałym udziale 500 zł tylko 400 zł."
+    },
+    {
+      "question": "Czy polisa obejmuje whippeta na zawodach coursingowych?",
+      "answer": "Tylko jeśli OWU na to pozwala. Wiele ofert wyłącza wyścigi, dlatego poproś o pisemną odpowiedź przed sezonem."
+    },
+    {
+      "question": "Czy znieczulenie whippeta podnosi koszt leczenia?",
+      "answer": "Może, bo charty wymagają ostrożnego doboru leków i dłuższej obserwacji. Polisa zwraca te koszty razem z zabiegiem, do wysokości limitu."
+    }
+  ],
+  "photo": {
+    "alt": "Biało-pręgowany whippet w postawie wystawowej",
+    "credit": "Томасина",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whippet_in_Tallinn.JPG",
+    "objectPosition": "center 15%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie whippeta — koszt polisy, urazy i sport",
+    "description": "Polisa dla whippeta: 45–95 zł/mies., ryzyko 2/5. Koszty leczenia ran skóry, złamań i zębów w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

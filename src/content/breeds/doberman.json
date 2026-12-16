@@ -1,0 +1,107 @@
+{
+  "slug": "doberman",
+  "name": "Doberman",
+  "nameGenitive": "dobermana",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 5,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 90,
+    "max": 200
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia rozstrzeniowa (DCM)",
+      "medicalTerm": "Dilated Cardiomyopathy — echo serca, Holter, pimobendan i leki antyarytmiczne",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Najważniejsza choroba rasy, często bez objawów przez lata. Jako dziedziczna i przewlekła bywa wyłączona, a podejrzenie w Holterze sprzed umowy zamyka drogę do wypłaty."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji dla chorób. Profilaktyczna gastropeksja przy sterylizacji nie jest refundowana.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Spondylomielopatia szyjna (wobbler)",
+      "medicalTerm": "Cervical Spondylomyelopathy — rezonans, odbarczenie lub stabilizacja kręgosłupa",
+      "avgTreatmentCostPLN": {
+        "min": 7000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ubezpieczyciel może uznać ją za wadę rozwojową kręgosłupa. Przy diagnozie u dojrzałego psa liczy się brak wcześniejszych wpisów o chwiejnym chodzie."
+    },
+    {
+      "name": "Choroba von Willebranda",
+      "medicalTerm": "Von Willebrand disease — badanie DNA, zabezpieczenie zabiegów, przetoczenie osocza przy krwotoku",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba genetyczna, zwykle wyłączona. Krwotok po urazie może zostać uznany za jej następstwo."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Holter przed umową",
+      "detail": "Rutynowe badanie serca u dobermana to dobra praktyka, ale wynik z arytmią sprzed zawarcia umowy staje się stanem wcześniejszym. Kup polisę, zanim zaczniesz program badań przesiewowych, i przeczytaj pytania o stan zdrowia."
+    },
+    {
+      "title": "Następstwa choroby wyłączonej",
+      "detail": "Jeśli OWU wyłącza choroby dziedziczne „wraz z następstwami”, odmowa może objąć także omdlenie, uraz po upadku i leczenie niewydolności serca."
+    }
+  ],
+  "relatedBreeds": [
+    "rottweiler",
+    "dog-niemiecki",
+    "owczarek-niemiecki",
+    "wyzel-weimarski"
+  ],
+  "searchAliases": [
+    "dobermann",
+    "dobermanka"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa obejmie kardiomiopatię u dobermana?",
+      "answer": "Najczęściej nie, bo DCM to choroba dziedziczna i przewlekła. Szukaj oferty, która wprost obejmuje choroby przewlekłe rozpoznane po karencji. Roczny koszt leków i kontroli to 3000–8000 zł."
+    },
+    {
+      "question": "Kiedy najlepiej ubezpieczyć dobermana?",
+      "answer": "W pierwszym roku życia, przed pierwszymi badaniami serca i zanim w dokumentacji pojawi się omdlenie lub spadek kondycji. Później ubezpieczyciel może powołać się na chorobę istniejącą przed umową."
+    },
+    {
+      "question": "Czy test na chorobę von Willebranda jest refundowany?",
+      "answer": "Zwykle nie, bo to badanie profilaktyczne. Warto je zrobić przed planowanym zabiegiem, żeby klinika przygotowała osocze. Taki wynik ubezpieczyciel może jednak potraktować jako informację o chorobie genetycznej."
+    }
+  ],
+  "photo": {
+    "alt": "Doberman leżący na trawie ze stojącymi uszami",
+    "credit": "pato garza",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doberman_Pinscher_down.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie dobermana — koszt polisy, DCM i serce",
+    "description": "Polisa dla dobermana: 90–200 zł/mies., ryzyko 5/5. Koszty leczenia kardiomiopatii, skrętu żołądka i wobblera w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

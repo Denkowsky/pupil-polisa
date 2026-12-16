@@ -1,0 +1,108 @@
+{
+  "slug": "kot-munchkin",
+  "name": "Munchkin",
+  "nameGenitive": "munchkina",
+  "species": "cat",
+  "sizeCategory": "small",
+  "riskScore": 4,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 110
+  },
+  "commonConditions": [
+    {
+      "name": "Lejkowata klatka piersiowa",
+      "medicalTerm": "Pectus excavatum — tomografia, szyna zewnętrzna lub korekta chirurgiczna",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona klatki piersiowej widoczna u kociąt. Poza ochroną, a korekta jest jednym z droższych zabiegów u kota."
+    },
+    {
+      "name": "Choroba zwyrodnieniowa stawów",
+      "medicalTerm": "Osteoarthritis — leki przeciwbólowe, przeciwciała monoklonalne, rehabilitacja",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Skrócone kończyny obciążają stawy. Ubezpieczyciel może uznać zmiany za następstwo wrodzonej budowy rasy."
+    },
+    {
+      "name": "Złamania kończyn",
+      "medicalTerm": "Fractura — RTG, zespolenie płytką lub gwoździem, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Skok z wysokości kończy się urazem częściej przy krótkich łapach. Objęte jako wypadek z krótką karencją."
+    },
+    {
+      "name": "Kamica moczowa (FLUTD)",
+      "medicalTerm": "Feline Lower Urinary Tract Disease — cewnikowanie, cystotomia, analiza kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zatkanie cewki jest objęte po karencji. Nawrót w krótkim czasie może trafić do limitu na to samo schorzenie.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Krótkie łapy to cecha rasy",
+      "detail": "Skrócenie kończyn jest skutkiem mutacji genu, więc OWU może wyłączyć choroby stawów i kręgosłupa jako wrodzone. Zapytaj o to na piśmie."
+    },
+    {
+      "title": "Rasa nieuznawana przez wszystkich",
+      "detail": "Część organizacji felinologicznych nie uznaje munchkinów. Gdy rasy nie ma w formularzu, wybierz „inna” i dopisz nazwę, zamiast wpisywać dachowca."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-szkocki-zwislouchy",
+    "kot-brytyjski-krotkowlosy",
+    "kot-devon-rex",
+    "kot-selkirk-rex"
+  ],
+  "searchAliases": [
+    "manczkin",
+    "kot jamnik",
+    "munchkin kot"
+  ],
+  "faq": [
+    {
+      "question": "Czy munchkina można normalnie ubezpieczyć?",
+      "answer": "Tak, ale spodziewaj się wyłączenia chorób stawów i wad wrodzonych. Polisa przyda się głównie przy wypadkach, chorobach układu moczowego i nagłych zachorowaniach."
+    },
+    {
+      "question": "Czy zwyrodnienie stawów u munchkina jest refundowane?",
+      "answer": "Rzadko, bo łączy się je z budową rasy. Leczenie przeciwbólowe kosztuje 1500–4000 zł rocznie. Kanapa ze schodkami zmniejszy obciążenie łap."
+    },
+    {
+      "question": "Na co zwrócić uwagę u kocięcia munchkina przed polisą?",
+      "answer": "Na oddech i kształt klatki piersiowej. Poproś lekarza o osłuchanie i wpis. Jeśli wada jest obecna, polisa jej nie obejmie."
+    }
+  ],
+  "photo": {
+    "alt": "Pręgowany munchkin myjący się na tarasie",
+    "credit": "en:User:Pockle",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munchkin_cat_grooming.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie munchkina — koszt polisy i wady wrodzone",
+    "description": "Polisa dla munchkina: 45–110 zł/mies., ryzyko 4/5. Koszty leczenia stawów, złamań i układu moczowego w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

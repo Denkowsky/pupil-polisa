@@ -1,0 +1,108 @@
+{
+  "slug": "shar-pei",
+  "name": "Shar pei",
+  "nameGenitive": "shar peia",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 5,
+  "avgLifespan": "8–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 80,
+    "max": 180
+  },
+  "commonConditions": [
+    {
+      "name": "Gorączka shar peiów i amyloidoza",
+      "medicalTerm": "Shar-Pei Autoinflammatory Disease (SPAID) — kolchicyna, kontrola czynności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna rasy z nawracającą gorączką i ryzykiem uszkodzenia nerek. Standardowo wyłączona."
+    },
+    {
+      "name": "Podwinięcie powieki",
+      "medicalTerm": "Entropium — korekta plastyczna powiek",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Korekta powiek bywa uznana za wadę budowy. Zabieg u szczenięcia prawie zawsze opłaca opiekun."
+    },
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew, płukanie w sedacji, leczenie przyczyny",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wąskie kanały słuchowe powodują nawroty. Po pierwszym wpisie kolejne epizody łatwo uznać za przewlekłe."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Problemy skórne są w rasie częste, więc ubezpieczyciele dokładnie sprawdzają historię wizyt sprzed umowy.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wyłączenie cech budowy",
+      "detail": "Zapis o „schorzeniach wynikających z cech rasy” może objąć fałdy skóry, powieki i uszy naraz. Przy shar peiu to większość typowych rachunków."
+    },
+    {
+      "title": "Gorączka bez rozpoznania",
+      "detail": "Pierwszy epizod gorączki bywa leczony jako infekcja. Gdy później padnie rozpoznanie SPAID, ubezpieczyciel może zażądać zwrotu lub odmówić kolejnych wypłat."
+    }
+  ],
+  "relatedBreeds": [
+    "chow-chow",
+    "buldog-angielski",
+    "mops",
+    "akita"
+  ],
+  "searchAliases": [
+    "sharpei",
+    "szarpej",
+    "szar pej"
+  ],
+  "faq": [
+    {
+      "question": "Czy shar peia w ogóle opłaca się ubezpieczyć?",
+      "answer": "Tak, ale z realnymi oczekiwaniami. Polisa zadziała przy wypadkach, ciałach obcych i nagłych chorobach, a typowe problemy rasy często są wyłączone. Porównaj wyłączenia, zanim porównasz ceny."
+    },
+    {
+      "question": "Czy korekta powiek u shar peia jest objęta?",
+      "answer": "Rzadko, bo entropium uznaje się za wadę wrodzoną. Koszt zabiegu to orientacyjnie 1200–3000 zł, a u młodych psów bywa powtarzany."
+    },
+    {
+      "question": "Ile kosztuje leczenie gorączki shar peiów?",
+      "answer": "Leki i kontrole nerek to orientacyjnie 2000–5000 zł rocznie. Przy rozpoznanej amyloidozie koszty rosną, a polisy zwykle jej nie obejmują."
+    }
+  ],
+  "photo": {
+    "alt": "Płowy shar pei w postawie wystawowej",
+    "credit": "Svenska Mässan from Sweden",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BIR_Grupp_2-SHAR_PEI,_Sharpuggles_Moulin_Rouge_(23605985414).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie shar peia — koszt polisy i pułapki OWU",
+    "description": "Polisa dla shar peia: 80–180 zł/mies., ryzyko 5/5. Koszty leczenia gorączki shar peiów, powiek i uszu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

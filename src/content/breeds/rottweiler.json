@@ -1,0 +1,108 @@
+{
+  "slug": "rottweiler",
+  "name": "Rottweiler",
+  "nameGenitive": "rottweilera",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 4,
+  "avgLifespan": "8–10 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 85,
+    "max": 180
+  },
+  "commonConditions": [
+    {
+      "name": "Kostniakomięsak",
+      "medicalTerm": "Osteosarcoma — diagnostyka obrazowa, amputacja kończyny, chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 8000,
+        "max": 18000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nowotwór objęty po karencji dla chorób, o ile suma na leczenie onkologiczne nie ma osobnego, niższego limitu. Kulawizna opisana przed umową może stać się podstawą odmowy."
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Obowiązuje karencja ortopedyczna, często dłuższa niż na choroby. U ciężkiego psa operacja drugiego kolana w kolejnych latach to realny scenariusz.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    },
+    {
+      "name": "Dysplazja stawów łokciowych",
+      "medicalTerm": "Elbow dysplasia — tomografia i artroskopia stawu łokciowego",
+      "avgTreatmentCostPLN": {
+        "min": 4000,
+        "max": 8000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada rozwojowa widoczna już u młodych psów. Wymaga polisy, która obejmuje schorzenia rozwojowe stawów."
+    },
+    {
+      "name": "Zwężenie podzastawkowe aorty (SAS)",
+      "medicalTerm": "Subaortic Stenosis — echo serca, beta-blokery, kontrole kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona serca wykrywana po szmerze u szczenięcia. Standardowo poza ochroną."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Lista ras i OC",
+      "detail": "Rottweiler jest w Polsce na wykazie ras uznawanych za agresywne i wymaga zezwolenia gminy. Sprawdź, czy OC opiekuna w polisie nie wyłącza ras z tego wykazu."
+    },
+    {
+      "title": "Limit na nowotwory",
+      "detail": "Amputacja i chemioterapia mogą kosztować do 18 000 zł. Przy limicie onkologicznym 5000 zł polisa pokryje tylko diagnostykę i część operacji."
+    }
+  ],
+  "relatedBreeds": [
+    "doberman",
+    "cane-corso",
+    "bernenski-pies-pasterski",
+    "bernardyn"
+  ],
+  "searchAliases": [
+    "rotwajler",
+    "rottek",
+    "rotweiler"
+  ],
+  "faq": [
+    {
+      "question": "Czy OC działa, gdy rottweiler pogryzie inną osobę lub psa?",
+      "answer": "Zależy od OWU. Część ubezpieczycieli wyłącza rasy uznawane za agresywne albo szkody przy prowadzeniu bez smyczy i kagańca. Poproś o potwierdzenie na piśmie, że ochrona obejmuje Twojego psa."
+    },
+    {
+      "question": "Ile kosztuje leczenie kostniakomięsaka u rottweilera?",
+      "answer": "Diagnostyka, amputacja i chemioterapia to orientacyjnie 8000–18 000 zł. O wypłacie decyduje limit na onkologię i to, czy kulawizna pojawiła się po karencji."
+    },
+    {
+      "question": "Jaka suma ubezpieczenia wystarczy dla rottweilera?",
+      "answer": "Przy tej rasie rozsądnym minimum jest około 15 000 zł rocznie, bo jedna operacja kolana albo leczenie guza kości może przekroczyć 10 000 zł. Sprawdź też, czy suma odnawia się co roku."
+    }
+  ],
+  "photo": {
+    "alt": "Rottweiler odpoczywający na trawie",
+    "credit": "mar_qs",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rottweiler_-52773841920.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie rottweilera — koszt polisy, OC i choroby",
+    "description": "Polisa dla rottweilera: 85–180 zł/mies., ryzyko 4/5. Koszty leczenia nowotworu kości, więzadeł i dysplazji łokci w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

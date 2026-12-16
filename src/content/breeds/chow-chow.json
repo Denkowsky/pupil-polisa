@@ -1,0 +1,109 @@
+{
+  "slug": "chow-chow",
+  "name": "Chow chow",
+  "nameGenitive": "chow chow",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "8–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 70,
+    "max": 150
+  },
+  "commonConditions": [
+    {
+      "name": "Podwinięcie powieki",
+      "medicalTerm": "Entropium — korekta plastyczna powiek",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada powiek typowa dla rasy. Ubezpieczyciel zwykle wskazuje wrodzone podłoże i odmawia zwrotu."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa często ma nieprawidłowe stawy w badaniach RTG. Ochrona tylko z rozszerzeniem i po karencji ortopedycznej.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Jaskra pierwotna",
+      "medicalTerm": "Glaucoma — leki obniżające ciśnienie, zabieg laserowy lub usunięcie gałki ocznej",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Nagły ból oka wymaga pilnej wizyty. Jaskra pierwotna jest dziedziczna, wtórna po urazie może być objęta."
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji. Przy współistniejącej dysplazji ubezpieczyciel może dowodzić, że kolano ucierpiało w jej następstwie.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Przegrzanie latem",
+      "detail": "Gęsta sierść i krótka kufa sprzyjają udarowi cieplnemu. OWU mogą wyłączyć szkodę, jeśli pies był w samochodzie lub ćwiczył w upale."
+    },
+    {
+      "title": "Trudny pacjent",
+      "detail": "Chow chow źle znosi badanie, więc klinika częściej stosuje sedację. Sprawdź, czy polisa zwraca za sedację do badania, a nie tylko do zabiegu."
+    }
+  ],
+  "relatedBreeds": [
+    "shar-pei",
+    "akita",
+    "samoyed",
+    "pomeranian-szpic-miniaturowy"
+  ],
+  "searchAliases": [
+    "chow",
+    "czau czau",
+    "chowchow"
+  ],
+  "faq": [
+    {
+      "question": "Czy jaskra u chow chow jest objęta polisą?",
+      "answer": "Jaskra pierwotna najczęściej nie, bo to choroba dziedziczna. Gdy wynika z urazu lub stanu zapalnego, szanse rosną. Poproś okulistę o opis przyczyny."
+    },
+    {
+      "question": "Czy udar cieplny u chow chow to wypadek?",
+      "answer": "W wielu OWU tak, ale z wyłączeniem zaniedbań opiekuna. Zostawienie psa w aucie lub wysiłek w pełnym słońcu zwykle kończy się odmową."
+    },
+    {
+      "question": "Jaka polisa ma sens dla chow chow?",
+      "answer": "Z ochroną chorób stawów i oczu oraz bez wyłączenia cech rasy. Przy składce 70–150 zł miesięcznie zakres jest ważniejszy niż kilka złotych różnicy."
+    }
+  ],
+  "photo": {
+    "alt": "Rudy chow chow leżący na tarasie w słońcu",
+    "credit": "Kinoko1008",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chowchow1008.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie chow chow — koszt polisy, oczy i stawy",
+    "description": "Polisa dla chow chow: 70–150 zł/mies., ryzyko 4/5. Koszty leczenia powiek, jaskry i dysplazji w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

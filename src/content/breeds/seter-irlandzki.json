@@ -1,0 +1,109 @@
+{
+  "slug": "seter-irlandzki",
+  "name": "Seter irlandzki",
+  "nameGenitive": "setera irlandzkiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 65,
+    "max": 140
+  },
+  "commonConditions": [
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Głęboka klatka piersiowa zwiększa ryzyko. Wypłata po karencji, a zwłoka z wyjazdem do kliniki może być podnoszona jako zaniedbanie.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa ma znane mutacje powodujące ślepotę. Jako choroba dziedziczna bywa wyłączona w całości."
+    },
+    {
+      "name": "Niedoczynność tarczycy",
+      "medicalTerm": "Hypothyreosis — badania hormonów, lewotyroksyna do końca życia",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leczenie jest tanie, ale dożywotnie. Ubezpieczenie ma tu sens głównie dla diagnostyki i powikłań."
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Idiopathic Epilepsy — rezonans, leki przeciwpadaczkowe i kontrole ich stężenia",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wyłączana jako przewlekła. Jeśli polisa ją obejmuje, sprawdź, czy limit odnawia się po roku.",
+      "conditionSlug": "padaczka-idiopatyczna"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Testy DNA hodowcy",
+      "detail": "Wynik „nosiciel” w metryce szczenięcia nie oznacza choroby, ale ankieta może pytać o wady genetyczne. Odpowiedz dokładnie tak, jak brzmi wynik."
+    },
+    {
+      "title": "Spacer bez smyczy",
+      "detail": "Seter biega daleko. Wypadek komunikacyjny jest objęty, lecz OC może nie zadziałać, gdy pies był bez nadzoru w miejscu, gdzie wymagana jest smycz."
+    }
+  ],
+  "relatedBreeds": [
+    "wyzel-wegierski",
+    "wyzel-weimarski",
+    "golden-retriever",
+    "cocker-spaniel-angielski"
+  ],
+  "searchAliases": [
+    "seter",
+    "irish setter",
+    "irlandczyk"
+  ],
+  "faq": [
+    {
+      "question": "Czy postępujący zanik siatkówki u setera jest objęty?",
+      "answer": "Zwykle nie, bo to choroba genetyczna bez leczenia. Koszt ogranicza się do badań okulistycznych, orientacyjnie 500–1500 zł."
+    },
+    {
+      "question": "Jakie objawy skrętu żołądka u setera wymagają natychmiastowej wizyty?",
+      "answer": "Powiększony, twardy brzuch, nieudane próby wymiotów i silny niepokój. Jedź od razu do kliniki dyżurnej i zachowaj kartę przyjęcia z godziną: przyda się przy szkodzie."
+    },
+    {
+      "question": "Czy warto ubezpieczyć starszego setera irlandzkiego?",
+      "answer": "Tak, jeśli ubezpieczyciel przyjmuje jego wiek. Porównaj składkę z sumą i udziałem własnym, bo po 8. roku życia oba parametry często się pogarszają."
+    }
+  ],
+  "photo": {
+    "alt": "Seter irlandzki, profil głowy na tle pola",
+    "credit": "Adam Ziaja",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Irish_Red_Setter.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie setera irlandzkiego — koszt i choroby",
+    "description": "Polisa dla setera irlandzkiego: 65–140 zł/mies., ryzyko 3/5. Koszty leczenia skrętu żołądka, oczu i tarczycy w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

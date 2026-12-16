@@ -76,7 +76,9 @@
     "kot-brytyjski-krotkowlosy",
     "kot-perski",
     "ragdoll",
-    "kot-europejski-dachowiec"
+    "kot-europejski-dachowiec",
+    "kot-egzotyczny",
+    "kot-munchkin"
   ],
   "searchAliases": [
     "szkot",
@@ -99,6 +101,14 @@
       "answer": "Łączy pewną, nieuleczalną wadę stawów z ryzykiem HCM i PKD. Ryzyko 5/5 i składka 50–120 zł miesięcznie odzwierciedlają też fakt, że najdroższa choroba rasy w ogóle nie podlega ubezpieczeniu."
     }
   ],
+  "photo": {
+    "alt": "Rudy kot szkocki zwisłouchy z charakterystycznie zagiętymi uszami",
+    "credit": "Mila Chibireva",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B8%D1%81%D0%B0..jpg",
+    "objectPosition": "center 25%"
+  },
   "seo": {
     "title": "Ubezpieczenie kota szkockiego — OCD, HCM i pułapki OWU",
     "description": "Polisa dla kota szkockiego zwisłouchego: 50–120 zł/mies., ryzyko 5/5. Osteochondrodysplazja jako wyłączona wada wrodzona, koszty HCM i PKD w PLN."

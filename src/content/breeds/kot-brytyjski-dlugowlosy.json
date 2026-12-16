@@ -1,0 +1,109 @@
+{
+  "slug": "kot-brytyjski-dlugowlosy",
+  "name": "Kot brytyjski długowłosy",
+  "nameGenitive": "kota brytyjskiego długowłosego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ta sama predyspozycja co u brytyjczyka krótkowłosego. Echo wykonane przed umową i bez zmian jest mocnym argumentem w sporze.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease — USG, badanie DNA, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczona po persach z dawnej hodowli. Ujemny test rodziców praktycznie wyklucza chorobę u kocięcia.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Niedrożność jelit z kłaczków",
+      "medicalTerm": "Trichobezoar — USG, enterotomia przy niedrożności",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Dłuższa sierść to większe ryzyko zatkania jelit. Operacja jest objęta po karencji, pasta odkłaczająca nie."
+    },
+    {
+      "name": "Cukrzyca",
+      "medicalTerm": "Diabetes mellitus — insulina, kontrole glikemii i fruktozaminy",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Sprzyja jej nadwaga, częsta u kastratów. Zwrot wymaga ochrony chorób przewlekłych."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Waga w książeczce",
+      "detail": "Brytyjczyki są masywne i łatwo tyją. Wpis o otyłości może utrudnić zwrot za cukrzycę i choroby stawów, dlatego notuj wagę przy każdej wizycie."
+    },
+    {
+      "title": "Nazwa rasy w polisie",
+      "detail": "Odmiana długowłosa bywa nazywana highland straight. Jeśli formularz jej nie zna, wybierz kota brytyjskiego i opisz sierść w uwagach."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-brytyjski-krotkowlosy",
+    "kot-perski",
+    "ragdoll",
+    "kot-birmanski"
+  ],
+  "searchAliases": [
+    "brytyjczyk długowłosy",
+    "british longhair",
+    "highland straight"
+  ],
+  "faq": [
+    {
+      "question": "Czy brytyjczyk długowłosy kosztuje w ubezpieczeniu więcej niż krótkowłosy?",
+      "answer": "Zwykle nie. Obie odmiany mają podobne ryzyko chorób, a długość sierści wpływa głównie na pielęgnację i kłaczki."
+    },
+    {
+      "question": "Czy operacja z powodu kłaczków jest refundowana?",
+      "answer": "Tak, niedrożność jelit to nagłe zachorowanie objęte po karencji. Koszt to 2500–6000 zł. Pasty i czesanie pozostają po stronie opiekuna."
+    },
+    {
+      "question": "Jakie badania ma mieć kot brytyjski długowłosy z hodowli?",
+      "answer": "Najważniejsze to test DNA rodziców na PKD i aktualne echo serca. Poproś o kopie i dołącz je do dokumentacji kocięcia."
+    }
+  ],
+  "photo": {
+    "alt": "Złocisty kot brytyjski długowłosy na komodzie",
+    "credit": "Fanta3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katze_Britisch_Langhaar_%E2%80%93_Creme.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie brytyjczyka długowłosego — koszt i HCM",
+    "description": "Polisa dla kota brytyjskiego długowłosego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia HCM, PKD i niedrożności jelit w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

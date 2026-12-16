@@ -1,0 +1,107 @@
+{
+  "slug": "kot-orientalny",
+  "name": "Kot orientalny krótkowłosy",
+  "nameGenitive": "kota orientalnego krótkowłosego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Amyloidoza wątroby",
+      "medicalTerm": "Amyloidosis — USG, biopsja, leczenie krwotoku i objawów niewydolności",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Blisko spokrewniony z syjamem i z tym samym ryzykiem. Choroba rodzinna, dlatego często wyłączona."
+    },
+    {
+      "name": "Przewlekłe zapalenie dziąseł i przyzębia",
+      "medicalTerm": "Gingivostomatitis — sanacja, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Stan zapalny dziąseł nawraca, a ekstrakcje rozkłada się na etapy. Stomatologia bywa objęta tylko po urazie."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ślepota postępuje powoli i kot dobrze ją maskuje. Koszt to badania, których polisa zwykle nie zwraca."
+    },
+    {
+      "name": "Ciało obce w przewodzie pokarmowym",
+      "medicalTerm": "Corpus alienum — RTG i USG, gastroskopia lub enterotomia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Koty tej rasy bawią się nitkami i gumkami. Zdarzenie rozliczane po krótkiej karencji jako wypadek."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Ciało obce liniowe",
+      "detail": "Połknięta nitka może przeciąć jelito w kilku miejscach. Przy takim zabiegu limit na jedno zdarzenie ma większe znaczenie niż roczna suma."
+    },
+    {
+      "title": "Etapowe leczenie zębów",
+      "detail": "Każdy etap ekstrakcji może być osobną szkodą z osobnym udziałem własnym. Poproś klinikę o jeden plan leczenia."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-syjamski",
+    "kot-cornish-rex",
+    "kot-devon-rex",
+    "kot-abisynski"
+  ],
+  "searchAliases": [
+    "orient",
+    "oriental",
+    "orientalczyk"
+  ],
+  "faq": [
+    {
+      "question": "Czy usunięcie zębów u kota orientalnego jest objęte?",
+      "answer": "Z powodu przewlekłego zapalenia rzadko, po urazie częściej. Koszt pełnego leczenia to 1500–5000 zł, więc sprawdź tabelę stomatologii."
+    },
+    {
+      "question": "Ile kosztuje operacja po połknięciu nitki przez kota?",
+      "answer": "Orientacyjnie 2500–6500 zł z USG i pobytem. To typowy wypadek objęty polisą, o ile kot nie miał wcześniej takiego samego zabiegu."
+    },
+    {
+      "question": "Czy kot orientalny i syjamski mają taką samą składkę?",
+      "answer": "Zwykle bardzo podobną, bo należą do jednej grupy ras i mają zbliżone ryzyko. Porównuj więc przede wszystkim wyłączenia chorób dziedzicznych."
+    }
+  ],
+  "photo": {
+    "alt": "Cętkowany kot orientalny krótkowłosy siedzący w pokoju",
+    "credit": "Felinlove",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oriental_shorthair,_black_spotted_tabby.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota orientalnego — koszt i choroby",
+    "description": "Polisa dla kota orientalnego krótkowłosego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia wątroby, zębów i połkniętych przedmiotów w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

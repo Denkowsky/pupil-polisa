@@ -1,0 +1,109 @@
+{
+  "slug": "kot-egzotyczny",
+  "name": "Kot egzotyczny krótkowłosy",
+  "nameGenitive": "kota egzotycznego krótkowłosego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 110
+  },
+  "commonConditions": [
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease — USG, badanie DNA, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczona po persach. Test DNA rodziców chroni kocię, ale polisa choroby zwykle nie obejmuje.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Zespół brachycefaliczny kotów",
+      "medicalTerm": "Feline brachycephalic syndrome — poszerzenie nozdrzy, korekta podniebienia",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wąskie nozdrza i krótki pysk to cecha rasy, więc korekta najczęściej pozostaje na koszt opiekuna."
+    },
+    {
+      "name": "Sekwestr rogówki",
+      "medicalTerm": "Corneal sequestrum — keratektomia powierzchowna z osłoną ubytku",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Martwica rogówki u kotów z wypukłymi oczami. Objęta po karencji, choć drugie oko może zostać wyłączone."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wymaga ochrony chorób przewlekłych. Duszność łatwo pomylić z problemem nosa, dlatego warto zrobić echo.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Łzawienie jako objaw od zawsze",
+      "detail": "Wpisy o przewlekłym łzawieniu mogą posłużyć do odmowy przy sekwestrze rogówki. Poproś lekarza o rozróżnienie wycieku łzowego i choroby rogówki."
+    },
+    {
+      "title": "Krótkie pyski poza zakresem",
+      "detail": "Wyłączenie ras krótkoczaszkowych kojarzy się z psami, ale część OWU stosuje je też do kotów. Szukaj go w definicjach, nie tylko w wyłączeniach."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-perski",
+    "kot-brytyjski-krotkowlosy",
+    "kot-szkocki-zwislouchy",
+    "kot-selkirk-rex"
+  ],
+  "searchAliases": [
+    "egzotyk",
+    "exotic",
+    "exotic shorthair"
+  ],
+  "faq": [
+    {
+      "question": "Czy kot egzotyczny ma te same wyłączenia co perski?",
+      "answer": "Zazwyczaj tak, bo dzieli z nim budowę czaszki i ryzyko PKD. Różni je głównie sierść, która nie ma znaczenia dla polisy."
+    },
+    {
+      "question": "Ile kosztuje operacja sekwestru rogówki u egzotyka?",
+      "answer": "Orientacyjnie 2000–4500 zł za jedno oko u okulisty weterynaryjnego. Zapytaj, czy wypłata za pierwsze oko nie wyłącza drugiego."
+    },
+    {
+      "question": "Czy test na PKD trzeba pokazać ubezpieczycielowi?",
+      "answer": "Tylko jeśli o niego pyta. Ujemny wynik pomaga przy sporze o chorobę nerek, więc warto go mieć w dokumentacji."
+    }
+  ],
+  "photo": {
+    "alt": "Szaro-biały kot egzotyczny krótkowłosy przy oknie",
+    "credit": "Dmitry Brant",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bissel_3.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota egzotycznego — koszt, PKD i oczy",
+    "description": "Polisa dla kota egzotycznego krótkowłosego: 45–110 zł/mies., ryzyko 4/5. Koszty leczenia PKD, rogówki i dróg oddechowych w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "boston-terrier",
+  "name": "Boston terrier",
+  "nameGenitive": "boston terriera",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 4,
+  "avgLifespan": "11–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 55,
+    "max": 125
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół ras brachycefalicznych (BOAS)",
+      "medicalTerm": "Brachycephalic Obstructive Airway Syndrome — poszerzenie nozdrzy i skrócenie podniebienia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Polisy często wyłączają korekcję dróg oddechowych jako wadę budowy. Chrapanie opisane w karcie młodego psa osłabia roszczenie.",
+      "conditionSlug": "boas"
+    },
+    {
+      "name": "Wrzód rogówki",
+      "medicalTerm": "Ulcus corneae — leczenie zachowawcze, przeszczep spojówki przy głębokim ubytku",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Duże, odsłonięte oczy łatwo urazić. Uraz jest objęty z krótką karencją, nawroty mogą być ograniczone."
+    },
+    {
+      "name": "Wady kręgów piersiowych",
+      "medicalTerm": "Hemivertebrae — tomografia lub rezonans, stabilizacja przy ucisku rdzenia",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 14000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Zmiany widoczne na RTG od urodzenia. Ubezpieczyciel uzna je za wrodzone nawet wtedy, gdy objawy pojawią się późno."
+    },
+    {
+      "name": "Guz z komórek tucznych",
+      "medicalTerm": "Mastocytoma — wycięcie z szerokim marginesem, badanie histopatologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji dla chorób. Każdy nowy guzek zgłaszaj osobno, z datą zauważenia."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Znieczulenie rasy krótkoczaszkowej",
+      "detail": "Zabiegi u boston terrierów wymagają dłuższego nadzoru. Sprawdź, czy polisa zwraca za intensywną opiekę po znieczuleniu."
+    },
+    {
+      "title": "Prześwietlenie „przy okazji”",
+      "detail": "RTG klatki może przypadkiem ujawnić wady kręgów. Taki opis sprzed umowy wyłączy później leczenie kręgosłupa."
+    }
+  ],
+  "relatedBreeds": [
+    "buldog-francuski",
+    "mops",
+    "staffordshire-bull-terrier",
+    "shih-tzu"
+  ],
+  "searchAliases": [
+    "boston",
+    "terier bostoński"
+  ],
+  "faq": [
+    {
+      "question": "Czy boston terrier ma takie same wyłączenia jak buldog francuski?",
+      "answer": "Często tak, bo OWU mówią o rasach krótkoczaszkowych ogólnie. Sprawdź, czy boston terrier jest na liście ras z wyższą składką lub udziałem własnym."
+    },
+    {
+      "question": "Czy uraz oka u boston terriera jest wypadkiem?",
+      "answer": "Zadrapanie lub ciało obce zwykle tak. Wrzód bez urazu ubezpieczyciel potraktuje jak chorobę z dłuższą karencją. Poproś lekarza o opis przyczyny."
+    },
+    {
+      "question": "Ile kosztuje operacja BOAS u boston terriera?",
+      "answer": "Orientacyjnie 2500–6500 zł, zależnie od zakresu korekty i kliniki. Zanim uznasz, że polisa ją pokryje, przeczytaj wyłączenia wad wrodzonych."
+    }
+  ],
+  "photo": {
+    "alt": "Czarno-biały boston terrier leżący na podłodze",
+    "credit": "Wikipedro",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocho_Boston_Terrier.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie boston terriera — koszt polisy i choroby",
+    "description": "Polisa dla boston terriera: 55–125 zł/mies., ryzyko 4/5. Koszty leczenia BOAS, oczu i kręgosłupa w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

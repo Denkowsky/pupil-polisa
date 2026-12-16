@@ -1,0 +1,100 @@
+{
+  "slug": "polski-owczarek-podhalanski",
+  "name": "Polski owczarek podhalański",
+  "nameGenitive": "polskiego owczarka podhalańskiego",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 3,
+  "avgLifespan": "10–12 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 75,
+    "max": 160
+  },
+  "commonConditions": [
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U tak ciężkiego psa endoproteza jest droga, a większość polis wymaga rozszerzenia i długiej karencji ortopedycznej.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji jako nagłe zachorowanie. Głęboka klatka piersiowa i duży posiłek zwiększają ryzyko.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Ochrona po karencji ortopedycznej. Przy dużej masie ciała implanty i rehabilitacja podnoszą rachunek do górnej granicy.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Pies stróżujący na posesji",
+      "detail": "Jeśli podhalan pilnuje gospodarstwa lub stada, sprawdź, czy polisa nie ogranicza się do psów trzymanych w domu. Szkody przy pracy stróżującej bywają wyłączone."
+    },
+    {
+      "title": "OC a ogrodzenie",
+      "detail": "Ubezpieczyciel może odmówić wypłaty z OC, gdy pies wydostał się przez niezabezpieczone ogrodzenie. Zachowaj zdjęcia bramy i płotu."
+    }
+  ],
+  "relatedBreeds": [
+    "polski-owczarek-nizinny",
+    "nowofundland",
+    "bernardyn",
+    "bernenski-pies-pasterski"
+  ],
+  "searchAliases": [
+    "podhalan",
+    "owczarek podhalański",
+    "owczarek tatrzański",
+    "liptok"
+  ],
+  "faq": [
+    {
+      "question": "Czy owczarek podhalański mieszkający na zewnątrz może być ubezpieczony?",
+      "answer": "Tak, ale część OWU wymaga podania, gdzie pies przebywa. Zgłoś budę lub kojec i pracę stróżującą, bo zatajenie ułatwia odmowę."
+    },
+    {
+      "question": "Ile kosztuje operacja biodra u podhalana?",
+      "answer": "Resekcja głowy kości udowej mieści się bliżej dolnej granicy, a endoproteza u olbrzymiego psa może sięgnąć 16 000 zł. Sprawdź, czy polisa obejmuje choroby rozwojowe stawów."
+    },
+    {
+      "question": "Do jakiego wieku można ubezpieczyć owczarka podhalańskiego?",
+      "answer": "Najczęściej do 7. lub 8. urodzin, a u części ubezpieczycieli krócej dla ras olbrzymich. Ważniejsze od limitu przy zakupie jest to, czy umowę można odnawiać dalej."
+    }
+  ],
+  "photo": {
+    "alt": "Biały polski owczarek podhalański idący skrajem pola",
+    "credit": "В'ячеслав Хворостяний",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pidgalianska_vivcharka.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie owczarka podhalańskiego — koszt i choroby",
+    "description": "Polisa dla polskiego owczarka podhalańskiego: 75–160 zł/mies., ryzyko 3/5. Koszty leczenia dysplazji, skrętu żołądka i więzadeł w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

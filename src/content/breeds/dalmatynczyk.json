@@ -1,0 +1,95 @@
+{
+  "slug": "dalmatynczyk",
+  "name": "Dalmatyńczyk",
+  "nameGenitive": "dalmatyńczyka",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "11–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 55,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Kamica moczanowa",
+      "medicalTerm": "Urate urolithiasis — cystotomia lub udrożnienie cewki, allopurynol, dieta niskopurynowa",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "U dalmatyńczyków powstają kamienie moczanowe z powodu odmiennej przemiany puryn. Zabieg bywa objęty, ale ubezpieczyciel może wskazać podłoże genetyczne."
+    },
+    {
+      "name": "Wrodzona głuchota",
+      "medicalTerm": "Congenital Sensorineural Deafness — badanie słuchu BAER",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 1200
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona wykrywana u szczeniąt. Nie ma leczenia, a badanie BAER jest płatne z własnej kieszeni."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wymaga ochrony chorób przewlekłych. U jasnych psów zmiany skórne widać wcześnie, więc łatwo o wpis sprzed umowy.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Skład kamieni w dokumentacji",
+      "detail": "Analiza kamieni wpisana jako „moczanowe, predyspozycja rasowa” może uruchomić wyłączenie chorób dziedzicznych. Sprawdź to wyłączenie przed zakupem."
+    },
+    {
+      "title": "Nawroty i limit zabiegów",
+      "detail": "Kamica lubi wracać. Część polis płaci za jeden zabieg tego samego rodzaju w roku, więc drugi opłacisz samodzielnie."
+    }
+  ],
+  "relatedBreeds": [
+    "bokser",
+    "wyzel-wegierski",
+    "bulterier",
+    "labrador-retriever"
+  ],
+  "searchAliases": [
+    "dalmatynka",
+    "dalmatian"
+  ],
+  "faq": [
+    {
+      "question": "Czy operacja kamicy u dalmatyńczyka jest refundowana?",
+      "answer": "Często tak, o ile OWU nie wyłącza chorób dziedzicznych wraz z następstwami. Zapytaj o kamicę moczanową wprost, bo to typowy problem rasy."
+    },
+    {
+      "question": "Czy głuchego dalmatyńczyka można ubezpieczyć?",
+      "answer": "Tak, głuchota nie wyklucza ochrony od wypadków i innych chorób. Trzeba ją podać w ankiecie, a ubezpieczyciel wyłączy to schorzenie."
+    },
+    {
+      "question": "Czy polisa pokrywa dietę niskopurynową dalmatyńczyka?",
+      "answer": "Zwykle nie. Karma i stała profilaktyka są po stronie opiekuna. Dolicz je do domowego budżetu niezależnie od składki."
+    }
+  ],
+  "photo": {
+    "alt": "Dalmatyńczyk na trawie, głowa i grzbiet z bliska",
+    "credit": "public-domain-image.com",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalmatian_dog.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie dalmatyńczyka — koszt polisy i kamica",
+    "description": "Polisa dla dalmatyńczyka: 55–120 zł/mies., ryzyko 3/5. Koszty leczenia kamicy moczanowej, głuchoty i atopii w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

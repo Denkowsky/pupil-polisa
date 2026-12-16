@@ -1,0 +1,108 @@
+{
+  "slug": "dog-niemiecki",
+  "name": "Dog niemiecki",
+  "nameGenitive": "doga niemieckiego",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 5,
+  "avgLifespan": "7–10 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 110,
+    "max": 240
+  },
+  "commonConditions": [
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Rasa o najwyższym ryzyku skrętu. Ochrona działa po karencji dla chorób, a o wypłacie decyduje limit na jedno zdarzenie.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Kardiomiopatia rozstrzeniowa (DCM)",
+      "medicalTerm": "Dilated Cardiomyopathy — echo serca, Holter, pimobendan i leki antyarytmiczne",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przewlekła choroba serca, zwykle poza ochroną. Objęta tylko w polisach, które nie wyłączają chorób dziedzicznych."
+    },
+    {
+      "name": "Spondylomielopatia szyjna (wobbler)",
+      "medicalTerm": "Cervical Spondylomyelopathy — rezonans, odbarczenie lub stabilizacja kręgosłupa",
+      "avgTreatmentCostPLN": {
+        "min": 7000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U dogów ujawnia się często przed 3. rokiem życia, dlatego ubezpieczyciel zbada, czy nie jest wadą rozwojową."
+    },
+    {
+      "name": "Kostniakomięsak",
+      "medicalTerm": "Osteosarcoma — diagnostyka obrazowa, amputacja kończyny, chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 8000,
+        "max": 18000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji, ale krótszy limit wieku dla ras olbrzymich może zakończyć ochronę, zanim ryzyko naprawdę wzrośnie."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Limit wieku ras olbrzymich",
+      "detail": "Dogi żyją krótko, a część OWU przyjmuje psy olbrzymie tylko do 5. lub 6. roku życia. Sprawdź limit przy zawarciu umowy i osobno warunki odnowienia."
+    },
+    {
+      "title": "Limit na jedno zdarzenie",
+      "detail": "Suma 20 000 zł nie pomoże, gdy limit na zdarzenie wynosi 6000 zł. Nocna operacja skrętu z intensywną opieką może kosztować dwa razy tyle."
+    }
+  ],
+  "relatedBreeds": [
+    "bernardyn",
+    "doberman",
+    "nowofundland",
+    "cane-corso"
+  ],
+  "searchAliases": [
+    "dog",
+    "great dane",
+    "mastif niemiecki"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa pokryje operację skrętu żołądka u doga?",
+      "answer": "Zwykle tak, jeśli minęła karencja dla chorób. Koszt to 6000–13 000 zł, więc sprawdź limit na jedno zdarzenie i czy zwrot obejmuje dopłatę za nocny dyżur."
+    },
+    {
+      "question": "Czy profilaktyczna gastropeksja doga jest refundowana?",
+      "answer": "Nie, bo to zabieg zapobiegawczy. Wykonana przy sterylizacji kosztuje jednak ułamek ceny pilnej operacji, dlatego omów ją z lekarzem niezależnie od polisy."
+    },
+    {
+      "question": "Dlaczego składka za doga niemieckiego jest wysoka?",
+      "answer": "Ubezpieczyciele biorą pod uwagę masę ciała, krótsze życie i drogie zabiegi. Leki i znieczulenie dawkuje się na kilogram, więc ten sam zabieg kosztuje więcej niż u średniego psa."
+    }
+  ],
+  "photo": {
+    "alt": "Szary dog niemiecki, portret głowy z bliska",
+    "credit": "Rexness",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Dane_(5009488039).jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie doga niemieckiego — koszt i skręt żołądka",
+    "description": "Polisa dla doga niemieckiego: 110–240 zł/mies., ryzyko 5/5. Koszty leczenia skrętu żołądka, DCM i nowotworu kości w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

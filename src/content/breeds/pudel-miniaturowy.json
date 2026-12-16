@@ -75,7 +75,10 @@
     "maltanczyk",
     "shih-tzu",
     "yorkshire-terrier",
-    "cocker-spaniel-angielski"
+    "cocker-spaniel-angielski",
+    "sznaucer-miniaturowy",
+    "bichon-frise",
+    "pudel-duzy"
   ],
   "searchAliases": [
     "pudel",
@@ -98,6 +101,13 @@
       "answer": "Tak, ryzyko 2/5 i składka 40–90 zł miesięcznie to dolna część stawek dla psów. Pudle żyją długo, więc warto sprawdzić, do jakiego wieku ubezpieczyciel odnawia polisę i czy nie podnosi wtedy udziału własnego."
     }
   ],
+  "photo": {
+    "alt": "Biały pudel miniaturowy siedzący na kafelkach",
+    "credit": "Janot1943",
+    "license": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caniche_naine_2.JPG",
+    "objectPosition": "center 30%"
+  },
   "seo": {
     "title": "Ubezpieczenie pudla miniaturowego — koszt i choroby",
     "description": "Polisa dla pudla miniaturowego: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia choroby Addisona, rzepki i PRA w PLN oraz pułapki OWU przy chorobach przewlekłych."

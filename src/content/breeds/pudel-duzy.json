@@ -1,0 +1,109 @@
+{
+  "slug": "pudel-duzy",
+  "name": "Pudel duży",
+  "nameGenitive": "pudla dużego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Choroba Addisona",
+      "medicalTerm": "Hypoadrenocorticismus — test stymulacji ACTH, dezoksykortykosteron, glikokortykosteroidy",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba nadnerczy wymaga leków do końca życia. Pierwszy przełom bywa rozliczony jako nagły, dalsze leczenie już nie."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Wysoki, smukły pies z głęboką klatką jest w grupie ryzyka. Objęty po karencji dla chorób.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zapalenie gruczołów łojowych",
+      "medicalTerm": "Sebaceous adenitis — biopsja skóry, cyklosporyna, kąpiele lecznicze",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna choroba skóry opisywana u dużych pudli. Pielęgnacja i kosmetyki lecznicze poza zakresem."
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Idiopathic Epilepsy — rezonans, leki przeciwpadaczkowe i kontrole ich stężenia",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wymaga stałych leków. O wypłacie decyduje data pierwszego napadu i ochrona chorób przewlekłych.",
+      "conditionSlug": "padaczka-idiopatyczna"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Rozmiar pudla w formularzu",
+      "detail": "Pudel średni, duży i miniaturowy mają różne składki. Wpisz wzrost i wagę, bo pomyłka w wariancie może wywołać spór przy szkodzie."
+    },
+    {
+      "title": "Objawy niespecyficzne",
+      "detail": "Choroba Addisona długo wygląda jak zwykłe niestrawności. Wizyty z wymiotami sprzed umowy ubezpieczyciel może uznać za jej początek."
+    }
+  ],
+  "relatedBreeds": [
+    "pudel-miniaturowy",
+    "golden-retriever",
+    "labrador-retriever",
+    "seter-irlandzki"
+  ],
+  "searchAliases": [
+    "pudel królewski",
+    "pudel standard",
+    "pudel"
+  ],
+  "faq": [
+    {
+      "question": "Czy choroba Addisona u pudla dużego jest objęta?",
+      "answer": "Przełom nadnerczowy jako stan nagły często tak, natomiast comiesięczne leki tylko w polisach obejmujących choroby przewlekłe. Roczny koszt to 2500–6000 zł."
+    },
+    {
+      "question": "Czy strzyżenie pudla wlicza się do abonamentu lub polisy?",
+      "answer": "Nie. Pielęgnacja jest po Twojej stronie. Wyjątkiem może być strzyżenie wykonane w trakcie leczenia skóry, jeśli zaleci je lekarz."
+    },
+    {
+      "question": "Czy duży pudel i pudel miniaturowy chorują na to samo?",
+      "answer": "Częściowo. U dużego dochodzi skręt żołądka, a u miniaturowego częstsze są problemy z rzepką. Dlatego porównuj oferty dla właściwego rozmiaru."
+    }
+  ],
+  "photo": {
+    "alt": "Biały pudel duży z wystawową fryzurą, portret",
+    "credit": "Flickr user John Leslie",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standard_Poodle_portrait.jpg",
+    "objectPosition": "center 30%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie pudla dużego — koszt polisy i choroby",
+    "description": "Polisa dla pudla dużego: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia choroby Addisona, skrętu żołądka i skóry w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

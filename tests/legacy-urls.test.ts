@@ -39,6 +39,8 @@ test('tytuły, opisy i nagłówki H1 są takie same jak przed przebudową', () =
     assert.equal(page.h1, old.h1, old.path);
     // Parametry polis poprawiono po sprawdzeniu OWU (15.12.2026), więc opisy ofert i porównań mają nowe liczby.
     if (/^\/(ubezpieczyciel|porownanie)\/./.test(old.path)) continue;
+    // Baza ras urosła z 40 do 80 (16.12.2026), więc opisy list ras podają większą liczbę.
+    if (/^\/ubezpieczenie-(psa|kota)\/$/.test(old.path)) continue;
     // Dawne opisy były ucinane w połowie słowa na 160. znaku; nowe kończą się na całym zdaniu albo słowie.
     const kept = plainSpaces(page.description).replace(/…$/, '');
     if (old.description.length >= 159) assert.ok(plainSpaces(old.description).startsWith(kept) && kept.length > 80, old.path);

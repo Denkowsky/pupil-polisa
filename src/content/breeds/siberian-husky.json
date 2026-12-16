@@ -75,7 +75,8 @@
     "samoyed",
     "border-collie",
     "owczarek-niemiecki",
-    "shiba-inu"
+    "shiba-inu",
+    "akita"
   ],
   "searchAliases": [
     "husky",
@@ -97,6 +98,14 @@
       "answer": "Orientacyjnie 50–110 zł miesięcznie. Husky ma niskie ryzyko chorób kosztownych w leczeniu przewlekłym, ale wysokie ryzyko urazów i drogich operacji okulistycznych."
     }
   ],
+  "photo": {
+    "alt": "Siberian husky stojący na smyczy",
+    "credit": "xJaM",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husky_L.jpg",
+    "objectPosition": "center 15%"
+  },
   "seo": {
     "title": "Ubezpieczenie husky — koszt polisy, zaćma i urazy",
     "description": "Polisa dla siberian husky: 50–110 zł/mies., ryzyko 2/5. Koszty leczenia zaćmy, padaczki i urazów w PLN oraz pułapki OWU przy ucieczkach i suplementach."

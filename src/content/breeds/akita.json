@@ -1,0 +1,109 @@
+{
+  "slug": "akita",
+  "name": "Akita",
+  "nameGenitive": "akity",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "10–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 70,
+    "max": 150
+  },
+  "commonConditions": [
+    {
+      "name": "Zespół oczno-skórny (VKH)",
+      "medicalTerm": "Uveodermatologic syndrome — leczenie immunosupresyjne, kontrole ciśnienia w oku",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba autoimmunologiczna oczu i skóry. Leczenie trwa latami, więc liczy się ochrona chorób przewlekłych."
+    },
+    {
+      "name": "Zapalenie gruczołów łojowych",
+      "medicalTerm": "Sebaceous adenitis — biopsja skóry, cyklosporyna, kąpiele lecznicze",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przewlekła choroba skóry opisywana u akit. Szampony i olejki to pielęgnacja, której polisa nie zwraca."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagłe zachorowanie objęte po karencji. Przy dużej akicie rachunek rośnie z masą ciała.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęte po karencji ortopedycznej. Przed zakupem sprawdź zapis o drugiej kończynie.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Choroba autoimmunologiczna",
+      "detail": "Nie każda polisa wymienia choroby autoimmunologiczne. Jeśli OWU milczy, poproś o stanowisko na piśmie, bo przy zespole VKH liczą się szybkość i pieniądze."
+    },
+    {
+      "title": "Akita inu a wykaz ras",
+      "detail": "Na polskim wykazie ras uznawanych za agresywne jest akbash i tosa, a akita nie. Mimo to niektórzy ubezpieczyciele stosują własną listę przy OC."
+    }
+  ],
+  "relatedBreeds": [
+    "shiba-inu",
+    "chow-chow",
+    "siberian-husky",
+    "samoyed"
+  ],
+  "searchAliases": [
+    "akita inu",
+    "akita amerykańska",
+    "hachiko"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa obejmie chorobę autoimmunologiczną u akity?",
+      "answer": "Zależy od OWU. Szukaj oferty bez wyłączenia chorób przewlekłych i dziedzicznych. Roczny koszt leczenia zespołu VKH to orientacyjnie 2500–6000 zł."
+    },
+    {
+      "question": "Czy akita amerykańska i akita inu mają tę samą składkę?",
+      "answer": "Zwykle podobną, ale cięższa akita amerykańska może trafić do wyższej grupy wagowej. W formularzu wybierz właściwą rasę i podaj aktualną wagę."
+    },
+    {
+      "question": "Czy akita wymaga zezwolenia gminy?",
+      "answer": "Nie, tej rasy nie ma na polskim wykazie ras uznawanych za agresywne. Sprawdź jednak regulamin OC, bo ubezpieczyciel może mieć własne ograniczenia."
+    }
+  ],
+  "photo": {
+    "alt": "Ruda akita siedząca na piasku na tle nieba",
+    "credit": "Biser Yanev",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akita_Inu_dog.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie akity — koszt polisy, oczy i skóra",
+    "description": "Polisa dla akity: 70–150 zł/mies., ryzyko 3/5. Koszty leczenia zespołu VKH, skóry i skrętu żołądka w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

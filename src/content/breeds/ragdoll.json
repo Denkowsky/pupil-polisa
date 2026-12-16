@@ -78,7 +78,9 @@
     "kot-syberyjski",
     "kot-brytyjski-krotkowlosy",
     "kot-perski",
-    "kot-norweski-lesny"
+    "kot-norweski-lesny",
+    "kot-birmanski",
+    "kot-brytyjski-dlugowlosy"
   ],
   "searchAliases": [
     "ragdol",
@@ -98,6 +100,14 @@
       "answer": "Tak, cystotomia jest zwykle objęta jako zachorowanie po karencji. Koszt zabiegu z analizą kamieni to 2000–4500 zł. Dieta zapobiegająca nawrotom pozostaje po stronie opiekuna, bo OWU wyłączają karmy."
     }
   ],
+  "photo": {
+    "alt": "Ragdoll o niebieskich oczach w umaszczeniu kolorowym",
+    "credit": "Simone Johnsson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ragdoll_from_Gatil_Ragbelas.jpg",
+    "objectPosition": "center 35%"
+  },
   "seo": {
     "title": "Ubezpieczenie ragdolla — koszt polisy, FIP i HCM w OWU",
     "description": "Polisa dla ragdolla: 40–100 zł/mies., ryzyko 3/5. Koszty leczenia FIP, kamicy i niedrożności jelit w PLN oraz wyłączenia leków niezarejestrowanych."

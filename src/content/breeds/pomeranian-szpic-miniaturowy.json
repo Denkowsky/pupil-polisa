@@ -75,7 +75,8 @@
     "chihuahua",
     "yorkshire-terrier",
     "maltanczyk",
-    "shiba-inu"
+    "shiba-inu",
+    "chow-chow"
   ],
   "searchAliases": [
     "pomeranian",
@@ -98,6 +99,14 @@
       "answer": "Orientacyjnie 40–90 zł miesięcznie. Składka jest zbliżona do innych małych ras, ale opłacalność zależy od limitu na zabiegi ortopedyczne i od tego, czy polisa obejmuje stent tchawicy, a nie tylko leczenie zachowawcze."
     }
   ],
+  "photo": {
+    "alt": "Rudy szpic miniaturowy (pomeranian) na trawie",
+    "credit": "Vindhyana",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aidi_mai2009_lamieux.jpg",
+    "objectPosition": "center 40%"
+  },
   "seo": {
     "title": "Ubezpieczenie pomeraniana — koszt polisy i choroby",
     "description": "Polisa dla szpica miniaturowego (pomeraniana): 40–90 zł/mies., ryzyko 3/5. Koszty leczenia tchawicy, rzepki i łysienia X w PLN oraz pułapki OWU."

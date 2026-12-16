@@ -1,0 +1,121 @@
+{
+  "slug": "nowofundland",
+  "name": "Nowofundland",
+  "nameGenitive": "nowofundlanda",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 5,
+  "avgLifespan": "8–10 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 105,
+    "max": 230
+  },
+  "commonConditions": [
+    {
+      "name": "Zwężenie podzastawkowe aorty (SAS)",
+      "medicalTerm": "Subaortic Stenosis — echo serca, beta-blokery, kontrole kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona serca typowa dla rasy. Szmer u szczenięcia oznacza trwałe wyłączenie."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przy masie ponad 50 kg leczenie operacyjne trafia do górnej granicy kosztów. Konieczne rozszerzenie i długa karencja.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Kamica cystynowa",
+      "medicalTerm": "Cystinuria — cystotomia, test DNA, dieta i alkalizacja moczu",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczne zaburzenie metaboliczne. Zabieg bywa objęty tylko w ofertach bez wyłączenia chorób genetycznych."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji. Sprawdź limit na intensywną opiekę, bo przy olbrzymiej rasie pobyt jest drogi.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zerwanie więzadła krzyżowego przedniego",
+      "medicalTerm": "Cranial Cruciate Ligament Rupture — TPLO lub TTA",
+      "avgTreatmentCostPLN": {
+        "min": 5500,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Operacja u olbrzyma wymaga większych implantów. Karencja ortopedyczna to zwykle kilka miesięcy.",
+      "conditionSlug": "zerwanie-wiezadla-krzyzowego-ccl"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Dawki liczone na kilogram",
+      "detail": "Leki, znieczulenie i kontrast kosztują tu dwa razy więcej niż u średniego psa. Procentowy udział własny też będzie wyższy w złotówkach."
+    },
+    {
+      "title": "Ratownictwo wodne",
+      "detail": "Szkolenie i pokazy wodne mogą być uznane za pracę psa. Zapytaj, czy utonięcie lub uraz w wodzie jest objęty."
+    }
+  ],
+  "relatedBreeds": [
+    "bernardyn",
+    "bernenski-pies-pasterski",
+    "polski-owczarek-podhalanski",
+    "dog-niemiecki"
+  ],
+  "searchAliases": [
+    "newfoundland",
+    "wodołaz",
+    "nowofunland"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa dla nowofundlanda obejmie wadę serca?",
+      "answer": "Wrodzone zwężenie podzastawkowe jest zwykle wyłączone. Zrób echo serca dla zdrowia psa, ale nie licz na refundację leczenia tej wady."
+    },
+    {
+      "question": "Ile kosztuje leczenie dysplazji u nowofundlanda?",
+      "answer": "Od 3000 zł za leczenie zachowawcze i prostsze zabiegi do 16 000 zł i więcej za endoprotezę. Tylko część polis obejmuje choroby rozwojowe stawów."
+    },
+    {
+      "question": "Czy ubezpieczyciele przyjmują starsze nowofundlandy?",
+      "answer": "Rzadko po 6.–7. roku życia. Przy ośmio-, dziesięcioletniej średniej życia najlepiej zawrzeć umowę u szczenięcia i nie przerywać jej."
+    }
+  ],
+  "photo": {
+    "alt": "Mokry czarny nowofundland, portret głowy",
+    "credit": "illryion",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newfoundland_dog_001.jpg",
+    "objectPosition": "center 35%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie nowofundlanda — koszt polisy i choroby",
+    "description": "Polisa dla nowofundlanda: 105–230 zł/mies., ryzyko 5/5. Koszty leczenia serca, dysplazji i kamicy cystynowej w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

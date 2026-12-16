@@ -1,0 +1,107 @@
+{
+  "slug": "kot-syjamski",
+  "name": "Kot syjamski",
+  "nameGenitive": "kota syjamskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–18 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Astma kotów",
+      "medicalTerm": "Feline asthma — RTG, płukanie oskrzelowo-pęcherzykowe, steroidy wziewne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 3500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Kaszel lub duszność opisane przed umową wykluczają ochronę. Leki wziewne podaje się latami, więc potrzebny jest zakres chorób przewlekłych."
+    },
+    {
+      "name": "Chłoniak",
+      "medicalTerm": "Lymphoma — cytologia, tomografia, chemioterapia wielolekowa",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "U młodych syjamów opisuje się postać śródpiersiową. Objęty po karencji, do limitu na onkologię."
+    },
+    {
+      "name": "Amyloidoza wątroby",
+      "medicalTerm": "Amyloidosis — USG, biopsja, leczenie krwotoku i objawów niewydolności",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Odkładanie białka w wątrobie o podłożu rodzinnym. Pierwszym objawem może być krwotok, a wypłata zależy od wyłączenia chorób dziedzicznych."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa ma znane mutacje siatkówki. Leczenia nie ma, a polisy nie płacą za testy genetyczne."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Inhalator i komora",
+      "detail": "Sprzęt do podawania leków wziewnych bywa traktowany jak akcesoria. Sprawdź, czy limit na leki obejmuje także komorę inhalacyjną."
+    },
+    {
+      "title": "Wiek przy odnowieniu",
+      "detail": "Syjamy żyją długo. Polisa, która kończy się po 12. urodzinach kota, nie zadziała wtedy, gdy rachunki są najwyższe."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-orientalny",
+    "kot-burmski",
+    "kot-birmanski",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "syjam",
+    "siamese",
+    "kot syjam"
+  ],
+  "faq": [
+    {
+      "question": "Czy astma u kota syjamskiego jest objęta polisą?",
+      "answer": "Tylko w ofertach z ochroną chorób przewlekłych i gdy pierwszy atak wystąpił po karencji. Roczny koszt leczenia to orientacyjnie 1500–3500 zł."
+    },
+    {
+      "question": "Do jakiego wieku można ubezpieczyć syjama?",
+      "answer": "Najczęściej do 8. urodzin przy pierwszej umowie. Kto ubezpieczy kota wcześniej, zwykle może odnawiać polisę dłużej, choć na innych warunkach."
+    },
+    {
+      "question": "Czy kot syjamski niewychodzący potrzebuje polisy?",
+      "answer": "Ryzyko wypadków jest mniejsze, ale chłoniak, astma i choroby wątroby nie zależą od wychodzenia. Przy takim kocie ważniejszy jest zakres chorób niż wypadków."
+    }
+  ],
+  "photo": {
+    "alt": "Kot syjamski o niebieskich oczach, portret z bliska",
+    "credit": "Eric Sonstroem from California, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Eyes_(27408857786).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota syjamskiego — koszt polisy i choroby",
+    "description": "Polisa dla kota syjamskiego: 35–90 zł/mies., ryzyko 3/5. Koszty leczenia astmy, chłoniaka i wątroby w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

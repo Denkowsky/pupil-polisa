@@ -1,0 +1,109 @@
+{
+  "slug": "owczarek-australijski",
+  "name": "Owczarek australijski",
+  "nameGenitive": "owczarka australijskiego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 55,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Wrażliwość na leki (mutacja MDR1)",
+      "medicalTerm": "Mutacja genu ABCB1 — hospitalizacja przy zatruciu iwermektyną lub loperamidem",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zatrucie lekiem jest traktowane jak wypadek lub nagłe zachorowanie. Jeśli znasz wynik testu MDR1 i mimo to pies dostał lek zakazany, wypłata może być kwestionowana."
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Idiopathic Epilepsy — rezonans, leki przeciwpadaczkowe i kontrole ich stężenia",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła. Pokrywana tylko w polisach z ochroną chorób przewlekłych i tylko, gdy pierwszy napad wystąpił po karencji.",
+      "conditionSlug": "padaczka-idiopatyczna"
+    },
+    {
+      "name": "Zaćma dziedziczna",
+      "medicalTerm": "Hereditary cataract — badanie okulistyczne, fakoemulsyfikacja soczewki",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna zaćma z mutacją HSF4 jest zwykle wyłączona. Zaćma po urazie może zostać objęta."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wynik RTG sprzed umowy rozstrzyga spór. Ochrona wymaga rozszerzenia i upływu karencji ortopedycznej.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Sport i praca z psem",
+      "detail": "Agility, dogfrisbee i pasterstwo bywają w OWU opisane jako ryzyko dodatkowe. Zapytaj, czy uraz na treningu i na zawodach jest objęty."
+    },
+    {
+      "title": "Test MDR1 jako wiedza opiekuna",
+      "detail": "Po poznaniu wyniku masz obowiązek uprzedzać lekarzy. Wpisz go do książeczki zdrowia, bo brak informacji może zostać uznany za niedbalstwo."
+    }
+  ],
+  "relatedBreeds": [
+    "border-collie",
+    "owczarek-szkocki-collie",
+    "owczarek-belgijski-malinois",
+    "welsh-corgi-pembroke"
+  ],
+  "searchAliases": [
+    "aussie",
+    "australian shepherd",
+    "owczarek australian"
+  ],
+  "faq": [
+    {
+      "question": "Czy uraz aussie na zawodach agility jest objęty polisą?",
+      "answer": "Nie zawsze. Część OWU wyłącza zawody sportowe albo wymaga dopłaty. Przed startem sprawdź definicję sportu i to, czy trening jest traktowany tak samo jak zawody."
+    },
+    {
+      "question": "Czy warto zrobić aussie test MDR1 przed zakupem polisy?",
+      "answer": "Dla bezpieczeństwa psa warto zrobić go jak najwcześniej. To badanie genu, a nie choroba, ale przeczytaj w ankiecie pytania o wady genetyczne i odpowiedz zgodnie z prawdą."
+    },
+    {
+      "question": "Ile kosztuje leczenie padaczki owczarka australijskiego?",
+      "answer": "Orientacyjnie 1800–4500 zł rocznie za leki i kontrole, a w pierwszym roku dochodzi rezonans. Szukaj polisy, która obejmuje leczenie przewlekłe także po odnowieniu umowy."
+    }
+  ],
+  "photo": {
+    "alt": "Owczarek australijski o marmurkowej sierści, portret",
+    "credit": "Jbyworth",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_seven_month_old_male_Australian_Shepherd.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie owczarka australijskiego — koszt i choroby",
+    "description": "Polisa dla owczarka australijskiego: 55–120 zł/mies., ryzyko 3/5. Koszty leczenia zatruć lekami (MDR1), padaczki i zaćmy w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

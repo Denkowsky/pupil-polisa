@@ -1,0 +1,108 @@
+{
+  "slug": "gonczy-polski",
+  "name": "Gończy polski",
+  "nameGenitive": "gończego polskiego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "11–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 105
+  },
+  "commonConditions": [
+    {
+      "name": "Rany i urazy w łowisku",
+      "medicalTerm": "Vulnera — szycie ran po dziku lub drucie, drenaż, antybiotykoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 1000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Najczęstszy powód wizyt u psów pracujących. Objęte jako wypadek, jeżeli polisa nie wyłącza polowań."
+    },
+    {
+      "name": "Babeszjoza",
+      "medicalTerm": "Babesiosis canis — imidokarb, płynoterapia, w ciężkim przebiegu transfuzja",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Choroba odkleszczowa. Ubezpieczyciel może zapytać o preparat na kleszcze, a brak profilaktyki uznać za zaniedbanie."
+    },
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew, płukanie w sedacji, leczenie przyczyny",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wiszące uszy i praca w wilgoci sprzyjają zakażeniom. Nawroty podlegają zasadom chorób przewlekłych."
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wymaga rozszerzenia. Prześwietlenie hodowlane sprzed umowy rozstrzyga o wypłacie.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Pies myśliwski w ankiecie",
+      "detail": "Praca w łowisku to podstawowe pytanie przy tej rasie. Jeśli pies poluje, potrzebujesz wariantu, który wprost obejmuje polowania."
+    },
+    {
+      "title": "Dowód ochrony przed kleszczami",
+      "detail": "Zachowuj rachunki za krople, tabletki lub obrożę. Przy babeszjozie to najprostszy sposób, żeby obalić zarzut braku profilaktyki."
+    }
+  ],
+  "relatedBreeds": [
+    "beagle",
+    "basset",
+    "wyzel-wegierski",
+    "polski-owczarek-nizinny"
+  ],
+  "searchAliases": [
+    "gończy",
+    "ogar",
+    "gonczak"
+  ],
+  "faq": [
+    {
+      "question": "Czy rana po dziku u gończego polskiego jest refundowana?",
+      "answer": "Tak, ale tylko w polisie, która obejmuje polowania. W standardowych OWU użycie psa do polowania bywa wyłączone."
+    },
+    {
+      "question": "Czy babeszjoza u gończego jest objęta ubezpieczeniem?",
+      "answer": "Zwykle tak, po karencji dla chorób. Leczenie kosztuje 800–4500 zł, a w ciężkim przebiegu potrzebna jest transfuzja. Zachowaj dowody stosowania ochrony przeciw kleszczom."
+    },
+    {
+      "question": "Czy gończego polskiego, który nie poluje, ubezpiecza się taniej?",
+      "answer": "Często tak, bo odpada dopłata za ryzyko. Nie zmieniaj jednak deklaracji dla niższej składki: rana z łowiska ujawni prawdę przy pierwszej szkodzie."
+    }
+  ],
+  "photo": {
+    "alt": "Gończy polski w postawie wystawowej na łące",
+    "credit": "Янковский Евгений",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%B3%D0%BE%D0%BD%D1%87%D0%B0%D1%8F_%D0%BF%D0%BE_%D0%BA%D0%BB%D0%B8%D1%87%D0%BA%D0%B5_%D0%A4%D0%B0%D0%B3%D0%BE%D1%82.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie gończego polskiego — koszt i polowania",
+    "description": "Polisa dla gończego polskiego: 50–105 zł/mies., ryzyko 2/5. Koszty leczenia ran w łowisku, babeszjozy i uszu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "sznaucer-miniaturowy",
+  "name": "Sznaucer miniaturowy",
+  "nameGenitive": "sznaucera miniaturowego",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 3,
+  "avgLifespan": "12–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 45,
+    "max": 100
+  },
+  "commonConditions": [
+    {
+      "name": "Ostre zapalenie trzustki",
+      "medicalTerm": "Pancreatitis acuta — hospitalizacja, płynoterapia, leczenie przeciwbólowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nagły epizod objęty po karencji. Skłonność rasy do wysokich trójglicerydów sprawia, że nawrót może zostać uznany za chorobę przewlekłą."
+    },
+    {
+      "name": "Kamica pęcherza moczowego",
+      "medicalTerm": "Urolithiasis — USG i RTG, cystotomia, analiza składu kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Operacja usunięcia kamieni jest objęta, ale dieta zapobiegająca nawrotom już nie. Kolejne zabiegi mogą podlegać limitowi."
+    },
+    {
+      "name": "Cukrzyca",
+      "medicalTerm": "Diabetes mellitus — insulina, kontrole glikemii i fruktozaminy",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba przewlekła z codzienną insuliną. W polisach podstawowych zwrot kończy się na rozpoznaniu."
+    },
+    {
+      "name": "Zaćma dziedziczna",
+      "medicalTerm": "Hereditary cataract — badanie okulistyczne, fakoemulsyfikacja soczewki",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Bywa powikłaniem cukrzycy. Jeśli cukrzyca jest wyłączona, operacja zaćmy najczęściej również."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Dieta weterynaryjna",
+      "detail": "Sznaucer z hiperlipidemią lub kamicą potrzebuje karmy leczniczej przez całe życie. To kilkaset złotych miesięcznie, których polisy zwykle nie zwracają."
+    },
+    {
+      "title": "Łańcuch chorób",
+      "detail": "Trzustka, cukrzyca i zaćma często idą po sobie. Wyłączenie „następstw choroby” może zamknąć ochronę dla wszystkich trzech."
+    }
+  ],
+  "relatedBreeds": [
+    "west-highland-white-terrier",
+    "yorkshire-terrier",
+    "bichon-frise",
+    "pudel-miniaturowy"
+  ],
+  "searchAliases": [
+    "sznaucer",
+    "miniatura",
+    "sznaucerek"
+  ],
+  "faq": [
+    {
+      "question": "Czy nawrót zapalenia trzustki u sznaucera będzie objęty?",
+      "answer": "Pierwszy epizod po karencji zwykle tak. Przy nawrotach sprawdź definicję choroby przewlekłej, bo część OWU uznaje za nią każdy powrót objawów w ciągu 12 miesięcy."
+    },
+    {
+      "question": "Czy polisa zwraca za karmę leczniczą sznaucera?",
+      "answer": "Rzadko. Nieliczne oferty mają mały limit na dietę w trakcie leczenia. Karma podawana stale traktowana jest jak zwykłe żywienie."
+    },
+    {
+      "question": "Ile kosztuje usunięcie kamieni z pęcherza u sznaucera miniaturowego?",
+      "answer": "Orientacyjnie 2000–5000 zł z badaniami obrazowymi i analizą kamieni. Kamienie szczawianowe nie rozpuszczają się dietą, dlatego zabieg bywa konieczny."
+    }
+  ],
+  "photo": {
+    "alt": "Sznaucer miniaturowy po letnim strzyżeniu, na łące",
+    "credit": "Psiberfunk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miniature_Schnauzer_on_grass,_Short_Summer_Cut_(Named_%22Fox%22_or_%22Mr._Sir%22).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie sznaucera miniaturowego — koszt i choroby",
+    "description": "Polisa dla sznaucera miniaturowego: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia trzustki, kamicy i cukrzycy w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

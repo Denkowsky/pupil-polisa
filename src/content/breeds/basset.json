@@ -1,0 +1,109 @@
+{
+  "slug": "basset",
+  "name": "Basset hound",
+  "nameGenitive": "basseta",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "11–13 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 55,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Dyskopatia",
+      "medicalTerm": "Intervertebral Disc Disease (IVDD) — rezonans lub tomografia, hemilaminektomia",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 14000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Długi kręgosłup i krótkie łapy zwiększają ryzyko. Ochrona po karencji, zwykle ortopedycznej lub neurologicznej.",
+      "conditionSlug": "ivdd-dyskopatia"
+    },
+    {
+      "name": "Nawracające zapalenie ucha zewnętrznego",
+      "medicalTerm": "Otitis externa — cytologia, posiew, płukanie w sedacji, leczenie przyczyny",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Długie uszy słabo się wietrzą. Nawroty traktuje się jak chorobę przewlekłą, a czyszczenie jak pielęgnację."
+    },
+    {
+      "name": "Jaskra pierwotna",
+      "medicalTerm": "Glaucoma — leki obniżające ciśnienie, zabieg laserowy lub usunięcie gałki ocznej",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa z opisaną skłonnością do jaskry. Podłoże dziedziczne jest częstym powodem odmowy."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty jako stan nagły po karencji. Mimo krótkich łap basset ma głęboką klatkę piersiową.",
+      "conditionSlug": "skret-zoladka-gdv"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Rehabilitacja po operacji kręgosłupa",
+      "detail": "Hydroterapia i fizjoterapia trwają tygodniami. Część polis nie zwraca ich wcale albo tylko z niskim limitem."
+    },
+    {
+      "title": "Nadwaga przy chorobie kręgosłupa",
+      "detail": "Otyłość wpisana w karcie może posłużyć do ograniczenia wypłaty. Notuj wagę i pilnuj diety od szczenięcia."
+    }
+  ],
+  "relatedBreeds": [
+    "beagle",
+    "jamnik",
+    "welsh-corgi-pembroke",
+    "gonczy-polski"
+  ],
+  "searchAliases": [
+    "basset hound",
+    "basetka",
+    "baset"
+  ],
+  "faq": [
+    {
+      "question": "Czy operacja kręgosłupa basseta jest objęta?",
+      "answer": "Zwykle tak, jeśli objawy pojawiły się po karencji. Rezonans i zabieg kosztują 6000–14 000 zł, więc sprawdź limit na zdarzenie i zwrot za diagnostykę obrazową."
+    },
+    {
+      "question": "Czy zapalenie uszu basseta będzie zawsze refundowane?",
+      "answer": "Nie. Ubezpieczyciel może zapłacić za pierwszy epizod, a kolejne uznać za nawrót choroby przewlekłej. Prowadź regularną pielęgnację i zachowuj rachunki."
+    },
+    {
+      "question": "Czy basset może być ubezpieczony po przebytej dyskopatii?",
+      "answer": "Tak, ale kręgosłup zostanie wyłączony z ochrony. Reszta zakresu, np. wypadki i skręt żołądka, nadal działa."
+    }
+  ],
+  "photo": {
+    "alt": "Biało-rudy basset hound na spacerze",
+    "credit": "Clara S.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_Walk_-_ARLSRI_Oct_2011-10_(6211379034).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie basseta — koszt polisy, kręgosłup i uszy",
+    "description": "Polisa dla basseta: 55–120 zł/mies., ryzyko 4/5. Koszty leczenia dyskopatii, uszu i jaskry w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

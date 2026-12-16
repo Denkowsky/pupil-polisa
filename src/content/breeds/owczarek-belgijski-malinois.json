@@ -1,0 +1,110 @@
+{
+  "slug": "owczarek-belgijski-malinois",
+  "name": "Owczarek belgijski malinois",
+  "nameGenitive": "owczarka belgijskiego malinois",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Zwężenie lędźwiowo-krzyżowe",
+      "medicalTerm": "Degenerative Lumbosacral Stenosis — rezonans, laminektomia grzbietowa",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zwyrodnienie u psów pracujących. Objęte jako choroba po karencji, chyba że OWU zalicza je do procesów starzenia."
+    },
+    {
+      "name": "Złamania zębów",
+      "medicalTerm": "Fractura dentis — leczenie kanałowe kła lub ekstrakcja w znieczuleniu",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 4000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Złamany kieł po pracy w rękawie to wypadek, ale część OWU ogranicza stomatologię do ekstrakcji i nie zwraca za leczenie kanałowe."
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Idiopathic Epilepsy — rezonans, leki przeciwpadaczkowe i kontrole ich stężenia",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wyłączona jako choroba przewlekła w polisach podstawowych. Pojedynczy napad sprzed umowy wystarcza do odmowy.",
+      "conditionSlug": "padaczka-idiopatyczna"
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "U malinois rzadsza niż u owczarka niemieckiego, ale zasady te same: rozszerzenie, karencja ortopedyczna i czysty wynik RTG.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Pies służbowy albo sportowy",
+      "detail": "Użytkowanie w ochronie, ratownictwie lub IGP często wymaga zgłoszenia w ankiecie. Zatajenie daje ubezpieczycielowi podstawę do odmowy każdej wypłaty."
+    },
+    {
+      "title": "Stomatologia tylko po wypadku",
+      "detail": "Leczenie kanałowe kła może kosztować kilka tysięcy złotych. Sprawdź, czy polisa zwraca za ratowanie zęba, czy tylko za jego usunięcie."
+    }
+  ],
+  "relatedBreeds": [
+    "owczarek-niemiecki",
+    "doberman",
+    "owczarek-australijski",
+    "border-collie"
+  ],
+  "searchAliases": [
+    "malinois",
+    "malinka",
+    "belg",
+    "mechelaar"
+  ],
+  "faq": [
+    {
+      "question": "Czy trening IGP wyklucza malinois z ubezpieczenia?",
+      "answer": "Nie musi, ale wiele OWU wyłącza szkody podczas szkolenia obronnego. Zgłoś sport w ankiecie i poproś o pisemne potwierdzenie zakresu ochrony."
+    },
+    {
+      "question": "Czy polisa zwróci za złamany kieł malinois?",
+      "answer": "Za usunięcie złamanego zęba zwykle tak, za leczenie kanałowe i koronę rzadziej. Koszt to 1200–4000 zł. Przeczytaj limit na stomatologię."
+    },
+    {
+      "question": "Jakie OC warto mieć dla malinois?",
+      "answer": "Przy żywiołowym psie przyda się OC z sumą co najmniej 100 000 zł, bez wyłączenia szkód na osobie. Sprawdź, czy obejmuje też sytuacje, gdy psa prowadzi ktoś inny."
+    }
+  ],
+  "photo": {
+    "alt": "Owczarek belgijski malinois w postawie wystawowej",
+    "credit": "Svenska Mässan from Sweden",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grupp_1,_BELGISK_VALLHUND,_MALINOIS,_Krokasmedens_Epic_(24014622180).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie malinois — koszt polisy, urazy i choroby",
+    "description": "Polisa dla owczarka belgijskiego malinois: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia kręgosłupa, zębów i padaczki w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

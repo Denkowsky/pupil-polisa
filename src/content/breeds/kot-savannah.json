@@ -1,0 +1,108 @@
+{
+  "slug": "kot-savannah",
+  "name": "Savannah",
+  "nameGenitive": "kota savannah",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–18 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 50,
+    "max": 120
+  },
+  "commonConditions": [
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ryzyko wiąże się z rasami użytymi w hodowli. Choroba przewlekła, więc zwrot zależy od zakresu polisy.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Niedobór kinazy pirogronianowej (PK-def)",
+      "medicalTerm": "Pyruvate kinase deficiency — test DNA, leczenie niedokrwistości, transfuzje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Nosicielstwo może pochodzić od kotów bengalskich lub abisyńskich. Choroba genetyczna, zwykle wyłączona."
+    },
+    {
+      "name": "Ciało obce w przewodzie pokarmowym",
+      "medicalTerm": "Corpus alienum — RTG i USG, gastroskopia lub enterotomia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Ciekawski, skoczny kot chętnie gryzie i połyka przedmioty. Objęte jako wypadek po krótkiej karencji."
+    },
+    {
+      "name": "Złamania kończyn",
+      "medicalTerm": "Fractura — RTG, zespolenie płytką lub gwoździem, kontrole",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 9000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Savannah skacze bardzo wysoko. Złamanie jest objęte, jeśli okna i balkon były zabezpieczone."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Pokolenie F1–F5 w ankiecie",
+      "detail": "Wczesne pokolenia mają bliskiego przodka serwala i bywają traktowane jak zwierzęta egzotyczne. Część ubezpieczycieli przyjmie dopiero dalsze pokolenia, więc podaj je wprost."
+    },
+    {
+      "title": "Wartość kota a suma leczenia",
+      "detail": "Cena zakupu nie ma związku z sumą na leczenie. Jeśli zależy Ci na ochronie wartości kota, potrzebujesz osobnej umowy."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-bengalski",
+    "maine-coon",
+    "kot-abisynski",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "sawanna",
+    "savanna",
+    "kot serwal"
+  ],
+  "faq": [
+    {
+      "question": "Czy savannah F1 lub F2 można ubezpieczyć?",
+      "answer": "Bywa to trudne, bo wczesne pokolenia niektórzy ubezpieczyciele zaliczają do zwierząt egzotycznych. Zapytaj przed zakupem kota i sprawdź też obowiązujące przepisy o posiadaniu."
+    },
+    {
+      "question": "Ile kosztuje leczenie złamania u kota savannah?",
+      "answer": "Orientacyjnie 3000–9000 zł, zależnie od kończyny i metody zespolenia. To wypadek, więc karencja jest krótka."
+    },
+    {
+      "question": "Czy ucieczka kota savannah jest objęta polisą?",
+      "answer": "Sama ucieczka zwykle nie. Część ofert zwraca za ogłoszenia lub poszukiwania jako dodatek. Mikroczip i rejestracja w bazie pomagają bardziej niż ubezpieczenie."
+    }
+  ],
+  "photo": {
+    "alt": "Kot savannah w czerwonych szelkach na tle nieba",
+    "credit": "Maxinjo",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F2_Savannah_Cat.jpg",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota savannah — koszt polisy i urazy",
+    "description": "Polisa dla kota savannah: 50–120 zł/mies., ryzyko 3/5. Koszty leczenia złamań, połkniętych przedmiotów i serca w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

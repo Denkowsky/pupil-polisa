@@ -76,7 +76,9 @@
     "bokser",
     "labrador-retriever",
     "buldog-angielski",
-    "kundelek-mieszaniec"
+    "kundelek-mieszaniec",
+    "bulterier",
+    "staffordshire-bull-terrier"
   ],
   "searchAliases": [
     "amstaff",
@@ -98,6 +100,14 @@
       "answer": "Pierwsze epizody ropnego zapalenia skóry — zwykle tak. Po rozpoznaniu atopii leczenie jest przewlekłe, a podejrzane guzki warto zawsze badać cytologicznie, bo mastocytoma u tej rasy jest częsta."
     }
   ],
+  "photo": {
+    "alt": "Amstaff o płowym umaszczeniu, portret głowy z bliska",
+    "credit": "Eggman91972",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:4YOAmstaff.JPG",
+    "objectPosition": "center 35%"
+  },
   "seo": {
     "title": "Ubezpieczenie amstaffa — koszt polisy, OC i choroby",
     "description": "Polisa dla amstaffa: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia więzadła, atopii i nowotworów skóry w PLN oraz zasady OC i pułapki OWU."

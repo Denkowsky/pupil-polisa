@@ -1,0 +1,108 @@
+{
+  "slug": "bulterier",
+  "name": "Bulterier",
+  "nameGenitive": "bulteriera",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 4,
+  "avgLifespan": "11–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Dziedziczne zapalenie nerek",
+      "medicalTerm": "Hereditary nephritis — badania moczu, dieta nerkowa, leki obniżające białkomocz",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna choroba nerek opisana w rasie. Zwykle wyłączona, a białkomocz w badaniu sprzed umowy wyklucza ochronę."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Nawracający świąd i zakażenia skóry. Bez ochrony chorób przewlekłych zwrot kończy się po kilku wizytach.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Wrodzona głuchota",
+      "medicalTerm": "Congenital Sensorineural Deafness — badanie słuchu BAER",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 1200
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Częstsza u psów białych. Wrodzona i nieuleczalna, dlatego poza zakresem polis."
+    },
+    {
+      "name": "Ciało obce w przewodzie pokarmowym",
+      "medicalTerm": "Corpus alienum — RTG i USG, gastroskopia lub enterotomia",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Bulteriery chętnie połykają zabawki. Zdarzenie jest objęte jako wypadek, ale powtórki bywają limitowane."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "OC przy rasach terrier typu bull",
+      "detail": "Bulteriera nie ma na polskim wykazie ras uznawanych za agresywne, lecz ubezpieczyciel może stosować własną listę. Zapytaj o to przed zakupem OC."
+    },
+    {
+      "title": "Zachowania kompulsywne",
+      "detail": "Gonienie ogona i wpatrywanie się bywa leczone lekami. Większość polis wyłącza zaburzenia zachowania i konsultacje behawiorysty."
+    }
+  ],
+  "relatedBreeds": [
+    "staffordshire-bull-terrier",
+    "amstaff",
+    "bokser",
+    "dalmatynczyk"
+  ],
+  "searchAliases": [
+    "bull terrier",
+    "bulek",
+    "bulterierka"
+  ],
+  "faq": [
+    {
+      "question": "Czy bulterier potrzebuje zezwolenia w Polsce?",
+      "answer": "Nie, rasy nie ma na wykazie ras uznawanych za agresywne. Obowiązują zwykłe zasady nadzoru, a OC nadal warto mieć."
+    },
+    {
+      "question": "Czy leczenie kompulsywnego gonienia ogona u bulteriera jest objęte?",
+      "answer": "Najczęściej nie. Zaburzenia zachowania są wyłączone, choć uraz ogona powstały w ich wyniku bywa uznany. Przeczytaj wyłączenia dotyczące samookaleczeń."
+    },
+    {
+      "question": "Jakie badania nerek zrobić bulterierowi?",
+      "answer": "Lekarz zwykle proponuje badanie moczu ze stosunkiem białka do kreatyniny. To profilaktyka opłacana samodzielnie, a wynik zostaje w dokumentacji."
+    }
+  ],
+  "photo": {
+    "alt": "Pręgowany bulterier w ruchu na ringu wystawowym",
+    "credit": "Томасина",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bull_Terrier_2.JPG",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie bulteriera — koszt polisy, nerki i skóra",
+    "description": "Polisa dla bulteriera: 60–130 zł/mies., ryzyko 4/5. Koszty leczenia nerek, skóry i połkniętych przedmiotów w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

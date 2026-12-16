@@ -1,0 +1,99 @@
+{
+  "slug": "kot-selkirk-rex",
+  "name": "Selkirk rex",
+  "nameGenitive": "selkirk rexa",
+  "species": "cat",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "11–15 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Wielotorbielowatość nerek (PKD)",
+      "medicalTerm": "Polycystic Kidney Disease — USG, badanie DNA, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ryzyko pochodzi od persów użytych w hodowli. Wynik DNA rodziców warto mieć w dokumentach kocięcia.",
+      "conditionSlug": "pkd-wielotorbielowatosc-nerek"
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przewlekła choroba mięśnia sercowego. Brak objawów nie oznacza zdrowego serca, a badanie kontrolne nie jest refundowane.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Ciężka budowa obciąża biodra. Ochrona tylko przy rozszerzeniu o choroby rozwojowe.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Skręcona sierść i skóra",
+      "detail": "Kręcona sierść wymaga delikatnej pielęgnacji. Podrażnienie po kosmetykach to nie choroba w rozumieniu OWU, chyba że dojdzie do zakażenia."
+    },
+    {
+      "title": "Ciężki kot i znieczulenie",
+      "detail": "Przy dużej masie i ryzyku serca lekarz może zlecić echo przed zabiegiem. Sprawdź, czy polisa zwraca za badania przedoperacyjne."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-brytyjski-krotkowlosy",
+    "kot-perski",
+    "kot-cornish-rex",
+    "kot-egzotyczny"
+  ],
+  "searchAliases": [
+    "selkirk",
+    "kot owca",
+    "selkirek"
+  ],
+  "faq": [
+    {
+      "question": "Czy selkirk rex choruje na nerki jak pers?",
+      "answer": "Może, bo obie rasy są spokrewnione. Test DNA na PKD u rodziców daje największą pewność. Samo leczenie to 1500–4500 zł rocznie."
+    },
+    {
+      "question": "Ile kosztuje leczenie dysplazji u selkirk rexa?",
+      "answer": "Zwykle 2500–7000 zł, bo u kotów często wystarcza leczenie zachowawcze lub resekcja głowy kości udowej. Większość polis traktuje to jako chorobę rozwojową."
+    },
+    {
+      "question": "Czy rzadkie rasy kotów płacą wyższą składkę?",
+      "answer": "Nie ma takiej reguły. Liczy się wiek, zakres i udział własny. Selkirk rex mieści się zwykle w przedziale 40–95 zł miesięcznie."
+    }
+  ],
+  "photo": {
+    "alt": "Kremowy selkirk rex o kręconej sierści, portret",
+    "credit": "Heikki Siltala",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Selkirk_rex_longhair_FINTICAt_cat_show_Helsinki_2013-11-25.JPG",
+    "objectPosition": "center 40%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie selkirk rexa — koszt polisy i choroby",
+    "description": "Polisa dla selkirk rexa: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia PKD, serca i bioder w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

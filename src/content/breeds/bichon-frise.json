@@ -1,0 +1,109 @@
+{
+  "slug": "bichon-frise",
+  "name": "Bichon frise",
+  "nameGenitive": "bichona frise",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Kamica pęcherza moczowego",
+      "medicalTerm": "Urolithiasis — USG i RTG, cystotomia, analiza składu kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zabieg usunięcia kamieni jest objęty po karencji. Dieta i badania kontrolne moczu zostają po Twojej stronie."
+    },
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Świąd i przebarwienia łap to u bichonów częsty powód wizyt. Wymaga polisy z ochroną chorób przewlekłych.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Choroba przyzębia",
+      "medicalTerm": "Periodontitis — sanacja w znieczuleniu, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Polisy rzadko obejmują usuwanie kamienia nazębnego. Wyjątkiem bywają ekstrakcje z przyczyn medycznych."
+    },
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Patellar Luxation — pogłębienie bloczka i przemieszczenie guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wyłączana jako wada rozwojowa, jeśli lekarz wpisał ją przy szczepieniu szczenięcia.",
+      "conditionSlug": "zwichniecie-rzepki"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Wpis z wizyty szczepiennej",
+      "detail": "Krótka notatka „rzepka I stopnia” z pierwszych miesięcy życia wystarczy do odmowy kilka lat później. Przeczytaj książeczkę przed zakupem polisy."
+    },
+    {
+      "title": "Groomer a weterynarz",
+      "detail": "Podrażnienie skóry po zabiegu pielęgnacyjnym może nie być objęte polisą, tylko OC salonu. Weź od groomera potwierdzenie usługi."
+    }
+  ],
+  "relatedBreeds": [
+    "maltanczyk",
+    "hawanczyk",
+    "pudel-miniaturowy",
+    "shih-tzu"
+  ],
+  "searchAliases": [
+    "bichon",
+    "biszon",
+    "biszon frise"
+  ],
+  "faq": [
+    {
+      "question": "Czy usuwanie kamienia nazębnego u bichona jest refundowane?",
+      "answer": "Zwykle nie, bo to profilaktyka. Część abonamentów weterynaryjnych ma ten zabieg w pakiecie, więc przy małej rasie warto porównać także je."
+    },
+    {
+      "question": "Ile kosztuje operacja pęcherza u bichona frise?",
+      "answer": "Orientacyjnie 2000–5000 zł z USG, zabiegiem i analizą kamieni. Polisa zwykle ją obejmuje, jeśli objawy pojawiły się po karencji."
+    },
+    {
+      "question": "Czy dla bichona lepsza jest polisa czy abonament?",
+      "answer": "Abonament pokrywa przewidywalne wizyty, polisa duże i nagłe rachunki. Przy długo żyjącej małej rasie można rozważyć oba, ale policz łączny koszt roczny."
+    }
+  ],
+  "photo": {
+    "alt": "Biały bichon frise o puszystej sierści",
+    "credit": "DrPrattDatta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milton_my_Bichon_Frise.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie bichona frise — koszt polisy i choroby",
+    "description": "Polisa dla bichona frise: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia kamicy, alergii i rzepki w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

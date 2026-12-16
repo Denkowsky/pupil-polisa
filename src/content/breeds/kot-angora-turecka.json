@@ -1,0 +1,109 @@
+{
+  "slug": "kot-angora-turecka",
+  "name": "Angora turecka",
+  "nameGenitive": "angory tureckiej",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 2,
+  "avgLifespan": "13–18 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 30,
+    "max": 80
+  },
+  "commonConditions": [
+    {
+      "name": "Wrodzona głuchota",
+      "medicalTerm": "Congenital Sensorineural Deafness — badanie słuchu BAER",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 1200
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dotyczy części białych kotów, zwłaszcza niebieskookich. Wada wrodzona bez leczenia i bez wypłaty."
+    },
+    {
+      "name": "Ataksja kociąt",
+      "medicalTerm": "Hereditary ataxia — badanie neurologiczne, opieka paliatywna",
+      "avgTreatmentCostPLN": {
+        "min": 800,
+        "max": 2500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rzadka, dziedziczna choroba kociąt ujawniająca się w pierwszych tygodniach. Występuje, zanim można zawrzeć umowę."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Opisywana w rasie, choć rzadziej niż u maine coonów. Roczne kontrole serca opłacasz samodzielnie.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Kamica moczowa (FLUTD)",
+      "medicalTerm": "Feline Lower Urinary Tract Disease — cewnikowanie, cystotomia, analiza kamieni",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Zatkanie cewki u kocura to stan nagły, objęty po karencji. Karma na układ moczowy już nie.",
+      "conditionSlug": "flutd-syndrom-urologiczny-kotow"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Głuchy kot i wypadki",
+      "detail": "Kot, który nie słyszy, nie powinien wychodzić sam. Jeśli wypadnie z balkonu bez siatki, ubezpieczyciel może powołać się na brak zabezpieczenia."
+    },
+    {
+      "title": "Długie życie a suma",
+      "detail": "Angory często dożywają późnego wieku. Sprawdź, czy przy odnowieniu po 10. roku życia nie spada suma ani nie rośnie udział własny."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-norweski-lesny",
+    "kot-syberyjski",
+    "kot-brytyjski-dlugowlosy",
+    "kot-europejski-dachowiec"
+  ],
+  "searchAliases": [
+    "angora",
+    "turkish angora",
+    "kot angorski"
+  ],
+  "faq": [
+    {
+      "question": "Czy głuchą angorę turecką da się ubezpieczyć?",
+      "answer": "Tak. Głuchotę trzeba podać, a ubezpieczyciel ją wyłączy. Pozostałe choroby i wypadki są chronione na zwykłych zasadach."
+    },
+    {
+      "question": "Czy biała angora zawsze jest głucha?",
+      "answer": "Nie. Ryzyko jest większe u białych kotów z niebieskimi oczami, ale wiele z nich słyszy. Wątpliwości rozstrzyga badanie BAER za 400–1200 zł."
+    },
+    {
+      "question": "Czy upadek kota z balkonu jest objęty polisą?",
+      "answer": "Zwykle tak, jako wypadek. Część OWU wymaga jednak zabezpieczenia okien i balkonu, więc załóż siatkę i zachowaj rachunek."
+    }
+  ],
+  "photo": {
+    "alt": "Biała angora turecka leżąca na drewnianej półce",
+    "credit": "Franzioseph",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Turkish_Angora_Odd-Eyed.jpg",
+    "objectPosition": "center 30%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie angory tureckiej — koszt i choroby",
+    "description": "Polisa dla angory tureckiej: 30–80 zł/mies., ryzyko 2/5. Koszty leczenia układu moczowego, serca i słuchu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

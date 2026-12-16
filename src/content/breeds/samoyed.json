@@ -75,7 +75,10 @@
     "siberian-husky",
     "bernenski-pies-pasterski",
     "shiba-inu",
-    "golden-retriever"
+    "golden-retriever",
+    "akita",
+    "chow-chow",
+    "owczarek-szkocki-collie"
   ],
   "searchAliases": [
     "samojed",
@@ -97,6 +100,14 @@
       "answer": "Ubezpieczyciele zwykle nie różnicują składki według płci. Ryzyko dziedzicznej nefropatii jest jednak wyższe u samców, więc warto zapytać hodowcę o badania moczu rodziców."
     }
   ],
+  "photo": {
+    "alt": "Biały samoyed na trawie",
+    "credit": "Pleple2000",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samojed00.jpg",
+    "objectPosition": "center 40%"
+  },
   "seo": {
     "title": "Ubezpieczenie samoyeda — koszt polisy i choroby rasy",
     "description": "Polisa dla samoyeda: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia cukrzycy, jaskry i dysplazji w PLN oraz pułapki OWU przy chorobach dziedzicznych."

@@ -1,0 +1,109 @@
+{
+  "slug": "owczarek-szkocki-collie",
+  "name": "Owczarek szkocki collie",
+  "nameGenitive": "owczarka szkockiego collie",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Wrażliwość na leki (mutacja MDR1)",
+      "medicalTerm": "Mutacja genu ABCB1 — hospitalizacja przy zatruciu iwermektyną lub loperamidem",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Collie bardzo często mają tę mutację. Zatrucie jest objęte, jeśli opiekun nie podał leku wbrew zaleceniom."
+    },
+    {
+      "name": "Anomalia oka collie (CEA)",
+      "medicalTerm": "Collie Eye Anomaly — badanie dna oka, laser przy odwarstwieniu siatkówki",
+      "avgTreatmentCostPLN": {
+        "min": 400,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona oka widoczna u szczeniąt. Wynik badania z hodowli jest dla ubezpieczyciela dowodem stanu sprzed umowy."
+    },
+    {
+      "name": "Zapalenie skórno-mięśniowe",
+      "medicalTerm": "Dermatomyositis — biopsja skóry, leki immunomodulujące",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna skóry i mięśni. Zwykle wyłączona, choć biopsję można zgłosić jako diagnostykę."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji dla chorób jako stan zagrożenia życia.",
+      "conditionSlug": "skret-zoladka-gdv"
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Leki bez recepty i odrobaczanie",
+      "detail": "Przypadkowe zjedzenie końskiego odchodu po odrobaczaniu iwermektyną może być groźne. Zgłoś to lekarzowi od razu, bo opis zdarzenia decyduje o uznaniu go za wypadek."
+    },
+    {
+      "title": "Badanie oczu w metryce",
+      "detail": "Wpis CEA w dokumentach od hodowcy ma datę sprzed polisy. Łagodna postać nie przeszkadza psu, ale wyłączy leczenie tego oka."
+    }
+  ],
+  "relatedBreeds": [
+    "owczarek-australijski",
+    "border-collie",
+    "polski-owczarek-nizinny",
+    "samoyed"
+  ],
+  "searchAliases": [
+    "collie",
+    "lassie",
+    "collie długowłosy",
+    "rough collie"
+  ],
+  "faq": [
+    {
+      "question": "Jakie leki są groźne dla collie z mutacją MDR1?",
+      "answer": "Między innymi wysokie dawki iwermektyny i loperamid. Powiedz o mutacji każdemu lekarzowi i zapisz ją w książeczce. Hospitalizacja po zatruciu kosztuje 1500–6000 zł."
+    },
+    {
+      "question": "Czy collie z CEA można ubezpieczyć?",
+      "answer": "Tak. Ubezpieczyciel wyłączy to schorzenie, ale wypadki i pozostałe choroby zostają w zakresie. Podaj rozpoznanie w ankiecie."
+    },
+    {
+      "question": "Ile kosztuje polisa dla owczarka szkockiego collie?",
+      "answer": "Orientacyjnie 60–130 zł miesięcznie. Większą różnicę niż cena robi to, czy zatrucie lekiem jest wypadkiem w rozumieniu OWU."
+    }
+  ],
+  "photo": {
+    "alt": "Owczarek szkocki collie leżący w ogrodzie",
+    "credit": "Schlaier",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krolewo_Rough_Collie.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie collie — koszt polisy, MDR1 i oczy",
+    "description": "Polisa dla owczarka szkockiego collie: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia zatruć lekami, oczu i skóry w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

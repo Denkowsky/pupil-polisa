@@ -1,0 +1,107 @@
+{
+  "slug": "kot-somalijski",
+  "name": "Kot somalijski",
+  "nameGenitive": "kota somalijskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Niedobór kinazy pirogronianowej (PK-def)",
+      "medicalTerm": "Pyruvate kinase deficiency — test DNA, leczenie niedokrwistości, transfuzje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna niedokrwistość wspólna z abisyńskimi. Wyłączona jako genetyczna, a test DNA zwykle robi hodowca."
+    },
+    {
+      "name": "Amyloidoza nerek",
+      "medicalTerm": "Renal amyloidosis — badania moczu i krwi, leczenie niewydolności nerek",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba rodzinna prowadząca do niewydolności nerek. Białkomocz w młodym wieku powinien zaniepokoić."
+    },
+    {
+      "name": "Przewlekłe zapalenie dziąseł i przyzębia",
+      "medicalTerm": "Gingivostomatitis — sanacja, RTG zębów, ekstrakcje",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wrażliwe dziąsła to częsty problem. Polisy z abonamentem stomatologicznym są rzadkie, więc licz się z własnym wydatkiem."
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna choroba siatkówki. Badanie okulistyczne raz w roku to profilaktyka poza zakresem."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Niedokrwistość jako objaw",
+      "detail": "Blade dziąsła mogą mieć wiele przyczyn. Jeśli badanie wykaże PK-def, ubezpieczyciel może odmówić zwrotu także za wcześniejszą diagnostykę."
+    },
+    {
+      "title": "Badania hodowlane w umowie kupna",
+      "detail": "Zachowaj wyniki testów rodziców z umowy. Pokazują, że kocię nie było chore w dniu zakupu polisy."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-abisynski",
+    "maine-coon",
+    "kot-norweski-lesny",
+    "kot-angora-turecka"
+  ],
+  "searchAliases": [
+    "somalijczyk",
+    "somali",
+    "kot lis"
+  ],
+  "faq": [
+    {
+      "question": "Czym różni się ubezpieczenie kota somalijskiego i abisyńskiego?",
+      "answer": "Niczym istotnym. To blisko spokrewnione rasy z podobnym ryzykiem niedokrwistości, chorób nerek i dziąseł. W formularzu wybierz jednak właściwą nazwę."
+    },
+    {
+      "question": "Czy leczenie amyloidozy nerek u somalijczyka jest objęte?",
+      "answer": "Zwykle nie, jeśli OWU wyłącza choroby dziedziczne. Objawowe leczenie niewydolności nerek kosztuje orientacyjnie 2000–5000 zł rocznie."
+    },
+    {
+      "question": "Jakie testy genetyczne ma mieć kocię somalijskie?",
+      "answer": "Zapytaj hodowcę o PK-def i postępujący zanik siatkówki u rodziców. To ważniejsze niż późniejsza polisa, która tych chorób nie obejmie."
+    }
+  ],
+  "photo": {
+    "alt": "Rudy kot somalijski siedzący w ogrodzie",
+    "credit": "FinnFrode",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruddy_Somali_female.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota somalijskiego — koszt i choroby",
+    "description": "Polisa dla kota somalijskiego: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia niedokrwistości, nerek i dziąseł w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

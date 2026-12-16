@@ -1,0 +1,97 @@
+{
+  "slug": "kot-cornish-rex",
+  "name": "Cornish rex",
+  "nameGenitive": "cornish rexa",
+  "species": "cat",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "12–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 35,
+    "max": 85
+  },
+  "commonConditions": [
+    {
+      "name": "Zwichnięcie rzepki kotów",
+      "medicalTerm": "Patellar luxation — korekta chirurgiczna przy utrwalonej kulawiźnie",
+      "avgTreatmentCostPLN": {
+        "min": 2500,
+        "max": 5000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada budowy kolana, zwykle poza zakresem. Uraz stawu po skoku ma szansę na uznanie jako wypadek."
+    },
+    {
+      "name": "Kardiomiopatia przerostowa (HCM)",
+      "medicalTerm": "Hypertrophic Cardiomyopathy — echo serca, leki przeciwzakrzepowe i kardiologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "W rasie opisywana rzadziej niż u devonów czy sfinksów, ale zasady ochrony są takie same: po karencji i z chorobami przewlekłymi.",
+      "conditionSlug": "hcm-kardiomiopatia-przerostowa"
+    },
+    {
+      "name": "Postępujący zanik siatkówki (PRA)",
+      "medicalTerm": "Progressive Retinal Atrophy — badanie okulistyczne, ERG, test DNA",
+      "avgTreatmentCostPLN": {
+        "min": 500,
+        "max": 1500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba dziedziczna oczu. Hodowcy testują rodziców, a wynik testu nie zastępuje badania kota."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Termofor i oparzenia",
+      "detail": "Delikatna sierść słabo grzeje, więc cornishe szukają ciepła. Oparzenie od grzejnika to wypadek, ale ubezpieczyciel może zarzucić brak nadzoru."
+    },
+    {
+      "title": "Wpis o chwiejnym kolanie",
+      "detail": "Uwaga o luźnej rzepce z pierwszej wizyty kocięcia wystarczy, żeby wyłączyć staw na stałe. Poproś o dokładne określenie stopnia."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-devon-rex",
+    "sfinks",
+    "kot-orientalny",
+    "kot-selkirk-rex"
+  ],
+  "searchAliases": [
+    "cornish",
+    "rex kornwalijski",
+    "kornisz"
+  ],
+  "faq": [
+    {
+      "question": "Czy cornish rex choruje na to samo co devon rex?",
+      "answer": "Nie do końca. U devonów częściej mówi się o miopatii i chorobach serca, u cornishów o rzepce. To osobne rasy i osobne pozycje w formularzu."
+    },
+    {
+      "question": "Czy cornish rex jest drogi w ubezpieczeniu?",
+      "answer": "Nie, składka 35–85 zł miesięcznie mieści się w dolnej części stawek dla kotów rasowych. Przy zdrowej rasie wystarcza zwykle średnia suma."
+    },
+    {
+      "question": "Czy oparzenie cornish rexa od kominka jest objęte?",
+      "answer": "Zwykle tak, jako nieszczęśliwy wypadek z krótką karencją. Opisz okoliczności dokładnie, bo rażące zaniedbanie wyłącza wypłatę."
+    }
+  ],
+  "photo": {
+    "alt": "Cornish rex siedzący na fioletowym tle",
+    "credit": "Alexandre Gonçalves",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cornish_Rex_-_Gatos.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie cornish rexa — koszt polisy i choroby",
+    "description": "Polisa dla cornish rexa: 35–85 zł/mies., ryzyko 2/5. Koszty leczenia rzepki, serca i oczu w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

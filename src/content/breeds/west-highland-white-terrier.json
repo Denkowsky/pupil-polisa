@@ -75,7 +75,8 @@
     "jack-russell-terrier",
     "shih-tzu",
     "cocker-spaniel-angielski",
-    "jamnik"
+    "jamnik",
+    "sznaucer-miniaturowy"
   ],
   "searchAliases": [
     "westie",
@@ -97,6 +98,14 @@
       "answer": "Rasa łączy bardzo częstą atopię z chorobami płuc i oczu, które wymagają leczenia do końca życia. Koszty przewlekłe sumują się przez lata, stąd ryzyko 4/5 i składka 50–115 zł miesięcznie."
     }
   ],
+  "photo": {
+    "alt": "West highland white terrier stojący na bruku",
+    "credit": "Christopher Walker",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Highland_White_Terrier_Krakow.jpg",
+    "objectPosition": "center"
+  },
   "seo": {
     "title": "Ubezpieczenie westie — koszt polisy, AZS i choroby płuc",
     "description": "Polisa dla west highland white terriera: 50–115 zł/mies., ryzyko 4/5. Koszty leczenia atopii, zwłóknienia płuc i CMO w PLN oraz limity leków w OWU."

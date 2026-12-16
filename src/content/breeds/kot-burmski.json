@@ -1,0 +1,107 @@
+{
+  "slug": "kot-burmski",
+  "name": "Kot burmski",
+  "nameGenitive": "kota burmskiego",
+  "species": "cat",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "13–17 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 95
+  },
+  "commonConditions": [
+    {
+      "name": "Cukrzyca",
+      "medicalTerm": "Diabetes mellitus — insulina, kontrole glikemii i fruktozaminy",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rasa ma opisane zwiększone ryzyko cukrzycy. Insulina i kontrole to wydatek stały, więc bez chorób przewlekłych polisa niewiele da."
+    },
+    {
+      "name": "Polimiopatia hipokaliemiczna",
+      "medicalTerm": "Hypokalemic polymyopathy — test DNA, suplementacja potasu",
+      "avgTreatmentCostPLN": {
+        "min": 600,
+        "max": 1800
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Osłabienie mięśni wywołane niskim potasem. Choroba genetyczna, tania w leczeniu i zwykle wyłączona."
+    },
+    {
+      "name": "Zespół bólu twarzowego (FOPS)",
+      "medicalTerm": "Feline Orofacial Pain Syndrome — stomatologia, leki przeciwbólowe i przeciwpadaczkowe",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Napady bólu pyska, często po zmianie zębów. Ubezpieczyciel może zaliczyć je do stomatologii albo neurologii, od czego zależy limit."
+    },
+    {
+      "name": "Sekwestr rogówki",
+      "medicalTerm": "Corneal sequestrum — keratektomia powierzchowna z osłoną ubytku",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 4500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji jako choroba oczu. Nawrót w tym samym oku bywa traktowany jako kontynuacja pierwszej szkody."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Remisja cukrzycy",
+      "detail": "Część kotów przestaje potrzebować insuliny. Przy nawrocie ubezpieczyciel może uznać chorobę za tę samą szkodę i wyczerpany limit."
+    },
+    {
+      "title": "Dwie odmiany rasy",
+      "detail": "Burmski europejski i amerykański różnią się częstością wad czaszki. W ankiecie podaj pochodzenie, jeśli ubezpieczyciel o nie pyta."
+    }
+  ],
+  "relatedBreeds": [
+    "kot-syjamski",
+    "kot-birmanski",
+    "kot-brytyjski-krotkowlosy",
+    "kot-rosyjski-niebieski"
+  ],
+  "searchAliases": [
+    "burmańczyk",
+    "burmese",
+    "burma"
+  ],
+  "faq": [
+    {
+      "question": "Czy cukrzyca u kota burmskiego jest objęta polisą?",
+      "answer": "Tylko przy ochronie chorób przewlekłych. Roczny koszt to 2000–4500 zł, więc sprawdź, czy limit na leki nie jest niższy niż ta kwota."
+    },
+    {
+      "question": "Jak zmniejszyć ryzyko cukrzycy u kota burmskiego?",
+      "answer": "Pilnuj wagi, ogranicz suchą karmę bogatą w węglowodany i badaj krew raz w roku. To kosztuje mniej niż leczenie, choć polisa za profilaktykę nie płaci."
+    },
+    {
+      "question": "Co to jest zespół bólu twarzowego u burmów?",
+      "answer": "To napady bólu, przy których kot drapie pysk lub język. Leczenie łączy stomatologię i neurologię, orientacyjnie 1500–4500 zł rocznie."
+    }
+  ],
+  "photo": {
+    "alt": "Ciemnobrązowy kot burmski o zielonych oczach",
+    "credit": "Psypherium",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Male_Chocolate_Burmese_Cat.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie kota burmskiego — koszt i cukrzyca",
+    "description": "Polisa dla kota burmskiego: 40–95 zł/mies., ryzyko 3/5. Koszty leczenia cukrzycy, bólu twarzowego i rogówki w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

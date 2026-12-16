@@ -1,0 +1,97 @@
+{
+  "slug": "wyzel-weimarski",
+  "name": "Wyżeł weimarski",
+  "nameGenitive": "wyżła weimarskiego",
+  "species": "dog",
+  "sizeCategory": "large",
+  "riskScore": 3,
+  "avgLifespan": "11–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 65,
+    "max": 140
+  },
+  "commonConditions": [
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Wyżły weimarskie należą do ras z podwyższonym ryzykiem. Ochrona po karencji dla chorób, bez refundacji gastropeksji profilaktycznej.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Zapalenie opon i tętnic (SRMA)",
+      "medicalTerm": "Steroid-Responsive Meningitis-Arteritis — badanie płynu mózgowo-rdzeniowego, steroidoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 7000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Choroba młodych psów z gorączką i bólem karku. Objęta, gdy pojawi się po karencji, ale nawroty mogą podpadać pod leczenie przewlekłe."
+    },
+    {
+      "name": "Guz z komórek tucznych",
+      "medicalTerm": "Mastocytoma — wycięcie z szerokim marginesem, badanie histopatologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Wycięcie guza jest objęte po karencji. Zmiana skórna widoczna na zdjęciu sprzed umowy może wykluczyć wypłatę."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Polowanie i praca w terenie",
+      "detail": "Uraz na polowaniu bywa wyłączony albo wymaga dopłaty. Sprawdź, czy OWU rozróżnia psa myśliwskiego i towarzyszącego."
+    },
+    {
+      "title": "Zmiany skórne przed umową",
+      "detail": "Guzki u tej rasy warto badać, ale zapisz datę pierwszej wizyty. Jeśli guzek istniał przed karencją, ubezpieczyciel odmówi zwrotu za operację."
+    }
+  ],
+  "relatedBreeds": [
+    "wyzel-wegierski",
+    "labrador-retriever",
+    "seter-irlandzki",
+    "doberman"
+  ],
+  "searchAliases": [
+    "weimaraner",
+    "weimar",
+    "wyżeł"
+  ],
+  "faq": [
+    {
+      "question": "Czy postrzał lub rana wyżła na polowaniu jest objęta?",
+      "answer": "Tylko jeśli OWU nie wyłącza polowań. Część ubezpieczycieli oferuje osobny wariant dla psów myśliwskich. Zgłoś takie użytkowanie w ankiecie."
+    },
+    {
+      "question": "Ile kosztuje leczenie zapalenia opon u wyżła weimarskiego?",
+      "answer": "Diagnostyka z badaniem płynu mózgowo-rdzeniowego i leczenie to orientacyjnie 3000–7000 zł. Rokowanie jest zwykle dobre, ale steroidy podaje się przez wiele miesięcy."
+    },
+    {
+      "question": "Czy wyżeł weimarski potrzebuje ochrony od skrętu żołądka?",
+      "answer": "Tak, to jeden z głównych argumentów za polisą. Zwróć uwagę na limit na zdarzenie: operacja w nocy z pobytem w klinice może kosztować 6000–13 000 zł."
+    }
+  ],
+  "photo": {
+    "alt": "Srebrzysty wyżeł weimarski w postawie wystawowej",
+    "credit": "Томасина",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Weimaraner_in_Tallinn_5.JPG",
+    "objectPosition": "center 15%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie wyżła weimarskiego — koszt polisy i choroby",
+    "description": "Polisa dla wyżła weimarskiego: 65–140 zł/mies., ryzyko 3/5. Koszty leczenia skrętu żołądka, zapalenia opon i guzów skóry w PLN oraz zapisy OWU."
+  },
+  "updatedAt": "2026-12-16"
+}

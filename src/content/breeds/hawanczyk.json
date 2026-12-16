@@ -1,0 +1,109 @@
+{
+  "slug": "hawanczyk",
+  "name": "Hawańczyk",
+  "nameGenitive": "hawańczyka",
+  "species": "dog",
+  "sizeCategory": "small",
+  "riskScore": 2,
+  "avgLifespan": "13–16 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 40,
+    "max": 90
+  },
+  "commonConditions": [
+    {
+      "name": "Zwichnięcie rzepki",
+      "medicalTerm": "Patellar Luxation — pogłębienie bloczka i przemieszczenie guzowatości piszczeli",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 6000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada rozwojowa, która wymaga rozszerzenia. Stopień zwichnięcia wpisany w karcie decyduje o uznaniu szkody.",
+      "conditionSlug": "zwichniecie-rzepki"
+    },
+    {
+      "name": "Zaćma dziedziczna",
+      "medicalTerm": "Hereditary cataract — badanie okulistyczne, fakoemulsyfikacja soczewki",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 10000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Dziedziczna zaćma bywa wyłączona. Badanie okulistyczne u młodego psa zostaw w dokumentacji jako dowód zdrowych oczu."
+    },
+    {
+      "name": "Choroba zwyrodnieniowa zastawki mitralnej (MVD)",
+      "medicalTerm": "Myxomatous Mitral Valve Disease — echo serca, pimobendan, leki moczopędne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba starszych małych psów. Szmer wykryty po latach ciągłej ochrony ma większe szanse na uznanie niż przy nowej umowie.",
+      "conditionSlug": "mvd-niedomykalnosc-zastawki-mitralnej"
+    },
+    {
+      "name": "Zespolenie wrotno-oboczne (PSS)",
+      "medicalTerm": "Portosystemic shunt — tomografia z kontrastem, zamknięcie naczynia",
+      "avgTreatmentCostPLN": {
+        "min": 5000,
+        "max": 12000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Wada wrodzona naczyń wątroby. Ujawnia się u młodych psów i zwykle jest poza ochroną."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Ciągłość umowy",
+      "detail": "Zmiana ubezpieczyciela po wykryciu szmeru serca oznacza utratę ochrony na serce. Przy seniorze ciągłość bywa cenniejsza niż niższa składka."
+    },
+    {
+      "title": "Badania szczenięcia",
+      "detail": "Podwyższone kwasy żółciowe w pierwszym badaniu krwi mogą wskazywać na wadę wątroby. Wynik sprzed umowy zamyka temat wypłaty."
+    }
+  ],
+  "relatedBreeds": [
+    "bichon-frise",
+    "maltanczyk",
+    "shih-tzu",
+    "cavalier-king-charles-spaniel"
+  ],
+  "searchAliases": [
+    "havanese",
+    "hawańczyki",
+    "bichon hawański"
+  ],
+  "faq": [
+    {
+      "question": "Czy operacja rzepki u hawańczyka jest objęta?",
+      "answer": "Tylko w części polis, po karencji ortopedycznej i bez wcześniejszych wpisów. Koszt jednego kolana to 3000–6000 zł."
+    },
+    {
+      "question": "Kiedy ubezpieczyć hawańczyka, żeby chronić serce?",
+      "answer": "Najlepiej przed 5. rokiem życia i bez przerw w ochronie. Szmery pojawiają się zwykle później, a wtedy liczy się, jak długo trwa umowa."
+    },
+    {
+      "question": "Czy hawańczyk to tania rasa w leczeniu?",
+      "answer": "Przez większość życia tak. Największe rachunki wiążą się z oczami, kolanami i wadami wątroby, dlatego suma 10 000 zł zwykle wystarcza."
+    }
+  ],
+  "photo": {
+    "alt": "Hawańczyk o długiej, szarobrązowej sierści",
+    "credit": "Pets Adviser from Brooklyn, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Havanese-12-GCH-_Ji_Jo%27s_and_Shatara%27s_High_Voltage_05_(15962682524).jpg",
+    "objectPosition": "center 30%"
+  },
+  "seo": {
+    "title": "Ubezpieczenie hawańczyka — koszt polisy i choroby",
+    "description": "Polisa dla hawańczyka: 40–90 zł/mies., ryzyko 2/5. Koszty leczenia rzepki, zaćmy i serca w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

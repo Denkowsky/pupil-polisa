@@ -1,0 +1,109 @@
+{
+  "slug": "wyzel-wegierski",
+  "name": "Wyżeł węgierski",
+  "nameGenitive": "wyżła węgierskiego",
+  "species": "dog",
+  "sizeCategory": "medium",
+  "riskScore": 3,
+  "avgLifespan": "12–14 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 60,
+    "max": 130
+  },
+  "commonConditions": [
+    {
+      "name": "Atopowe zapalenie skóry",
+      "medicalTerm": "Canine Atopic Dermatitis — testy alergiczne, oklacytynib lub lokiwetmab, immunoterapia",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 5000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Leki na świąd podaje się latami. Bez ochrony chorób przewlekłych zwrot obejmie najwyżej pierwsze wizyty.",
+      "conditionSlug": "azs-atopowe-zapalenie-skory"
+    },
+    {
+      "name": "Zapalenie gruczołów łojowych",
+      "medicalTerm": "Sebaceous adenitis — biopsja skóry, cyklosporyna, kąpiele lecznicze",
+      "avgTreatmentCostPLN": {
+        "min": 1500,
+        "max": 4000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Rzadka choroba skóry o podłożu dziedzicznym, zwykle wyłączona. Biopsję można próbować rozliczyć jako diagnostykę."
+    },
+    {
+      "name": "Padaczka idiopatyczna",
+      "medicalTerm": "Idiopathic Epilepsy — rezonans, leki przeciwpadaczkowe i kontrole ich stężenia",
+      "avgTreatmentCostPLN": {
+        "min": 1800,
+        "max": 4500
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Liczy się data pierwszego napadu. Nagranie i karta wizyty z okresu po karencji ułatwiają rozpatrzenie szkody.",
+      "conditionSlug": "padaczka-idiopatyczna"
+    },
+    {
+      "name": "Guz z komórek tucznych",
+      "medicalTerm": "Mastocytoma — wycięcie z szerokim marginesem, badanie histopatologiczne",
+      "avgTreatmentCostPLN": {
+        "min": 2000,
+        "max": 6500
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Objęty po karencji dla chorób. Przy wielu guzach w kolejnych latach sprawdź, czy limit dotyczy roku, czy całej umowy."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Granica między alergią a uczuleniem na pchły",
+      "detail": "Alergia pchła jest często wyłączona, bo wynika z braku profilaktyki. Zachowaj rachunki za preparaty przeciwpasożytnicze."
+    },
+    {
+      "title": "Limit na leki biologiczne",
+      "detail": "Zastrzyki z przeciwciałami przeciw świądowi bywają rozliczane z osobnego, niższego limitu na leki. Porównaj go z rocznym kosztem terapii."
+    }
+  ],
+  "relatedBreeds": [
+    "wyzel-weimarski",
+    "seter-irlandzki",
+    "gonczy-polski",
+    "labrador-retriever"
+  ],
+  "searchAliases": [
+    "vizsla",
+    "węgier",
+    "wyżeł"
+  ],
+  "faq": [
+    {
+      "question": "Czy polisa zapłaci za leki na świąd u wyżła węgierskiego?",
+      "answer": "Tylko wtedy, gdy obejmuje choroby przewlekłe i ma wystarczający limit na leki. Roczny koszt to 2000–5000 zł, a pierwszy świąd sprzed umowy wyklucza ochronę."
+    },
+    {
+      "question": "Ile kosztuje ubezpieczenie wyżła węgierskiego?",
+      "answer": "Orientacyjnie 60–130 zł miesięcznie. Aktywny pies myśliwski lub sportowy może zapłacić więcej albo potrzebować rozszerzenia."
+    },
+    {
+      "question": "Na co badać wyżła węgierskiego przed zakupem polisy?",
+      "answer": "Nie rób badań na zapas tylko dla polisy. Opisz uczciwie stan zdrowia i poproś lekarza o wpis z przeglądu bez nieprawidłowości. To najlepszy dowód przy sporze."
+    }
+  ],
+  "photo": {
+    "alt": "Rudy wyżeł węgierski stojący obok opiekuna",
+    "credit": "Pets Adviser from Brooklyn, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vizsla_(8109889181).jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie wyżła węgierskiego — koszt polisy i choroby",
+    "description": "Polisa dla wyżła węgierskiego: 60–130 zł/mies., ryzyko 3/5. Koszty leczenia atopii, padaczki i guzów skóry w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

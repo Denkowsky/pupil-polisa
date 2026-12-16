@@ -74,7 +74,8 @@
   "relatedBreeds": [
     "mops",
     "maltanczyk",
-    "buldog-francuski"
+    "buldog-francuski",
+    "hawanczyk"
   ],
   "searchAliases": [
     "cavalier",
@@ -95,6 +96,14 @@
       "answer": "Nie bezpośrednio — ubezpieczyciele taryfikują rasę, a nie rodowód. Przebadani rodzice zmniejszają jednak ryzyko wczesnego MVD, czyli tego, że choroba ujawni się przed zakupem polisy i trafi do wyłączeń."
     }
   ],
+  "photo": {
+    "alt": "Cavalier king charles spaniel w umaszczeniu blenheim stojący na trawie",
+    "credit": "Krysta",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Cavalier_King_Charles_Spaniel.jpg",
+    "objectPosition": "center"
+  },
   "seo": {
     "title": "Ubezpieczenie cavaliera — koszt polisy, MVD i syringomielia",
     "description": "Polisa dla cavaliera king charles spaniela: 70–150 zł/mies., ryzyko 5/5. Koszty leczenia serca, syringomielii i uszu w PLN oraz pułapki OWU."

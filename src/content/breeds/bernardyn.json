@@ -1,0 +1,120 @@
+{
+  "slug": "bernardyn",
+  "name": "Bernardyn",
+  "nameGenitive": "bernardyna",
+  "species": "dog",
+  "sizeCategory": "giant",
+  "riskScore": 5,
+  "avgLifespan": "8–10 lat",
+  "estimatedMonthlyPremiumPLN": {
+    "min": 110,
+    "max": 240
+  },
+  "commonConditions": [
+    {
+      "name": "Kostniakomięsak",
+      "medicalTerm": "Osteosarcoma — diagnostyka obrazowa, amputacja kończyny, chemioterapia",
+      "avgTreatmentCostPLN": {
+        "min": 8000,
+        "max": 18000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Nowotwór kości jest u ras olbrzymich częstszy niż u małych. Ochrona po karencji, z limitem onkologicznym."
+    },
+    {
+      "name": "Skręt żołądka",
+      "medicalTerm": "Gastric Dilatation-Volvulus (GDV) — pilna operacja z gastropeksją i intensywną opieką",
+      "avgTreatmentCostPLN": {
+        "min": 6000,
+        "max": 13000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": true,
+      "waitingPeriodNote": "Pilna operacja objęta po karencji. Transport olbrzymiego psa nocą też kosztuje, a polisa rzadko go zwraca.",
+      "conditionSlug": "skret-zoladka-gdv"
+    },
+    {
+      "name": "Dysplazja stawów biodrowych",
+      "medicalTerm": "Hip dysplasia — leczenie zachowawcze, resekcja głowy kości udowej lub endoproteza",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 16000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Choroba rozwojowa z wysokim kosztem zabiegu. Bez rozszerzenia ubezpieczyciel odmówi.",
+      "conditionSlug": "dysplazja-stawow-biodrowych"
+    },
+    {
+      "name": "Podwinięcie powieki",
+      "medicalTerm": "Entropium — korekta plastyczna powiek",
+      "avgTreatmentCostPLN": {
+        "min": 1200,
+        "max": 3000
+      },
+      "costBasis": "one-off",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Luźne powieki to cecha budowy rasy. Korekta plastyczna zwykle pozostaje po stronie opiekuna."
+    },
+    {
+      "name": "Kardiomiopatia rozstrzeniowa (DCM)",
+      "medicalTerm": "Dilated Cardiomyopathy — echo serca, Holter, pimobendan i leki antyarytmiczne",
+      "avgTreatmentCostPLN": {
+        "min": 3000,
+        "max": 8000
+      },
+      "costBasis": "annual",
+      "coveredUsually": false,
+      "waitingPeriodNote": "Przewlekła choroba serca u dojrzałych psów. Wymaga ochrony chorób przewlekłych bez wyłączenia dziedzicznych."
+    }
+  ],
+  "owuTraps": [
+    {
+      "title": "Waga w polisie",
+      "detail": "Składka zależy od masy ciała podanej w ankiecie. Wpisz przewidywaną wagę dorosłego bernardyna, bo zaniżenie może obniżyć wypłatę."
+    },
+    {
+      "title": "Suma a liczba zdarzeń",
+      "detail": "W jednym roku mogą trafić się dwa duże rachunki. Sprawdź, czy po wypłacie suma maleje i czy można ją odnowić za dopłatą."
+    }
+  ],
+  "relatedBreeds": [
+    "nowofundland",
+    "dog-niemiecki",
+    "polski-owczarek-podhalanski",
+    "rottweiler"
+  ],
+  "searchAliases": [
+    "bernard",
+    "st bernard",
+    "pies bernardyn"
+  ],
+  "faq": [
+    {
+      "question": "Ile kosztuje ubezpieczenie bernardyna?",
+      "answer": "Orientacyjnie 110–240 zł miesięcznie, czyli najwięcej w naszej bazie obok doga niemieckiego. Powodem są masa ciała i krótsze życie rasy."
+    },
+    {
+      "question": "Czy ropiejące oczy bernardyna są objęte polisą?",
+      "answer": "Stan zapalny po infekcji bywa objęty, ale korekta opadających powiek zwykle nie. Orientacyjny koszt plastyki to 1200–3000 zł."
+    },
+    {
+      "question": "Czy bernardyn wymaga większej sumy ubezpieczenia?",
+      "answer": "Tak. Rozważ co najmniej 20 000 zł, bo leczenie guza kości lub endoproteza potrafią wyczerpać niższy limit w jednym zdarzeniu."
+    }
+  ],
+  "photo": {
+    "alt": "Bernardyn z baryłką na obroży na ulicy w Zermatt",
+    "credit": "PxHere",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Bernard_dog_with_barrel.jpg",
+    "objectPosition": "center"
+  },
+  "seo": {
+    "title": "Ubezpieczenie bernardyna — koszt polisy i choroby",
+    "description": "Polisa dla bernardyna: 110–240 zł/mies., ryzyko 5/5. Koszty leczenia nowotworu kości, skrętu żołądka i stawów w PLN oraz zapisy OWU, które blokują wypłatę."
+  },
+  "updatedAt": "2026-12-16"
+}

@@ -76,7 +76,10 @@
     "mops",
     "maltanczyk",
     "pudel-miniaturowy",
-    "buldog-francuski"
+    "buldog-francuski",
+    "bichon-frise",
+    "hawanczyk",
+    "boston-terrier"
   ],
   "searchAliases": [
     "shitzu",
@@ -98,6 +101,14 @@
       "answer": "Nie. Strzyżenie, kąpiele i czyszczenie okolic oczu są w OWU zabiegami pielęgnacyjnymi, wyłączonymi bez względu na zalecenie lekarza. Refundowane bywa tylko leczenie potwierdzonego zakażenia skóry lub uszu."
     }
   ],
+  "photo": {
+    "alt": "Brązowo-biały shih tzu, portret",
+    "credit": "Andy the shihtzu",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:I_love_playing_outside_2013-05-10_19-25.jpg",
+    "objectPosition": "center 35%"
+  },
   "seo": {
     "title": "Ubezpieczenie shih tzu — koszt polisy i choroby rasy",
     "description": "Polisa dla shih tzu: 45–100 zł/mies., ryzyko 3/5. Koszty leczenia BOAS, rogówki i dysplazji nerek w PLN oraz pułapki OWU przy budowie oka."
