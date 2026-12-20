@@ -1,0 +1,45 @@
+---
+description: Zasady pracy nad SpokojnyOgon
+alwaysApply: true
+---
+
+# SpokojnyOgon
+
+Porównywarka polis dla psów i kotów z panelem administracyjnym. Next.js App Router, React, TypeScript, Tailwind, Drizzle i PostgreSQL, hosting na Vercelu. Układ kodu, panel i kolejność startu opisuje `README.md`. Stan prac, decyzje i otwarte sprawy są w `materialy/przekazanie.md`, jeśli ten katalog istnieje na komputerze.
+
+## Praca z repozytorium
+
+- Odpowiadaj po polsku.
+- Pracuj na gałęzi `spokojnyogon`. Na `main` jest poprzednia strona w Astro: nie zmieniaj jej bez wyraźnej zgody właściciela.
+- Repozytorium jest publiczne. Sekrety trzymaj tylko w `.env.local` i w ustawieniach Vercela. Nie proś o wklejanie kluczy na czacie.
+- Przed zapisaniem zmian uruchom `npm run check` (typy, testy, build). Po zmianach w panelu, API albo bazie także `npm run test:admin` (wymaga działającego PostgreSQL z `DATABASE_URL`).
+- Bez `// TODO`, zaślepek i skróconych funkcji. Błędów nie ukrywaj.
+
+## Wygląd
+
+- Obowiązuje brandbook. Kolory, kroje, promienie i odstępy są w `src/app/globals.css` oraz `src/config/colors.ts`. Nie dodawaj innych kolorów, cieni ani gradientów.
+- Korzystaj z komponentów z `src/components/ui`. Wszystkie stany pokazuje strona `/biblioteka/`.
+- Rudy (`akcja`) to najwyżej jedna główna akcja w widoku. Nie używaj go jako koloru tekstu na jasnym tle. Czerwień służy tylko ostrzeżeniom i błędom.
+- Ikony: Lucide, kreska 2 px. Logo tylko z `src/components/brand/logo.tsx`.
+- Element, którego brandbook nie opisuje, zaprojektuj spójnie i przedstaw właścicielowi do akceptacji.
+
+## Teksty
+
+- Forma „Ty”, spokojny ton, bez wykrzykników, zdrobnień i straszenia. Formy neutralne płciowo.
+- Kwoty, limity i karencje podawaj wprost. Brak danych nazywaj brakiem danych, nigdy zerem.
+- Teksty strony dodawaj w `src/config/texts.ts` i czytaj przez `t('sekcja.pole')`. Każde pole musi być użyte, pilnuje tego test.
+
+## Dane i prywatność
+
+- Nie oznaczaj oferty jako sprawdzonej w OWU (`verification.status`) bez potwierdzenia właściciela.
+- Adresów podstron nie zmieniaj: pilnuje ich `tests/legacy-urls.test.ts`.
+- Opisy ras nie mogą się powtarzać między rasami. Zdjęcia tylko na licencjach CC0, domena publiczna, CC BY i CC BY-SA, z podpisem.
+- Przejścia do ofert zapisujemy bez adresu IP i identyfikatorów, a heatmapę dopiero po zgodzie. Każda zmiana zakresu danych wymaga zmiany polityki prywatności.
+- AI Doradca odpowiada tylko na podstawie opublikowanych ofert i naszych danych. Nie osłabiaj kontroli liczb w `src/server/advisor.ts`.
+
+## Kod
+
+- API panelu: `checkOrigin`, `requireAdmin`, `readInput` ze schematem Zod i wpis w historii (`audit`). Wzór: `src/app/api/admin/offers`.
+- Zmiana bazy: `src/db/schema.ts`, potem `npm run db:generate`. Wygenerowanych migracji, które trafiły na produkcję, nie edytuj.
+- Schematów Zod nie importuj do komponentów strony publicznej (patrz `advisor-input.ts` i `heatmap-input.ts`).
+- Dostępność jest wymaganiem: semantyczny HTML, obsługa klawiatury, widoczny fokus, `aria-live` przy komunikatach, `prefers-reduced-motion`, kontrast WCAG AA.
