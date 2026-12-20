@@ -49,8 +49,8 @@
   body:has(.doradca-przycisk) footer { padding-bottom: 4.5rem; }
   html:has(.baner-zgody) { scroll-padding-bottom: 20rem; }
   body {
-    /* Długie słowo przechodzi do nowego wiersza, zamiast wychodzić poza ekran. */
-    overflow-wrap: break-word;
+    /* Długie słowo przechodzi do nowego wiersza i nie poszerza karty ani tabeli. */
+    overflow-wrap: anywhere;
     @apply bg-mleko font-sans text-[17px] leading-[27px] text-atrament antialiased;
     font-feature-settings: 'tnum' 1;
   }
@@ -91,7 +91,7 @@
   .sekcja { @apply py-10 md:py-14; }
   .lead { @apply max-w-[800px] text-[19px] leading-[30px] text-lupek; }
   .drobny { @apply text-[13px] leading-[19px] text-lupek; }
-  .cena { @apply font-display text-[22px] leading-[26px] font-extrabold whitespace-nowrap; font-feature-settings: 'tnum' 1; }
+  .cena { @apply font-display text-[22px] leading-[26px] font-extrabold; font-feature-settings: 'tnum' 1; }
 
   .link { @apply text-szary underline decoration-1 underline-offset-[3px]; }
   .link:is(:hover, [data-state='hover']) { @apply decoration-2 text-atrament; }

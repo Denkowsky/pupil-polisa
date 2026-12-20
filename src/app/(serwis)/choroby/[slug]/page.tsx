@@ -12,6 +12,7 @@ import { Accordion } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { StackTable } from '@/components/ui/stack-table';
 import { COMMISSION_NOTE } from '@/config/affiliate';
 import { siteOrigin } from '@/config/site';
 import { BASIS_LABELS, CATEGORY_LABELS, CONDITIONS_HUB_PATH, SPECIES_LABELS, breedsWithCondition, conditionPath, relatedConditions, shortName, summarizeCosts } from '@/lib/conditions';
@@ -70,22 +71,15 @@ export default async function ConditionPage({ params }: Props) {
 
       <Section id="koszty" tone="mgla" title={t('choroba.koszty')} lead={t('choroba.kosztyLead')}>
         <Card className="px-3 py-2 md:px-5">
-          <table className="tabela [&_tbody_tr:last-child>*]:border-0 max-sm:[&_:is(th,td)]:px-1.5">
-            <caption className="sr-only">Koszty leczenia: {d.name}</caption>
-            <thead><tr><th scope="col">Pozycja</th><th scope="col" className="text-right">Koszt</th></tr></thead>
-            <tbody>
-              {d.costBreakdown.map((i) => (
-                <tr key={i.item}>
-                  <th scope="row">
-                    {i.item}
-                    {i.alternative && <span className="drobny block font-normal">zamiast poprzedniej pozycji</span>}
-                    {i.prevention && <span className="drobny block font-normal">profilaktyka, poza sumą</span>}
-                  </th>
-                  <td className="text-right"><span className="font-semibold whitespace-nowrap">{formatPLNRange(i.costPLN)}</span><span className="drobny block">{BASIS_LABELS[i.basis]}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <StackTable
+            caption={`Koszty leczenia: ${d.name}`}
+            columns={['Pozycja', 'Koszt']}
+            rows={d.costBreakdown.map((i) => ({
+              key: i.item,
+              header: <>{i.item}{i.alternative && <span className="drobny block font-normal">zamiast poprzedniej pozycji</span>}{i.prevention && <span className="drobny block font-normal">profilaktyka, poza sumą</span>}</>,
+              cells: [<><span className="font-semibold">{formatPLNRange(i.costPLN)}</span><span className="drobny block">{BASIS_LABELS[i.basis]}</span></>],
+            }))}
+          />
         </Card>
         <p className="drobny mt-3 max-w-[800px]">{t('choroba.kosztyUwaga')}</p>
       </Section>

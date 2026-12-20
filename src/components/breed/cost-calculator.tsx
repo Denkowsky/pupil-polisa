@@ -76,7 +76,7 @@ export function CostCalculator({ breedName, species, premiumRangePLN, conditions
         <h3>Rok, w którym {species === 'dog' ? 'pies' : 'kot'} zachoruje</h3>
         <dl className="mt-3 border-t border-linia text-[16px] leading-6">
           {rows.map(([label, value]) => (
-            <div key={label} className="flex justify-between gap-4 border-b border-linia py-2.5"><dt className="text-lupek">{label}</dt><dd className="font-semibold whitespace-nowrap">{value}</dd></div>
+            <div key={label} className="flex min-w-0 justify-between gap-4 border-b border-linia py-2.5"><dt className="min-w-0 text-lupek">{label}</dt><dd className="shrink-0 font-semibold">{value}</dd></div>
           ))}
         </dl>
         <dl className="mt-4 grid grid-cols-2 gap-4">

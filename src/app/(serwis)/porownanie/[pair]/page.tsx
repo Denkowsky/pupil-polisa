@@ -45,9 +45,9 @@ export default async function ComparisonPage({ params }: Props) {
         <ul className="mt-6 grid gap-5 sm:grid-cols-2">
           {([[a, wins.a], [b, wins.b]] as const).map(([d, count]) => (
             <li key={d.slug}>
-              <CardLink className="flex h-full items-center justify-between gap-4" href={insurerPath(d.slug)}>
-                <span><span className="block font-display text-[20px] leading-[26px] font-bold">{d.productName}</span><span className="drobny block">{PRODUCT_TYPE_LABELS[d.productType]}</span></span>
-                <span className="shrink-0 text-right"><span className="cena block">{count}</span><span className="drobny block max-w-[100px]">{plural(count, ['korzystniejszy parametr', 'korzystniejsze parametry', 'korzystniejszych parametrów'])}</span></span>
+              <CardLink className="flex h-full min-w-0 items-center justify-between gap-4" href={insurerPath(d.slug)}>
+                <span className="min-w-0"><span className="block font-display text-[20px] leading-[26px] font-bold">{d.productName}</span><span className="drobny block">{PRODUCT_TYPE_LABELS[d.productType]}</span></span>
+                <span className="min-w-0 text-right"><span className="cena block">{count}</span><span className="drobny block">{plural(count, ['korzystniejszy parametr', 'korzystniejsze parametry', 'korzystniejszych parametrów'])}</span></span>
               </CardLink>
             </li>
           ))}

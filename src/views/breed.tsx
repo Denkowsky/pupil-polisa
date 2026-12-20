@@ -127,7 +127,7 @@ export async function BreedView({ species, slug }: { species: Species; slug: str
             key: c.name,
             header: <>{c.conditionSlug ? <Link className="link" href={conditionPath(c.conditionSlug)}>{c.name}</Link> : c.name}<span className="drobny mt-1 block font-normal">{c.medicalTerm}</span></>,
             cells: [
-              <><span className="font-semibold whitespace-nowrap">{formatPLNRange(c.avgTreatmentCostPLN)}</span> <span className="text-[14px] text-lupek">{basis(c.costBasis)}</span></>,
+              <><span className="font-semibold">{formatPLNRange(c.avgTreatmentCostPLN)}</span> <span className="text-[14px] text-lupek">{basis(c.costBasis)}</span></>,
               <CoverageNote key="ochrona" covered={c.coveredUsually} />,
               c.waitingPeriodNote,
             ],
